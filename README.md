@@ -1,0 +1,42 @@
+# Gundam Vault
+
+A small static site for keeping Metal Build instruction manuals and compatible third-party parts (stands, effect parts, LEDs, cases) tidy in one place.
+
+## Local dev
+
+No build step. Just serve the folder:
+
+```bash
+python3 -m http.server 8765
+# open http://127.0.0.1:8765
+```
+
+## Structure
+
+```
+index.html               # Tabbed single page: Home / Manuals / Alternatives / About
+css/styles.css           # Modern-minimal, RX-78 accent palette
+js/manuals-data.js       # Manual entries { name, series, type, image, pdf }
+js/alternatives-data.js  # Alternatives catalog + per-manual link map
+js/app.js                # Tabs, search, filters, modal, cross-linking
+assets/images/           # Metal Build cover images
+assets/manuals/          # Locally mirrored PDFs
+```
+
+## Adding content
+
+- **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the PNG in `assets/images/metal-build/`.
+- **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`. Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic).
+- **Manual → alternatives link** → add an entry to `window.MANUAL_ALT_LINKS` keyed by the exact manual name.
+
+## Deploy (GitHub Pages)
+
+1. Create a repo, push this folder to `main`.
+2. In repo settings → Pages → source = `main` / `/ (root)`.
+3. The `.nojekyll` file disables Jekyll so filenames with `[`, `(`, spaces, etc. serve correctly.
+
+The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, etc.), OS cruft, and logs.
+
+## Attribution
+
+Manual PDFs are the property of Bandai Spirits. External links point to the official manuals on [tamashiiweb.com](https://tamashiiweb.com/torisetsu/). Manual data was originally aggregated on [mydollinventory.com](https://mydollinventory.com/metal-build.html).

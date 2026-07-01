@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gundam Vault — Manuals & Compatible Alternatives</title>
+  <meta name="description" content="A tidy home for Metal Build manuals and compatible knockoff parts, stands, effects, and lighting.">
+  <meta name="theme-color" content="#1b2a4e">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-tab="home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Gundam Vault</span>
+      </a>
+      <nav class="tabs" aria-label="Primary">
+        <button class="tab is-active" data-tab="home">Home</button>
+        <button class="tab" data-tab="manuals">Manuals</button>
+        <button class="tab" data-tab="alternatives">Alternatives</button>
+        <button class="tab" data-tab="about">About</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="tab-panel is-active" data-panel="home">
+      <div class="hero">
+        <div class="container hero-inner">
+          <span class="eyebrow"><span class="dot"></span> Personal archive · v1</span>
+          <h1>I look this up more<br>often than I <span class="accent">should</span>.</h1>
+          <p class="lead">
+            So it lives here now. Metal Build instruction manuals — pulled from the official Tamashii site and organized in one page — plus a growing catalog of knockoff-friendly stands, effect parts, and LEDs that fit these figures.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-tab="manuals">Browse Manuals →</button>
+            <button class="btn" data-tab="alternatives">Compatible Alternatives</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="about-grid">
+          <div class="panel">
+            <h3>What's inside</h3>
+            <ul>
+              <li>50+ Metal Build instruction manuals</li>
+              <li>Direct links to official PDFs on tamashiiweb.com</li>
+              <li>Local mirrors for hard-to-find manuals</li>
+              <li>Search by name, series, or type</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Compatible finds</h3>
+            <ul>
+              <li>Universal action bases &amp; stands</li>
+              <li>Beam / muzzle / thruster effect parts</li>
+              <li>Micro LED kits for eyes and thrusters</li>
+              <li>Display cases sized for Metal Build</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Why this exists</h3>
+            <ul>
+              <li>The official manual index is hard to filter</li>
+              <li>Knockoff parts are scattered across vendors</li>
+              <li>Keep everything one click away</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANUALS -->
+    <section class="tab-panel" data-panel="manuals">
+      <div class="hero">
+        <div class="container hero-inner">
+          <span class="eyebrow"><span class="dot"></span> Metal Build</span>
+          <h1>Manuals</h1>
+          <p class="lead">All Metal Build instruction manuals in one place. Filter by series or search by name — links open the official PDF on Tamashii Web, with local backups where the source has gone missing.</p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="panel">
+          <h3>Source Links</h3>
+          <ul id="sources-list"></ul>
+        </div>
+
+        <div class="controls">
+          <label class="search">
+            <input id="manuals-search" type="search" placeholder="Search by name, series, or type…" autocomplete="off">
+          </label>
+          <div class="chips" id="manuals-filters"></div>
+        </div>
+
+        <div class="results-count" id="manuals-count"></div>
+        <div class="grid" id="manuals-grid"></div>
+      </div>
+    </section>
+
+    <!-- ALTERNATIVES -->
+    <section class="tab-panel" data-panel="alternatives">
+      <div class="hero">
+        <div class="container hero-inner">
+          <span class="eyebrow"><span class="dot"></span> Compatible parts</span>
+          <h1>Alternatives</h1>
+          <p class="lead">
+            Third-party parts that fit these figures — stands, effect parts, LED kits, display cases, and tools.
+            Not affiliated with any vendor. Search links are pre-scoped so you can compare across sellers.
+          </p>
+        </div>
+      </div>
+
+      <div class="section container">
+        <div class="controls">
+          <label class="search">
+            <input id="alt-search" type="search" placeholder="Search parts, weapons, LEDs, cases…" autocomplete="off">
+          </label>
+          <div class="chips" id="alt-filters"></div>
+        </div>
+
+        <div class="results-count" id="alt-count"></div>
+        <div class="grid" id="alt-grid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="tab-panel" data-panel="about">
+      <div class="hero">
+        <div class="container hero-inner">
+          <span class="eyebrow"><span class="dot"></span> Notes</span>
+          <h1>About</h1>
+          <p class="lead">A personal reference. Nothing sold here. Manual PDFs belong to Bandai / Bandai Spirits — links point to the original public sources.</p>
+        </div>
+      </div>
+
+      <div class="section container about-grid">
+        <div class="panel">
+          <h3>Attribution</h3>
+          <ul>
+            <li>Manual data derived from the Metal Build page of <a href="https://mydollinventory.com/metal-build.html" target="_blank" rel="noopener noreferrer">mydollinventory.com</a>.</li>
+            <li>Official manuals hosted on <a href="https://tamashiiweb.com/torisetsu/" target="_blank" rel="noopener noreferrer">tamashiiweb.com</a>.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Adding an alternative</h3>
+          <ul>
+            <li>Edit <code>js/alternatives-data.js</code></li>
+            <li>Add an entry with <code>name, category, price, vendor, url, notes, fits</code></li>
+            <li>Optionally link it to a manual via <code>MANUAL_ALT_LINKS</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Adding a manual</h3>
+          <ul>
+            <li>Edit <code>js/manuals-data.js</code></li>
+            <li>Drop the PNG into <code>assets/images/metal-build/</code></li>
+            <li>Local PDFs go under <code>assets/manuals/</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    <img id="modal-img" src="" alt="">
+  </div>
+
+  <footer>
+    <div class="container">
+      <a href="#home" class="brand" data-tab="home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Gundam Vault</span>
+      </a>
+      <div>Personal reference · Not affiliated with Bandai / Bandai Spirits</div>
+    </div>
+  </footer>
+
+  <script src="js/manuals-data.js"></script>
+  <script src="js/alternatives-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
