@@ -4,11 +4,16 @@
   var alternatives = window.ALTERNATIVES || [];
   var altCategories = window.ALT_CATEGORIES || [{ key: "All", label: "All" }];
   var manualAltLinks = window.MANUAL_ALT_LINKS || {};
+  var altByName = alternatives.reduce(function (acc, a) { acc[a.name] = a; return acc; }, {});
 
   function escapeHtml(str) {
-    var div = document.createElement("div");
-    div.textContent = str == null ? "" : str;
-    return div.innerHTML;
+    if (str == null) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function tagClass(prefix, val) {
@@ -52,21 +57,51 @@
     return "Open link";
   }
 
-  // ---------- TABS ----------
+  // ---------- FOCUS TRAP ----------
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function getFocusable(container) {
+    return Array.prototype.slice.call(container.querySelectorAll(FOCUSABLE))
+      .filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+  }
+  function trapFocus(container, event) {
+    var focusables = getFocusable(container);
+    if (!focusables.length) { event.preventDefault(); return; }
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      last.focus(); event.preventDefault();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      first.focus(); event.preventDefault();
+    }
+  }
+
+  // ---------- TABS (ARIA) ----------
   var tabButtons = document.querySelectorAll("[data-tab]");
   var panels = document.querySelectorAll(".tab-panel");
+  var currentTab = null;
 
-  function activateTab(name) {
+  function activateTab(name, opts) {
+    opts = opts || {};
+    if (currentTab === name && !opts.force) return;
     tabButtons.forEach(function (b) {
-      b.classList.toggle("is-active", b.getAttribute("data-tab") === name);
+      var isMatch = b.getAttribute("data-tab") === name;
+      b.classList.toggle("is-active", isMatch);
+      if (b.getAttribute("role") === "tab") {
+        b.setAttribute("aria-selected", isMatch ? "true" : "false");
+        b.tabIndex = isMatch ? 0 : -1;
+      }
     });
     panels.forEach(function (p) {
-      p.classList.toggle("is-active", p.getAttribute("data-panel") === name);
+      var isMatch = p.getAttribute("data-panel") === name;
+      p.classList.toggle("is-active", isMatch);
+      if (isMatch) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
     });
     if (history && history.replaceState) {
       history.replaceState(null, "", "#" + name);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!opts.silent) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    currentTab = name;
   }
 
   tabButtons.forEach(function (btn) {
@@ -75,12 +110,33 @@
     });
   });
 
-  var initial = (location.hash || "").replace(/^#/, "");
-  if (initial && document.querySelector('[data-panel="' + initial + '"]')) {
-    activateTab(initial);
+  var tablist = document.querySelector('[role="tablist"]');
+  if (tablist) {
+    tablist.addEventListener("keydown", function (e) {
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        activateTab(next.getAttribute("data-tab"), { silent: true });
+      }
+    });
   }
 
-  // ---------- MANUAL SOURCES LIST ----------
+  var initialHash = (location.hash || "").replace(/^#/, "");
+  if (initialHash && document.querySelector('[data-panel="' + initialHash + '"]')) {
+    activateTab(initialHash, { silent: true, force: true });
+  } else {
+    activateTab("home", { silent: true, force: true });
+  }
+
+  // ---------- SOURCES ----------
   var sourcesList = document.getElementById("sources-list");
   if (sourcesList && manualSources.length) {
     sourcesList.innerHTML = manualSources.map(function (s) {
@@ -125,26 +181,26 @@
 
     manualsGrid.innerHTML = filtered.map(function (m) {
       var mediaHtml = m.image
-        ? '<div class="card-media" data-zoom="' + escapeHtml(m.image) + '"><img loading="lazy" src="' + escapeHtml(m.image) + '" alt="' + escapeHtml(m.name) + '"></div>'
-        : '<div class="card-media no-image">PDF</div>';
+        ? '<button type="button" class="card-media" data-zoom="' + escapeHtml(m.image) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '"><img loading="lazy" src="' + escapeHtml(m.image) + '" alt="" width="400" height="300"></button>'
+        : '<div class="card-media no-image" aria-hidden="true">PDF</div>';
 
       var pdfLabel = isExternal(m.pdf) ? "View manual" : "Download PDF";
       var pdfIcon = isExternal(m.pdf)
-        ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>'
-        : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+        ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>'
+        : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
       var alts = manualAltLinks[m.name];
       var altHtml = "";
       if (alts && alts.length) {
         altHtml = '<div class="alt-inline"><strong>Alternatives</strong>' +
           alts.map(function (a) {
-            return '<a href="#" data-alt-jump="' + escapeHtml(a) + '">' + escapeHtml(a) + '</a>';
+            return '<a href="#alternatives" data-alt-jump="' + escapeHtml(a) + '">' + escapeHtml(a) + '</a>';
           }).join("") +
           '</div>';
       }
 
       return (
-        '<article class="card">' +
+        '<article class="card manual-card">' +
           mediaHtml +
           '<div class="card-body">' +
             '<div class="card-name">' + escapeHtml(m.name) + '</div>' +
@@ -192,32 +248,43 @@
 
   renderManuals();
 
-  // ---------- MODAL ZOOM ----------
+  // ---------- IMAGE ZOOM MODAL ----------
   var modal = document.getElementById("modal");
   var modalImg = document.getElementById("modal-img");
   var modalClose = document.getElementById("modal-close");
+  var modalTrigger = null;
 
-  document.addEventListener("click", function (e) {
-    var target = e.target.closest("[data-zoom]");
-    if (target && modal && modalImg) {
-      modalImg.src = target.getAttribute("data-zoom");
-      modal.classList.add("is-open");
-      document.body.style.overflow = "hidden";
-    }
-  });
-
-  function closeModal() {
+  function openZoom(src, alt, trigger) {
+    if (!modal || !modalImg) return;
+    modalImg.src = src;
+    modalImg.alt = alt || "";
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    modalTrigger = trigger || document.activeElement;
+    setTimeout(function () { if (modalClose) modalClose.focus(); }, 20);
+  }
+  function closeZoom() {
     if (!modal) return;
     modal.classList.remove("is-open");
-    if (modalImg) modalImg.src = "";
+    if (modalImg) { modalImg.src = ""; modalImg.alt = ""; }
     document.body.style.overflow = "";
+    if (modalTrigger && typeof modalTrigger.focus === "function") modalTrigger.focus();
+    modalTrigger = null;
   }
-  if (modal) modal.addEventListener("click", function (e) {
-    if (e.target === modal || e.target === modalClose) closeModal();
+
+  document.addEventListener("click", function (e) {
+    var zoomTrigger = e.target.closest("[data-zoom]");
+    if (zoomTrigger) {
+      var src = zoomTrigger.getAttribute("data-zoom");
+      var label = zoomTrigger.getAttribute("aria-label") || "";
+      openZoom(src, label.replace(/^Zoom image of\s*/i, ""), zoomTrigger);
+    }
   });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeModal();
-  });
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal || e.target === modalClose) closeZoom();
+    });
+  }
 
   // ---------- ALTERNATIVES ----------
   var altGrid = document.getElementById("alt-grid");
@@ -245,15 +312,18 @@
 
     altGrid.innerHTML = filtered.map(function (a) {
       var mediaHtml = a.image
-        ? '<div class="card-media" data-zoom="' + escapeHtml(a.image) + '"><img loading="lazy" src="' + escapeHtml(a.image) + '" alt="' + escapeHtml(a.name) + '"></div>'
-        : '<div class="card-media no-image">' + escapeHtml(a.category || "ALT") + '</div>';
+        ? '<div class="card-media"><img loading="lazy" src="' + escapeHtml(a.image) + '" alt="" width="400" height="300"></div>'
+        : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(a.category || "ALT") + '</div>';
 
       var fitsHtml = (a.fits && a.fits.length)
         ? '<div class="fits">' + a.fits.map(function (f) { return '<span>' + escapeHtml(f) + '</span>'; }).join("") + '</div>'
         : "";
 
+      var vk = vendorFromUrl(a.url);
+      var label = "Search " + vendorLabel(vk);
+
       return (
-        '<article class="card alt-card" data-alt-name="' + escapeHtml(a.name) + '">' +
+        '<article class="card alt-card" data-alt-name="' + escapeHtml(a.name) + '" tabindex="0" role="button" aria-label="View details for ' + escapeHtml(a.name) + '">' +
           mediaHtml +
           '<div class="card-body">' +
             '<div class="card-name">' + escapeHtml(a.name) + '</div>' +
@@ -263,16 +333,12 @@
             '</div>' +
             (a.notes ? '<div class="card-notes">' + escapeHtml(a.notes) + '</div>' : '') +
             fitsHtml +
-            (function () {
-              var vk = vendorFromUrl(a.url);
-              var label = "Search " + vendorLabel(vk);
-              return '<div class="card-actions">' +
-                '<a class="link-btn primary" href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener noreferrer">' +
-                  VENDOR_ICONS[vk] +
-                  '<span>' + escapeHtml(label) + '</span>' +
-                '</a>' +
-              '</div>';
-            })() +
+            '<div class="card-actions">' +
+              '<a class="link-btn primary" href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener noreferrer">' +
+                VENDOR_ICONS[vk] +
+                '<span>' + escapeHtml(label) + '</span>' +
+              '</a>' +
+            '</div>' +
           '</div>' +
         '</article>'
       );
@@ -303,7 +369,167 @@
 
   renderAlternatives();
 
-  // ---------- JUMP FROM MANUAL ALT LINK TO ALT CATALOG ----------
+  // ---------- DETAIL MODAL ----------
+  var detail = document.getElementById("detail");
+  var detailTitle = document.getElementById("detail-title");
+  var detailBody = document.getElementById("detail-body");
+  var detailCloseBtn = document.getElementById("detail-close");
+  var detailTrigger = null;
+
+  function renderDetail(alt) {
+    detailTitle.textContent = alt.name;
+
+    var galleryImages = [];
+    if (alt.image) galleryImages.push(alt.image);
+    if (alt.gallery && alt.gallery.length) {
+      alt.gallery.forEach(function (g) {
+        if (galleryImages.indexOf(g) === -1) galleryImages.push(g);
+      });
+    }
+
+    var main = galleryImages.length
+      ? '<div class="detail-gallery-main"><img id="detail-main-img" src="' + escapeHtml(galleryImages[0]) + '" alt="' + escapeHtml(alt.name) + '"></div>'
+      : '<div class="detail-gallery-main no-image">' + escapeHtml(alt.category || "No image") + '</div>';
+
+    var thumbs = galleryImages.length > 1
+      ? '<div class="detail-thumbs">' + galleryImages.map(function (src, i) {
+          return '<button type="button" class="detail-thumb' + (i === 0 ? " is-active" : "") + '" data-thumb="' + escapeHtml(src) + '" aria-label="Show image ' + (i + 1) + '"><img src="' + escapeHtml(src) + '" alt=""></button>';
+        }).join("") + '</div>'
+      : "";
+
+    var fitsHtml = (alt.fits && alt.fits.length)
+      ? '<div class="detail-section"><h3>Fits</h3><div class="detail-chips">' +
+          alt.fits.map(function (f) { return '<span class="tag">' + escapeHtml(f) + '</span>'; }).join("") +
+        '</div></div>'
+      : "";
+
+    var compatHtml = "";
+    if (alt.compatibleWith && alt.compatibleWith.length) {
+      compatHtml = '<div class="detail-section"><h3>Compatible with</h3><div class="detail-chips">' +
+        alt.compatibleWith.map(function (n) {
+          return '<span class="tag link" data-manual-jump="' + escapeHtml(n) + '" role="link" tabindex="0">' + escapeHtml(n) + '</span>';
+        }).join("") +
+      '</div></div>';
+    }
+
+    var vk = vendorFromUrl(alt.url);
+    var vendorText = alt.vendor ? alt.vendor : vendorLabel(vk);
+
+    var actions = '<div class="detail-actions">';
+    if (alt.url) {
+      actions +=
+        '<a class="link-btn primary" href="' + escapeHtml(alt.url) + '" target="_blank" rel="noopener noreferrer">' +
+          VENDOR_ICONS[vk] +
+          '<span>Buy on ' + escapeHtml(vendorText) + '</span>' +
+        '</a>';
+    }
+    if (alt.sourceUrl) {
+      actions +=
+        '<a class="link-btn" href="' + escapeHtml(alt.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          '<svg class="vendor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>' +
+          '<span>' + escapeHtml(alt.sourceLabel || "Compatibility proof") + '</span>' +
+        '</a>';
+    }
+    actions += '</div>';
+
+    detailBody.innerHTML =
+      '<div class="detail-gallery">' + main + thumbs + '</div>' +
+      '<div class="detail-info">' +
+        '<div class="detail-meta">' +
+          '<span class="tag">' + escapeHtml(alt.category) + '</span>' +
+          (alt.price ? '<span class="detail-price">' + escapeHtml(alt.price) + '</span>' : '') +
+          '<span style="color:var(--ink-soft);font-size:13px">' + escapeHtml(vendorText) + '</span>' +
+        '</div>' +
+        (alt.description ? '<p class="detail-description">' + escapeHtml(alt.description) + '</p>' :
+          (alt.notes ? '<p class="detail-description">' + escapeHtml(alt.notes) + '</p>' : '')) +
+        fitsHtml +
+        compatHtml +
+        actions +
+      '</div>';
+  }
+
+  function openDetail(name, trigger) {
+    var alt = altByName[name];
+    if (!alt || !detail) return;
+    renderDetail(alt);
+    detail.removeAttribute("hidden");
+    detail.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    detailTrigger = trigger || document.activeElement;
+    setTimeout(function () { if (detailCloseBtn) detailCloseBtn.focus(); }, 20);
+  }
+  function closeDetail() {
+    if (!detail) return;
+    detail.classList.remove("is-open");
+    detail.setAttribute("hidden", "");
+    document.body.style.overflow = "";
+    if (detailTrigger && typeof detailTrigger.focus === "function") detailTrigger.focus();
+    detailTrigger = null;
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-detail-dismiss]")) { closeDetail(); return; }
+
+    var thumb = e.target.closest("[data-thumb]");
+    if (thumb) {
+      var src = thumb.getAttribute("data-thumb");
+      var mainImg = document.getElementById("detail-main-img");
+      if (mainImg) mainImg.src = src;
+      detailBody.querySelectorAll(".detail-thumb").forEach(function (t) {
+        t.classList.toggle("is-active", t === thumb);
+      });
+      return;
+    }
+
+    var manualJump = e.target.closest("[data-manual-jump]");
+    if (manualJump) {
+      var mName = manualJump.getAttribute("data-manual-jump");
+      closeDetail();
+      activateTab("manuals");
+      setTimeout(function () {
+        if (manualsSearch) {
+          manualsSearch.value = mName;
+          manualsState.query = mName;
+          renderManuals();
+          manualsSearch.focus();
+        }
+      }, 80);
+      return;
+    }
+
+    var interactive = e.target.closest("a, button, input, [data-zoom]");
+    var altCard = e.target.closest(".alt-card");
+    if (altCard && !interactive) {
+      openDetail(altCard.getAttribute("data-alt-name"), altCard);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if (detail && detail.classList.contains("is-open")) { closeDetail(); return; }
+      if (modal && modal.classList.contains("is-open")) { closeZoom(); return; }
+    }
+    if (e.key === "Enter" || e.key === " ") {
+      var el = document.activeElement;
+      if (el && el.classList && el.classList.contains("alt-card")) {
+        e.preventDefault();
+        openDetail(el.getAttribute("data-alt-name"), el);
+      } else if (el && el.hasAttribute && el.hasAttribute("data-manual-jump")) {
+        e.preventDefault();
+        el.click();
+      }
+    }
+    if (e.key === "Tab") {
+      if (detail && detail.classList.contains("is-open")) {
+        var panel = detail.querySelector(".detail-panel");
+        if (panel) trapFocus(panel, e);
+      } else if (modal && modal.classList.contains("is-open")) {
+        trapFocus(modal, e);
+      }
+    }
+  });
+
+  // ---------- MANUAL → ALTERNATIVE JUMP ----------
   document.addEventListener("click", function (e) {
     var link = e.target.closest("[data-alt-jump]");
     if (!link) return;
@@ -311,13 +537,11 @@
     var name = link.getAttribute("data-alt-jump");
     activateTab("alternatives");
     setTimeout(function () {
-      var card = document.querySelector('[data-alt-name="' + name.replace(/"/g, '\\"') + '"]');
+      var card = altGrid.querySelector('[data-alt-name="' + name.replace(/"/g, '\\"') + '"]');
       if (card) {
         card.scrollIntoView({ behavior: "smooth", block: "center" });
-        card.style.transition = "outline-color .4s";
-        card.style.outline = "3px solid var(--rx-yellow)";
-        setTimeout(function () { card.style.outline = "3px solid transparent"; }, 1400);
+        openDetail(name, card);
       }
-    }, 60);
+    }, 80);
   });
 })();
