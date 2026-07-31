@@ -1,6 +1,6 @@
-# Gundam Vault
+# Mechenable
 
-A small static site for keeping Metal Build instruction manuals and compatible third-party parts (stands, effect parts, LEDs, cases) tidy in one place.
+A small static site for keeping mech reference in one place. The Metal Build line is the first collection: instruction manuals and the compatible third-party parts (stands, effect parts, LEDs, cases) that fit those figures. Served at [mechenable.com](https://mechenable.com/).
 
 ## Local dev
 
@@ -12,27 +12,29 @@ make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
 make check          # verify SEO/deploy files are present
 make icons          # regenerate PNG icons + OG image from the SVG sources (needs cairosvg)
-make thumbs         # regenerate WebP card thumbnails from the manual PNGs (needs cwebp)
+make thumbs         # regenerate WebP card thumbnails for manuals + alternatives (needs cwebp)
+make thumbs-alt     # regenerate WebP thumbnails for the alternatives images only
 make help           # list all targets
 ```
 
 ## Structure
 
 ```
-index.html               # Tabbed single page: Home / Manuals / Alternatives / About
+index.html               # Tabbed single page: Home / Metal Build (Manuals + Alternatives sub-tabs) / Resources / About
 css/styles.css           # Modern-minimal, RX-78 accent palette
 js/manuals-data.js       # Manual entries { name, series, type, image, pdf }
 js/alternatives-data.js  # Alternatives catalog + per-manual link map
 js/app.js                # Tabs, search, filters, modal, cross-linking
 assets/images/           # Metal Build cover images (full-res PNG)
   metal-build/thumbs/    # Generated WebP card thumbnails (make thumbs)
+  alternatives/thumbs/   # Generated WebP thumbnails for alternatives (make thumbs)
 assets/manuals/          # Locally mirrored PDFs
 ```
 
 ## Adding content
 
 - **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the PNG in `assets/images/metal-build/`, then run `make thumbs` (cards load the WebP thumb; the zoom modal loads the full-res PNG).
-- **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`. Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic).
+- **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`, drop the image(s) in `assets/images/alternatives/` (`.png` or `.jpg`), then run `make thumbs-alt` (cards and the detail gallery load the WebP thumb). Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic).
 - **Manual → alternatives link** → add an entry to `window.MANUAL_ALT_LINKS` keyed by the exact manual name.
 
 ## Deploy (GitHub Pages)

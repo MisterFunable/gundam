@@ -25,7 +25,7 @@
   }
 
   function thumbUrl(image) {
-    return image.replace(/\/([^/]+)\.png$/i, "/thumbs/$1.webp");
+    return image.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/thumbs/$1.webp");
   }
 
   var VENDOR_ICONS = {
@@ -83,9 +83,49 @@
   var panels = document.querySelectorAll(".tab-panel");
   var currentTab = null;
 
+  // Sub-tabs live inside the Metal Build panel (Manuals / Alternatives).
+  var subTabButtons = document.querySelectorAll('.subtabs [data-subtab]');
+  var subPanels = document.querySelectorAll(".subpanel");
+  var currentSubTab = "manuals";
+
+  function subPanelActive() {
+    var panel = document.querySelector('[data-panel="' + currentTab + '"]');
+    return panel && panel.querySelector(".subpanel");
+  }
+
+  function syncHash() {
+    if (!history || !history.replaceState) return;
+    var hash = subPanelActive() ? currentSubTab : currentTab;
+    history.replaceState(null, "", "#" + hash);
+  }
+
+  function activateSubTab(name, opts) {
+    opts = opts || {};
+    if (!name) return;
+    currentSubTab = name;
+    subTabButtons.forEach(function (b) {
+      var isMatch = b.getAttribute("data-subtab") === name;
+      b.classList.toggle("is-active", isMatch);
+      b.setAttribute("aria-selected", isMatch ? "true" : "false");
+      b.tabIndex = isMatch ? 0 : -1;
+    });
+    subPanels.forEach(function (p) {
+      var isMatch = p.getAttribute("data-subpanel") === name;
+      p.classList.toggle("is-active", isMatch);
+      if (isMatch) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
+    });
+    if (!opts.silent) syncHash();
+    if (!opts.silent) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   function activateTab(name, opts) {
     opts = opts || {};
-    if (currentTab === name && !opts.force) return;
+    if (currentTab === name && !opts.force) {
+      if (opts.subtab) activateSubTab(opts.subtab, opts);
+      return;
+    }
     tabButtons.forEach(function (b) {
       var isMatch = b.getAttribute("data-tab") === name;
       b.classList.toggle("is-active", isMatch);
@@ -99,22 +139,21 @@
       p.classList.toggle("is-active", isMatch);
       if (isMatch) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
     });
-    if (history && history.replaceState) {
-      history.replaceState(null, "", "#" + name);
-    }
+    currentTab = name;
+    if (opts.subtab) activateSubTab(opts.subtab, { silent: true });
+    if (!opts.silent) syncHash();
     if (!opts.silent) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    currentTab = name;
   }
 
   tabButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      activateTab(btn.getAttribute("data-tab"));
+      activateTab(btn.getAttribute("data-tab"), { subtab: btn.getAttribute("data-subtab") });
     });
   });
 
-  var tablist = document.querySelector('[role="tablist"]');
+  var tablist = document.querySelector('.tabs[role="tablist"]');
   if (tablist) {
     tablist.addEventListener("keydown", function (e) {
       var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
@@ -133,8 +172,35 @@
     });
   }
 
+  subTabButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activateSubTab(btn.getAttribute("data-subtab"));
+    });
+  });
+
+  var subTablist = document.querySelector('.subtabs[role="tablist"]');
+  if (subTablist) {
+    subTablist.addEventListener("keydown", function (e) {
+      var tabs = Array.prototype.slice.call(subTablist.querySelectorAll('[role="tab"]'));
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        activateSubTab(next.getAttribute("data-subtab"));
+      }
+    });
+  }
+
   var initialHash = (location.hash || "").replace(/^#/, "");
-  if (initialHash && document.querySelector('[data-panel="' + initialHash + '"]')) {
+  if (initialHash && document.querySelector('[data-subpanel="' + initialHash + '"]')) {
+    activateTab("metal-build", { silent: true, force: true, subtab: initialHash });
+  } else if (initialHash && document.querySelector('[data-panel="' + initialHash + '"]')) {
     activateTab(initialHash, { silent: true, force: true });
   } else {
     activateTab("home", { silent: true, force: true });
@@ -316,7 +382,7 @@
 
     altGrid.innerHTML = filtered.map(function (a) {
       var mediaHtml = a.image
-        ? '<div class="card-media"><img loading="lazy" src="' + escapeHtml(a.image) + '" alt="" width="400" height="300"></div>'
+        ? '<div class="card-media"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(a.image)) + '" alt="" width="400" height="300"></div>'
         : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(a.category || "ALT") + '</div>';
 
       var fitsHtml = (a.fits && a.fits.length)
@@ -397,12 +463,12 @@
     }
 
     var main = galleryImages.length
-      ? '<div class="detail-gallery-main"><img id="detail-main-img" src="' + escapeHtml(galleryImages[0]) + '" alt="' + escapeHtml(alt.name) + '"></div>'
+      ? '<div class="detail-gallery-main"><img id="detail-main-img" src="' + escapeHtml(thumbUrl(galleryImages[0])) + '" alt="' + escapeHtml(alt.name) + '"></div>'
       : '<div class="detail-gallery-main no-image">' + escapeHtml(alt.category || "No image") + '</div>';
 
     var thumbs = galleryImages.length > 1
       ? '<div class="detail-thumbs">' + galleryImages.map(function (src, i) {
-          return '<button type="button" class="detail-thumb' + (i === 0 ? " is-active" : "") + '" data-thumb="' + escapeHtml(src) + '" aria-label="Show image ' + (i + 1) + '"><img src="' + escapeHtml(src) + '" alt=""></button>';
+          return '<button type="button" class="detail-thumb' + (i === 0 ? " is-active" : "") + '" data-thumb="' + escapeHtml(thumbUrl(src)) + '" aria-label="Show image ' + (i + 1) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(src)) + '" alt=""></button>';
         }).join("") + '</div>'
       : "";
 
@@ -506,7 +572,7 @@
     if (manualJump) {
       var mName = manualJump.getAttribute("data-manual-jump");
       closeDetail();
-      activateTab("manuals");
+      activateTab("metal-build", { subtab: "manuals" });
       setTimeout(function () {
         if (manualsSearch) {
           manualsSearch.value = mName;
@@ -556,7 +622,7 @@
     if (!link) return;
     e.preventDefault();
     var name = link.getAttribute("data-alt-jump");
-    activateTab("alternatives");
+    activateTab("metal-build", { subtab: "alternatives" });
     setTimeout(function () {
       var card = altGrid.querySelector('[data-alt-name="' + name.replace(/"/g, '\\"') + '"]');
       if (card) {

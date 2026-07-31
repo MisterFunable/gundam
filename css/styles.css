@@ -15,6 +15,11 @@
   --radius-sm: 8px;
   --shadow-sm: 0 1px 2px rgba(14,17,22,.04), 0 2px 8px rgba(14,17,22,.04);
   --shadow-md: 0 6px 20px rgba(14,17,22,.08);
+  --shadow-lift: 0 2px 6px rgba(14,17,22,.05), 0 12px 28px rgba(27,42,78,.12);
+
+  /* Motion: one easing for entrances, one snappier curve for controls */
+  --ease-out: cubic-bezier(.22, .61, .36, 1);
+  --ease-snap: cubic-bezier(.2, .8, .2, 1);
 
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-head: "Special Gothic Condensed One", "Impact", "Arial Narrow Bold", sans-serif;
@@ -103,14 +108,19 @@ button { font-family: inherit; }
   font-weight: 500;
   cursor: pointer;
   font-size: 14px;
-  transition: color .15s, background .15s;
+  transition: color .18s var(--ease-snap), background .18s var(--ease-snap), transform .12s var(--ease-snap);
 }
 .tab:hover { color: var(--ink); }
+.tab:active { transform: scale(.97); }
 .tab.is-active {
   background: var(--ink);
   color: #fff;
 }
 .tab.is-active:hover { color: #fff; }
+.tab:focus-visible {
+  outline: 2px solid var(--rx-navy);
+  outline-offset: 2px;
+}
 
 /* --- HERO --- */
 .hero {
@@ -301,13 +311,20 @@ button { font-family: inherit; }
   color: var(--ink-soft);
   cursor: pointer;
   font-weight: 500;
-  transition: background .15s, color .15s, border-color .15s;
+  transition: background .18s var(--ease-snap), color .18s var(--ease-snap), border-color .18s var(--ease-snap), transform .12s var(--ease-snap);
 }
 .chip:hover { background: var(--bg-soft); color: var(--ink); }
+.chip:active { transform: scale(.96); }
 .chip.is-active {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
+}
+.chip:focus-visible,
+.link-btn:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--rx-navy);
+  outline-offset: 2px;
 }
 
 .results-count {
@@ -330,15 +347,15 @@ button { font-family: inherit; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out), border-color .22s var(--ease-out);
   position: relative;
   content-visibility: auto;
   contain-intrinsic-size: auto 340px;
 }
 .card:hover {
   border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-3px);
 }
 .card-media {
   aspect-ratio: 4 / 3;
@@ -355,11 +372,11 @@ button { font-family: inherit; }
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform .35s ease;
+  transition: transform .4s var(--ease-out);
   transform: translateZ(0);
   backface-visibility: hidden;
 }
-.card:hover .card-media img { transform: scale(1.03); }
+.card:hover .card-media img { transform: scale(1.04) translateZ(0); }
 .card-media.no-image {
   color: var(--ink-soft);
   font-family: var(--font-head);
@@ -516,13 +533,19 @@ button { font-family: inherit; }
   z-index: 100;
   cursor: zoom-out;
 }
-.modal.is-open { display: flex; }
+.modal.is-open { display: flex; animation: modal-fade .2s var(--ease-out) both; }
+@keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-pop {
+  from { opacity: 0; transform: scale(.96) translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+}
 .modal img {
   max-width: 100%;
   max-height: 92vh;
   border-radius: var(--radius);
   box-shadow: 0 20px 60px rgba(0,0,0,.5);
 }
+.modal.is-open img { animation: modal-pop .26s var(--ease-out) both; }
 .modal-close {
   position: absolute;
   top: 20px; right: 20px;
@@ -549,6 +572,13 @@ button { font-family: inherit; }
   z-index: 110;
 }
 .detail.is-open { display: block; }
+.detail.is-open .detail-scrim { animation: modal-fade .2s var(--ease-out) both; }
+/* Keeps the -50%/-50% centering while adding the lift + scale entrance. */
+@keyframes detail-pop {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(.97); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.detail.is-open .detail-panel { animation: detail-pop .28s var(--ease-out) both; }
 .detail-scrim {
   position: absolute;
   inset: 0;
@@ -799,8 +829,69 @@ footer .container {
 footer .brand { font-size: 18px; }
 
 /* --- TAB PANELS --- */
+/* Entrances use animation (not transition) so they fire across display:none -> block.
+   Transform/opacity only, so they composite on the GPU and never shift layout. */
+@keyframes panel-enter {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes subpanel-enter {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
 .tab-panel { display: none; }
-.tab-panel.is-active { display: block; }
+.tab-panel.is-active {
+  display: block;
+  animation: panel-enter .28s var(--ease-out) both;
+}
+
+/* --- SUB-TABS (Metal Build) --- */
+.subtabs {
+  display: inline-flex;
+  gap: 4px;
+  background: var(--bg-soft);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.subtab {
+  border: 0;
+  background: transparent;
+  padding: 8px 20px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  transition: color .18s var(--ease-snap), background .18s var(--ease-snap), transform .12s var(--ease-snap), box-shadow .18s var(--ease-snap);
+}
+.subtab:hover { color: var(--ink); }
+.subtab:active { transform: scale(.97); }
+.subtab.is-active {
+  background: var(--rx-navy);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(27,42,78,.25), 0 4px 12px rgba(27,42,78,.22);
+}
+.subtab.is-active:hover { color: #fff; }
+.subtab:focus-visible {
+  outline: 2px solid var(--rx-navy);
+  outline-offset: 2px;
+}
+
+.subpanel { display: none; }
+.subpanel.is-active {
+  display: block;
+  animation: subpanel-enter .24s var(--ease-out) both;
+}
+.subpanel-intro {
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 62ch;
+  margin: 16px 0 8px;
+  padding-left: 14px;
+  border-left: 3px solid var(--rx-yellow);
+}
 
 /* --- ABOUT --- */
 .about-grid {
@@ -810,10 +901,13 @@ footer .brand { font-size: 18px; }
 }
 
 @media (max-width: 640px) {
-  .nav-inner { height: 56px; }
-  .tabs { padding: 3px; }
-  .tab { padding: 6px 10px; font-size: 13px; }
-  .brand { font-size: 18px; }
+  .nav-inner { height: 56px; gap: 10px; }
+  .container { padding: 0 16px; }
+  .tabs { padding: 3px; gap: 2px; }
+  .tab { padding: 6px 9px; font-size: 13px; }
+  .brand { font-size: 18px; gap: 8px; }
+  /* Space is tight; the distinctive mark carries identity, so drop the nav wordmark. Footer keeps it. */
+  .nav .brand > span:not(.brand-mark) { display: none; }
   .hero { padding: 40px 0 28px; }
   .section { padding: 28px 0 48px; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
@@ -825,4 +919,7 @@ footer .brand { font-size: 18px; }
   * { transition: none !important; animation: none !important; }
   .card:hover { transform: none; }
   .card:hover .card-media img { transform: none; }
+  .tab:active, .subtab:active, .chip:active { transform: none; }
+  /* Killing the animation leaves the panel visible; restore its centering transform. */
+  .detail.is-open .detail-panel { transform: translate(-50%, -50%); }
 }

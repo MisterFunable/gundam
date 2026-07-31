@@ -1,7 +1,7 @@
 {
-  "name": "Gundam Vault",
-  "short_name": "Gundam Vault",
-  "description": "Metal Build instruction manuals and compatible third-party parts, in one searchable place.",
+  "name": "Mechenable",
+  "short_name": "Mechenable",
+  "description": "A personal mech reference: Metal Build instruction manuals and compatible third-party parts, in one searchable place.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
