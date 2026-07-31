@@ -68,3 +68,11 @@ test-results/
 *.orig
 scratch/
 tmp/
+
+# --- Source material / research (not part of the site) ---
+Metal_Build_Compatible_Accessories/
+Metal Build Compatible Accessories.md
+source-material/
+research/
+
+pdfs.json

@@ -4,11 +4,15 @@ A small static site for keeping Metal Build instruction manuals and compatible t
 
 ## Local dev
 
-No build step. Just serve the folder:
+No build step. Use the Makefile:
 
 ```bash
-python3 -m http.server 8765
-# open http://127.0.0.1:8765
+make serve          # http://127.0.0.1:8765
+make open           # open it in a browser
+make serve PORT=9000 HOST=0.0.0.0   # override host/port
+make check          # verify SEO/deploy files are present
+make icons          # regenerate PNG icons + OG image from the SVG sources (needs cairosvg)
+make help           # list all targets
 ```
 
 ## Structure

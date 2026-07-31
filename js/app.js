@@ -319,6 +319,10 @@
         ? '<div class="fits">' + a.fits.map(function (f) { return '<span>' + escapeHtml(f) + '</span>'; }).join("") + '</div>'
         : "";
 
+      var statusBadge = "";
+      if (a.status === "Owned") statusBadge = '<span class="badge badge-owned">Owned</span>';
+      else if (a.status === "Community-tested") statusBadge = '<span class="badge badge-tested">Tested</span>';
+
       var vk = vendorFromUrl(a.url);
       var label = "Search " + vendorLabel(vk);
 
@@ -330,6 +334,7 @@
             '<div class="card-meta">' +
               '<span class="tag">' + escapeHtml(a.category) + '</span>' +
               (a.price ? '<span class="card-price">' + escapeHtml(a.price) + '</span>' : '') +
+              statusBadge +
             '</div>' +
             (a.notes ? '<div class="card-notes">' + escapeHtml(a.notes) + '</div>' : '') +
             fitsHtml +
@@ -432,6 +437,17 @@
     }
     actions += '</div>';
 
+    var factsHtml = "";
+    var facts = [];
+    if (alt.assembly) facts.push({ k: "Assembly", v: alt.assembly });
+    if (alt.status) facts.push({ k: "Status", v: alt.status });
+    if (facts.length) {
+      factsHtml = '<div class="detail-section"><h3>At a glance</h3><dl class="detail-facts">' +
+        facts.map(function (f) {
+          return '<dt>' + escapeHtml(f.k) + '</dt><dd>' + escapeHtml(f.v) + '</dd>';
+        }).join("") + '</dl></div>';
+    }
+
     detailBody.innerHTML =
       '<div class="detail-gallery">' + main + thumbs + '</div>' +
       '<div class="detail-info">' +
@@ -442,6 +458,7 @@
         '</div>' +
         (alt.description ? '<p class="detail-description">' + escapeHtml(alt.description) + '</p>' :
           (alt.notes ? '<p class="detail-description">' + escapeHtml(alt.notes) + '</p>' : '')) +
+        factsHtml +
         fitsHtml +
         compatHtml +
         actions +

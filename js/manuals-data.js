@@ -40,6 +40,7 @@ window.MANUALS = [
   { name: "WEAPON SET FOR EVANGELION", series: "Evangelion", type: "Option Set", image: "assets/images/metal-build/WEAPON SET FOR EVANGELION.png", pdf: "https://tamashiiweb.com/images/item/item_0000013809_e3CvvrPP_300.pdf" },
   { name: "Crossbone Gundam X-0 Full Cross", series: "UC", type: "Mech", image: "assets/images/metal-build/Crossbone Gundam X-0 Full Cross.png", pdf: "https://tamashiiweb.com/images/item/item_0000013870_LK8QdPSY_300.pdf" },
   { name: "CROSSBONE GUNDAM X1 PATCHWORK", series: "UC", type: "Mech", image: "assets/images/metal-build/CROSSBONE GUNDAM X1 PATCHWORK.png", pdf: "https://tamashiiweb.com/images/item/item_0000014431_FXQXb1we_300.pdf" },
+  { name: "Crossbone Gundam X1 Half Cloth", series: "UC", type: "Mech", image: "assets/images/metal-build/Crossbone Gundam X1 Half Cloth.png", pdf: "https://tamashiiweb.com/storage/images/products/imported/item_0000015241_l4wxNjxB_300.pdf" },
   { name: "LAEVATEIN ARBALEST REFERENCE", series: "Other", type: "Mech", image: "assets/images/metal-build/LAEVATEIN ARBALEST REFERENCE.png", pdf: "https://tamashiiweb.com/images/item/item_0000014453_4BUdl4s8_300.pdf" },
   { name: "XL-3 BOOSTER FOR LAEVATEIN OPTION SET", series: "Other", type: "Option Set", image: "assets/images/metal-build/XL-3 BOOSTER FOR LAEVATEIN OPTION SET.png", pdf: "https://tamashiiweb.com/images/item/item_0000014456_IYBbaDrN_300.pdf" },
   { name: "Crossbone Gundam X1", series: "UC", type: "Mech", image: "", pdf: "assets/manuals/metal-build-crossbone-gundam-x1.pdf" },
@@ -48,7 +49,11 @@ window.MANUALS = [
   { name: "Evangelion Unit-01 30th with the Spear of Gaius", series: "Evangelion", type: "Mech", image: "assets/images/metal-build/Evangelion Unit-01 30th with the Spear of Gaius.png", pdf: "https://tamashiiweb.com/images/item/item_0000015392_4aL9wIIR_300.pdf" },
   { name: "Providence Gundam CLIMAX BATTLE Ver.", series: "Seed", type: "Mech", image: "assets/images/metal-build/Providence Gundam CLIMAX BATTLE Ver..png", pdf: "https://tamashiiweb.com/images/item/item_0000015544_DCq3YslP_300.pdf" },
   { name: "God Gundam & God Gundam II (Second)", series: "FC", type: "Mech", image: "assets/images/metal-build/God Gundam & God Gundam II (Second).png", pdf: "https://tamashiiweb.com/images/item/item_0000015371_t10GGlm9_300.pdf" },
-  { name: "1.5 (Eyes) Gundam", series: "00", type: "Mech", image: "assets/images/metal-build/1.5 (Eyes) Gundam.png", pdf: "https://tamashiiweb.com/images/item/item_0000015403_nLEG2mLD_300.pdf" }
+  { name: "1.5 (Eyes) Gundam", series: "00", type: "Mech", image: "assets/images/metal-build/1.5 (Eyes) Gundam.png", pdf: "https://tamashiiweb.com/images/item/item_0000015403_nLEG2mLD_300.pdf" },
+  { name: "Gundam Barbatos (4TH FORM)", series: "IBO", type: "Mech", image: "assets/images/metal-build/Gundam Barbatos (4TH FORM).png", pdf: "https://tamashiiweb.com/storage/manuals/products/item_15700_manual.pdf" },
+  { name: "Hi-ν Gundam (Another Color)", series: "UC", type: "Mech", image: "assets/images/metal-build/Hi-ν Gundam (Another Color).png", pdf: "https://tamashiiweb.com/images/item/item_0000015730_KO2F3myM_300.pdf" },
+  { name: "Evangelion Unit-00 30th with the Spear of Longinuz", series: "Evangelion", type: "Mech", image: "assets/images/metal-build/Evangelion Unit-00 30th with the Spear of Longinuz.png", pdf: "https://tamashiiweb.com/storage/manuals/products/item_15656_manual.pdf" },
+  { name: "Evangelion Unit-02 30th with the Spear of Cassius", series: "Evangelion", type: "Mech", image: "assets/images/metal-build/Evangelion Unit-02 30th with the Spear of Cassius.png", pdf: "https://tamashiiweb.com/storage/manuals/products/item_15658_manual.pdf" }
 ];
 
 window.MANUAL_SOURCES = [
