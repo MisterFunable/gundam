@@ -39,7 +39,8 @@ assets/manuals/          # Locally mirrored PDFs
 
 1. Create a repo, push this folder to `main`.
 2. In repo settings → Pages → source = `main` / `/ (root)`.
-3. The `.nojekyll` file disables Jekyll so filenames with `[`, `(`, spaces, etc. serve correctly.
+3. Custom domain: the root `CNAME` file serves the site at [mechenable.com](https://mechenable.com/). Set the same domain in Settings → Pages, and point DNS at GitHub (apex `A` records or a `CNAME` to `misterfunable.github.io`).
+4. The `.nojekyll` file disables Jekyll so filenames with `[`, `(`, spaces, etc. serve correctly.
 
 The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, etc.), OS cruft, and logs.
 

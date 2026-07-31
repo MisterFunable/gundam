@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://misterfunable.github.io/gundam/sitemap.xml
+Sitemap: https://mechenable.com/sitemap.xml

@@ -39,7 +39,7 @@ thumbs: ## Generate WebP card thumbnails from the full-res manual PNGs (needs cw
 	done
 
 check: ## Verify SEO/deploy files are present
-	@for f in index.html robots.txt sitemap.xml site.webmanifest .nojekyll \
+	@for f in index.html robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
 		$(ICON_DIR)/favicon.svg $(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
 		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; fi; \
 	done
