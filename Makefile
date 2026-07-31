@@ -2,10 +2,14 @@ PORT ?= 8765
 HOST ?= 127.0.0.1
 PYTHON ?= python3
 ICON_DIR := assets/icons
+MANUAL_IMG_DIR := assets/images/metal-build
+THUMB_DIR := $(MANUAL_IMG_DIR)/thumbs
+THUMB_WIDTH ?= 600
+THUMB_QUALITY ?= 80
 
 .DEFAULT_GOAL := help
 
-.PHONY: help serve open icons check clean-icons
+.PHONY: help serve open icons thumbs check clean-icons clean-thumbs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -26,6 +30,14 @@ icons: ## Regenerate PNG icons and OG image from the source SVGs
 	cairosvg $(ICON_DIR)/favicon.svg -o $(ICON_DIR)/icon-512.png -W 512 -H 512
 	cairosvg $(ICON_DIR)/og-image.svg -o $(ICON_DIR)/og-image.png -W 1200 -H 630
 
+thumbs: ## Generate WebP card thumbnails from the full-res manual PNGs (needs cwebp)
+	@mkdir -p $(THUMB_DIR)
+	@for f in $(MANUAL_IMG_DIR)/*.png; do \
+		base=$$(basename "$$f" .png); \
+		cwebp -quiet -resize $(THUMB_WIDTH) 0 -q $(THUMB_QUALITY) "$$f" -o "$(THUMB_DIR)/$$base.webp" \
+			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
+	done
+
 check: ## Verify SEO/deploy files are present
 	@for f in index.html robots.txt sitemap.xml site.webmanifest .nojekyll \
 		$(ICON_DIR)/favicon.svg $(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
@@ -34,3 +46,6 @@ check: ## Verify SEO/deploy files are present
 
 clean-icons: ## Remove generated PNG icons (keeps the source SVGs)
 	rm -f $(ICON_DIR)/*.png
+
+clean-thumbs: ## Remove generated WebP thumbnails (keeps the full-res PNGs)
+	rm -rf $(THUMB_DIR)

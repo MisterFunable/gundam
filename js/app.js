@@ -24,6 +24,10 @@
     return /^https?:\/\//i.test(href);
   }
 
+  function thumbUrl(image) {
+    return image.replace(/\/([^/]+)\.png$/i, "/thumbs/$1.webp");
+  }
+
   var VENDOR_ICONS = {
     aliexpress:
       '<svg class="vendor-icon" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -181,7 +185,7 @@
 
     manualsGrid.innerHTML = filtered.map(function (m) {
       var mediaHtml = m.image
-        ? '<button type="button" class="card-media" data-zoom="' + escapeHtml(m.image) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '"><img loading="lazy" src="' + escapeHtml(m.image) + '" alt="" width="400" height="300"></button>'
+        ? '<button type="button" class="card-media" data-zoom="' + escapeHtml(m.image) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(m.image)) + '" alt="" width="400" height="300"></button>'
         : '<div class="card-media no-image" aria-hidden="true">PDF</div>';
 
       var pdfLabel = isExternal(m.pdf) ? "View manual" : "Download PDF";

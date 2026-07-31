@@ -12,6 +12,7 @@ make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
 make check          # verify SEO/deploy files are present
 make icons          # regenerate PNG icons + OG image from the SVG sources (needs cairosvg)
+make thumbs         # regenerate WebP card thumbnails from the manual PNGs (needs cwebp)
 make help           # list all targets
 ```
 
@@ -23,13 +24,14 @@ css/styles.css           # Modern-minimal, RX-78 accent palette
 js/manuals-data.js       # Manual entries { name, series, type, image, pdf }
 js/alternatives-data.js  # Alternatives catalog + per-manual link map
 js/app.js                # Tabs, search, filters, modal, cross-linking
-assets/images/           # Metal Build cover images
+assets/images/           # Metal Build cover images (full-res PNG)
+  metal-build/thumbs/    # Generated WebP card thumbnails (make thumbs)
 assets/manuals/          # Locally mirrored PDFs
 ```
 
 ## Adding content
 
-- **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the PNG in `assets/images/metal-build/`.
+- **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the PNG in `assets/images/metal-build/`, then run `make thumbs` (cards load the WebP thumb; the zoom modal loads the full-res PNG).
 - **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`. Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic).
 - **Manual → alternatives link** → add an entry to `window.MANUAL_ALT_LINKS` keyed by the exact manual name.
 

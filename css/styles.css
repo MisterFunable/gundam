@@ -332,6 +332,8 @@ button { font-family: inherit; }
   flex-direction: column;
   transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
   position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
 }
 .card:hover {
   border-color: var(--line-strong);
@@ -354,6 +356,8 @@ button { font-family: inherit; }
   object-fit: cover;
   object-position: center;
   transition: transform .35s ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 .card:hover .card-media img { transform: scale(1.03); }
 .card-media.no-image {
