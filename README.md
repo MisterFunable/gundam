@@ -11,7 +11,7 @@ make serve          # http://127.0.0.1:8765
 make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
 make check          # verify SEO/deploy files are present
-make icons          # regenerate PNG icons + OG image from the SVG sources (needs cairosvg)
+make icons          # regenerate favicons, app icons + OG image from assets/icons/mascot.png
 make thumbs         # regenerate WebP card thumbnails for manuals + alternatives (needs cwebp)
 make thumbs-alt     # regenerate WebP thumbnails for the alternatives images only
 make help           # list all targets
@@ -22,7 +22,7 @@ make help           # list all targets
 ```
 index.html               # Tabbed single page: Home / Metal Build (Manuals + Alternatives sub-tabs) / Resources / About
 css/styles.css           # Modern-minimal, RX-78 accent palette
-js/manuals-data.js       # Manual entries { name, series, type, image, pdf }
+js/manuals-data.js       # Manual entries { name, series, type, image, pdf, release, product }
 js/alternatives-data.js  # Alternatives catalog + per-manual link map
 js/app.js                # Tabs, search, filters, modal, cross-linking
 assets/images/           # Metal Build cover images (full-res PNG)

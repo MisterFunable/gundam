@@ -24,13 +24,10 @@ serve: ## Serve the site locally (PORT=8765 HOST=127.0.0.1)
 open: ## Open the served site in the default browser
 	@open "http://$(HOST):$(PORT)" 2>/dev/null || xdg-open "http://$(HOST):$(PORT)" 2>/dev/null || true
 
-icons: ## Regenerate PNG icons and OG image from the source SVGs
-	cairosvg $(ICON_DIR)/favicon.svg -o $(ICON_DIR)/favicon-16.png -W 16 -H 16
-	cairosvg $(ICON_DIR)/favicon.svg -o $(ICON_DIR)/favicon-32.png -W 32 -H 32
-	cairosvg $(ICON_DIR)/favicon.svg -o $(ICON_DIR)/apple-touch-icon.png -W 180 -H 180
-	cairosvg $(ICON_DIR)/favicon.svg -o $(ICON_DIR)/icon-192.png -W 192 -H 192
-	cairosvg $(ICON_DIR)/favicon.svg -o $(ICON_DIR)/icon-512.png -W 512 -H 512
-	cairosvg $(ICON_DIR)/og-image.svg -o $(ICON_DIR)/og-image.png -W 1200 -H 630
+icons: ## Regenerate favicons, app icons, and the OG image from the mascot artwork
+	# --head-box is tuned for the current mascot.png. Drop both flags to fall
+	# back to automatic head detection if the artwork is ever redrawn.
+	$(PYTHON) $(ICON_DIR)/build-icons.py --head-box 190,10,620,620 --head-pad 0
 
 thumbs: thumbs-manuals thumbs-alt ## Generate all WebP card thumbnails (manuals + alternatives)
 
@@ -53,7 +50,8 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 
 check: ## Verify SEO/deploy files are present
 	@for f in index.html robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
-		$(ICON_DIR)/favicon.svg $(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
+		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo-mark.png \
+		$(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
 		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; fi; \
 	done
 

@@ -76,3 +76,7 @@ source-material/
 research/
 
 pdfs.json
+
+# Icon build intermediates (regenerate with: make icons)
+assets/icons/mascot-head.png
+assets/icons/mascot-full.png

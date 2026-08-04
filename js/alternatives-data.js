@@ -82,7 +82,7 @@ window.ALTERNATIVES = [
       "assets/images/alternatives/chuxia-03.jpg"
     ],
     fits: ["Metal Build Astray"],
-    compatibleWith: ["CONSTRUCCIÓN DE METAL Gundam Astray Red Dragonics"],
+    compatibleWith: ["Gundam Astray Red Dragonics"],
     notes: "Recreates the Astray Red Dragonics wing set for a fraction of the price.",
     description: "Comes as a spear/battleaxe set that doubles as the Dragonics wings. Owned and tested — works out of the box, though the connections may need a shim to tighten up. No assembly required.",
     assembly: "None",
@@ -103,7 +103,7 @@ window.ALTERNATIVES = [
       "assets/images/alternatives/hyper-mega-03.jpg"
     ],
     fits: ["Metal Build Hi-Nu"],
-    compatibleWith: ["Hi-ν Gundam", "Hi-ν Gundam Hyper Mega Bazooka - Option Set"],
+    compatibleWith: ["Hi-ν Gundam", "Hyper Mega Bazooka Launcher Option Set (Hi-ν Gundam)"],
     notes: "About 1/5 the price of the official Metal Build Hyper Mega Bazooka Launcher. Includes lighting.",
     description: "Third-party recreation of the Hi-Nu Hyper Mega Bazooka Launcher option set. Ships with LED lighting built in — not something the official Metal Build option set includes. A v2 exists but the differences are unclear.",
     assembly: "Required",
@@ -147,7 +147,7 @@ window.ALTERNATIVES = [
       "assets/images/alternatives/shadow-cloak-05.jpg"
     ],
     fits: ["HIRM MB Astray Frame"],
-    compatibleWith: ["Gundam Astray Blue Frame (Full-Weapons) Project Astray", "Gundam Astray Gold Frame (Alternative Strike Ver.)"],
+    compatibleWith: ["Gundam Astray Blue Frame Full Weapon Equipped (Project Astray)", "Gundam Astray Gold Frame (Alternative Strike Ver.)"],
     notes: "Listing explicitly mentions MB. Two color options. High-confidence MB compatibility.",
     description: "The listing description explicitly calls out MB compatibility, so this is one of the more confident buys on the list. Buying the complete pack tends to be cheaper than sourcing the pieces individually.",
     assembly: "Required",
@@ -209,7 +209,7 @@ window.ALTERNATIVES = [
       "assets/images/alternatives/eclipse-backpack-02.jpg"
     ],
     fits: ["Metal Build Strike", "Metal Build Astray"],
-    compatibleWith: ["Strike Gundam", "Gundam Astray Blue Frame (Full-Weapons) Project Astray"],
+    compatibleWith: ["Strike Gundam (Heliopolis Rollout Ver.)", "Gundam Astray Blue Frame Full Weapon Equipped (Project Astray)"],
     notes: "Estimated ~99% Metal Build compatibility. Connectors look identical.",
     description: "Visually near-identical to the Metal Build Strike, so compatibility is high-confidence. Connectors also appear to fit Metal Build Astrays, which makes this a flexible option across two lines.",
     assembly: "Required",
@@ -220,11 +220,11 @@ window.ALTERNATIVES = [
 ];
 
 window.MANUAL_ALT_LINKS = {
-  "CONSTRUCCIÓN DE METAL Gundam Astray Red Dragonics": ["Chuxia Spear Battleaxe (Red Dragonics wings)", "Metal Build Support Base"],
+  "Gundam Astray Red Dragonics": ["Chuxia Spear Battleaxe (Red Dragonics wings)", "Metal Build Support Base"],
   "Hi-ν Gundam": ["Hyper Mega Launcher (Hi-Nu style, with LEDs)", "Metal Build Support Base"],
-  "Hi-ν Gundam Hyper Mega Bazooka - Option Set": ["Hyper Mega Launcher (Hi-Nu style, with LEDs)"],
-  "Strike Gundam": ["Eclipse Backpack Parts (MG 1/100 Astray Frame / Strike Freedom / Buster)", "Metal Build Support Base"],
-  "Gundam Astray Blue Frame (Full-Weapons) Project Astray": ["DL Model Decal — Shadow Cloak Type II (DL80005A/B)", "Eclipse Backpack Parts (MG 1/100 Astray Frame / Strike Freedom / Buster)", "Metal Build Support Base"],
+  "Hyper Mega Bazooka Launcher Option Set (Hi-ν Gundam)": ["Hyper Mega Launcher (Hi-Nu style, with LEDs)"],
+  "Strike Gundam (Heliopolis Rollout Ver.)": ["Eclipse Backpack Parts (MG 1/100 Astray Frame / Strike Freedom / Buster)", "Metal Build Support Base"],
+  "Gundam Astray Blue Frame Full Weapon Equipped (Project Astray)": ["DL Model Decal — Shadow Cloak Type II (DL80005A/B)", "Eclipse Backpack Parts (MG 1/100 Astray Frame / Strike Freedom / Buster)", "Metal Build Support Base"],
   "Gundam Astray Gold Frame (Alternative Strike Ver.)": ["DL Model Decal — Shadow Cloak Type II (DL80005A/B)", "Metal Build Support Base"],
-  "Strike Freedom Gundam (Festival Ver. 2024)": ["Metal Build Support Base"]
+  "Strike Freedom Gundam (Metal Build Festival 2024)": ["Metal Build Support Base"]
 };

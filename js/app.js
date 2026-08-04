@@ -28,6 +28,16 @@
     return image.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/thumbs/$1.webp");
   }
 
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function releaseLabel(release) {
+    var parts = String(release || "").split("-");
+    if (parts.length < 2) return "";
+    var month = MONTHS[parseInt(parts[1], 10) - 1];
+    if (!month) return "";
+    return parts.length > 2 ? month + " " + parseInt(parts[2], 10) + ", " + parts[0] : month + " " + parts[0];
+  }
+
   var VENDOR_ICONS = {
     aliexpress:
       '<svg class="vendor-icon" viewBox="0 0 24 24" aria-hidden="true">' +
@@ -236,7 +246,8 @@
       return (
         m.name.toLowerCase().indexOf(q) !== -1 ||
         String(m.series).toLowerCase().indexOf(q) !== -1 ||
-        String(m.type).toLowerCase().indexOf(q) !== -1
+        String(m.type).toLowerCase().indexOf(q) !== -1 ||
+        releaseLabel(m.release).toLowerCase().indexOf(q) !== -1
       );
     });
 
@@ -269,6 +280,13 @@
           '</div>';
       }
 
+      var release = releaseLabel(m.release);
+      var releaseHtml = release ? '<span class="tag tag-date">' + escapeHtml(release) + '</span>' : "";
+
+      var productHtml = m.product
+        ? '<a class="card-source" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">Tamashii product page</a>'
+        : "";
+
       return (
         '<article class="card manual-card">' +
           mediaHtml +
@@ -277,6 +295,7 @@
             '<div class="card-meta">' +
               '<span class="tag ' + tagClass("series", m.series) + '">' + escapeHtml(m.series) + '</span>' +
               '<span class="tag ' + tagClass("type", m.type) + '">' + escapeHtml(m.type) + '</span>' +
+              releaseHtml +
             '</div>' +
             altHtml +
             '<div class="card-actions">' +
@@ -284,6 +303,7 @@
                 pdfIcon + '<span>' + pdfLabel + '</span>' +
               '</a>' +
             '</div>' +
+            productHtml +
           '</div>' +
         '</article>'
       );
