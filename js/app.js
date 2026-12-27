@@ -16,6 +16,30 @@
       .replace(/'/g, "&#39;");
   }
 
+  // Search text: no case, accents or punctuation, so "kampfer", "hi nu" and
+  // "x1" find "Kämpfer", "Hi-ν" and "X-1".
+  function normalize(str) {
+    return String(str == null ? "" : str).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/ν/g, "nu");
+  }
+  // Every word typed has to start a word of the text, in any order. The text is
+  // read twice, with punctuation removed ("x1") and as a space ("x 1").
+  function matches(text, query) {
+    var punctuation = /[^\p{L}\p{N}\s]+/gu;
+    var plain = normalize(text);
+    var hay = " " + (plain.replace(punctuation, "") + " " + plain.replace(punctuation, " ")).replace(/\s+/g, " ");
+    return normalize(query).replace(punctuation, "").split(/\s+/).filter(Boolean)
+      .every(function (word) { return hay.indexOf(" " + word) !== -1; });
+  }
+
+  function setFilter(container, key) {
+    container.querySelectorAll(".chip").forEach(function (c) {
+      var on = c.getAttribute("data-filter") === key;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
   function tagClass(prefix, val) {
     return prefix + "-" + String(val).replace(/[^A-Za-z0-9]/g, "-");
   }
@@ -97,16 +121,24 @@
   var subTabButtons = document.querySelectorAll('.subtabs [data-subtab]');
   var subPanels = document.querySelectorAll(".subpanel");
   var currentSubTab = "manuals";
+  var manualsState = { filter: "All", query: "" };
 
   function subPanelActive() {
     var panel = document.querySelector('[data-panel="' + currentTab + '"]');
     return panel && panel.querySelector(".subpanel");
   }
 
+  // The manuals search lives in the address, so a filtered list can be shared.
   function syncHash() {
     if (!history || !history.replaceState) return;
     var hash = subPanelActive() ? currentSubTab : currentTab;
-    history.replaceState(null, "", "#" + hash);
+    var params = new URLSearchParams();
+    if (hash === "manuals") {
+      if (manualsState.filter !== "All") params.set("series", manualsState.filter);
+      if (manualsState.query) params.set("q", manualsState.query);
+    }
+    var query = params.toString();
+    history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + "#" + hash);
   }
 
   function activateSubTab(name, opts) {
@@ -207,14 +239,19 @@
     });
   }
 
-  var initialHash = (location.hash || "").replace(/^#/, "");
-  if (initialHash && document.querySelector('[data-subpanel="' + initialHash + '"]')) {
-    activateTab("metal-build", { silent: true, force: true, subtab: initialHash });
-  } else if (initialHash && document.querySelector('[data-panel="' + initialHash + '"]')) {
-    activateTab(initialHash, { silent: true, force: true });
-  } else {
-    activateTab("home", { silent: true, force: true });
+  function openFromHash() {
+    var name = (location.hash || "").replace(/^#/, "");
+    function has(attr) {
+      return Array.prototype.some.call(document.querySelectorAll("[" + attr + "]"), function (el) {
+        return el.getAttribute(attr) === name;
+      });
+    }
+    if (name && has("data-subpanel")) activateTab("metal-build", { silent: true, force: true, subtab: name });
+    else if (name && has("data-panel")) activateTab(name, { silent: true, force: true });
+    else if (!currentTab) activateTab("home", { silent: true, force: true });
   }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
 
   // ---------- SOURCES ----------
   var sourcesList = document.getElementById("sources-list");
@@ -235,20 +272,11 @@
   var manualsSearch = document.getElementById("manuals-search");
   var manualsFilters = document.getElementById("manuals-filters");
 
-  var manualsState = { filter: "All", query: "" };
-
   function renderManuals() {
     if (!manualsGrid) return;
-    var q = manualsState.query.toLowerCase();
     var filtered = manuals.filter(function (m) {
       if (manualsState.filter !== "All" && m.series !== manualsState.filter) return false;
-      if (!q) return true;
-      return (
-        m.name.toLowerCase().indexOf(q) !== -1 ||
-        String(m.series).toLowerCase().indexOf(q) !== -1 ||
-        String(m.type).toLowerCase().indexOf(q) !== -1 ||
-        releaseLabel(m.release).toLowerCase().indexOf(q) !== -1
-      );
+      return matches([m.name, m.series, m.type, releaseLabel(m.release)].join(" "), manualsState.query);
     });
 
     if (manualsCount) {
@@ -315,17 +343,16 @@
     manuals.forEach(function (m) {
       if (seriesKeys.indexOf(m.series) === -1) seriesKeys.push(m.series);
     });
-    manualsFilters.innerHTML = seriesKeys.map(function (k, i) {
-      return '<button class="chip' + (i === 0 ? " is-active" : "") + '" data-filter="' + escapeHtml(k) + '">' + escapeHtml(k) + '</button>';
+    manualsFilters.innerHTML = seriesKeys.map(function (k) {
+      return '<button type="button" class="chip" data-filter="' + escapeHtml(k) + '">' + escapeHtml(k) + '</button>';
     }).join("");
     manualsFilters.addEventListener("click", function (e) {
       var btn = e.target.closest(".chip");
       if (!btn) return;
       manualsState.filter = btn.getAttribute("data-filter");
-      manualsFilters.querySelectorAll(".chip").forEach(function (c) {
-        c.classList.toggle("is-active", c === btn);
-      });
+      setFilter(manualsFilters, manualsState.filter);
       renderManuals();
+      syncHash();
     });
   }
 
@@ -333,10 +360,21 @@
     manualsSearch.addEventListener("input", function () {
       manualsState.query = manualsSearch.value.trim();
       renderManuals();
+      syncHash();
     });
   }
 
-  renderManuals();
+  function showManuals(series, query) {
+    var known = manuals.some(function (m) { return m.series === series; });
+    manualsState.filter = known ? series : "All";
+    manualsState.query = query || "";
+    if (manualsSearch) manualsSearch.value = manualsState.query;
+    if (manualsFilters) setFilter(manualsFilters, manualsState.filter);
+    renderManuals();
+  }
+
+  var initialParams = new URLSearchParams(location.search);
+  showManuals(initialParams.get("series"), initialParams.get("q"));
 
   // ---------- IMAGE ZOOM MODAL ----------
   var modal = document.getElementById("modal");
@@ -385,12 +423,9 @@
 
   function renderAlternatives() {
     if (!altGrid) return;
-    var q = altState.query.toLowerCase();
     var filtered = alternatives.filter(function (a) {
       if (altState.filter !== "All" && a.category !== altState.filter) return false;
-      if (!q) return true;
-      var hay = (a.name + " " + a.category + " " + a.vendor + " " + (a.notes || "") + " " + (a.fits || []).join(" ")).toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return matches([a.name, a.category, a.vendor, a.notes].concat(a.fits, a.compatibleWith).join(" "), altState.query);
     });
 
     if (altCount) altCount.textContent = filtered.length + " / " + alternatives.length + " alternatives";
@@ -414,7 +449,7 @@
       else if (a.status === "Community-tested") statusBadge = '<span class="badge badge-tested">Tested</span>';
 
       var vk = vendorFromUrl(a.url);
-      var label = "Search " + vendorLabel(vk);
+      var label = vk === "generic" ? vendorLabel(vk) : "View on " + vendorLabel(vk);
 
       return (
         '<article class="card alt-card" data-alt-name="' + escapeHtml(a.name) + '" tabindex="0" role="button" aria-label="View details for ' + escapeHtml(a.name) + '">' +
@@ -441,16 +476,16 @@
   }
 
   if (altFilters) {
-    altFilters.innerHTML = altCategories.map(function (c, i) {
-      return '<button class="chip' + (i === 0 ? " is-active" : "") + '" data-filter="' + escapeHtml(c.key) + '">' + escapeHtml(c.label) + '</button>';
+    altFilters.innerHTML = altCategories.filter(function (c) {
+      return c.key === "All" || alternatives.some(function (a) { return a.category === c.key; });
+    }).map(function (c) {
+      return '<button type="button" class="chip" data-filter="' + escapeHtml(c.key) + '">' + escapeHtml(c.label) + '</button>';
     }).join("");
     altFilters.addEventListener("click", function (e) {
       var btn = e.target.closest(".chip");
       if (!btn) return;
       altState.filter = btn.getAttribute("data-filter");
-      altFilters.querySelectorAll(".chip").forEach(function (c) {
-        c.classList.toggle("is-active", c === btn);
-      });
+      setFilter(altFilters, altState.filter);
       renderAlternatives();
     });
   }
@@ -462,7 +497,14 @@
     });
   }
 
-  renderAlternatives();
+  function resetAlternatives() {
+    altState.filter = "All";
+    altState.query = "";
+    if (altSearch) altSearch.value = "";
+    if (altFilters) setFilter(altFilters, "All");
+    renderAlternatives();
+  }
+  resetAlternatives();
 
   // ---------- DETAIL MODAL ----------
   var detail = document.getElementById("detail");
@@ -594,12 +636,9 @@
       closeDetail();
       activateTab("metal-build", { subtab: "manuals" });
       setTimeout(function () {
-        if (manualsSearch) {
-          manualsSearch.value = mName;
-          manualsState.query = mName;
-          renderManuals();
-          manualsSearch.focus();
-        }
+        showManuals("All", mName);
+        syncHash();
+        if (manualsSearch) manualsSearch.focus();
       }, 80);
       return;
     }
@@ -644,6 +683,7 @@
     var name = link.getAttribute("data-alt-jump");
     activateTab("metal-build", { subtab: "alternatives" });
     setTimeout(function () {
+      resetAlternatives();
       var card = altGrid.querySelector('[data-alt-name="' + name.replace(/"/g, '\\"') + '"]');
       if (card) {
         card.scrollIntoView({ behavior: "smooth", block: "center" });

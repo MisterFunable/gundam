@@ -157,27 +157,27 @@
 
           <div class="controls">
             <label class="search">
-              <input id="manuals-search" type="search" placeholder="Search by name, series, or type…" autocomplete="off">
+              <input id="manuals-search" type="search" aria-label="Search manuals" placeholder="Search by name, series, or type…" autocomplete="off">
             </label>
             <div class="chips" id="manuals-filters"></div>
           </div>
 
-          <div class="results-count" id="manuals-count"></div>
+          <div class="results-count" id="manuals-count" role="status"></div>
           <div class="grid" id="manuals-grid"></div>
         </div>
 
         <!-- ALTERNATIVES -->
         <div class="subpanel" role="tabpanel" aria-labelledby="subtab-alternatives" id="subpanel-alternatives" data-subpanel="alternatives" hidden>
-          <p class="subpanel-intro">Third-party parts that fit these figures: stands, effect parts, LED kits, cases, and tools. No vendor ties. The search links just drop you into the right results so you can compare sellers.</p>
+          <p class="subpanel-intro">Third-party parts that fit these figures: stands, effect parts, LED kits, cases, and tools. No vendor ties. Each link opens the listing I found, so compare sellers before you buy.</p>
 
           <div class="controls">
             <label class="search">
-              <input id="alt-search" type="search" placeholder="Search parts, weapons, LEDs, cases…" autocomplete="off">
+              <input id="alt-search" type="search" aria-label="Search alternatives" placeholder="Search parts, weapons, LEDs, cases…" autocomplete="off">
             </label>
             <div class="chips" id="alt-filters"></div>
           </div>
 
-          <div class="results-count" id="alt-count"></div>
+          <div class="results-count" id="alt-count" role="status"></div>
           <div class="grid" id="alt-grid"></div>
         </div>
       </div>
