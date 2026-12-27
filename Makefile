@@ -6,7 +6,9 @@ MANUAL_IMG_DIR := assets/images/metal-build
 THUMB_DIR := $(MANUAL_IMG_DIR)/thumbs
 ALT_IMG_DIR := assets/images/alternatives
 ALT_THUMB_DIR := $(ALT_IMG_DIR)/thumbs
+LARGE_DIR := $(MANUAL_IMG_DIR)/large
 THUMB_WIDTH ?= 600
+LARGE_WIDTH ?= 1400
 THUMB_QUALITY ?= 80
 
 .DEFAULT_GOAL := help
@@ -29,7 +31,17 @@ icons: ## Regenerate favicons, app icons, and the OG image from the mascot artwo
 	# back to automatic head detection if the artwork is ever redrawn.
 	$(PYTHON) $(ICON_DIR)/build-icons.py --head-box 190,10,620,620 --head-pad 0
 
-thumbs: thumbs-manuals thumbs-alt ## Generate all WebP card thumbnails (manuals + alternatives)
+thumbs: thumbs-manuals large-manuals thumbs-alt ## Generate all WebP images (cards + zoom)
+
+large-manuals: ## Generate the WebP images the zoom view loads (needs cwebp + sips)
+	@mkdir -p "$(LARGE_DIR)"
+	@for f in $(MANUAL_IMG_DIR)/*.png; do \
+		base=$$(basename "$$f" .png); \
+		w=$$(sips -g pixelWidth "$$f" | awk '/pixelWidth/{print $$2}'); \
+		[ "$$w" -gt $(LARGE_WIDTH) ] && w=$(LARGE_WIDTH); \
+		cwebp -quiet -resize $$w 0 -q $(THUMB_QUALITY) "$$f" -o "$(LARGE_DIR)/$$base.webp" \
+			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
+	done
 
 thumbs-manuals: ## Generate WebP card thumbnails from the full-res manual PNGs (needs cwebp)
 	@mkdir -p $(THUMB_DIR)
@@ -48,8 +60,9 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
 
-check: ## Verify SEO/deploy files are present
-	@for f in index.html robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
+check: ## Verify deploy files are present and the catalog data is consistent
+	@node tools/check-data.js
+	@for f in index.html 404.html robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
 		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo-mark.png \
 		$(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
 		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; fi; \

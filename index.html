@@ -8,6 +8,10 @@
   <meta name="keywords" content="Metal Build manuals, mech instruction manuals, Gundam torisetsu, Metal Build stands, effect parts, LED kit, action base, Bandai Spirits, mecha reference">
   <meta name="author" content="Mechenable">
   <meta name="theme-color" content="#1b2a4e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Only this site's own files and Google Fonts may load. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="canonical" href="https://mechenable.com/">
 
   <!-- Icons -->
@@ -76,7 +80,7 @@
       <div class="section container">
         <div class="panel">
           <h2>Mechenable</h2>
-          <p>70 Metal Build manuals linked to the official PDFs on <a href="https://tamashiiweb.com/torisetsu/" rel="noopener noreferrer">tamashiiweb.com</a> (with local backups), plus third-party stands, effect parts, LED kits, and cases that fit them.</p>
+          <p>76 Metal Build manuals linked to the official PDFs on <a href="https://tamashiiweb.com/support/manual/" rel="noopener noreferrer">tamashiiweb.com</a> (with local backups), plus third-party stands, effect parts, LED kits, and cases that fit them.</p>
           <p>You'll need JavaScript on to search the catalog. Manual PDFs belong to Bandai Spirits.</p>
         </div>
       </div>
@@ -103,7 +107,7 @@
           <div class="panel">
             <h3>What's inside</h3>
             <ul>
-              <li>70 Metal Build instruction manuals</li>
+              <li>76 Metal Build instruction manuals</li>
               <li>Direct links to official PDFs on tamashiiweb.com</li>
               <li>Local mirrors for hard-to-find manuals</li>
               <li>Search by name, series, or type</li>
@@ -132,7 +136,7 @@
 
     <!-- METAL BUILD -->
     <section class="tab-panel" role="tabpanel" aria-labelledby="tab-metal-build" id="panel-metal-build" data-panel="metal-build" hidden>
-      <div class="hero">
+      <div class="hero hero-compact">
         <div class="container hero-inner">
           <span class="eyebrow"><span class="dot"></span> Collection</span>
           <h1>Metal Build</h1>
@@ -148,22 +152,42 @@
 
         <!-- MANUALS -->
         <div class="subpanel is-active" role="tabpanel" aria-labelledby="subtab-manuals" id="subpanel-manuals" data-subpanel="manuals">
-          <p class="subpanel-intro">Search by name or filter by series. Links open the official PDF on Tamashii Web, with local backups when the original's gone.</p>
-
-          <div class="panel">
-            <h3>Source Links</h3>
-            <ul id="sources-list"></ul>
-          </div>
+          <p class="subpanel-intro">Search by name or filter by series. Links open the official PDF on Tamashii Web, with a local copy when the original's gone.</p>
 
           <div class="controls">
             <label class="search">
               <input id="manuals-search" type="search" aria-label="Search manuals" placeholder="Search by name, series, or type…" autocomplete="off">
             </label>
-            <div class="chips" id="manuals-filters"></div>
+            <div class="chips" id="manuals-filters" role="group" aria-label="Filter by series"></div>
           </div>
 
-          <div class="results-count" id="manuals-count" role="status"></div>
+          <div class="list-bar">
+            <div class="results-count" id="manuals-count" role="status"></div>
+            <div class="selects">
+              <label>Show
+                <select id="manuals-type">
+                  <option value="All">Everything</option>
+                  <option value="Mech">Mechs</option>
+                  <option value="Option Set">Option sets</option>
+                  <option value="Figure">Figures</option>
+                </select>
+              </label>
+              <label>Sort
+                <select id="manuals-sort">
+                  <option value="series">By series</option>
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
           <div class="grid" id="manuals-grid"></div>
+
+          <div class="panel sources">
+            <h3>Source links</h3>
+            <ul id="sources-list"></ul>
+          </div>
         </div>
 
         <!-- ALTERNATIVES -->
@@ -174,7 +198,7 @@
             <label class="search">
               <input id="alt-search" type="search" aria-label="Search alternatives" placeholder="Search parts, weapons, LEDs, cases…" autocomplete="off">
             </label>
-            <div class="chips" id="alt-filters"></div>
+            <div class="chips" id="alt-filters" role="group" aria-label="Filter by category"></div>
           </div>
 
           <div class="results-count" id="alt-count" role="status"></div>
@@ -223,7 +247,7 @@
             <h3>Official manuals</h3>
             <ul class="res-list">
               <li>
-                <a href="https://tamashiiweb.com/torisetsu/" target="_blank" rel="noopener noreferrer">Tamashii Web — Torisetsu</a>
+                <a href="https://tamashiiweb.com/support/manual/" target="_blank" rel="noopener noreferrer">Tamashii Web — Torisetsu</a>
                 <span class="res-note">Bandai Spirits' official manual index. It's the source behind the Metal Build manuals.</span>
               </li>
             </ul>
@@ -248,23 +272,21 @@
           <h3>Attribution</h3>
           <ul>
             <li>Metal Build manual data derived from the Metal Build page of <a href="https://mydollinventory.com/metal-build.html" target="_blank" rel="noopener noreferrer">mydollinventory.com</a>.</li>
-            <li>Official manuals hosted on <a href="https://tamashiiweb.com/torisetsu/" target="_blank" rel="noopener noreferrer">tamashiiweb.com</a>.</li>
+            <li>Official manuals hosted on <a href="https://tamashiiweb.com/support/manual/" target="_blank" rel="noopener noreferrer">tamashiiweb.com</a>.</li>
           </ul>
         </div>
         <div class="panel">
-          <h3>Adding an alternative</h3>
+          <h3>Something missing or wrong?</h3>
           <ul>
-            <li>Edit <code>js/alternatives-data.js</code></li>
-            <li>Add an entry with <code>name, category, price, vendor, url, notes, fits</code></li>
-            <li>Optionally link it to a manual via <code>MANUAL_ALT_LINKS</code></li>
+            <li>Missing manual, dead link, or a part that didn't fit: <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</li>
+            <li>For a part, include the shop link and the figure you tried it on.</li>
           </ul>
         </div>
         <div class="panel">
-          <h3>Adding a manual</h3>
+          <h3>Privacy</h3>
           <ul>
-            <li>Edit <code>js/manuals-data.js</code></li>
-            <li>Drop the PNG into <code>assets/images/metal-build/</code></li>
-            <li>Local PDFs go under <code>assets/manuals/</code></li>
+            <li>No accounts, cookies, ads, or tracking scripts.</li>
+            <li>Fonts come from Google Fonts. Shop and manual links open on their own sites.</li>
           </ul>
         </div>
       </div>
@@ -274,7 +296,8 @@
 
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="modal-close" id="modal-close" aria-label="Close preview">×</button>
-    <img id="modal-img" src="" alt="">
+    <img id="modal-img" alt="">
+    <a class="modal-full" id="modal-full" href="" target="_blank" rel="noopener">Open full-size image</a>
   </div>
 
   <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>

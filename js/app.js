@@ -4,6 +4,8 @@
   var alternatives = window.ALTERNATIVES || [];
   var altCategories = window.ALT_CATEGORIES || [{ key: "All", label: "All" }];
   var manualAltLinks = window.MANUAL_ALT_LINKS || {};
+  var seriesNames = window.MANUAL_SERIES_NAMES || {};
+  function seriesName(key) { return seriesNames[key] || key; }
   var altByName = alternatives.reduce(function (acc, a) { acc[a.name] = a; return acc; }, {});
 
   function escapeHtml(str) {
@@ -50,6 +52,18 @@
 
   function thumbUrl(image) {
     return image.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/thumbs/$1.webp");
+  }
+  function largeUrl(image) {
+    return image.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/large/$1.webp");
+  }
+
+  // Manuals a part is listed under, whichever of the two data files says so.
+  function manualsForPart(alt) {
+    var names = (alt.compatibleWith || []).slice();
+    Object.keys(manualAltLinks).forEach(function (manual) {
+      if (manualAltLinks[manual].indexOf(alt.name) !== -1 && names.indexOf(manual) === -1) names.push(manual);
+    });
+    return names;
   }
 
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -121,24 +135,40 @@
   var subTabButtons = document.querySelectorAll('.subtabs [data-subtab]');
   var subPanels = document.querySelectorAll(".subpanel");
   var currentSubTab = "manuals";
-  var manualsState = { filter: "All", query: "" };
+  var MANUAL_DEFAULTS = { filter: "All", type: "All", sort: "series", query: "" };
+  var manualsState = Object.assign({}, MANUAL_DEFAULTS);
+  var altState = { filter: "All", query: "" };
+  var openPart = null;
+  var partPushed = false;
 
-  function subPanelActive() {
-    var panel = document.querySelector('[data-panel="' + currentTab + '"]');
-    return panel && panel.querySelector(".subpanel");
+  function currentView() {
+    return currentTab === "metal-build" ? currentSubTab : currentTab;
   }
 
-  // The manuals search lives in the address, so a filtered list can be shared.
-  function syncHash() {
-    if (!history || !history.replaceState) return;
-    var hash = subPanelActive() ? currentSubTab : currentTab;
+  // The view, search and filters live in the address, so any list can be shared
+  // and Back returns to the previous view.
+  function currentUrl() {
+    var view = currentView();
     var params = new URLSearchParams();
-    if (hash === "manuals") {
+    if (view === "manuals") {
       if (manualsState.filter !== "All") params.set("series", manualsState.filter);
+      if (manualsState.type !== "All") params.set("type", manualsState.type);
+      if (manualsState.sort !== MANUAL_DEFAULTS.sort) params.set("sort", manualsState.sort);
       if (manualsState.query) params.set("q", manualsState.query);
+    } else if (view === "alternatives") {
+      if (altState.filter !== "All") params.set("category", altState.filter);
+      if (altState.query) params.set("q", altState.query);
+      if (openPart) params.set("part", openPart);
     }
     var query = params.toString();
-    history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + "#" + hash);
+    return location.pathname + (query ? "?" + query : "") + "#" + view;
+  }
+  // push: a new step for Back. Otherwise the current step is updated in place.
+  function syncUrl(push) {
+    var url = currentUrl();
+    if (url === location.pathname + location.search + location.hash) return;
+    // Safari throws when the address changes too often, for example while typing.
+    try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* keep the old address */ }
   }
 
   function activateSubTab(name, opts) {
@@ -156,9 +186,9 @@
       p.classList.toggle("is-active", isMatch);
       if (isMatch) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
     });
-    if (!opts.silent) syncHash();
     if (!opts.silent) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      syncUrl(true);
+      window.scrollTo(0, 0);
     }
   }
 
@@ -183,14 +213,15 @@
     });
     currentTab = name;
     if (opts.subtab) activateSubTab(opts.subtab, { silent: true });
-    if (!opts.silent) syncHash();
     if (!opts.silent) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      syncUrl(true);
+      window.scrollTo(0, 0);
     }
   }
 
   tabButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
       activateTab(btn.getAttribute("data-tab"), { subtab: btn.getAttribute("data-subtab") });
     });
   });
@@ -209,7 +240,7 @@
       if (next) {
         e.preventDefault();
         next.focus();
-        activateTab(next.getAttribute("data-tab"), { silent: true });
+        activateTab(next.getAttribute("data-tab"));
       }
     });
   }
@@ -247,11 +278,10 @@
       });
     }
     if (name && has("data-subpanel")) activateTab("metal-build", { silent: true, force: true, subtab: name });
+    else if (name === "metal-build") activateTab(name, { silent: true, force: true, subtab: "manuals" });
     else if (name && has("data-panel")) activateTab(name, { silent: true, force: true });
-    else if (!currentTab) activateTab("home", { silent: true, force: true });
+    else if (!name || !currentTab) activateTab("home", { silent: true, force: true });
   }
-  openFromHash();
-  window.addEventListener("hashchange", openFromHash);
 
   // ---------- SOURCES ----------
   var sourcesList = document.getElementById("sources-list");
@@ -271,26 +301,36 @@
   var manualsCount = document.getElementById("manuals-count");
   var manualsSearch = document.getElementById("manuals-search");
   var manualsFilters = document.getElementById("manuals-filters");
+  var manualsType = document.getElementById("manuals-type");
+  var manualsSort = document.getElementById("manuals-sort");
+  var SORTS = {
+    series: null,
+    newest: function (a, b) { return a.release < b.release ? 1 : a.release > b.release ? -1 : 0; },
+    oldest: function (a, b) { return a.release < b.release ? -1 : a.release > b.release ? 1 : 0; },
+    name: function (a, b) { return a.name.localeCompare(b.name, "en", { numeric: true }); }
+  };
 
   function renderManuals() {
     if (!manualsGrid) return;
     var filtered = manuals.filter(function (m) {
       if (manualsState.filter !== "All" && m.series !== manualsState.filter) return false;
-      return matches([m.name, m.series, m.type, releaseLabel(m.release)].join(" "), manualsState.query);
+      if (manualsState.type !== "All" && m.type !== manualsState.type) return false;
+      return matches([m.name, m.series, seriesName(m.series), m.type, releaseLabel(m.release)].join(" "), manualsState.query);
     });
+    if (SORTS[manualsState.sort]) filtered.sort(SORTS[manualsState.sort]);
 
     if (manualsCount) {
       manualsCount.textContent = filtered.length + " / " + manuals.length + " manuals";
     }
 
     if (!filtered.length) {
-      manualsGrid.innerHTML = '<div class="no-results">No manuals match your search.</div>';
+      manualsGrid.innerHTML = '<div class="no-results"><p>No manuals match your search.</p><button type="button" class="btn" data-clear="manuals">Clear search and filters</button></div>';
       return;
     }
 
     manualsGrid.innerHTML = filtered.map(function (m) {
       var mediaHtml = m.image
-        ? '<button type="button" class="card-media" data-zoom="' + escapeHtml(m.image) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(m.image)) + '" alt="" width="400" height="300"></button>'
+        ? '<button type="button" class="card-media" data-zoom="' + escapeHtml(m.image) + '" data-zoom-name="' + escapeHtml(m.name) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(m.image)) + '" alt="" width="400" height="500"></button>'
         : '<div class="card-media no-image" aria-hidden="true">PDF</div>';
 
       var pdfLabel = isExternal(m.pdf) ? "View manual" : "Download PDF";
@@ -319,9 +359,9 @@
         '<article class="card manual-card">' +
           mediaHtml +
           '<div class="card-body">' +
-            '<div class="card-name">' + escapeHtml(m.name) + '</div>' +
+            '<h3 class="card-name">' + escapeHtml(m.name) + '</h3>' +
             '<div class="card-meta">' +
-              '<span class="tag ' + tagClass("series", m.series) + '">' + escapeHtml(m.series) + '</span>' +
+              '<span class="tag ' + tagClass("series", m.series) + '" title="' + escapeHtml(seriesName(m.series)) + '">' + escapeHtml(m.series) + '</span>' +
               '<span class="tag ' + tagClass("type", m.type) + '">' + escapeHtml(m.type) + '</span>' +
               releaseHtml +
             '</div>' +
@@ -344,7 +384,8 @@
       if (seriesKeys.indexOf(m.series) === -1) seriesKeys.push(m.series);
     });
     manualsFilters.innerHTML = seriesKeys.map(function (k) {
-      return '<button type="button" class="chip" data-filter="' + escapeHtml(k) + '">' + escapeHtml(k) + '</button>';
+      var count = k === "All" ? manuals.length : manuals.filter(function (m) { return m.series === k; }).length;
+      return '<button type="button" class="chip" data-filter="' + escapeHtml(k) + '">' + escapeHtml(seriesName(k)) + ' <span class="chip-count">' + count + '</span></button>';
     }).join("");
     manualsFilters.addEventListener("click", function (e) {
       var btn = e.target.closest(".chip");
@@ -352,7 +393,7 @@
       manualsState.filter = btn.getAttribute("data-filter");
       setFilter(manualsFilters, manualsState.filter);
       renderManuals();
-      syncHash();
+      syncUrl();
     });
   }
 
@@ -360,21 +401,33 @@
     manualsSearch.addEventListener("input", function () {
       manualsState.query = manualsSearch.value.trim();
       renderManuals();
-      syncHash();
+      syncUrl();
     });
   }
 
-  function showManuals(series, query) {
-    var known = manuals.some(function (m) { return m.series === series; });
-    manualsState.filter = known ? series : "All";
-    manualsState.query = query || "";
+  [[manualsType, "type"], [manualsSort, "sort"]].forEach(function (pair) {
+    if (!pair[0]) return;
+    pair[0].addEventListener("change", function () {
+      manualsState[pair[1]] = pair[0].value;
+      renderManuals();
+      syncUrl();
+    });
+  });
+
+  // Unknown values fall back to the defaults, so an old or edited link still works.
+  function showManuals(wanted) {
+    var known = manuals.some(function (m) { return m.series === wanted.filter; });
+    var knownType = manuals.some(function (m) { return m.type === wanted.type; });
+    manualsState.filter = known ? wanted.filter : MANUAL_DEFAULTS.filter;
+    manualsState.type = knownType ? wanted.type : MANUAL_DEFAULTS.type;
+    manualsState.sort = Object.prototype.hasOwnProperty.call(SORTS, wanted.sort) ? wanted.sort : MANUAL_DEFAULTS.sort;
+    manualsState.query = wanted.query || "";
     if (manualsSearch) manualsSearch.value = manualsState.query;
     if (manualsFilters) setFilter(manualsFilters, manualsState.filter);
+    if (manualsType) manualsType.value = manualsState.type;
+    if (manualsSort) manualsSort.value = manualsState.sort;
     renderManuals();
   }
-
-  var initialParams = new URLSearchParams(location.search);
-  showManuals(initialParams.get("series"), initialParams.get("q"));
 
   // ---------- IMAGE ZOOM MODAL ----------
   var modal = document.getElementById("modal");
@@ -382,9 +435,12 @@
   var modalClose = document.getElementById("modal-close");
   var modalTrigger = null;
 
+  var modalFull = document.getElementById("modal-full");
+
   function openZoom(src, alt, trigger) {
     if (!modal || !modalImg) return;
-    modalImg.src = src;
+    modalImg.src = largeUrl(src);
+    if (modalFull) modalFull.href = src;
     modalImg.alt = alt || "";
     modal.classList.add("is-open");
     document.body.style.overflow = "hidden";
@@ -394,7 +450,7 @@
   function closeZoom() {
     if (!modal) return;
     modal.classList.remove("is-open");
-    if (modalImg) { modalImg.src = ""; modalImg.alt = ""; }
+    if (modalImg) { modalImg.removeAttribute("src"); modalImg.alt = ""; }
     document.body.style.overflow = "";
     if (modalTrigger && typeof modalTrigger.focus === "function") modalTrigger.focus();
     modalTrigger = null;
@@ -403,9 +459,7 @@
   document.addEventListener("click", function (e) {
     var zoomTrigger = e.target.closest("[data-zoom]");
     if (zoomTrigger) {
-      var src = zoomTrigger.getAttribute("data-zoom");
-      var label = zoomTrigger.getAttribute("aria-label") || "";
-      openZoom(src, label.replace(/^Zoom image of\s*/i, ""), zoomTrigger);
+      openZoom(zoomTrigger.getAttribute("data-zoom"), zoomTrigger.getAttribute("data-zoom-name"), zoomTrigger);
     }
   });
   if (modal) {
@@ -419,25 +473,24 @@
   var altCount = document.getElementById("alt-count");
   var altSearch = document.getElementById("alt-search");
   var altFilters = document.getElementById("alt-filters");
-  var altState = { filter: "All", query: "" };
 
   function renderAlternatives() {
     if (!altGrid) return;
     var filtered = alternatives.filter(function (a) {
       if (altState.filter !== "All" && a.category !== altState.filter) return false;
-      return matches([a.name, a.category, a.vendor, a.notes].concat(a.fits, a.compatibleWith).join(" "), altState.query);
+      return matches([a.name, a.category, a.vendor, a.notes].concat(a.fits, manualsForPart(a)).join(" "), altState.query);
     });
 
     if (altCount) altCount.textContent = filtered.length + " / " + alternatives.length + " alternatives";
 
     if (!filtered.length) {
-      altGrid.innerHTML = '<div class="no-results">Nothing matches. Try clearing filters.</div>';
+      altGrid.innerHTML = '<div class="no-results"><p>No parts match your search.</p><button type="button" class="btn" data-clear="alternatives">Clear search and filters</button></div>';
       return;
     }
 
     altGrid.innerHTML = filtered.map(function (a) {
       var mediaHtml = a.image
-        ? '<div class="card-media"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(a.image)) + '" alt="" width="400" height="300"></div>'
+        ? '<div class="card-media"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(a.image)) + '" alt="" width="400" height="400"></div>'
         : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(a.category || "ALT") + '</div>';
 
       var fitsHtml = (a.fits && a.fits.length)
@@ -452,10 +505,10 @@
       var label = vk === "generic" ? vendorLabel(vk) : "View on " + vendorLabel(vk);
 
       return (
-        '<article class="card alt-card" data-alt-name="' + escapeHtml(a.name) + '" tabindex="0" role="button" aria-label="View details for ' + escapeHtml(a.name) + '">' +
+        '<article class="card alt-card" data-alt-name="' + escapeHtml(a.name) + '">' +
           mediaHtml +
           '<div class="card-body">' +
-            '<div class="card-name">' + escapeHtml(a.name) + '</div>' +
+            '<h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog">' + escapeHtml(a.name) + '</button></h3>' +
             '<div class="card-meta">' +
               '<span class="tag">' + escapeHtml(a.category) + '</span>' +
               (a.price ? '<span class="card-price">' + escapeHtml(a.price) + '</span>' : '') +
@@ -487,6 +540,7 @@
       altState.filter = btn.getAttribute("data-filter");
       setFilter(altFilters, altState.filter);
       renderAlternatives();
+      syncUrl();
     });
   }
 
@@ -494,17 +548,33 @@
     altSearch.addEventListener("input", function () {
       altState.query = altSearch.value.trim();
       renderAlternatives();
+      syncUrl();
     });
   }
 
-  function resetAlternatives() {
-    altState.filter = "All";
-    altState.query = "";
-    if (altSearch) altSearch.value = "";
-    if (altFilters) setFilter(altFilters, "All");
+  function showAlternatives(category, query) {
+    var filter = alternatives.some(function (a) { return a.category === category; }) ? category : "All";
+    // Nothing to redraw, which also keeps keyboard focus on the card just closed.
+    if (altGrid.children.length && filter === altState.filter && (query || "") === altState.query) return;
+    altState.filter = filter;
+    altState.query = query || "";
+    if (altSearch) altSearch.value = altState.query;
+    if (altFilters) setFilter(altFilters, altState.filter);
     renderAlternatives();
   }
-  resetAlternatives();
+
+  document.addEventListener("click", function (e) {
+    var clear = e.target.closest("[data-clear]");
+    if (!clear) return;
+    if (clear.getAttribute("data-clear") === "manuals") {
+      showManuals({});
+      manualsSearch.focus();
+    } else {
+      showAlternatives("All", "");
+      altSearch.focus();
+    }
+    syncUrl();
+  });
 
   // ---------- DETAIL MODAL ----------
   var detail = document.getElementById("detail");
@@ -541,10 +611,11 @@
       : "";
 
     var compatHtml = "";
-    if (alt.compatibleWith && alt.compatibleWith.length) {
+    var compatible = manualsForPart(alt);
+    if (compatible.length) {
       compatHtml = '<div class="detail-section"><h3>Compatible with</h3><div class="detail-chips">' +
-        alt.compatibleWith.map(function (n) {
-          return '<span class="tag link" data-manual-jump="' + escapeHtml(n) + '" role="link" tabindex="0">' + escapeHtml(n) + '</span>';
+        compatible.map(function (n) {
+          return '<button type="button" class="tag link" data-manual-jump="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
         }).join("") +
       '</div></div>';
     }
@@ -586,7 +657,7 @@
         '<div class="detail-meta">' +
           '<span class="tag">' + escapeHtml(alt.category) + '</span>' +
           (alt.price ? '<span class="detail-price">' + escapeHtml(alt.price) + '</span>' : '') +
-          '<span style="color:var(--ink-soft);font-size:13px">' + escapeHtml(vendorText) + '</span>' +
+          '<span class="detail-vendor">' + escapeHtml(vendorText) + '</span>' +
         '</div>' +
         (alt.description ? '<p class="detail-description">' + escapeHtml(alt.description) + '</p>' :
           (alt.notes ? '<p class="detail-description">' + escapeHtml(alt.notes) + '</p>' : '')) +
@@ -605,15 +676,30 @@
     detail.classList.add("is-open");
     document.body.style.overflow = "hidden";
     detailTrigger = trigger || document.activeElement;
+    openPart = name;
     setTimeout(function () { if (detailCloseBtn) detailCloseBtn.focus(); }, 20);
   }
-  function closeDetail() {
-    if (!detail) return;
+  function hideDetail() {
+    if (!detail || !openPart) return;
+    openPart = null;
+    partPushed = false;
     detail.classList.remove("is-open");
     detail.setAttribute("hidden", "");
     document.body.style.overflow = "";
     if (detailTrigger && typeof detailTrigger.focus === "function") detailTrigger.focus();
     detailTrigger = null;
+  }
+  function closeDetail() {
+    var goBack = partPushed;
+    hideDetail();
+    // Opening the part added a step for Back, so closing it takes that step back.
+    if (goBack) history.back(); else syncUrl();
+  }
+  function partButton(name) {
+    var card = Array.prototype.filter.call(altGrid.querySelectorAll(".alt-card"), function (c) {
+      return c.getAttribute("data-alt-name") === name;
+    })[0];
+    return card && card.querySelector(".card-open");
   }
 
   document.addEventListener("click", function (e) {
@@ -633,20 +719,18 @@
     var manualJump = e.target.closest("[data-manual-jump]");
     if (manualJump) {
       var mName = manualJump.getAttribute("data-manual-jump");
-      closeDetail();
+      hideDetail();
+      showManuals({ query: mName });
       activateTab("metal-build", { subtab: "manuals" });
-      setTimeout(function () {
-        showManuals("All", mName);
-        syncHash();
-        if (manualsSearch) manualsSearch.focus();
-      }, 80);
+      if (manualsSearch) manualsSearch.focus({ preventScroll: true });
       return;
     }
 
-    var interactive = e.target.closest("a, button, input, [data-zoom]");
     var altCard = e.target.closest(".alt-card");
-    if (altCard && !interactive) {
-      openDetail(altCard.getAttribute("data-alt-name"), altCard);
+    if (altCard && !e.target.closest("a")) {
+      openDetail(altCard.getAttribute("data-alt-name"), altCard.querySelector(".card-open"));
+      syncUrl(true);
+      partPushed = true;
     }
   });
 
@@ -654,16 +738,6 @@
     if (e.key === "Escape") {
       if (detail && detail.classList.contains("is-open")) { closeDetail(); return; }
       if (modal && modal.classList.contains("is-open")) { closeZoom(); return; }
-    }
-    if (e.key === "Enter" || e.key === " ") {
-      var el = document.activeElement;
-      if (el && el.classList && el.classList.contains("alt-card")) {
-        e.preventDefault();
-        openDetail(el.getAttribute("data-alt-name"), el);
-      } else if (el && el.hasAttribute && el.hasAttribute("data-manual-jump")) {
-        e.preventDefault();
-        el.click();
-      }
     }
     if (e.key === "Tab") {
       if (detail && detail.classList.contains("is-open")) {
@@ -681,14 +755,30 @@
     if (!link) return;
     e.preventDefault();
     var name = link.getAttribute("data-alt-jump");
-    activateTab("metal-build", { subtab: "alternatives" });
-    setTimeout(function () {
-      resetAlternatives();
-      var card = altGrid.querySelector('[data-alt-name="' + name.replace(/"/g, '\\"') + '"]');
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-        openDetail(name, card);
-      }
-    }, 80);
+    showAlternatives("All", "");
+    activateTab("metal-build", { subtab: "alternatives", silent: true });
+    openDetail(name, partButton(name));
+    syncUrl(true);
+    window.scrollTo(0, 0);
   });
+
+  // ---------- ADDRESS → PAGE ----------
+  function applyUrl() {
+    var params = new URLSearchParams(location.search);
+    hideDetail();
+    if (modal && modal.classList.contains("is-open")) closeZoom();
+    openFromHash();
+    if (currentView() === "manuals") {
+      showManuals({ filter: params.get("series"), type: params.get("type"), sort: params.get("sort"), query: params.get("q") });
+    } else if (currentView() === "alternatives") {
+      showAlternatives(params.get("category"), params.get("q"));
+      var part = params.get("part");
+      if (part) openDetail(part, partButton(part));
+    }
+  }
+  showManuals({});
+  showAlternatives("All", "");
+  applyUrl();
+  // popstate also fires when a #link on the page is followed.
+  window.addEventListener("popstate", applyUrl);
 })();

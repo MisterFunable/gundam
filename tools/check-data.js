@@ -1,0 +1,81 @@
+// Checks the catalog files against each other and against the files on disk.
+// Run with: make check
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = path.join(__dirname, "..");
+const sandbox = { window: {} };
+for (const file of ["js/manuals-data.js", "js/alternatives-data.js"]) {
+  vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox);
+}
+const { MANUALS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS } = sandbox.window;
+
+const problems = [];
+const report = (name, text) => problems.push(`${name}: ${text}`);
+
+function checkFile(name, file) {
+  if (!fs.existsSync(path.join(root, file))) report(name, `missing file ${file}`);
+}
+function checkImage(name, image, sizes) {
+  if (/^https?:/i.test(image)) return report(name, `image must be a local file: ${image}`);
+  checkFile(name, image);
+  for (const size of sizes) {
+    checkFile(name, image.replace(/\/([^/]+)\.(png|jpe?g)$/i, `/${size}/$1.webp`));
+  }
+}
+function checkLink(name, url, localAllowed) {
+  if (/^https:\/\//.test(url)) return;
+  if (localAllowed && !/^[a-z]+:/i.test(url)) return checkFile(name, url.replace(/^\//, ""));
+  report(name, `link must start with https:// (${url})`);
+}
+function checkUnique(list) {
+  const seen = new Set();
+  for (const { name } of list) {
+    if (seen.has(name)) report(name, "name is used twice");
+    seen.add(name);
+  }
+  return seen;
+}
+
+const manualNames = checkUnique(MANUALS);
+const partNames = checkUnique(ALTERNATIVES);
+const categories = new Set(ALT_CATEGORIES.map((c) => c.key));
+
+for (const m of MANUALS) {
+  for (const field of ["series", "type", "pdf", "release"]) {
+    if (!m[field]) report(m.name, `no ${field}`);
+  }
+  if (m.image) checkImage(m.name, m.image, ["thumbs", "large"]);
+  if (m.pdf) checkLink(m.name, m.pdf, true);
+  if (m.product) checkLink(m.name, m.product);
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(m.release)) report(m.name, `release is not YYYY-MM or YYYY-MM-DD (${m.release})`);
+}
+for (const s of MANUAL_SOURCES) checkLink(s.label, s.url);
+for (const a of ALTERNATIVES) {
+  if (!categories.has(a.category)) report(a.name, `unknown category ${a.category}`);
+  checkLink(a.name, a.url);
+  if (a.sourceUrl) checkLink(a.name, a.sourceUrl);
+  for (const image of new Set([a.image, ...(a.gallery || [])].filter(Boolean))) checkImage(a.name, image, ["thumbs"]);
+  for (const name of a.compatibleWith || []) if (!manualNames.has(name)) report(a.name, `unknown manual ${name}`);
+}
+for (const [manual, parts] of Object.entries(MANUAL_ALT_LINKS)) {
+  if (!manualNames.has(manual)) report("MANUAL_ALT_LINKS", `unknown manual ${manual}`);
+  for (const part of parts) if (!partNames.has(part)) report("MANUAL_ALT_LINKS", `unknown part ${part}`);
+}
+
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+for (const [text, count] of html.matchAll(/(\d+) Metal Build/g)) {
+  if (Number(count) !== MANUALS.length) report("index.html", `says "${text}", the data has ${MANUALS.length}`);
+}
+for (const type of new Set(MANUALS.map((m) => m.type))) {
+  if (!html.includes(`<option value="${type}">`)) report("index.html", `no "Show" option for type ${type}`);
+}
+const noImage = MANUALS.filter((m) => !m.image).map((m) => m.name);
+if (noImage.length) console.log(`  note no image yet: ${noImage.join(", ")}`);
+
+if (problems.length) {
+  problems.forEach((p) => console.error(`  FAIL ${p}`));
+  process.exit(1);
+}
+console.log(`  ok   ${MANUALS.length} manuals, ${ALTERNATIVES.length} parts`);
