@@ -60,4 +60,4 @@ The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, 
 
 ## Attribution
 
-Manual PDFs are the property of Bandai Spirits. External links point to the official manuals on [tamashiiweb.com](https://tamashiiweb.com/support/manual/). Manual data was originally aggregated on [mydollinventory.com](https://mydollinventory.com/metal-build.html).
+Manual PDFs are the property of Bandai Spirits. External links point to the official manuals on [tamashiiweb.com](https://tamashiiweb.com/support/manual/). The manual data started out on [mydollinventory.com](https://mydollinventory.com/) and is now kept here.
