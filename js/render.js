@@ -234,8 +234,9 @@
   function partUrl(name, ctx) {
     return (ctx.root || "") + "mb-alternatives/?part=" + encodeURIComponent(name);
   }
+  // Every release has a page of its own, named after it.
   function manualUrl(name, ctx) {
-    return (ctx.root || "") + "metal-build/?q=" + encodeURIComponent(name);
+    return (ctx.root || "") + "metal-build/" + slug(name) + "/";
   }
 
   // ctx: { root, today, altLinks, money }
@@ -289,7 +290,7 @@
       '<article class="card manual-card' + (status === "has" ? "" : " is-pending") + '" id="m-' + slug(m.name) + '">' +
         mediaHtml +
         '<div class="card-body">' +
-          '<h3 class="card-name">' + escapeHtml(m.name) + '</h3>' +
+          '<h3 class="card-name"><a href="' + escapeHtml(manualUrl(m.name, ctx)) + '">' + escapeHtml(m.name) + '</a></h3>' +
           '<div class="card-meta">' +
             (m.series ? '<span class="tag ' + tagClass("series", m.series) + '">' + escapeHtml((ctx.seriesNames || {})[m.series] || m.series) + '</span>' : '') +
             (m.type ? '<span class="tag ' + tagClass("type", m.type) + '">' + escapeHtml(m.type) + '</span>' : '') +
@@ -433,6 +434,113 @@
     );
   }
 
+  // ---------- RELEASE PAGE ----------
+  // The figure a release is of, without what sets this version apart:
+  // "Destiny Gundam (Heine Custom)" and "Destiny Gundam" are both "destiny gundam".
+  function figureKey(name) {
+    return normalize(name)
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/ -[^-]+-(?= |$)/g, " ")
+      .replace(/ (\+|&|with the) .*$/, "")
+      .replace(/\b\d+th( anniversary edition)?\b|\b(re-package|engineering edition|full package)(?= |$)/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function isOptionSet(m) {
+    return m.type === "Option Set";
+  }
+  // The figure an option set names, as a key: the longest one wins, so a
+  // "Strike Freedom Gundam" set is not taken for a "Freedom Gundam" one.
+  function namedFigure(m, manuals) {
+    var text = " " + normalize(m.name).replace(/[()]/g, " ").replace(/\s+/g, " ") + " ";
+    return manuals.reduce(function (best, other) {
+      if (isOptionSet(other) || other.series !== m.series) return best;
+      var key = figureKey(other.name);
+      return key.length > best.length && text.indexOf(" " + key + " ") !== -1 ? key : best;
+    }, "");
+  }
+  // Worked out from the names alone, newest first:
+  // { versions, sets (for a figure), figures (for an option set) }.
+  function relatedReleases(m, manuals) {
+    var key = figureKey(m.name);
+    var others = sortManuals(manuals.filter(function (o) { return o !== m && o.series === m.series; }), "newest");
+    var named = isOptionSet(m) ? namedFigure(m, manuals) : "";
+    return {
+      versions: others.filter(function (o) { return isOptionSet(o) === isOptionSet(m) && figureKey(o.name) === key; }),
+      sets: isOptionSet(m) ? [] : others.filter(function (o) { return isOptionSet(o) && namedFigure(o, manuals) === key; }),
+      figures: named ? others.filter(function (o) { return !isOptionSet(o) && figureKey(o.name) === named; }) : []
+    };
+  }
+  function partsFor(m, alternatives, altLinks) {
+    var names = (altLinks || {})[m.name] || [];
+    return alternatives.filter(function (a) {
+      return names.indexOf(a.name) !== -1 || (a.compatibleWith || []).indexOf(m.name) !== -1;
+    });
+  }
+
+  // Tamashii Web's own manual index starts here.
+  var TAMASHII_MANUALS_FROM = "2022-04";
+  function beforeTamashiiManuals(m) {
+    var key = releaseKey(m.release);
+    return key !== "" && key.slice(0, 7) < TAMASHII_MANUALS_FROM;
+  }
+
+  // The column beside the photo. ctx: { root, today, seriesNames, money }
+  function releaseInfoHtml(m, ctx) {
+    var status = manualStatus(m, ctx.today);
+    var series = (ctx.seriesNames || {})[m.series] || m.series;
+    var list = (ctx.root || "") + "metal-build/";
+    var price = priceView(m.msrp, "JPY", false, ctx.money);
+    var rows = [
+      ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>'],
+      ["Type", escapeHtml(m.type)],
+      ["Release", escapeHtml(releaseLabel(m.release) || "Not known")],
+      ["List price in Japan", price
+        ? '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
+          (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '')
+        : "Not known"]
+    ];
+    var action;
+    if (status === "has") {
+      var external = isExternal(m.pdf);
+      action = '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer">' +
+        (external ? ICON_OPEN : ICON_DOWNLOAD) + '<span>' + (external ? "Open the manual (PDF)" : "Download the manual (PDF)") + '</span></a>';
+    } else {
+      action = '<p class="manual-status is-' + status + '">' + (status === "upcoming" ? "Not out yet, so no manual" : STATUS_TEXT[status]) + '</p>';
+    }
+    var help = "";
+    // "nopdf" is a page with no date to go by: the release may not be out yet.
+    if (status === "missing" || (status === "nopdf" && beforeTamashiiManuals(m))) {
+      help = '<p class="release-help">' +
+        (beforeTamashiiManuals(m) ? "Tamashii Web only hosts manuals from April 2022 on, and this one is older. " : "") +
+        'If you have a scan or know where one is, <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
+    }
+    return '<dl class="release-facts">' +
+        rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
+      '</dl>' +
+      '<div class="release-actions">' + action +
+        (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii product page</span></a>' : '') +
+      '</div>' + help;
+  }
+
+  // Everything under it. ctx also needs { manuals, alternatives, altLinks }.
+  function releaseMoreHtml(m, ctx) {
+    var related = relatedReleases(m, ctx.manuals);
+    var parts = partsFor(m, ctx.alternatives, ctx.altLinks);
+    function section(title, note, cards, kind) {
+      return '<section class="release-section"><div class="section-head"><div><h2>' + title + '</h2>' +
+        (note ? '<p>' + note + '</p>' : '') + '</div></div><div class="grid' + (kind || "") + '">' + cards.join("") + '</div></section>';
+    }
+    function releases(list) {
+      return list.map(function (o) { return manualCardHtml(o, ctx); });
+    }
+    var byName = "Matched by name. The product page says what each set fits.";
+    return (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified means nobody has confirmed the fit yet.",
+        parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
+      (related.sets.length ? section("Related option sets", byName, releases(related.sets)) : "") +
+      (related.figures.length ? section("Related figures", byName, releases(related.figures)) : "") +
+      (related.versions.length ? section("Other versions", "", releases(related.versions)) : "");
+  }
+
   // ---------- GROUPS ----------
   // by: "type" | "brand" | "figure". Returns [{ title, note, site, siteLabel, items }].
   // A part for two figures shows under both.
@@ -491,6 +599,8 @@
     manualCardHtml: manualCardHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
     VENDOR_ICONS: VENDOR_ICONS, vendorFromUrl: vendorFromUrl, vendorLabel: vendorLabel,
     forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, altStatusOf: altStatusOf,
+    relatedReleases: relatedReleases, partsFor: partsFor, isOptionSet: isOptionSet, beforeTamashiiManuals: beforeTamashiiManuals,
+    releaseInfoHtml: releaseInfoHtml, releaseMoreHtml: releaseMoreHtml,
     statusBadge: statusBadge, altPrice: altPrice, dayLabel: dayLabel
   };
 })(typeof window !== "undefined" ? window : globalThis);

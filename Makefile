@@ -63,7 +63,7 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
 
-pages: ## Regenerate metal-build/, mb-alternatives/ and sitemap.xml from the data (needs node)
+pages: ## Regenerate metal-build/ (with a page per release), mb-alternatives/ and sitemap.xml from the data (needs node)
 	@$(NODE) tools/build-pages.mjs
 
 check: ## Verify SEO/deploy files are present and the generated pages match the data

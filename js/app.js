@@ -12,8 +12,8 @@
   var escapeHtml = R.escapeHtml, matches = R.matches, plural = R.plural, manualStatus = R.manualStatus,
     altStatusOf = R.altStatusOf;
 
-  // Every page says where the site root is ("" or "../") and which page it is:
-  // "home", "metal-build" or "mb-alternatives".
+  // Every page says where the site root is ("", "../" or "../../") and which page
+  // it is: "home", "metal-build", "mb-alternatives" or "release" (one release).
   var html = document.documentElement;
   var ROOT = html.getAttribute("data-root") || "";
   var PAGE = html.getAttribute("data-page") || "home";
@@ -704,6 +704,20 @@
     }
   });
 
+  // ---------- ONE RELEASE ----------
+  // The page arrives complete. This adds what depends on the reader: whether
+  // the release is out yet, and prices in their currency.
+  var releaseInfo = document.getElementById("release-info");
+  var releaseMore = document.getElementById("release-more");
+  var release = PAGE === "release" && manuals.filter(function (m) { return R.slug(m.name) === html.getAttribute("data-release"); })[0];
+
+  function renderRelease() {
+    if (!release || !releaseInfo || !releaseMore) return;
+    var ctx = { root: ROOT, today: TODAY, altLinks: manualAltLinks, seriesNames: seriesNames, money: money(), manuals: manuals, alternatives: alternatives };
+    releaseInfo.innerHTML = R.releaseInfoHtml(release, ctx);
+    releaseMore.innerHTML = R.releaseMoreHtml(release, ctx);
+  }
+
   // ---------- PRICES ----------
   // Everything that shows a price, redrawn when the currency or the rates change.
   function renderPrices() {
@@ -711,6 +725,7 @@
     renderManuals();
     renderAlternatives();
     renderHome();
+    renderRelease();
     if (detail && detail.classList.contains("is-open") && altByName[altState.part]) {
       var keep = detailBody.scrollTop;
       renderDetail(altByName[altState.part]);
@@ -975,7 +990,7 @@
       }, 1500);
       return;
     }
-    var holder = img.closest(".card-media, .detail-gallery-main, .detail-thumb");
+    var holder = img.closest(".card-media, .release-photo, .detail-gallery-main, .detail-thumb");
     if (!holder) return;
     if (holder.classList.contains("detail-thumb")) { holder.hidden = true; return; }
     holder.classList.add("no-image");
@@ -1013,6 +1028,7 @@
       }
     } else if (first) {
       renderHome();
+      renderRelease();
     }
   }
   applyUrl(true);

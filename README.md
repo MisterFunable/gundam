@@ -23,8 +23,9 @@ make help           # list all targets
 ```
 index.html                  # Home, plus Resources and About (#resources, #about). Hand-written.
 metal-build/index.html      # GENERATED: every release, manual link, date and list price
+metal-build/<name>/         # GENERATED: one page per release, with its manual, facts, matching parts and related releases
 mb-alternatives/index.html  # GENERATED: third-party expansion sets and replacement parts
-sitemap.xml                 # GENERATED: the three pages, each with the day its content last changed
+sitemap.xml                 # GENERATED: every page search engines should list, with the day its content last changed
 tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html
 tools/pages.lock.json       # GENERATED: content hash + date per page, so a rebuild changes nothing
 css/styles.css              # Modern-minimal, RX-78 accent palette
@@ -43,6 +44,8 @@ assets/manuals/             # Locally mirrored PDFs
 ```
 
 The generated pages are the same pages the app runs on: they arrive with the full list in the HTML (for search engines and for readers without JavaScript), then `js/app.js` redraws it with today's dates, the reader's currency and the filters in the address. Each has its own title, description, canonical URL and JSON-LD (`CollectionPage`, `BreadcrumbList`, `ItemList`). Third-party listings are deliberately not marked up as `Product` or `Offer`: nothing is sold here. Edit the blocks between `<!-- shared:... -->` comments in `index.html` to change the nav, footer or dialogs everywhere, then run `make pages`.
+
+Each release page is named after the entry (`Hi-ν Gundam` becomes `metal-build/hi-nu-gundam/`), so renaming an entry moves its page and the old one is removed. Its option sets and other versions are matched from the names (`relatedReleases` in `js/render.js`), its parts from `compatibleWith` and `MANUAL_ALT_LINKS`. A release from before April 2022 with no manual, part or related release has nothing the list does not already say: its page carries `noindex` and stays out of the sitemap until the data gives it something.
 
 ## Adding content
 
@@ -64,7 +67,7 @@ Run `make check` afterwards.
 2. In repo settings → Pages → source = `main` / `/ (root)`.
 3. Custom domain: the root `CNAME` file serves the site at [mechenable.com](https://mechenable.com/). Set the same domain in Settings → Pages, and point DNS at GitHub (apex `A` records or a `CNAME` to `misterfunable.github.io`).
 4. The `.nojekyll` file disables Jekyll so filenames with `[`, `(`, spaces, etc. serve correctly.
-5. Commit the generated files (`metal-build/`, `mb-alternatives/`, `sitemap.xml`, `tools/pages.lock.json`). `make check` fails when they do not match the data.
+5. Commit the generated files (`metal-build/` with every folder in it, `mb-alternatives/`, `sitemap.xml`, `tools/pages.lock.json`). `make check` fails when they do not match the data.
 
 The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, etc.), OS cruft, and logs.
 
