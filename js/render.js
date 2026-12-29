@@ -542,7 +542,7 @@
     if (status === "missing" || (status === "nopdf" && beforeTamashiiManuals(m))) {
       help = '<p class="release-help">' +
         (beforeTamashiiManuals(m) ? "Tamashii Web only hosts manuals from April 2022 on, and this one is older. " : "") +
-        'If you have a scan or know where one is, <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
+        'If you have a scan or know where one is, <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">message me on Instagram</a> or <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
     }
     // The manual comes before the facts: on a phone it has to be on the first screen.
     return about + '<div class="release-actions">' + action +

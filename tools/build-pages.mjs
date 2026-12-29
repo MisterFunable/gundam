@@ -211,7 +211,8 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
 ` : "";
 
   const body = `    <section class="tab-panel is-active" data-panel="metal-build">
-      <div class="hero hero-slim">
+      <div class="hero hero-slim has-pic">
+        <img class="hero-pic" src="../assets/images/home/metal-build.webp" alt="" width="1200" height="995" decoding="async">
         <div class="container hero-inner">
           ${crumbs("Metal Build")}
           <h1>Metal Build manuals</h1>
@@ -433,7 +434,8 @@ function mbAlternatives() {
   const description = `${count("Expansion")} expansion sets, ${count("Weapon")} weapons and ${count("Part")} replacement parts from other makers for Bandai Metal Build, each with its maker, the price I saw and whether the fit is confirmed.`;
 
   const body = `    <section class="tab-panel is-active" data-panel="mb-alternatives">
-      <div class="hero hero-slim">
+      <div class="hero hero-slim has-pic">
+        <img class="hero-pic" src="../assets/images/home/expansion-sets.webp" alt="" width="954" height="440" decoding="async">
         <div class="container hero-inner">
           ${crumbs("MB Alternatives")}
           <h1>MB Alternatives</h1>
