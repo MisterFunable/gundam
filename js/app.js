@@ -722,18 +722,13 @@
   // The numbers on Home come from the data, so they cannot go stale.
   document.querySelectorAll("[data-stat]").forEach(function (el) {
     var stat = el.getAttribute("data-stat");
-    if (stat === "manuals" && manuals.length) {
-      el.textContent = pdfTotal + " Metal Build instruction " + (pdfTotal === 1 ? "manual" : "manuals") +
-        (pdfTotal < manuals.length ? ", out of " + plural(manuals.length, "release") + " tracked" : "");
-    } else if (stat === "panel-manuals" && manuals.length) {
+    if (stat === "panel-manuals" && manuals.length) {
       el.textContent = pdfTotal === manuals.length ? "All " + pdfTotal : pdfTotal + " of " + plural(manuals.length, "release");
     } else if (stat.indexOf("panel-") === 0) {
       var inGroup = alternatives.filter(function (a) { return a.category === stat.slice(6); }).length;
       if (inGroup) el.textContent = inGroup + " from other makers";
     } else if (stat === "alts" && alternatives.length) {
       el.textContent = "See all " + alternatives.length + " →";
-    } else if (stat === "alts-line" && alternatives.length) {
-      el.textContent = plural(alternatives.length, "expansion set") + " and replacement parts, with the maker and a price in your currency";
     }
   });
 
@@ -927,6 +922,7 @@
         fitsHtml +
         compatHtml +
         actions +
+        '<p class="detail-tell">Tried it? <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">Tell me how it fits</a>.</p>' +
       '</div>';
   }
 

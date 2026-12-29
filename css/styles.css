@@ -349,6 +349,7 @@ html:not(.js) .needs-js { display: none; }
   box-shadow: var(--shadow-sm);
 }
 .panel + .panel { margin-top: 16px; }
+.about-grid > .panel { margin-top: 0; }
 .panel h3 {
   margin: 0 0 10px;
   font-size: 14px;
@@ -1515,4 +1516,55 @@ footer .brand-mark { height: 48px; }
 /* Between phone and tablet the full nav is a little wider than the screen. */
 @media (min-width: 641px) and (max-width: 720px) {
   .tab { padding-left: 9px; padding-right: 9px; }
+}
+
+/* ---------- title strips with a slanted picture, like the home panels ---------- */
+/* Room for the nav, so opening a #link does not slide the title under it. */
+.tab-panel, .contact { scroll-margin-top: 80px; }
+.has-pic { background: #0b0d11; color: #fff; border-bottom: 0; }
+.has-pic::before { display: none; }
+.has-pic .hero-pic {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 46%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  clip-path: polygon(56px 0, 100% 0, 100% 100%, 0 100%);
+}
+.has-pic .hero-inner > * { max-width: 50%; }
+.has-pic h1 { color: #fff; }
+.has-pic p.lead, .has-pic .crumbs { color: rgba(255,255,255,.78); }
+.has-pic .lead a, .has-pic .crumbs a { color: #fff; }
+
+/* ---------- contact, above the footer on every page ---------- */
+.contact {
+  margin-top: 40px;
+  padding: 76px 0 48px;
+  background: #0b0d11;
+  color: #fff;
+  clip-path: polygon(0 36px, 100% 0, 100% 100%, 0 100%);
+}
+.contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.contact h2 { margin: 0 0 8px; font-family: var(--font-head); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+.contact p { margin: 0; color: rgba(255,255,255,.78); }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact .btn { min-height: 44px; background: transparent; border-color: rgba(255,255,255,.38); color: #fff; }
+.contact .btn:hover { background: rgba(255,255,255,.12); }
+.contact .contact-main { background: #fff; border-color: #fff; color: #0b0d11; }
+.contact .contact-main:hover { background: #dfe3ea; }
+.contact .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.contact + footer { margin-top: 0; border-top: 0; }
+.detail-tell { margin: 14px 0 0; font-size: 14px; color: var(--ink-soft); }
+.detail-tell a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .has-pic .hero-pic { width: 44%; clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%); }
+  .has-pic .hero-inner > * { max-width: none; }
+  .has-pic + .about-grid, #resources .has-pic + .section { padding-top: 20px; }
+  .contact { margin-top: 24px; padding: 56px 0 32px; clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%); }
+  .contact-links { width: 100%; }
+  .alt-card .badge { max-width: 100%; height: auto; letter-spacing: 0; line-height: 1.4; white-space: normal; }
+  .contact .btn { flex: 1 1 auto; justify-content: center; }
+  .contact .contact-main { flex-basis: 100%; }
 }
