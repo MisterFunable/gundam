@@ -283,6 +283,66 @@
     if (sourcesBox) sourcesBox.removeAttribute("hidden");
   }
 
+  // ---------- SEARCH WORDS ----------
+  // One search for both lists. Exact words first. Only when neither list has
+  // them do synonyms, a typo or the release previews count: those name pilots
+  // and other machines, and "Freedom" should not list the Justice.
+  function releaseWords(m) {
+    var o = m.origin || {};
+    return [m.name, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[manualStatus(m, TODAY)] || "", o.kind, o.from].join(" ");
+  }
+  function partWords(a) {
+    return [a.name, a.code, a.brand, a.category, a.vendor, a.notes, a.description, altStatusOf(a), R.categoryLabel(a.category), R.madeForLabel(a)]
+      .concat(a.figures || [], a.fits || [], a.compatibleWith || []).join(" ");
+  }
+  function searchAll(query) {
+    function find(test) {
+      return {
+        manuals: manuals.filter(function (m) { return test(releaseWords(m), m); }),
+        parts: alternatives.filter(function (a) { return test(partWords(a)); })
+      };
+    }
+    function any(r) { return r.manuals.length + r.parts.length > 0; }
+    var found = find(function (text) { return matches(text, query); });
+    if (any(found)) return found;
+    found = find(function (text, m) {
+      return m ? matches(text + " " + (m.origin ? m.origin.about : "") + " " + (m.note || ""), query) : false;
+    });
+    if (!any(found)) {
+      found = find(function (text) { return R.matchesLoosely(text, query); });
+      found.close = any(found);
+    }
+    return found;
+  }
+  // The other list's matches, under this one, so a search shows both.
+  var also = document.getElementById("also");
+  var ALSO_MAX = 8;
+  function renderAlso(query, found, note) {
+    if (!also) return;
+    var parts = PAGE === "metal-build";
+    var list = query ? (parts ? found.parts : R.sortManuals(found.manuals, "newest")) : [];
+    var count = parts ? plural(list.length, "part") : plural(list.length, "Metal Build release");
+    also.hidden = !list.length;
+    also.innerHTML = list.length
+      ? '<div class="section-head"><h2>' + (parts ? "Parts" : "Manuals") + ' <span class="maker-count">' + list.length + '</span></h2>' +
+          (list.length > ALSO_MAX ? '<a class="text-btn" href="' + listUrl(parts ? "parts" : "manuals", query) + '">See all ' + list.length + ' →</a>' : '') + '</div>' +
+        '<div class="grid">' + list.slice(0, ALSO_MAX).map(parts ? altCard : manualCard).join("") + '</div>'
+      : "";
+    if (note) {
+      note.innerHTML = (found && found.close ? "No exact match for “" + escapeHtml(query) + "”. These are close. " : "") +
+        (list.length ? '<a href="#also">' + count + " also " + (list.length === 1 ? "matches" : "match") + '</a>' : "");
+      note.hidden = !note.innerHTML;
+    }
+  }
+  function listUrl(kind, query) {
+    return ROOT + (kind === "parts" ? "mb-alternatives/" : "metal-build/") + "?q=" + encodeURIComponent(query);
+  }
+  var TRY = ["Astray", "Hi-Nu", "KOSMOS"];
+  function noResultsHtml(kind, state) {
+    return '<div class="no-results"><p>' + (state.query ? "No " + kind + " for “" + escapeHtml(state.query) + "”." : "No " + kind + " match these filters.") + '</p>' +
+      '<button type="button" class="btn" data-clear="' + (kind === "manuals" ? "manuals" : "alternatives") + '">Clear search and filters</button></div>';
+  }
+
   // ---------- MANUALS ----------
   var manualsGrid = document.getElementById("manuals-grid");
   var manualsCount = document.getElementById("manuals-count");
@@ -292,6 +352,7 @@
   var manualsAvailability = document.getElementById("manuals-availability");
   var manualsOrigin = document.getElementById("manuals-origin");
   var manualsSort = document.getElementById("manuals-sort");
+  var manualsNote = document.getElementById("manuals-search-note");
   var manualsClear = document.getElementById("manuals-clear");
   var manualsState = { filter: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
@@ -302,7 +363,7 @@
   }
 
   function manualCard(m) {
-    return R.manualCardHtml(m, { root: ROOT, today: TODAY, altLinks: manualAltLinks, seriesNames: seriesNames, money: money() });
+    return R.manualCardHtml(m, { root: ROOT, today: TODAY, seriesNames: seriesNames, money: money() });
   }
 
   // "not-anime", or one of the kinds in MANUAL_DESIGNS.
@@ -326,16 +387,9 @@
       if (s.manual !== "any" && status !== s.manual) return false;
       return s.origin === "any" || isFrom(m, s.origin);
     });
-    var words = function (m) {
-      var o = m.origin || {};
-      return [m.name, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[statusOf(m)] || "", o.kind, o.from].join(" ");
-    };
-    var filtered = pool.filter(function (m) { return matches(words(m), s.query); });
-    // The previews name pilots and other machines, so they only count when
-    // nothing else matches: "Freedom" should not list the Justice.
-    if (!filtered.length) {
-      filtered = pool.filter(function (m) { return matches(words(m) + " " + (m.origin ? m.origin.about : "") + " " + (m.note || ""), s.query); });
-    }
+    var found = searchAll(s.query);
+    var filtered = pool.filter(function (m) { return found.manuals.indexOf(m) !== -1; });
+    renderAlso(s.query, found, manualsNote);
     var narrowed = manualsFiltered();
 
     // "Manuals" only counts entries that have a PDF. The rest are releases.
@@ -354,9 +408,7 @@
     if (manualsClear) manualsClear.hidden = !narrowed;
 
     if (!filtered.length) {
-      manualsGrid.innerHTML =
-        '<div class="no-results"><p>No manuals match that.</p>' +
-        '<button type="button" class="btn" data-clear="manuals">Clear search and filters</button></div>';
+      manualsGrid.innerHTML = noResultsHtml("manuals", s);
       return;
     }
 
@@ -509,17 +561,9 @@
       if (s.madeFor !== "all" && (R.forMetalBuild(a) ? "metal-build" : "kit") !== s.madeFor) return false;
       return s.maker === "All" || makerOf(a) === s.maker;
     });
-    function text(a) {
-      return [a.name, a.code, a.brand, a.category, a.vendor, a.notes, a.description, altStatusOf(a), R.categoryLabel(a.category), R.madeForLabel(a)]
-        .concat(a.figures || [], a.fits || [], a.compatibleWith || []).join(" ");
-    }
-    // Exact words first. If they find nothing, allow synonyms and a typo.
-    var filtered = inFilters.filter(function (a) { return matches(text(a), s.query); });
-    var close = false;
-    if (!filtered.length && s.query) {
-      filtered = inFilters.filter(function (a) { return R.matchesLoosely(text(a), s.query); });
-      close = filtered.length > 0;
-    }
+    var found = searchAll(s.query);
+    var filtered = inFilters.filter(function (a) { return found.parts.indexOf(a) !== -1; });
+    renderAlso(s.query, found, altNote);
     var narrowed = altFiltered();
 
     if (altCount) {
@@ -528,18 +572,9 @@
         : plural(alternatives.length, "alternative");
     }
     if (altClear) altClear.hidden = !narrowed;
-    if (altNote) {
-      // The same words may name a figure whose manual is on the other page.
-      var found = s.query ? manuals.filter(function (m) { return matches([m.name, m.series, seriesNames[m.series]].join(" "), s.query); }).length : 0;
-      altNote.innerHTML = (close ? "No exact match for “" + escapeHtml(s.query) + "”. These are close. " : "") +
-        (found ? '<a href="' + ROOT + 'metal-build/?q=' + encodeURIComponent(s.query) + '">' + plural(found, "Metal Build release") + " also " + (found === 1 ? "matches" : "match") + '</a>' : "");
-      altNote.hidden = !altNote.innerHTML;
-    }
 
     if (!filtered.length) {
-      altGrid.innerHTML =
-        '<div class="no-results"><p>Nothing here matches that.</p>' +
-        '<button type="button" class="btn" data-clear="alternatives">Clear search and filters</button></div>';
+      altGrid.innerHTML = noResultsHtml("parts", s);
       return;
     }
 
@@ -627,16 +662,6 @@
       syncUrl();
     });
   });
-
-  // Suggestions under the search box: figures, brands and what the parts are.
-  var altWords = document.getElementById("alt-words");
-  if (altWords) {
-    var words = [];
-    alternatives.forEach(function (a) {
-      (a.figures || []).concat(a.brand || [], a.name).forEach(function (w) { if (words.indexOf(w) === -1) words.push(w); });
-    });
-    altWords.innerHTML = words.sort().map(function (w) { return '<option value="' + escapeHtml(w) + '"></option>'; }).join("");
-  }
 
   if (altSearch) {
     altSearch.addEventListener("input", function () {
@@ -784,7 +809,7 @@
     if (!modal) return;
     modal.classList.remove("is-open");
     if (modalImg) { modalImg.removeAttribute("src"); modalImg.alt = ""; }
-    document.body.style.overflow = "";
+    if (!(detail && detail.classList.contains("is-open"))) document.body.style.overflow = "";
     if (modalTrigger && typeof modalTrigger.focus === "function") modalTrigger.focus();
     modalTrigger = null;
   }
@@ -841,7 +866,7 @@
     galleryImages = galleryImages.map(function (g) { return R.asset(ROOT, g); });
 
     var main = galleryImages.length
-      ? '<div class="detail-gallery-main"><img id="detail-main-img" src="' + escapeHtml(R.thumbUrl(galleryImages[0])) + '" data-full="' + escapeHtml(galleryImages[0]) + '" alt="' + escapeHtml(alt.name) + '"></div>'
+      ? '<button type="button" class="detail-gallery-main" id="detail-zoom" data-zoom="' + escapeHtml(galleryImages[0]) + '" data-zoom-name="' + escapeHtml(alt.name) + '" aria-label="Zoom photo of ' + escapeHtml(alt.name) + '"><img id="detail-main-img" src="' + escapeHtml(R.thumbUrl(galleryImages[0])) + '" data-full="' + escapeHtml(galleryImages[0]) + '" alt="' + escapeHtml(alt.name) + '"><span class="zoom-btn" aria-hidden="true">' + R.ICON_ZOOM + '<span>Zoom</span></span></button>'
       : '<div class="detail-gallery-main no-image">' + escapeHtml(alt.category || "No image") + '</div>';
 
     var thumbs = galleryImages.length > 1
@@ -850,20 +875,18 @@
         }).join("") + '</div>'
       : "";
 
-    var fitsHtml = (alt.fits && alt.fits.length)
-      ? '<div class="detail-section"><h3>' + "Fits" + '</h3><div class="detail-chips">' +
-          alt.fits.map(function (f) { return '<span class="tag">' + escapeHtml(f) + '</span>'; }).join("") +
-        '</div></div>'
-      : "";
-
-    var compatHtml = "";
-    if (alt.compatibleWith && alt.compatibleWith.length) {
-      compatHtml = '<div class="detail-section"><h3>' + "Compatible with" + '</h3><div class="detail-chips">' +
-        alt.compatibleWith.map(function (n) {
-          return '<a class="tag link" href="' + escapeHtml(R.manualUrl(n, { root: ROOT })) + '">' + escapeHtml(n) + '</a>';
-        }).join("") +
-      '</div></div>';
+    // Until someone has tried it, a part is only intended for a figure.
+    function chips(title, list) {
+      return list.length ? '<div class="detail-section"><h3>' + title + '</h3><div class="detail-chips">' + list.join("") + '</div></div>' : "";
     }
+    var fits = (alt.fits || []).map(function (f) { return '<span class="tag">' + escapeHtml(f) + '</span>'; });
+    var releases = (alt.compatibleWith || []).map(function (n) {
+      return '<a class="tag link" href="' + escapeHtml(R.manualUrl(n, { root: ROOT })) + '">' + escapeHtml(n) + '</a>';
+    });
+    var aim = R.fitConfirmed(alt) ? "Fits" : "Intended for";
+    var fitsHtml = R.relatedLabel(alt) === aim
+      ? chips(aim, fits.concat(releases))
+      : chips(aim, fits) + chips(R.relatedLabel(alt), releases);
 
     var vk = R.vendorFromUrl(alt.url);
     var vendorText = alt.vendor ? alt.vendor : R.vendorLabel(vk);
@@ -873,7 +896,7 @@
       actions +=
         '<a class="link-btn primary" href="' + escapeHtml(alt.url) + '" target="_blank" rel="noopener noreferrer nofollow">' +
           R.VENDOR_ICONS[vk] +
-          '<span>See it on ' + escapeHtml(vendorText) + '</span>' +
+          '<span>See it on ' + escapeHtml(vendorText) + '</span>' + R.ICON_OPEN +
         '</a>';
     } else if (alt.vendor) {
       actions += '<p class="listing-gone">The ' + escapeHtml(alt.vendor) + ' listing is gone.</p>';
@@ -882,7 +905,7 @@
       actions +=
         '<a class="link-btn" href="' + escapeHtml(alt.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
           '<svg class="vendor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>' +
-          '<span>' + escapeHtml(alt.sourceLabel || "Compatibility proof") + '</span>' +
+          '<span>' + escapeHtml(alt.sourceLabel || "Source") + '</span>' +
         '</a>';
     }
     actions += '</div>';
@@ -890,7 +913,7 @@
     var facts = [
       { k: "Maker", v: alt.brand || "Not stated on the listing", site: brands.filter(function (b) { return b.name === alt.brand && b.site; })[0] },
       { k: "Product code", v: alt.code || "Not stated" },
-      { k: "For", v: (alt.figures || []).join(", ") || "Not stated" },
+      { k: "Figure", v: (alt.figures || []).join(", ") || "Not stated" },
       { k: "Kind", v: R.categoryLabel(alt.category) },
       { k: "Sold for", v: R.madeForLabel(alt) }
     ];
@@ -922,7 +945,6 @@
           (alt.notes ? '<p class="detail-description">' + escapeHtml(alt.notes) + '</p>' : '')) +
         factsHtml +
         fitsHtml +
-        compatHtml +
         actions +
         '<p class="detail-tell">Tried it? <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">Tell me how it fits</a>.</p>' +
       '</div>';
@@ -971,6 +993,7 @@
       if (mainImg) {
         mainImg.setAttribute("data-full", thumb.getAttribute("data-thumb-full") || src);
         mainImg.src = src;
+        document.getElementById("detail-zoom").setAttribute("data-zoom", thumb.getAttribute("data-thumb-full") || src);
       }
       detailBody.querySelectorAll(".detail-thumb").forEach(function (t) {
         t.classList.toggle("is-active", t === thumb);
@@ -980,24 +1003,24 @@
 
     // A part's name is a real link to mb-alternatives/?part=... On that page
     // it opens the dialog in place. A modified click still opens a new tab.
-    var partLink = e.target.closest(".card-link[data-part]");
+    var partLink = e.target.closest("a[data-part]");
     if (partLink && PAGE === "mb-alternatives" && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
       e.preventDefault();
-      openDetail(partLink.getAttribute("data-part"), partLink, true);
+      openDetail(partLink.getAttribute("data-part"), partLink.closest(".preview") ? altSearch : partLink, true);
     }
   });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      if (detail && detail.classList.contains("is-open")) { dismissDetail(); return; }
       if (modal && modal.classList.contains("is-open")) { closeZoom(); return; }
+      if (detail && detail.classList.contains("is-open")) { dismissDetail(); return; }
     }
     if (e.key === "Tab") {
-      if (detail && detail.classList.contains("is-open")) {
+      if (modal && modal.classList.contains("is-open")) {
+        trapFocus(modal, e);
+      } else if (detail && detail.classList.contains("is-open")) {
         var panel = detail.querySelector(".detail-panel");
         if (panel) trapFocus(panel, e);
-      } else if (modal && modal.classList.contains("is-open")) {
-        trapFocus(modal, e);
       }
     }
   });
@@ -1031,6 +1054,123 @@
     if (holder.tagName === "BUTTON") { holder.disabled = true; holder.removeAttribute("aria-label"); }
     holder.textContent = "No photo yet";
   }, true);
+
+  // ---------- SEARCH PREVIEW ----------
+  // Up to six results under any of the three search boxes, manuals and parts
+  // apart. Focus stays in the box: arrows move, Enter opens, Esc closes.
+  var PREVIEW_MAX = 6;
+  [document.getElementById("home-search-input"), manualsSearch, altSearch].forEach(function (input) {
+    if (!input) return;
+    var holder = input.closest(".search").parentNode;
+    var list = document.createElement("div"), say = document.createElement("div");
+    var at = -1, best = "manuals";
+    list.className = "preview";
+    list.id = "search-preview";
+    list.hidden = true;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Search results");
+    say.className = "sr-only";
+    say.setAttribute("role", "status");
+    holder.classList.add("has-preview");
+    holder.appendChild(list);
+    holder.appendChild(say);
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-autocomplete", "list");
+    input.setAttribute("aria-controls", list.id);
+    input.setAttribute("aria-expanded", "false");
+
+    function options() { return list.querySelectorAll("[role=option]"); }
+    function close() {
+      list.hidden = true;
+      at = -1;
+      input.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+    function move(to) {
+      var all = options();
+      if (!all.length) return;
+      at = (to + all.length) % all.length;
+      all.forEach(function (o, i) { o.setAttribute("aria-selected", i === at ? "true" : "false"); });
+      input.setAttribute("aria-activedescendant", all[at].id);
+      all[at].scrollIntoView({ block: "nearest" });
+    }
+    function row(href, item, line, badge, part) {
+      return '<a role="option" aria-selected="false" tabindex="-1" class="preview-row" href="' + escapeHtml(href) + '"' + (part ? ' data-part="' + escapeHtml(item.name) + '"' : '') + '>' +
+        (item.image ? '<img src="' + escapeHtml(R.thumbUrl(R.asset(ROOT, item.image))) + '" alt="" width="48" height="48" decoding="async">' : '<span class="preview-blank"></span>') +
+        '<span class="preview-text"><strong>' + escapeHtml(item.name) + '</strong><span>' + escapeHtml(line) + '</span></span>' + badge + '</a>';
+    }
+    function group(title, total, rows) {
+      return rows.length ? '<div role="group" aria-label="' + title + '"><div class="preview-head" aria-hidden="true">' + title + ' <span>' + total + '</span></div>' + rows.join("") + '</div>' : "";
+    }
+    // Names that hold the words come before entries that only mention them.
+    function ranked(items, query) {
+      return items.filter(function (x) { return matches(x.name, query); }).concat(items.filter(function (x) { return !matches(x.name, query); }));
+    }
+    function draw() {
+      var query = input.value.trim();
+      if (!query) { close(); say.textContent = ""; return; }
+      var found = searchAll(query), m = found.manuals.length, p = found.parts.length;
+      var showM = Math.min(m, Math.max(PREVIEW_MAX / 2, PREVIEW_MAX - p)), showP = Math.min(p, PREVIEW_MAX - showM);
+      best = p > 0 && (!m || PAGE === "mb-alternatives") ? "parts" : "manuals";
+      list.innerHTML = m + p
+        ? (found.close ? '<p class="preview-note">No exact match. These are close.</p>' : '') +
+          group("Manuals", m, ranked(R.sortManuals(found.manuals, "newest"), query).slice(0, showM).map(function (x) {
+            return row(R.manualUrl(x.name, { root: ROOT }), x, [x.type, seriesNames[x.series] || x.series].join(" · "), R.manualBadge(x, TODAY));
+          })) +
+          group("Parts", p, ranked(found.parts, query).slice(0, showP).map(function (x) {
+            return row(R.partUrl(x.name, { root: ROOT }), x, [R.categoryLabel(x.category), x.brand].filter(Boolean).join(" · "), R.statusBadge(x), true);
+          })) +
+          '<a role="option" aria-selected="false" tabindex="-1" class="preview-all" href="' + escapeHtml(listUrl(best, query)) + '">See all ' + (m + p > 1 ? (m + p) + " results" : "results") + '</a>'
+        : '<p class="preview-note">Nothing for “' + escapeHtml(query) + '”. Try a figure, a series or a maker.</p><div class="preview-try">' +
+          TRY.map(function (w) { return '<button type="button" role="option" aria-selected="false" tabindex="-1" class="chip" data-try="' + w + '">' + w + '</button>'; }).join("") + '</div>';
+      options().forEach(function (o, i) { o.id = "search-option-" + i; });
+      say.textContent = m + p ? plural(m, "manual") + ", " + plural(p, "part") : "No results";
+      at = -1;
+      input.removeAttribute("aria-activedescendant");
+      list.hidden = false;
+      list.scrollTop = 0;
+      input.setAttribute("aria-expanded", "true");
+    }
+    input.addEventListener("input", draw);
+    input.addEventListener("click", function () { if (list.hidden) draw(); });
+    input.addEventListener("blur", close);
+    // Keep the focus in the box while a result is pressed.
+    list.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    list.addEventListener("click", function (e) {
+      var word = e.target.closest("[data-try]");
+      if (word) {
+        input.value = word.getAttribute("data-try");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        return;
+      }
+      if (!e.target.closest("a") || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      // On a list page the results are already behind the preview.
+      if (e.target.closest(".preview-all") && PAGE !== "home") { e.preventDefault(); input.blur(); }
+      close();
+    });
+    input.addEventListener("keydown", function (e) {
+      if (e.isComposing) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (list.hidden) draw();
+        if (!list.hidden) move(e.key === "ArrowDown" ? at + 1 : at < 0 ? -1 : at - 1);
+      } else if (e.key === "Escape" && !list.hidden) {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      } else if (e.key === "Enter") {
+        if (!list.hidden && at >= 0) { e.preventDefault(); options()[at].click(); } else if (PAGE !== "home") close();
+      }
+    });
+    // Enter on Home goes to the list that has the most to show.
+    if (input.form) input.form.addEventListener("submit", function (e) {
+      var query = input.value.trim();
+      if (!query) return;
+      e.preventDefault();
+      var found = searchAll(query);
+      location.href = listUrl(found.parts.length && !found.manuals.length ? "parts" : "manuals", query);
+    });
+  });
 
   // ---------- PHONE LIST TOOLS ----------
   // On a phone the search box stays under the nav while the list scrolls, and

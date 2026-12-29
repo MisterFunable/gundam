@@ -239,86 +239,58 @@
     return (ctx.root || "") + "metal-build/" + slug(name) + "/";
   }
 
-  // Where the design comes from: the work on the closed line, a short preview
-  // and its sources inside.
-  function originHtml(m) {
-    var o = m.origin;
-    if (!o) return "";
-    return '<details class="origin"><summary><span class="origin-label">Origin</span> ' + escapeHtml(o.from) +
-        (o.inAnime === false ? ' <span class="origin-flag">Not in the anime</span>' : '') + '</summary>' +
-      '<p>' + escapeHtml(o.about) + (m.note ? ' ' + escapeHtml(m.note) : '') + '</p>' +
-      '<ul>' + o.links.map(function (l) {
-        return '<li><a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + '</a></li>';
-      }).join("") + '</ul></details>';
-  }
-
-  // ctx: { root, today, altLinks, money }
-  function manualCardHtml(m, ctx) {
-    ctx = ctx || {};
-    var status = manualStatus(m, ctx.today);
-    var mediaHtml = m.image
-      ? '<button type="button" class="card-media" data-zoom-name="' + escapeHtml(m.name) + '" data-zoom="' + escapeHtml(asset(ctx.root, m.image)) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '">' + cardImg(m.image, "Metal Build " + m.name, ctx) + '</button>'
-      : '<div class="card-media no-image" aria-hidden="true">No photo yet</div>';
-
-    var actionHtml;
-    if (status === "has") {
-      var external = isExternal(m.pdf);
-      actionHtml =
-        '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + (external ? "View manual" : "Download PDF") + ' for ' + escapeHtml(m.name) + '">' +
-          (external ? ICON_OPEN : ICON_DOWNLOAD) + '<span>' + (external ? "View manual" : "Download PDF") + '</span>' +
-        '</a>';
-    } else {
-      actionHtml = '<p class="manual-status is-' + status + '">' + STATUS_TEXT[status] + '</p>';
-    }
-
-    var alts = (ctx.altLinks || {})[m.name];
-    var altHtml = "";
-    if (alts && alts.length) {
-      altHtml = '<div class="alt-inline"><strong>MB Alternatives</strong>' +
-        alts.map(function (a) {
-          return '<a href="' + escapeHtml(partUrl(a, ctx)) + '">' + escapeHtml(a) + '</a>';
-        }).join("") +
-        '</div>';
-    }
-
-    var release = releaseLabel(m.release);
-    var releaseHtml = release ? '<span class="tag tag-date">' + escapeHtml(release) + '</span>' : "";
-
-    // Bandai's Japanese list price, with an estimate beside it when the
-    // reader has picked another currency.
-    var price = priceView(m.msrp, "JPY", false, ctx.money);
-    var priceHtml = "";
-    if (price) {
-      priceHtml = '<div class="card-msrp"><span class="msrp-label">List price in Japan</span> ' +
-        '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
-        (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') +
-        '</div>';
-    }
-    var after = afterHtml(m, ctx.money);
-    if (after) priceHtml += '<div class="card-after"><div>' + AFTER_TAG + ' ' + after.gap + '</div>' + after.price + '</div>';
-
-    var productHtml = m.product
-      ? '<a class="card-source" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer" aria-label="Tamashii product page for ' + escapeHtml(m.name) + '">Tamashii product page</a>'
-      : "";
-
+  // ---------- CARDS ----------
+  // Releases and parts share one card: the photo, the name and "View details"
+  // open the details, Zoom enlarges the photo, and the arrow leaves the site.
+  // c: { id, kind, name, href, part, image, alt, blank, lines, badges, price, out, more }
+  var ICON_ZOOM = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+  function cardHtml(c, ctx) {
+    var name = escapeHtml(c.name);
+    var to = 'href="' + escapeHtml(c.href) + '"' + (c.part ? ' data-part="' + name + '"' : '');
     return (
-      '<article class="card manual-card' + (status === "has" ? "" : " is-pending") + '" id="m-' + slug(m.name) + '">' +
-        mediaHtml +
+      '<article class="card ' + c.kind + '"' + (c.id ? ' id="' + c.id + '"' : '') + '>' +
+        (c.image
+          ? '<div class="card-media">' + cardImg(c.image, c.alt, ctx) + '</div>' +
+            '<button type="button" class="zoom-btn" data-zoom-name="' + name + '" data-zoom="' + escapeHtml(asset(ctx.root, c.image)) + '" aria-label="Zoom photo of ' + name + '">' + ICON_ZOOM + '<span>Zoom</span></button>'
+          : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(c.blank) + '</div>') +
         '<div class="card-body">' +
-          '<h3 class="card-name"><a href="' + escapeHtml(manualUrl(m.name, ctx)) + '">' + escapeHtml(m.name) + '</a></h3>' +
-          '<div class="card-meta">' +
-            (m.series ? '<span class="tag ' + tagClass("series", m.series) + '">' + escapeHtml((ctx.seriesNames || {})[m.series] || m.series) + '</span>' : '') +
-            (m.type ? '<span class="tag ' + tagClass("type", m.type) + '">' + escapeHtml(m.type) + '</span>' : '') +
-            releaseHtml +
+          '<h3 class="card-name"><a class="card-link" ' + to + '>' + name + '</a></h3>' +
+          c.lines.filter(Boolean).map(function (line) { return '<p class="card-line">' + escapeHtml(line) + '</p>'; }).join("") +
+          '<div class="card-meta">' + c.badges + '</div>' +
+          (c.price ? '<div class="card-price">' + c.price + '</div>' : '') +
+          (c.more || "") +
+          '<div class="card-actions">' +
+            '<a class="link-btn" ' + to + ' tabindex="-1" aria-label="View details: ' + name + '">View details</a>' +
+            (c.out || "") +
           '</div>' +
-          originHtml(m) +
-          priceHtml +
-          altHtml +
-          '<div class="card-actions">' + actionHtml + '</div>' +
-          productHtml +
         '</div>' +
       '</article>'
     );
+  }
+
+  var MANUAL_BADGE = { has: "Manual available", upcoming: "Upcoming", missing: "Manual not found", nopdf: "No manual yet" };
+  function manualBadge(m, today) {
+    var status = manualStatus(m, today);
+    return '<span class="badge badge-manual-' + status + '">' + MANUAL_BADGE[status] + '</span>';
+  }
+
+  // ctx: { root, today, seriesNames, money }
+  function manualCardHtml(m, ctx) {
+    ctx = ctx || {};
+    var external = m.pdf && isExternal(m.pdf);
+    // Bandai's Japanese list price, then how far the aftermarket is from it.
+    var price = priceView(m.msrp, "JPY", false, ctx.money);
+    var after = afterHtml(m, ctx.money);
+    return cardHtml({
+      id: "m-" + slug(m.name), kind: "manual-card" + (m.pdf ? "" : " is-pending"),
+      name: m.name, href: manualUrl(m.name, ctx), image: m.image, alt: "Metal Build " + m.name, blank: "No photo yet",
+      lines: [[(ctx.seriesNames || {})[m.series] || m.series, releaseLabel(m.release)].filter(Boolean).join(" · ")],
+      badges: '<span class="tag">' + escapeHtml(m.type) + '</span>' + manualBadge(m, ctx.today),
+      price: (price ? '<span class="msrp-value" title="List price in Japan">' + escapeHtml(price.original) + '</span>' +
+          (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') : '') +
+        (after ? ' <span class="card-after">' + AFTER_TAG + ' ' + after.gap + '</span>' : ''),
+      out: m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual</span>' + ICON_OPEN + '</a>' : ""
+    }, ctx);
   }
 
   // ---------- ALTERNATIVE CARD ----------
@@ -375,6 +347,16 @@
     if (!forMetalBuild(a) && a.status !== "Owned") return KIT_STATUS;
     return ALT_STATUSES.indexOf(a.status) !== -1 ? a.status : "Unverified";
   }
+  // Only an owner's or the community's test counts as a fit.
+  function fitConfirmed(a) {
+    return altStatusOf(a) === "Owned" || altStatusOf(a) === "Community-tested";
+  }
+  function intendedFor(a) {
+    var figures = (a.figures || []).join(", ");
+    if (!figures) return "";
+    return (fitConfirmed(a) ? "Fits " : "Intended for ") +
+      (figures === "Any 1/100" ? "any 1/100 kit" : (forMetalBuild(a) ? "Metal Build " : "1/100 ") + figures);
+  }
   function statusBadge(a) {
     return '<span class="badge ' + tagClass("badge", altStatusOf(a).toLowerCase()) + '">' + altStatusOf(a) + '</span>';
   }
@@ -391,67 +373,35 @@
   // ctx: { root, money }
   function altCardHtml(a, ctx) {
     ctx = ctx || {};
-    var alt = a.name + (a.brand ? " by " + a.brand : "");
-    var mediaHtml = a.image
-      ? '<div class="card-media">' + cardImg(a.image, alt, ctx) + '</div>'
-      : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(a.category || "ALT") + '</div>';
-
-
     var price = altPrice(a, ctx.money);
-    var priceHtml = price
-      ? '<span class="card-price"' + (price.converted ? ' title="Seen at ' + escapeHtml(price.original) + '. Converted at a current exchange rate."' : '') + '>' + escapeHtml(price.text) + '</span>'
-      : '<span class="card-price is-unknown">No price yet</span>';
-
     var vk = vendorFromUrl(a.url);
-    var label = vk === "generic" ? vendorLabel(vk) : "View on " + vendorLabel(vk);
-    var linkHtml = a.url
-      ? '<div class="card-actions">' +
-          '<a class="link-btn primary" href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener noreferrer nofollow" aria-label="' + escapeHtml(label) + ': ' + escapeHtml(a.name) + '">' +
-            VENDOR_ICONS[vk] +
-            '<span>' + escapeHtml(label) + '</span>' +
-          '</a>' +
-        '</div>'
-      : (a.vendor ? '<p class="listing-gone">The ' + escapeHtml(a.vendor) + ' listing is gone.</p>' : "");
+    var shop = vk === "generic" ? (a.vendor || "Shop") : vendorLabel(vk);
 
     // The long text and the manual links are in the page for readers without
-    // JavaScript and for search engines. With JavaScript they move to the dialog.
-    var related = (a.compatibleWith || []);
-    var moreHtml = "";
-    var seen = price && dayLabel(a.priceSeen)
-      ? "Price seen " + dayLabel(a.priceSeen) + (a.vendor ? " on " + a.vendor : "") + ". " : "";
-    var facts = seen + (a.assembly ? "Assembly: " + String(a.assembly).toLowerCase() + "." : "");
-    if (a.description || related.length || facts) {
-      moreHtml = '<div class="card-more">' +
-        (a.description ? '<p>' + escapeHtml(a.description) + '</p>' : '') +
-        (facts ? '<p>' + escapeHtml(facts) + '</p>' : '') +
-        (related.length
-          ? '<p>' + "Goes with: " +
-            related.map(function (n) {
-              return '<a href="' + escapeHtml(manualUrl(n, ctx)) + '">' + escapeHtml(n) + '</a>';
-            }).join(", ") + '</p>'
-          : '') +
-        '</div>';
-    }
+    // JavaScript and for search engines. With JavaScript they are in the dialog.
+    var related = a.compatibleWith || [];
+    var facts = (price && dayLabel(a.priceSeen) ? "Price seen " + dayLabel(a.priceSeen) + (a.vendor ? " on " + a.vendor : "") + ". " : "") +
+      (a.assembly ? "Assembly: " + String(a.assembly).toLowerCase() + "." : "");
+    var more = [a.notes, a.description, facts].filter(Boolean).map(function (text) { return '<p>' + escapeHtml(text) + '</p>'; }).join("") +
+      (related.length ? '<p>' + relatedLabel(a) + ": " + related.map(function (n) {
+        return '<a href="' + escapeHtml(manualUrl(n, ctx)) + '">' + escapeHtml(n) + '</a>';
+      }).join(", ") + '</p>' : '');
 
-    return (
-      '<article class="card alt-card"' + (ctx.noId ? '' : ' id="p-' + slug(a.name) + '"') + '>' +
-        mediaHtml +
-        '<div class="card-body">' +
-          '<h3 class="card-name"><a class="card-link" href="' + escapeHtml(partUrl(a.name, ctx)) + '" data-part="' + escapeHtml(a.name) + '">' + escapeHtml(a.name) + '</a></h3>' +
-          '<div class="card-maker">' + escapeHtml([a.brand || "Maker not stated", a.code].filter(Boolean).join(" · ")) + '</div>' +
-          ((a.figures || []).length ? '<div class="card-for">For ' + escapeHtml(a.figures.join(", ").replace("Any 1/100", "any 1/100 kit")) + '</div>' : '') +
-          '<div class="card-meta">' +
-            (a.category ? '<span class="tag">' + escapeHtml(categoryLabel(a.category)) + '</span>' : '') +
-            '<span class="tag' + (forMetalBuild(a) ? ' tag-mb' : '') + '">' + (forMetalBuild(a) ? "Sold for Metal Build" : "Sold for 1/100 kits") + '</span>' +
-            priceHtml +
-            statusBadge(a) +
-          '</div>' +
-          (a.notes ? '<div class="card-notes">' + escapeHtml(a.notes) + '</div>' : '') +
-          moreHtml +
-          linkHtml +
-        '</div>' +
-      '</article>'
-    );
+    return cardHtml({
+      id: ctx.noId ? "" : "p-" + slug(a.name), kind: "alt-card",
+      name: a.name, href: partUrl(a.name, ctx), part: true, image: a.image, alt: a.name + (a.brand ? " by " + a.brand : ""), blank: categoryLabel(a.category),
+      lines: [[a.brand || "Maker not stated", a.code].filter(Boolean).join(" · "), intendedFor(a)],
+      badges: '<span class="tag">' + escapeHtml(categoryLabel(a.category)) + '</span>' + statusBadge(a),
+      price: price
+        ? '<span class="msrp-value"' + (price.converted ? ' title="Seen at ' + escapeHtml(price.original) + '. Converted at a current exchange rate."' : '') + '>' + escapeHtml(price.text) + '</span>'
+        : (a.url ? 'No price yet' : 'Listing gone'),
+      more: more ? '<div class="card-more">' + more + '</div>' : "",
+      out: a.url ? '<a class="link-btn primary" href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener noreferrer nofollow" aria-label="' + escapeHtml(shop) + ' (opens the shop): ' + escapeHtml(a.name) + '"><span>' + escapeHtml(shop) + '</span>' + ICON_OPEN + '</a>' : ""
+    }, ctx);
+  }
+  // What the linked releases are to a part: a fit, the aim, or just the same design.
+  function relatedLabel(a) {
+    return fitConfirmed(a) ? "Fits" : forMetalBuild(a) ? "Intended for" : "Same design in Metal Build";
   }
 
   // ---------- RELEASE PAGE ----------
@@ -513,7 +463,7 @@
     var origin = m.origin || {};
     var rows = [
       ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>']
-    ].concat(origin.from ? [["Origin", escapeHtml(origin.from)]] : [], [
+    ].concat(origin.from ? [["Origin", escapeHtml(origin.from) + (origin.inAnime === false ? ' <span class="origin-flag">Not in the anime</span>' : '')]] : [], [
       ["Type", escapeHtml(m.type)],
       ["Release", escapeHtml(releaseLabel(m.release) || "Not known")],
       ["List price in Japan", price
@@ -657,7 +607,7 @@
       return list.map(function (o) { return manualCardHtml(o, ctx); });
     }
     var byName = "Matched by name. The product page says what each set fits.";
-    return mechHtml(m, ctx) + pricesHtml(m, ctx) + (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified and Compatibility not confirmed both mean nobody has confirmed the fit on a Metal Build yet.",
+    return mechHtml(m, ctx) + pricesHtml(m, ctx) + (parts.length ? section("MB Alternatives", "From other makers. Check the fit status before you buy.",
         parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
       (related.sets.length ? section("Related option sets", byName, releases(related.sets)) : "") +
       (related.figures.length ? section("Related figures", byName, releases(related.figures)) : "") +
@@ -763,16 +713,16 @@
   }
 
   root.MechRender = {
-    outlook: outlook, outlookHtml: outlookHtml, marketGap: marketGap, AFTER_TAG: AFTER_TAG, signed: signed,
+    outlook: outlook, outlookHtml: outlookHtml, marketGap: marketGap, AFTER_TAG: AFTER_TAG, ICON_ZOOM: ICON_ZOOM, ICON_OPEN: ICON_OPEN, signed: signed,
     alternativesHtml: alternativesHtml, siteLink: siteLink,
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
     tagClass: tagClass, isExternal: isExternal, asset: asset, thumbUrl: thumbUrl, largeUrl: largeUrl,
     releaseLabel: releaseLabel, releaseKey: releaseKey, todayKey: todayKey, isFuture: isFuture,
     manualStatus: manualStatus, STATUS_TEXT: STATUS_TEXT, sortManuals: sortManuals,
     formatMoney: formatMoney, convert: convert, roundConverted: roundConverted, priceView: priceView,
-    manualCardHtml: manualCardHtml, originHtml: originHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
+    manualCardHtml: manualCardHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
     VENDOR_ICONS: VENDOR_ICONS, vendorFromUrl: vendorFromUrl, vendorLabel: vendorLabel,
-    forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, KIT_STATUS: KIT_STATUS, altStatusOf: altStatusOf,
+    forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, KIT_STATUS: KIT_STATUS, altStatusOf: altStatusOf, fitConfirmed: fitConfirmed, intendedFor: intendedFor, relatedLabel: relatedLabel, manualBadge: manualBadge,
     relatedReleases: relatedReleases, partsFor: partsFor, isOptionSet: isOptionSet, beforeTamashiiManuals: beforeTamashiiManuals,
     releaseInfoHtml: releaseInfoHtml, releaseMoreHtml: releaseMoreHtml,
     statusBadge: statusBadge, altPrice: altPrice, dayLabel: dayLabel

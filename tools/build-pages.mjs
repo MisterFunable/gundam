@@ -225,13 +225,13 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
         <details class="list-about" open>
         <summary>About this list</summary>
         <p class="subpanel-intro">Most links open the official PDF on Tamashii Web. Some older manuals come from archived copies. Tamashii only hosts manuals from April 2022 on, so many earlier ones say not found yet.</p>
-        <p class="subpanel-intro">Many designs come from a manga, a novel or a side story and were never in the anime. Open Origin on a release for a short preview and the wiki pages behind it.</p>
+        <p class="subpanel-intro">Many designs come from a manga, a novel or a side story and were never in the anime. Open a release to see where it comes from, with the wiki pages behind it.</p>
 ${sourcesHtml}
         </details>
         <div class="needs-js list-tools">
           <div class="controls">
             <label class="search">
-              <input id="manuals-search" type="search" aria-label="Search manuals" placeholder="Search by name, series, or type…" autocomplete="off">
+              <input id="manuals-search" type="search" aria-label="Search manuals and parts" placeholder="Search manuals and parts" autocomplete="off">
             </label>
             <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="manuals-selects">Filters<span class="filter-n" hidden></span></button>
             <div class="selects" id="manuals-selects">
@@ -260,11 +260,13 @@ ${sourcesHtml}
             ${currencySelect}
           </div>
         </div>
+        <p class="search-note" id="manuals-search-note" role="status" hidden></p>
         <p class="rate-note" data-rate-note="msrp">List prices are Bandai's for Japan, tax included. Aftermarket is what shops asked on ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>
 
         <div class="grid" id="manuals-grid">
 ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
         </div>
+        <section class="also" id="also" hidden></section>
       </div>
     </section>`;
 
@@ -322,7 +324,7 @@ function releasePage(m) {
   const imageUrl = large ? SITE + large.split("/").map(encodeURIComponent).join("/") : "";
   const [width, height] = m.image ? webpSize(R.thumbUrl(m.image)) : [];
   const photo = m.image
-    ? `<button type="button" class="release-photo" data-zoom="${esc(root + m.image)}" data-zoom-name="${esc(m.name)}" aria-label="Zoom image of ${esc(m.name)}"><img src="${esc(root + large)}" data-full="${esc(root + m.image)}" alt="${esc(fullName)}" width="${width}" height="${height}" decoding="async" fetchpriority="high"></button>`
+    ? `<button type="button" class="release-photo" data-zoom="${esc(root + m.image)}" data-zoom-name="${esc(m.name)}" aria-label="Zoom image of ${esc(m.name)}"><img src="${esc(root + large)}" data-full="${esc(root + m.image)}" alt="${esc(fullName)}" width="${width}" height="${height}" decoding="async" fetchpriority="high"><span class="zoom-btn" aria-hidden="true">${R.ICON_ZOOM}<span>Zoom</span></span></button>`
     : '<div class="release-photo no-image" aria-hidden="true">No photo yet</div>';
 
   const at = byDate.indexOf(m);
@@ -453,8 +455,7 @@ function mbAlternatives() {
         <div class="needs-js list-tools">
           <div class="controls">
             <label class="search">
-              <input id="alt-search" type="search" aria-label="Search MB Alternatives" placeholder="Try astray sword, dalin, DM048…" autocomplete="off" list="alt-words">
-              <datalist id="alt-words"></datalist>
+              <input id="alt-search" type="search" aria-label="Search manuals and parts" placeholder="Search manuals and parts" autocomplete="off">
             </label>
             <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="alt-selects">Filters<span class="filter-n" hidden></span></button>
             <div class="selects" id="alt-selects">
@@ -494,7 +495,8 @@ function mbAlternatives() {
 
         <div class="grid" id="alt-grid">
 ${R.alternativesHtml(alternatives, "type", ctx, brands)}
-        </div>${makersSection()}
+        </div>
+        <section class="also" id="also" hidden></section>${makersSection()}
       </div>
     </section>`;
 

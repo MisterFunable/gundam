@@ -6,7 +6,7 @@
   --on-ink: #ffffff;
   --on-navy: #ffffff;
   --ink: #0e1116;
-  --ink-soft: #4a5262;
+  --ink-soft: #434b5a;
   --line: #e6e8ec;
   --line-strong: #cbd0d8;
 
@@ -38,7 +38,7 @@
     --surface: #171b23;
     --bg-soft: #1f2530;
     --ink: #eef1f6;
-    --ink-soft: #a8b1c1;
+    --ink-soft: #bcc4d2;
     --line: #2a313d;
     --line-strong: #434c5c;
     --nav-bg: rgba(15,18,24,.85);
@@ -165,7 +165,7 @@ button { font-family: inherit; }
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -306,7 +306,7 @@ a.btn { text-decoration: none; }
 .section-tight .section-head h2 { font-size: 28px; }
 /* Four cards: one row when there is room, two by two when there is not. */
 #home-newest, #home-alts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   #home-newest, #home-alts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .panel h3 a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
@@ -317,7 +317,7 @@ html:not(.js) .needs-js { display: none; }
 
 .crumbs {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -375,7 +375,7 @@ html:not(.js) .needs-js { display: none; }
   font-size: 14px;
 }
 .res-tag {
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: .04em;
   text-transform: uppercase;
   padding: 2px 8px;
@@ -450,7 +450,7 @@ html:not(.js) .needs-js { display: none; }
 /* What a price on this page is, and how old the exchange rate behind "≈" is. */
 .rate-note {
   margin: -6px 0 16px;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink-soft);
   max-width: 78ch;
@@ -500,7 +500,7 @@ html:not(.js) .needs-js { display: none; }
 }
 .chip-n {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   opacity: .8;
   margin-left: 2px;
 }
@@ -514,7 +514,7 @@ html:not(.js) .needs-js { display: none; }
   outline-offset: 2px;
 }
 
-.chip-count { opacity: .65; font-size: 11px; margin-left: 2px; }
+.chip-count { opacity: .65; font-size: 12.5px; margin-left: 2px; }
 
 .list-bar {
   display: flex;
@@ -550,7 +550,7 @@ html:not(.js) .needs-js { display: none; }
   transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out), border-color .22s var(--ease-out);
   position: relative;
   content-visibility: auto;
-  contain-intrinsic-size: auto 460px;
+  contain-intrinsic-size: auto 480px;
 }
 .card:hover {
   border-color: var(--line-strong);
@@ -558,7 +558,7 @@ html:not(.js) .needs-js { display: none; }
   transform: translateY(-3px);
 }
 .card-media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   width: 100%;
   padding: 0;
   border: 0;
@@ -567,7 +567,6 @@ html:not(.js) .needs-js { display: none; }
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  cursor: zoom-in;
   position: relative;
 }
 .card-media img {
@@ -592,7 +591,6 @@ html:not(.js) .needs-js { display: none; }
   border: 0;
   width: 100%;
 }
-button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 
 /* Releases with no PDF: say so where the button would be. */
 .manual-status {
@@ -640,7 +638,7 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
   flex-wrap: wrap;
 }
 .tag {
-  font-size: 11px;
+  font-size: 12.5px;
   padding: 2px 8px;
   border-radius: 999px;
   font-family: var(--font-mono);
@@ -665,22 +663,14 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 .tag.type-Option-Set { background: var(--surface); border-color: var(--line-strong); }
 .tag.tag-date { text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
 
-/* Where the design comes from. Closed, it is one line on the card. */
-.origin { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
-.origin summary { cursor: pointer; color: var(--ink); overflow-wrap: anywhere; }
-.origin summary:hover { color: var(--link); }
-.origin-label { color: var(--ink-soft); }
 .origin-flag {
   display: inline-block;
   padding: 0 7px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--ink-soft);
 }
-.origin p { margin: 8px 0; }
-.origin ul { margin: 0; padding: 0; list-style: none; }
-.origin a { display: inline-block; padding: 2px 0; color: var(--link); text-decoration: underline; overflow-wrap: anywhere; }
 
 .card-actions {
   margin-top: auto;
@@ -688,12 +678,6 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
   gap: 8px;
   flex-wrap: wrap;
 }
-.card-source {
-  font-size: 12px;
-  text-align: center;
-  color: var(--ink-soft);
-}
-.card-source:hover { color: var(--rx-blue); }
 .link-btn {
   display: inline-flex;
   align-items: center;
@@ -743,72 +727,22 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
   background: var(--bg-soft);
 }
 
-/* --- ALT LINKS SUBLIST --- */
-.alt-inline {
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-.alt-inline strong {
-  display: block;
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 4px;
-  font-family: var(--font-mono);
-  font-weight: 600;
-}
-.alt-inline a { display: inline-block; margin-right: 8px; color: var(--rx-blue); }
 
-/* --- ALTERNATIVES CARDS --- */
-.alt-card { padding: 18px; }
-.alt-card .card-body { padding: 14px 0 0; }
+/* --- ONE CARD FOR RELEASES AND PARTS --- */
 /* The name is the link, stretched over the card so the whole card opens it. */
 .card-link { color: inherit; }
 .card-link:hover { text-decoration: none; }
 .card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .card-link:focus-visible { outline: none; }
-.alt-card:has(.card-link:focus-visible) { outline: 2px solid var(--rx-navy); outline-offset: 3px; }
-.card-maker { font-size: 12.5px; color: var(--ink-soft); margin-top: -4px; }
-.alt-card .card-price.is-unknown { color: var(--ink-soft); font-weight: 500; }
+.card:has(.card-link:focus-visible) { outline: 2px solid var(--rx-navy); outline-offset: 3px; }
 /* Long text and manual links: shown without JavaScript, in the dialog with it. */
 .card-more { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
 .card-more p { margin: 0 0 6px; }
 .card-more a { position: relative; z-index: 2; color: var(--rx-blue); text-decoration: underline; }
 .js .card-more { display: none; }
 
-.card-msrp { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
-.msrp-label { display: block; font-size: 11px; }
 .msrp-value { font-family: var(--font-mono); font-weight: 600; color: var(--ink); }
 .msrp-conv { font-family: var(--font-mono); color: var(--link); white-space: nowrap; }
-.alt-card .card-name { font-size: 16px; }
-.alt-card .card-meta { align-items: center; }
-.alt-card .card-price {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--link);
-  font-weight: 600;
-}
-.alt-card .card-notes {
-  font-size: 13px;
-  color: var(--ink-soft);
-  line-height: 1.5;
-}
-.alt-card .fits {
-  display: flex; flex-wrap: wrap; gap: 4px;
-  font-size: 11px;
-}
-.alt-card .fits span {
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  font-family: var(--font-mono);
-  color: var(--ink-soft);
-}
 
 /* --- IMAGE ZOOM MODAL --- */
 .modal {
@@ -1018,7 +952,7 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 }
 .detail-section h3 {
   margin: 0 0 8px;
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1036,7 +970,7 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
   background: var(--bg-soft);
 }
 .detail-price-box .detail-price { font-size: 18px; }
-.detail-price-note { margin: 4px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.detail-price-note { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
 .detail-chips .tag.link { cursor: pointer; background: rgba(47,111,182,.08); border-color: rgba(47,111,182,.35); color: var(--rx-blue); }
 .detail-chips .tag.link:hover { background: rgba(47,111,182,.15); }
 .detail-actions {
@@ -1048,7 +982,7 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 .detail-actions .link-btn { width: auto; min-width: 200px; }
 
 .badge {
-  font-size: 11px;
+  font-size: 12.5px;
   white-space: nowrap;
   font-family: var(--font-mono);
   letter-spacing: .1em;
@@ -1118,7 +1052,7 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 }
 .detail-facts dt {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -1130,25 +1064,13 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
   font-weight: 500;
 }
 
-.alt-card { cursor: pointer; }
 .subtab[aria-pressed] { white-space: nowrap; }
-.manual-card { cursor: default; }
 .card:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
-.card-media:focus-visible {
-  outline: 2px solid var(--rx-yellow);
-  outline-offset: -2px;
-}
 .card-actions a,
-.card-actions button,
-.alt-inline a,
-.origin,
-.card-source {
-  position: relative;
-  z-index: 2;
-}
+.card-actions button { position: relative; z-index: 2; }
 
 /* Skip link */
 .skip-link {
@@ -1285,12 +1207,12 @@ footer .brand-mark { height: 48px; }
   .card-name { font-size: 14px; }
 
   .hero-slim { padding: 18px 0 14px; }
-  .hero-slim .crumbs { font-size: 11px; }
+  .hero-slim .crumbs { font-size: 12.5px; }
   .hero-slim h1 { margin: 0; font-size: 32px; }
   /* The line under each sub-tab already says what the list is. */
   .hero-slim p.lead { display: none; }
   .hero-slim + .section { padding-top: 16px; }
-  .rate-note { font-size: 12px; margin: -4px 0 12px; }
+  .rate-note { font-size: 13px; margin: -4px 0 12px; }
   .segmented { display: flex; }
   .segmented .subtab { flex: 1 1 auto; padding: 8px 10px; font-size: 13px; }
   .card-msrp .msrp-conv { display: block; }
@@ -1328,15 +1250,7 @@ footer .brand-mark { height: 48px; }
   .results-bar .results-count { flex: 1 0 100%; line-height: 1.35; }
   .results-bar .select { flex-shrink: 0; }
 
-  .card-source { padding: 4px 0; }
-  .manual-status { font-size: 12px; }
 
-  /* Parts read better as a list on a phone: photo left, words right. */
-  #alt-grid, #home-alts, .alt-list { grid-template-columns: 1fr; }
-  .alt-card { flex-direction: row; align-items: flex-start; gap: 12px; padding: 12px; }
-  .alt-card .card-media { flex: 0 0 104px; aspect-ratio: 1; border-radius: var(--radius-sm); }
-  .alt-card .card-media.no-image { font-size: 14px; width: auto; }
-  .alt-card .card-body { padding: 0; min-width: 0; }
   .detail-actions .link-btn { width: 100%; min-width: 0; }
 }
 
@@ -1358,7 +1272,6 @@ footer .brand-mark { height: 48px; }
 
 .listing-gone { margin: auto 0 0; padding-top: 10px; color: var(--ink-soft); font-size: 13px; }
 
-.tag-mb { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
 /* ---------- groups in MB Alternatives ---------- */
 .group-head { grid-column: 1 / -1; margin-top: 20px; }
@@ -1367,7 +1280,6 @@ footer .brand-mark { height: 48px; }
 .group-head p { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }
 .group-head a, .makers-list p a, .search-note a, .detail-facts a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .search-note { margin: 0 0 14px; font-size: 14px; }
-.card-for { font-size: 13px; font-weight: 600; }
 
 /* Labels tinted for white paper are too dark on the dark surface. */
 @media (prefers-color-scheme: dark) {
@@ -1380,7 +1292,6 @@ footer .brand-mark { height: 48px; }
 
 /* ---------- one release ---------- */
 .card-name a { color: inherit; }
-.manual-card .card-name a:hover { color: var(--link); }
 .release { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: start; }
 .release-photo {
   display: flex;
@@ -1474,7 +1385,7 @@ footer .brand-mark { height: 48px; }
     border-radius: 999px;
     background: var(--ink);
     color: var(--on-ink);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 20px;
     text-align: center;
   }
@@ -1486,36 +1397,18 @@ footer .brand-mark { height: 48px; }
   .list-tools .chips { padding: 10px 16px 4px; }
   .group-head, .card { scroll-margin-top: 130px; }
 
-  /* A release is one row: photo, name, date and price, manual. The whole row
-     opens its page, where the origin, parts and larger photo are. */
-  #manuals-grid, #home-newest, #release-more .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .manual-card { flex-direction: row; align-items: stretch; contain-intrinsic-size: auto 122px; }
-  .manual-card .card-media { flex: 0 0 92px; width: 92px; aspect-ratio: auto; min-height: 116px; }
-  .manual-card .card-media.no-image { font-size: 13px; }
-  .manual-card .card-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-content: center;
-    align-items: end;
-    gap: 6px 10px;
-    min-width: 0;
-    padding: 10px 12px;
-  }
-  .manual-card .card-name { grid-column: 1 / -1; font-size: 15px; }
-  .manual-card .card-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .manual-card .card-meta { grid-column: 1 / -1; gap: 4px; }
-  .manual-card .tag.type-Mech, .manual-card .origin, .manual-card .alt-inline, .manual-card .card-source, .manual-card .msrp-label { display: none; }
-  .manual-card .card-msrp { grid-column: 1; min-width: 0; font-size: 13px; }
-  .manual-card .card-actions { grid-column: 2; margin: 0; }
-  .manual-card .link-btn { width: auto; height: 40px; padding: 0 12px; }
-  .manual-card .manual-status { width: auto; min-height: 0; padding: 4px 8px; font-weight: 500; }
-  .manual-card .manual-status.is-missing { max-width: 92px; line-height: 1.3; text-align: center; }
-}
-/* Narrow phones: the price and the manual button do not fit side by side. */
-@media (max-width: 374px) {
-  .manual-card .card-msrp, .manual-card .card-actions { grid-column: 1 / -1; }
-  .manual-card .card-actions { justify-self: start; }
-  .manual-card .manual-status.is-missing { max-width: none; }
+  /* A card is one row: photo left, words right. */
+  .grid, #home-newest, #home-alts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .card { flex-direction: row; align-items: stretch; contain-intrinsic-size: auto 172px; }
+  .card .card-media { flex: 0 0 100px; width: 100px; aspect-ratio: auto; }
+  .card .card-media.no-image { font-size: 14px; }
+  .card > .zoom-btn { display: none; }
+  .card-body { min-width: 0; padding: 12px; gap: 6px 10px; flex-flow: row wrap; align-content: center; align-items: center; }
+  .card-body > * { flex: 1 1 100%; }
+  /* One button sits beside the price. Two take a row of their own. */
+  .card-body > .card-price { flex: 1 0 auto; max-width: 100%; }
+  .card-body > .card-actions { flex: 1 1 auto; margin: 0; }
+  .card-body > .card-actions:has(> :only-child) { flex-grow: 0; }
 }
 /* Between phone and tablet the mark stands alone, so the full nav fits beside it. */
 @media (min-width: 641px) and (max-width: 860px) {
@@ -1589,7 +1482,7 @@ footer .brand-mark { height: 48px; }
 .segments label + label { border-left: 1px solid var(--line-strong); }
 .segments input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
 .segments label > span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 8px; border-radius: 9px; font-size: 14px; color: var(--ink); white-space: nowrap; }
-.segments small { font-size: 12px; opacity: .7; }
+.segments small { font-size: 13px; opacity: .7; }
 .segments input:checked + span { background: var(--ink); color: var(--bg); }
 .segments input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 .outlook-range > span { display: flex; justify-content: space-between; }
@@ -1612,8 +1505,8 @@ footer .brand-mark { height: 48px; }
 .outlook-result th:last-child, .outlook-result td:last-child { padding-right: 0; }
 .outlook-result table { flex: 1; }
 .outlook-result thead th { color: var(--ink-soft); }
-.outlook-result th span { display: block; font-size: 12px; font-weight: 400; color: var(--ink-soft); }
-.outlook-result .msrp-conv { display: block; font-size: 12px; }
+.outlook-result th span { display: block; font-size: 13px; font-weight: 400; color: var(--ink-soft); }
+.outlook-result .msrp-conv { display: block; font-size: 13px; }
 .outlook-result .is-main td { font-size: 17px; font-weight: 600; }
 .outlook-result tfoot th, .outlook-result tfoot td { border-bottom: 0; }
 
@@ -1641,11 +1534,10 @@ footer .brand-mark { height: 48px; }
 .insight-notes li { break-inside: avoid; margin-bottom: 8px; }
 
 /* How far the cheapest one on sale is from list price, on cards and release pages. */
-.after-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--rx-yellow); color: #0e1116; font-family: var(--font-body); font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: nowrap; }
-.card-after { font-size: 12px; line-height: 1.6; }
+.after-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--rx-yellow); color: #0e1116; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; line-height: 1.5; letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: nowrap; }
 .insights h2 .after-tag { margin-left: 6px; }
 .insight-figures .after-tag { margin-bottom: 6px; }
-.price-gap { font-family: var(--font-mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.price-gap { font-family: var(--font-mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .price-gap.is-over { color: #e0574f; }
 .price-gap.is-under { color: #3fae6a; }
 
@@ -1660,13 +1552,10 @@ footer .brand-mark { height: 48px; }
   .insight-figures .is-note dd { margin: 0; }
   .insight-figures .is-note br { display: none; }
   .insight-figures .after-tag { margin: 0 6px 0 0; }
-  /* After the button, so the button stays beside the list price. */
-  .manual-card .card-after { grid-column: 1 / -1; order: 1; }
   .outlook-form, .outlook-result { padding: 16px; }
   .outlook-pick, .outlook-row { gap: 14px; }
-  .manual-card .msrp-conv { font-size: 11px; letter-spacing: -.02em; }
   .segments label > span { padding: 0 6px; font-size: 13px; gap: 4px; }
-  .segments small { font-size: 11px; }
+  .segments small { font-size: 12.5px; }
   .insight-pair, .insight-tax { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .insight-example { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 14px; }
   .insight-example img { grid-row: 1 / 3; }
@@ -1699,10 +1588,98 @@ footer .brand-mark { height: 48px; }
 @media (max-width: 640px) {
   .has-pic .hero-pic { width: 44%; clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%); }
   .has-pic .hero-inner > * { max-width: none; }
+  .hero-slim.has-pic h1 { font-size: min(30px, 7.6vw); }
   .has-pic + .about-grid, #resources .has-pic + .section { padding-top: 20px; }
   .contact { margin-top: 24px; padding: 56px 0 32px; clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%); }
   .contact-links { width: 100%; }
-  .alt-card .badge { max-width: 100%; height: auto; letter-spacing: 0; line-height: 1.4; white-space: normal; }
   .contact .btn { flex: 1 1 auto; justify-content: center; }
   .contact .contact-main { flex-basis: 100%; }
+}
+
+/* ---------- card lines, badges and Zoom ---------- */
+.origin-flag { font-weight: 400; }
+.card-line { margin: 0; font-size: 14px; line-height: 1.4; color: var(--ink-soft); overflow-wrap: anywhere; }
+.card-line + .card-line { margin-top: -4px; }
+.card-meta { align-items: center; }
+.card .tag, .card .badge, .preview .badge { padding: 2px 8px; border-radius: 999px; font: 600 12.5px/1.5 var(--font-body); letter-spacing: 0; text-transform: none; white-space: normal; }
+.card .tag { font-weight: 500; color: var(--ink); }
+.badge-manual-has { border: 1px solid rgba(38,132,80,.45); background: rgba(38,132,80,.1); color: #1b6b40; }
+.badge-manual-upcoming { border: 1px solid rgba(47,111,182,.45); background: rgba(47,111,182,.1); color: #2a64a6; }
+.badge-manual-missing, .badge-manual-nopdf { border: 1px dashed var(--line-strong); background: transparent; color: var(--ink-soft); }
+.card-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 14px; color: var(--ink-soft); }
+.card-after { white-space: nowrap; }
+.card-actions > .link-btn { flex: 1 1 auto; width: auto; padding: 0 10px; font-size: 14px; }
+.zoom-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 11px 0 9px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  background: rgba(11,13,17,.78);
+  color: #fff;
+  font: 600 13px/1 var(--font-body);
+  cursor: zoom-in;
+}
+.zoom-btn:hover { background: #0b0d11; }
+.zoom-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.zoom-btn .icon { width: 15px; height: 15px; }
+.release-photo, .detail-gallery-main { position: relative; }
+button.detail-gallery-main { width: 100%; padding: 0; cursor: zoom-in; }
+button.detail-gallery-main:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* A photo can be enlarged from inside the details. */
+.modal { z-index: 120; }
+
+/* ---------- search preview ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.has-preview { position: relative; }
+.preview {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 35;
+  width: 100%;
+  min-width: min(460px, 100%);
+  max-height: min(560px, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 18px 50px rgba(0,0,0,.28);
+  color: var(--ink);
+}
+.list-tools .preview { max-width: 620px; }
+.preview[hidden] { display: none; }
+.preview-head { padding: 8px 8px 4px; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.preview-head span { font-weight: 400; }
+.preview-row { display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 9px; color: var(--ink); }
+.preview-row:hover, .preview-row[aria-selected="true"], .preview-all:hover, .preview-all[aria-selected="true"] { background: var(--bg-soft); text-decoration: none; }
+.preview [aria-selected="true"] { outline: 2px solid var(--focus); outline-offset: -2px; }
+.preview-row img, .preview-blank { flex: none; width: 48px; height: 48px; border-radius: 7px; object-fit: cover; background: var(--bg-soft); }
+.preview-text { flex: 1 1 auto; min-width: 0; display: grid; font-size: 14px; line-height: 1.35; }
+.preview-text strong { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preview-text span { color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preview .badge { flex: none; max-width: 124px; text-align: center; line-height: 1.25; }
+.preview-all { display: block; margin-top: 6px; padding: 12px 8px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; text-align: center; color: var(--link); }
+.preview-note { margin: 0; padding: 10px 8px; font-size: 15px; }
+.preview-try { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px 10px; }
+.also { margin-top: 48px; scroll-margin-top: 130px; }
+.also[hidden] { display: none; }
+@media (max-width: 640px) {
+  .list-tools .preview { left: 16px; width: calc(100% - 32px); min-width: 0; }
+  .preview-row { gap: 10px; }
+  .preview-text strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.25; }
+  .preview .badge { max-width: 104px; }
+}
+@media (prefers-color-scheme: dark) {
+  .badge-manual-has { color: #7fd6a3; }
+  .badge-manual-upcoming { color: var(--rx-blue); }
+  .badge-owned { color: #f0cf6b; }
 }
