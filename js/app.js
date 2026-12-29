@@ -725,8 +725,11 @@
     if (stat === "manuals" && manuals.length) {
       el.textContent = pdfTotal + " Metal Build instruction " + (pdfTotal === 1 ? "manual" : "manuals") +
         (pdfTotal < manuals.length ? ", out of " + plural(manuals.length, "release") + " tracked" : "");
-    } else if (stat === "browse" && manuals.length) {
-      el.textContent = "Browse all " + (pdfTotal === manuals.length ? plural(pdfTotal, "manual") : plural(manuals.length, "release")) + " →";
+    } else if (stat === "panel-manuals" && manuals.length) {
+      el.textContent = pdfTotal === manuals.length ? "All " + pdfTotal : pdfTotal + " of " + plural(manuals.length, "release");
+    } else if (stat.indexOf("panel-") === 0) {
+      var inGroup = alternatives.filter(function (a) { return a.category === stat.slice(6); }).length;
+      if (inGroup) el.textContent = inGroup + " from other makers";
     } else if (stat === "alts" && alternatives.length) {
       el.textContent = "See all " + alternatives.length + " →";
     } else if (stat === "alts-line" && alternatives.length) {
