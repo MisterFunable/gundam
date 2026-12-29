@@ -3,8 +3,8 @@
 //            condition: "new" | "used" | "preorder" | "" (the shop does not say).
 //   buyback: what Netoff, a shop in Japan, was paying for one, in yen. Two
 //            amounts mean it lists the release twice, for example a rerun.
-// Offers were matched by barcode, buyback prices by name. page is the last part
-// of the address at that shop. Keyed by the exact name in js/manuals-data.js.
+// The same barcode ties one release together across shops. Which release it is,
+// and every buyback price, was matched by title. page is the last part of the address at that shop. Keyed by the exact name in js/manuals-data.js.
 window.PRICE_CHECK = {
   checked: "2026-12-29",
   jpyPerUsd: 162.35,
