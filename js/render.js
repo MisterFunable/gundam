@@ -678,7 +678,54 @@
     return b.site ? ' <a href="' + escapeHtml(b.site) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.siteLabel || "Official site") + '</a>' : "";
   }
 
+  // "Will this go up or down?" on the Insights page. model is fitted by
+  // tools/build-pages.mjs: what share of its list price a figure keeps at Netoff.
+  // choice: { sold, line, years, newer, name, list, actual, edited }. Leave actual
+  // out once the reader changes a setting: it is only true for the real figure.
+  function outlook(model, choice) {
+    var e = model.effects;
+    var parts = [
+      [{ shop: "Ordinary shops", web: "Tamashii web shop", event: "Event or store exclusive" }[choice.sold], e[choice.sold] || 0],
+      [{ "00": "Gundam 00", gundam: "Other Gundam series", other: "Not a Gundam" }[choice.line], e["line-" + choice.line] || 0],
+      [plural(choice.years, "year") + " since release", e.year * choice.years],
+      [choice.newer ? "Newer version or reissue exists" : "No newer version or reissue", choice.newer ? e.newer : 0]
+    ];
+    var share = Math.exp(parts.reduce(function (sum, p) { return sum + p[1]; }, model.base));
+    var ratio = share / model.typical;
+    return { share: share, low: share * model.low, high: share * model.high, parts: parts,
+      lean: ratio >= 1.15 ? "up" : ratio <= 0.87 ? "down" : "even" };
+  }
+  function outlookHtml(model, choice) {
+    var o = outlook(model, choice);
+    function p(share) { return Math.round(share * 100) + "%"; }
+    // The bar runs from nothing to 125% of the list price.
+    function x(share) { return Math.min(100, share / 1.25 * 100).toFixed(1) + "%"; }
+    var yen = Math.round(o.share * choice.list / 100) * 100;
+    var gap = choice.actual ? choice.actual / o.share : 0;
+    return '<p class="outlook-verdict is-' + o.lean + '">' + { up: "Leans up", down: "Leans down", even: "Could go either way" }[o.lean] + '</p>' +
+      '<p>Figures like this keep about <strong>' + p(o.share) + '</strong> of their list price at Netoff. About half land between ' + p(o.low) + ' and ' + p(o.high) +
+      '. The middle figure keeps ' + p(model.typical) + '.</p>' +
+      '<svg class="outlook-bar" width="100%" height="34" aria-hidden="true">' +
+        '<rect class="bar-track" x="0" y="13" width="100%" height="8" rx="4"/>' +
+        '<rect class="bar-range" x="' + x(o.low) + '" y="13" width="' + (parseFloat(x(o.high)) - parseFloat(x(o.low))).toFixed(1) + '%" height="8" rx="4"/>' +
+        '<rect class="bar-typical" x="' + x(model.typical) + '" y="7" width="2" height="20"/>' +
+        (choice.actual ? '<circle class="bar-actual" cx="' + x(choice.actual) + '" cy="17" r="6"/>' : '') +
+        '<circle class="bar-guess" cx="' + x(o.share) + '" cy="17" r="8"/></svg>' +
+      '<p class="outlook-key"><span class="key-guess">Estimate</span><span class="key-typical">Middle figure</span>' +
+        (choice.actual ? '<span class="key-actual">Real price</span>' : '') + '</p>' +
+      '<ul class="outlook-parts">' + o.parts.map(function (part) {
+        var change = Math.round((Math.exp(part[1]) - 1) * 100);
+        return '<li><span>' + escapeHtml(part[0]) + '</span><span>' + (part[1] === 0 ? "baseline" : change === 0 ? "no real change" : (change > 0 ? "+" : "\u2212") + Math.abs(change) + "%") + '</span></li>';
+      }).join("") + '</ul>' +
+      '<p class="outlook-real">' + (choice.actual
+        ? 'Netoff really pays <strong>' + p(choice.actual) + '</strong> for ' + escapeHtml(choice.name) + ', ' +
+          (gap >= 1.2 ? 'well above the estimate. Demand is my best guess for the gap.' : gap <= 0.83 ? 'well below the estimate. Weak demand is my best guess for the gap.' : 'close to the estimate.')
+        : (choice.edited ? 'You changed the settings, so this is a what-if. ' : 'Netoff had no price for ' + escapeHtml(choice.name) + '. ') +
+          'On a list price of \u00a5' + choice.list.toLocaleString("en") + ', the estimate is about \u00a5' + yen.toLocaleString("en") + '.') + '</p>';
+  }
+
   root.MechRender = {
+    outlook: outlook, outlookHtml: outlookHtml,
     alternativesHtml: alternativesHtml, siteLink: siteLink,
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
     tagClass: tagClass, isExternal: isExternal, asset: asset, thumbUrl: thumbUrl, largeUrl: largeUrl,

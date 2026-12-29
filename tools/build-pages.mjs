@@ -509,8 +509,62 @@ ${R.alternativesHtml(alternatives, "type", ctx, brands)}
 }
 
 // ---------- /insights/ ----------
+// The calculator's model: a least squares fit of how much of its list price each
+// figure keeps at Netoff (as a logarithm, so every setting is a percentage).
+// low, high and miss come from predicting each figure without having seen it.
+const MAX_YEARS = 10;
+function outlookModel() {
+  const sold = {};
+  for (const [where, names] of Object.entries(JSON.parse(read("tools/sold-at.json")))) for (const name of names) {
+    if (!manualNames.has(name)) warn(`tools/sold-at.json has an unknown manual: "${name}"`);
+    sold[name] = where;
+  }
+  const [year, month] = sandbox.window.PRICE_CHECK.checked.split("-").map(Number);
+  const age = (m) => { const [y, mo] = m.release.split("-").map(Number); return Math.min(MAX_YEARS, Math.max(0, year - y + (month - (mo || 1)) / 12)); };
+  const line = (m) => m.series === "00" ? "00" : ["FC", "UC", "Seed", "IBO"].includes(m.series) ? "gundam" : "other";
+  const now = sandbox.window.PRICE_CHECK.checked.slice(0, 7);
+  const figures = manuals.filter((m) => !R.isOptionSet(m) && m.msrp && sold[m.name]);
+  const all = R.sortManuals(figures, "name").map((m) => ({
+    m, sold: sold[m.name], line: line(m), age: age(m), years: Math.round(age(m)),
+    newer: figures.some((o) => o !== m && o.design && o.design === m.design && o.release.slice(0, 7) > m.release.slice(0, 7) && o.release.slice(0, 7) <= now),
+    share: m.prices && (m.prices.buyback || []).length ? Math.max(...m.prices.buyback.map((b) => b.amount)) / m.msrp : 0
+  }));
+  const known = all.filter((c) => c.share);
+  const row = (c) => [1, c.sold === "web", c.sold === "event", c.line === "00", c.line === "other", c.age, c.newer].map(Number);
+  const X = known.map(row), y = known.map((c) => Math.log(c.share));
+  const fit = (X, y) => {
+    const n = X[0].length;
+    const A = X[0].map((_, i) => [...X[0].map((_, j) => X.reduce((s, r) => s + r[i] * r[j], 0)), X.reduce((s, r, k) => s + r[i] * y[k], 0)]);
+    for (let i = 0; i < n; i++) {
+      let p = i;
+      for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[p][i])) p = k;
+      [A[i], A[p]] = [A[p], A[i]];
+      for (let k = 0; k < n; k++) if (k !== i) { const q = A[k][i] / A[i][i]; A[k] = A[k].map((v, j) => v - q * A[i][j]); }
+    }
+    return A.map((r, i) => r[n] / r[i]);
+  };
+  const guess = (r, b) => r.reduce((s, v, i) => s + v * b[i], 0);
+  const unseen = X.map((r, i) => guess(r, fit(X.filter((_, k) => k !== i), y.filter((_, k) => k !== i))));
+  const errors = unseen.map((v, i) => y[i] - v).sort((a, b) => a - b);
+  const at = (list, q) => list[Math.floor(list.length * q)];
+  const b = fit(X, y).map((v) => +v.toFixed(3));
+  const shares = known.map((c) => c.share).sort((p, q) => p - q);
+  const middle = at(shares, 0.5);
+  const up = known.filter((_, i) => Math.exp(unseen[i]) / middle >= 1.15), down = known.filter((_, i) => Math.exp(unseen[i]) / middle <= 0.87);
+  return {
+    choices: all,
+    record: { up: up.length, upRight: up.filter((c) => c.share > middle).length, down: down.length, downRight: down.filter((c) => c.share < middle).length },
+    model: {
+      n: known.length, base: b[0], typical: +at(shares, 0.5).toFixed(3),
+      effects: { web: b[1], event: b[2], "line-00": b[3], "line-other": b[4], year: b[5], newer: b[6] },
+      low: +Math.exp(at(errors, 0.25)).toFixed(2), high: +Math.exp(at(errors, 0.75)).toFixed(2),
+      miss: +Math.exp(at(errors.map(Math.abs).sort((p, q) => p - q), 0.5)).toFixed(2)
+    }
+  };
+}
+
 // The price figures are worked out from js/prices-data.js, so they move with it.
-// The tax rates and the Kämpfer history were read on the day in `read` below.
+// The tax rates and the Kämpfer example were read on the day in `read` below.
 function insights() {
   const read = "December 29, 2026";
   const info = sandbox.window.PRICE_CHECK;
@@ -533,6 +587,10 @@ function insights() {
   const link = (m) => `<a href="../metal-build/${R.slug(m.name)}/">${esc(m.name)}</a>`;
   const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
   const usd = (n) => "US$" + Math.round(n);
+  const { model, choices, record } = outlookModel();
+  const start = manuals.find((m) => m.name === "Kämpfer");
+  const group = (legend, name, options, on) => `<fieldset><legend>${legend}</legend><div class="segments">${options.map(([value, label]) =>
+    `<label><input type="radio" name="${name}" value="${value}" autocomplete="off"${value === on ? " checked" : ""}><span>${label}</span></label>`).join("")}</div></fieldset>`;
 
   // One order, landed in each country. Rates on price plus shipping.
   const example = manuals.find((m) => m.name === "Hi-ν Gundam");
@@ -552,10 +610,13 @@ function insights() {
       [["https://www.anam.gob.mx/mensajeria-y-paqueteria/", "ANAM"]]]
   ];
 
+  const most = before * Math.max(...countries.map((c) => c[2]));
+
   const title = "Metal Build price insights: resale, shipping and import tax | Mechenable";
-  const description = "What Metal Build figures cost today against their list price, what import tax adds in Chile and other countries, and why the Kämpfer went up.";
+  const description = "What Metal Build figures cost today against their list price, what import tax adds in Chile and other countries, and a calculator for which figures hold their price.";
   const url = SITE + "insights/";
-  const rows = (list) => list.map((r) => `            <tr><th scope="row">${link(r.m)}</th><td>${pct(r.ratio)}</td></tr>`).join("\n");
+  const thumb = (m) => esc("../" + R.thumbUrl(m.image));
+  const rows = (list) => list.map((r) => `            <tr><th scope="row"><span class="with-pic"><img src="${thumb(r.m)}" alt="" width="400" height="300" loading="lazy" decoding="async">${link(r.m)}</span></th><td>${pct(r.ratio)}</td></tr>`).join("\n");
 
   const body = `    <section class="tab-panel is-active" data-panel="insights">
       <div class="hero hero-slim has-pic">
@@ -563,7 +624,7 @@ function insights() {
         <div class="container hero-inner">
           ${crumbs("Insights")}
           <h1>Price insights</h1>
-          <p class="lead">What a Metal Build really costs, what tax adds, and why some go up.</p>
+          <p class="lead">What a Metal Build really costs, what tax adds, and which hold value.</p>
         </div>
       </div>
 
@@ -594,27 +655,48 @@ ${rows(byRatio.slice(-5).reverse())}
 
         <section id="tax">
           <h2>What shipping and tax add</h2>
-          <p>An example: a new ${link(example)} at US$${cheapest}, plus US$${shipping} shipping. The shipping is my assumption. That is ${usd(before)} before tax.</p>
+          <div class="insight-example">
+            <img src="${thumb(example)}" alt="" width="400" height="300" loading="lazy" decoding="async">
+            <p>An example: a new ${link(example)} at US$${cheapest}, plus US$${shipping} shipping. The shipping is my assumption. That is ${usd(before)} before tax.</p>
+          </div>
           <table class="insight-tax">
             <thead><tr><th scope="col">Country</th><th scope="col">You pay</th><th scope="col">Import tax</th></tr></thead>
             <tbody>
-${countries.map(([name, rule, factor, word, links]) => `              <tr><th scope="row">${name}</th><td>${word}${usd(before * factor)}</td><td>${rule} <span>${links.map(([u, t]) => out(u, t)).join(", ")}</span></td></tr>`).join("\n")}
+${countries.map(([name, rule, factor, word, links]) => `              <tr><th scope="row">${name}</th><td>${word}${usd(before * factor)}<svg class="tax-bar" width="100%" height="6" aria-hidden="true"><rect class="bar-track" width="${(before / most * 100).toFixed(1)}%" height="6"/><rect class="bar-tax" x="${(before / most * 100).toFixed(1)}%" width="${(before * (factor - 1) / most * 100).toFixed(1)}%" height="6"/></svg></td><td>${rule} <span>${links.map(([u, t]) => out(u, t)).join(", ")}</span></td></tr>`).join("\n")}
             </tbody>
           </table>
           <p>These are estimates on price plus shipping. Couriers often add a handling fee. In Chile, a shop registered with the SII charges the VAT at checkout. Otherwise it is collected when the parcel arrives. Rates read on ${read}, and the US ones are still changing.</p>
         </section>
 
-        <section id="kampfer">
-          <h2>Why the Kämpfer went up</h2>
-          <p><strong>My reading: more people wanted it than could order it in about ten days in October 2023.</strong> No more shipped for almost three years. The metal matters less than it seems.</p>
-          <p>The list price was ¥39,600. A pre-owned ${link(manuals.find((m) => m.name === "Kämpfer"))} was US$398.81 on ${R.dayLabel(info.checked)}, about 63% more.</p>
-          <dl class="insight-reasons">
-            <div><dt>Metal</dt><dd>It probably explains the high list price, but not the rise. Every Metal Build has die-cast parts, and the expensive ones do not hold their value better. The ¥44,000 God Gundam gets 24% of its list price back at Netoff. The Kämpfer gets 83%.</dd></div>
-            <div><dt>Store exclusive</dt><dd>It limits how many exist, but only matters when more people want one. Netoff pays about 51% of list for a typical Tamashii web shop figure and 48% for one sold in ordinary shops.</dd></div>
-            <div><dt>Reissue</dt><dd>With no reissue, buyers had only resellers. The ${link(manuals.find((m) => m.name === "Kämpfer (Metal Build Expo)"))} reissue took orders in ${out("https://tamashiiweb.com/item/15864/", "May 2026")} at ¥44,000 and ships from December. More supply usually lowers resale prices, so waiting may pay off. I cannot show a drop yet.</dd></div>
-            <div><dt>Demand</dt><dd>I cannot measure this one. Its strong buying price suggests it, and no other design in the line replaces it.</dd></div>
-          </dl>
-          <p>Order dates are from Tamashii Web: ${out("https://tamashiiweb.com/item/14650/", "first")} and ${out("https://tamashiiweb.com/item/14662/", "second")} window of October 2023.</p>
+        <section id="outlook-section">
+          <h2>Will this go up or down?</h2>
+          <p>Pick a figure or set it up yourself. The answer compares it with the ${model.n} figures Netoff buys. Leans up means it should hold its price better than most.</p>
+          <form class="outlook needs-js" id="outlook" data-model="${esc(JSON.stringify(model))}">
+            <div class="outlook-form">
+              <div class="outlook-pick">
+                <img data-pic src="${thumb(start)}" alt="" width="400" height="300" decoding="async">
+                <label>Start from<select class="select" data-pick autocomplete="off">
+${choices.map((c) => `                  <option data-sold="${c.sold}" data-line="${c.line}" data-newer="${c.newer ? "yes" : "no"}" data-years="${c.years}" data-list="${c.m.msrp}" data-actual="${c.share ? c.share.toFixed(3) : ""}" data-image="${thumb(c.m)}"${c.m === start ? " selected" : ""}>${esc(c.m.name)}</option>`).join("\n")}
+                </select></label>
+              </div>
+              ${group("Where it was sold", "sold", [["shop", "Ordinary shops"], ["web", "Tamashii web shop"], ["event", "Event or store only"]], "web")}
+              ${group("Series", "line", [["00", "Gundam 00"], ["gundam", "Other Gundam"], ["other", "Not Gundam"]], "gundam")}
+              ${group("Newer version or reissue", "newer", [["no", "No"], ["yes", "Yes"]], "yes")}
+              <label class="outlook-years"><span>Years since release <strong data-years>3</strong></span><input type="range" name="years" min="0" max="${MAX_YEARS}" step="1" value="3" autocomplete="off"></label>
+            </div>
+            <div class="outlook-result" data-result aria-live="polite"></div>
+          </form>
+          <p>It is a rough guide, not a promise, built from one shop's prices on one day. Tested on figures it had not seen, ${record.upRight} of ${record.up} that leaned up beat the middle figure, and ${record.downRight} of ${record.down} that leaned down fell short of it. Half of the estimates were off by more than ${Math.round((model.miss - 1) * 100)}%. Older figures may look better only because the popular ones stay in demand.</p>
+          <p>Metal is not a setting. I found no published weights, every Metal Build has die-cast parts, and the expensive figures do not hold their price better.</p>
+        </section>
+
+        <section id="kampfer" class="insight-story">
+          <img src="${thumb(start)}" alt="" width="400" height="300" loading="lazy" decoding="async">
+          <div>
+            <h2>Example: the Kämpfer</h2>
+            <p>A pre-owned ${link(start)} asks about 63% over its ¥39,600 list price, and Netoff pays more than the calculator expects. It could be ordered for about ten days in October 2023 (${out("https://tamashiiweb.com/item/14650/", "first")} and ${out("https://tamashiiweb.com/item/14662/", "second")} window), then nothing shipped for almost three years.</p>
+            <p>The ${link(manuals.find((m) => m.name === "Kämpfer (Metal Build Expo)"))} reissue ships from December at ¥44,000. More supply usually lowers resale prices, but I cannot show a drop yet.</p>
+          </div>
         </section>
       </div>
     </section>`;

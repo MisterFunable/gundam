@@ -1560,16 +1560,63 @@ footer .brand-mark { height: 48px; }
 .insight-tax { max-width: 860px; margin: 8px 0 18px; }
 .insight-tax td:nth-child(2) { white-space: nowrap; }
 .insight-tax td span { display: block; font-size: 13px; }
-.insight-reasons { max-width: 860px; margin: 20px 0; }
-.insight-reasons > div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
-.insight-reasons dt { font-weight: 600; }
-.insight-reasons dd { margin: 0; max-width: 62ch; line-height: 1.6; }
+.with-pic { display: flex; align-items: center; gap: 14px; }
+.with-pic img { width: 72px; height: 54px; flex: none; object-fit: cover; border-radius: 6px; background: var(--bg-soft); }
+.insight-pair td { vertical-align: middle; font-family: var(--font-head); font-size: 24px; line-height: 1; }
+.insight-example { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
+.insight-example img { width: 120px; height: 90px; flex: none; object-fit: cover; border-radius: 8px; background: var(--bg-soft); }
+.insight-example p { margin: 0; }
+.insights img { object-position: 50% 12%; }
+[data-page="insights"] .has-pic p.lead { max-width: 48%; }
+.tax-bar { display: block; margin-top: 8px; min-width: 90px; }
+.bar-track { fill: var(--line-strong); }
+.bar-tax { fill: var(--rx-red); }
+.outlook { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 20px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.outlook-form, .outlook-result { padding: 24px; min-width: 0; }
+.outlook-result { background: var(--bg-soft); }
+.outlook-pick { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.outlook-pick img { width: 112px; height: 84px; flex: none; object-fit: cover; border-radius: 8px; background: var(--bg-soft); }
+.outlook-pick label { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-soft); }
+.outlook-pick .select { display: block; width: 100%; margin-top: 6px; }
+.outlook fieldset { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+.outlook legend, .outlook-years > span { padding: 0; margin-bottom: 8px; font-size: 13px; color: var(--ink-soft); }
+.segments { display: flex; flex-wrap: wrap; gap: 6px; }
+.segments label { position: relative; cursor: pointer; }
+.segments input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.segments span { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; }
+.segments input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.segments input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.outlook-years { display: block; }
+.outlook-years > span { display: flex; justify-content: space-between; }
+.outlook-years strong { color: var(--ink); font-size: 15px; }
+.outlook-years input { width: 100%; height: 32px; margin: 0; accent-color: var(--rx-blue); }
+.outlook-verdict { font-family: var(--font-head); font-size: clamp(38px, 5vw, 58px); line-height: 1 !important; text-transform: uppercase; }
+.outlook-verdict.is-up { color: #3fae6a; }
+.outlook-verdict.is-down { color: #e0574f; }
+.outlook-bar { display: block; overflow: visible; }
+.bar-range { fill: var(--rx-blue); opacity: .45; }
+.bar-guess { fill: var(--rx-blue); }
+.bar-typical { fill: var(--ink-soft); }
+.bar-actual { fill: var(--rx-yellow); }
+.outlook .outlook-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 14px; font-size: 12.5px; color: var(--ink-soft); }
+.outlook-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--rx-blue); }
+.outlook-key .key-typical::before { width: 2px; height: 12px; border-radius: 0; background: var(--ink-soft); vertical-align: -2px; }
+.outlook-key .key-actual::before { background: var(--rx-yellow); }
+.outlook-parts { list-style: none; margin: 0 0 14px; padding: 0; font-size: 14px; }
+.outlook-parts li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+.outlook-parts li span:last-child { color: var(--ink-soft); white-space: nowrap; }
+.outlook .outlook-real { margin: 0; }
+.insight-story { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
+.insight-story img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--bg-soft); }
+@media (max-width: 820px) { .outlook { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .insight-figures { grid-template-columns: 1fr; gap: 16px; }
   .insight-figures > div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; }
   .insight-figures dt { font-size: 40px; }
   .insight-figures dd { margin: 0; }
-  .insight-pair, .insight-reasons > div { grid-template-columns: minmax(0, 1fr); }
+  .insight-pair, .insight-story { grid-template-columns: minmax(0, 1fr); }
+  .outlook-form, .outlook-result { padding: 18px 16px; }
+  .insight-example img { width: 96px; height: 72px; }
 }
 
 /* ---------- contact, above the footer on every page ---------- */
