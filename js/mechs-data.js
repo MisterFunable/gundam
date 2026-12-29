@@ -12,6 +12,7 @@
 //   partial  the list is not complete, so a missing weapon is "Not confirmed", not "No".
 //   has      weapons from the list above that come in the set.
 //   parts    weapons you build by adding the set's parts to another figure.
+//   separate weapons sold in a set of their own: { weapon: exact name of that release }.
 //   unsure   weapons the list does not settle.
 //   also     weapons in the set that the wiki page does not list.
 //   body     false for a set without the figure: built-in weapons are left out.
@@ -205,7 +206,7 @@ window.MECHS = {
 window.SET_CONTENTS = {
   "God Gundam & God Gundam II (Second)": { from: "manual", has: ["God Slash beam swords"], also: ["Glaive with beam effect", "Linked wires"] },
   "God Gundam (Meikyo Shisui)": { from: "manual", has: ["God Slash beam swords"] },
-  "Zeta Gundam": { from: "page", has: ["Beam rifle", "Beam sabers", "Shield"] },
+  "Zeta Gundam": { from: "page", has: ["Beam rifle", "Beam sabers", "Shield"], separate: { "Hyper Mega Launcher": "Hyper Mega Launcher Option Set" } },
   "Hyper Mega Launcher Option Set": { from: "manual", has: ["Hyper Mega Launcher"], body: false },
   "Hi-ν Gundam": { from: "page", has: ["Beam rifle", "New Hyper Bazooka", "Beam sabers", "Shield", "Fin funnels"] },
   "Hi-ν Gundam (Metal Build Expo)": { from: "page", has: ["Beam rifle", "New Hyper Bazooka", "Beam sabers", "Shield", "Fin funnels"] },

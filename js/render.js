@@ -548,7 +548,7 @@
 
   // ---------- ABOUT THE MECH ----------
   // The weapons its wiki lists against what comes in this set. Rows are
-  // [weapon, answer, class]. See js/mechs-data.js for the fields.
+  // [weapon, answer, class, release that sells it]. See js/mechs-data.js for the fields.
   function weaponRows(m) {
     var mechs = root.MECHS || {}, mech = mechs[m.design], set = (root.SET_CONTENTS || {})[m.name];
     if (!mech || !set || set.table === false) return [];
@@ -558,6 +558,7 @@
     return mech.weapons.map(function (w) {
       if (listed("has", w)) return set.from === "photos" ? [w, "In Bandai's photos", "is-in"] : [w, "Yes", "is-in"];
       if (listed("parts", w)) return [w, "Parts to build it", "is-in"];
+      if ((set.separate || {})[w]) return [w, "Sold separately", "", set.separate[w]];
       return full && !listed("unsure", w) ? [w, "No", ""] : [w, "Not confirmed", ""];
     }).concat((set.also || []).map(function (w) {
       return [w, set.from === "photos" ? "In Bandai's photos" : "Yes", "is-in"];
@@ -581,7 +582,7 @@
           (contents ? '. Set contents: ' + contents : '') + '.</p></div>' +
       (rows.length ? '<table><thead><tr><th scope="col">Known weapons</th><th scope="col">In the set</th></tr></thead><tbody>' +
         rows.map(function (r) {
-          return '<tr><th scope="row">' + escapeHtml(r[0]) + '</th><td' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + escapeHtml(r[1]) + '</td></tr>';
+          return '<tr><th scope="row">' + escapeHtml(r[0]) + '</th><td' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + (r[3] ? '<a href="' + escapeHtml((ctx.root || "") + "metal-build/" + slug(r[3]) + "/") + '">' + escapeHtml(r[1]) + '</a>' : escapeHtml(r[1])) + '</td></tr>';
         }).join("") + '</tbody></table>' : '') + '</div></section>';
   }
 

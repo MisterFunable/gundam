@@ -74,6 +74,12 @@ for (const m of MANUALS) {
   if (!["page", "manual", "photos"].includes(set.from)) report(m.name, `unknown contents source ${set.from}`);
   if (set.from === "manual" ? !m.pdf : !m.product) report(m.name, `contents come from the ${set.from}, but there is no link to it`);
   for (const w of [...(set.has || []), ...(set.parts || []), ...(set.unsure || [])]) if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
+  for (const [w, sold] of Object.entries(set.separate || {})) {
+    if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
+    const other = SET_CONTENTS[sold];
+    if (!manualNames.has(sold) || !other) report(m.name, `${w}: unknown release ${sold}`);
+    else if (![...(other.has || []), ...(other.also || [])].includes(w)) report(m.name, `${sold} does not list ${w}`);
+  }
   if (!weapons.length && !(set.also || []).length) report(m.name, "nothing to put in the weapons table");
 }
 const isAmount = (n) => typeof n === "number" && n > 0;

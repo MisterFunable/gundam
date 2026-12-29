@@ -1419,6 +1419,7 @@ footer .brand-mark { height: 48px; }
 .mech-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .mech-body.is-text { grid-template-columns: minmax(0, 1fr); }
 .mech-about td { color: var(--ink-soft); }
+.mech-about td a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .mech-about td.is-in { color: var(--ink); font-weight: 600; }
 .mech-about table, .price-check table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .mech-about th, .mech-about td, .price-check th, .price-check td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
