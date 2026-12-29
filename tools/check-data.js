@@ -6,10 +6,10 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 const sandbox = { window: {} };
-for (const file of ["js/manuals-data.js", "js/alternatives-data.js", "js/brands-data.js"]) {
+for (const file of ["js/manuals-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js"]) {
   vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox);
 }
-const { MANUALS, MANUAL_DESIGNS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS } = sandbox.window;
+const { MANUALS, MANUAL_DESIGNS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS, PRICES, PRICE_CHECK } = sandbox.window;
 
 const problems = [];
 const report = (name, text) => problems.push(`${name}: ${text}`);
@@ -62,6 +62,17 @@ for (const [key, d] of Object.entries(MANUAL_DESIGNS)) {
   if (!d.from || !d.about) report(name, "needs from and about");
   if (!d.links || !d.links.length) report(name, "no source links");
   for (const l of d.links || []) checkLink(name, l.url);
+}
+const isAmount = (n) => typeof n === "number" && n > 0;
+if (!/^\d{4}-\d{2}-\d{2}$/.test(PRICE_CHECK.checked) || !isAmount(PRICE_CHECK.jpyPerUsd)) report("PRICE_CHECK", "needs checked (YYYY-MM-DD) and jpyPerUsd");
+for (const [name, p] of Object.entries(PRICES)) {
+  if (!manualNames.has(name)) report("PRICES", `unknown release ${name}`);
+  for (const o of p.offers || []) {
+    if (!PRICE_CHECK.shops[o.shop]) report(name, `unknown shop ${o.shop}`);
+    if (!["new", "used", "preorder", ""].includes(o.condition)) report(name, `unknown condition ${o.condition}`);
+    if (!["USD", "JPY"].includes(o.currency) || !isAmount(o.amount) || !o.page) report(name, "an offer needs amount, currency (USD or JPY) and page");
+  }
+  for (const b of p.buyback || []) if (!isAmount(b.amount) || !b.page) report(name, "a buyback price needs amount and page");
 }
 for (const s of MANUAL_SOURCES) checkLink(s.label, s.url);
 for (const a of ALTERNATIVES) {

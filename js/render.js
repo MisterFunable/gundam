@@ -552,6 +552,65 @@
       '</dl>' + sources;
   }
 
+  // ---------- PRICE CHECK ----------
+  // What shops asked for this release, and what one shop paid for it, on the
+  // day in PRICE_CHECK. These are not completed sales, and the text says so.
+  var CONDITIONS = { "new": "New", "": "Condition not stated", used: "Pre-owned", preorder: "Pre-order" };
+  function yenOf(price, info) {
+    return price.currency === "USD" ? price.amount * info.jpyPerUsd : price.amount;
+  }
+  function versusList(yen, m) {
+    if (!m.msrp) return "";
+    var pct = Math.round((yen / m.msrp - 1) * 100);
+    return pct === 0 ? "Same" : (pct > 0 ? "+" : "−") + Math.abs(pct) + "%";
+  }
+  function pricesHtml(m, ctx) {
+    var info = root.PRICE_CHECK, p = m.prices;
+    if (!info || !p) return "";
+    var order = ["new", "", "used", "preorder"];
+    var offers = (p.offers || []).slice().sort(function (a, b) {
+      return order.indexOf(a.condition) - order.indexOf(b.condition) || yenOf(a, info) - yenOf(b, info);
+    });
+    var pays = (p.buyback || []).slice().sort(function (a, b) { return a.amount - b.amount; });
+    function link(shop, page) {
+      return '<a href="' + escapeHtml(info.shops[shop].url + page) + '" target="_blank" rel="noopener noreferrer nofollow">' + escapeHtml(info.shops[shop].name) + '</a>';
+    }
+    function short(price) {
+      return priceView(price.amount, price.currency || "JPY", false, ctx.money).text.replace("≈ ", "≈\u00a0");
+    }
+    function row(what, where, price) {
+      var view = priceView(price.amount, price.currency || "JPY", false, ctx.money);
+      return '<tr><th scope="row">' + what + '<span>' + where + '</span></th><td><span class="msrp-value">' + escapeHtml(view.original) + '</span>' +
+        (view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : '') + '</td><td>' + versusList(yenOf(price, info), m) + '</td></tr>';
+    }
+    // The first of each condition is the cheapest, because the list is sorted.
+    function lowest(condition) {
+      return offers.filter(function (o) { return o.condition === condition; })[0];
+    }
+    var fresh = lowest("new"), unsaid = lowest(""), used = lowest("used"), pre = lowest("preorder");
+    if (fresh && unsaid && yenOf(fresh, info) <= yenOf(unsaid, info)) unsaid = null;
+    var from = [[fresh, " new"], [unsaid, " with no condition stated"], [used, " pre-owned"], [pre, " on pre-order"]]
+      .filter(function (x) { return x[0]; }).map(function (x) { return short(x[0]) + x[1]; });
+    var lines = from.length
+      ? '<p><strong>Buying:</strong> the lowest I found is ' + escapeHtml(from.join(", ")) + ', before shipping and import tax.</p>'
+      : '<p><strong>Buying:</strong> none of the shops I checked had one.</p>';
+    if (pays.length) {
+      var ask = used || unsaid || fresh;
+      var top = pays[pays.length - 1];
+      var range = short(pays[0]) + (top.amount !== pays[0].amount ? " to " + short(top) : "");
+      lines += '<p><strong>Selling:</strong> ' + escapeHtml(info.shops.netoff.name) + ', a shop in Japan, pays ' + escapeHtml(range) + '. ' +
+        (ask && yenOf(ask, info) > top.amount
+          ? 'The cheapest ' + (used ? 'pre-owned one' : 'one') + ' on sale is ' + escapeHtml(short(ask)) + ', so a fair private price is between the two.'
+          : 'Take it as the least a complete one is worth.') + '</p>';
+    }
+    return '<section class="release-section price-check"><div class="section-head"><div><h2>Price check</h2>' +
+      '<p>Checked ' + dayLabel(info.checked) + '. Asking prices and one shop\'s buying price, not completed sales.</p></div></div>' + lines +
+      '<table><thead><tr><th scope="col">Shop</th><th scope="col">Price</th><th scope="col">Against list price</th></tr></thead><tbody>' +
+        offers.map(function (o) { return row(CONDITIONS[o.condition], link(o.shop, o.page), o); }).join("") +
+        pays.map(function (b) { return row("Shop pays you", link("netoff", b.page), b); }).join("") +
+      '</tbody></table></section>';
+  }
+
   // Everything under it. ctx also needs { manuals, alternatives, altLinks }.
   function releaseMoreHtml(m, ctx) {
     var related = relatedReleases(m, ctx.manuals);
@@ -564,7 +623,7 @@
       return list.map(function (o) { return manualCardHtml(o, ctx); });
     }
     var byName = "Matched by name. The product page says what each set fits.";
-    return (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified and Compatibility not confirmed both mean nobody has confirmed the fit on a Metal Build yet.",
+    return pricesHtml(m, ctx) + (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified and Compatibility not confirmed both mean nobody has confirmed the fit on a Metal Build yet.",
         parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
       (related.sets.length ? section("Related option sets", byName, releases(related.sets)) : "") +
       (related.figures.length ? section("Related figures", byName, releases(related.figures)) : "") +

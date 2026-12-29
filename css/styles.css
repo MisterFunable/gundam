@@ -1416,6 +1416,14 @@ footer .brand-mark { height: 48px; }
 .release-money { margin-top: 24px; }
 .release-money .rate-note { margin: 10px 0 0; }
 .release-section { margin-top: 48px; }
+.price-check > p { margin: 0 0 8px; max-width: 62ch; line-height: 1.6; }
+.price-check table { width: 100%; max-width: 760px; margin-top: 16px; border-collapse: collapse; font-size: 14px; }
+.price-check th, .price-check td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.price-check thead th { color: var(--ink-soft); font-weight: 400; }
+.price-check tbody th { font-weight: 600; }
+.price-check tbody th span { display: block; font-weight: 400; }
+.price-check td:last-child { color: var(--ink-soft); }
+.price-check a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .release-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
 .release-steps a { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .release-steps a span { display: block; font-weight: 400; font-size: 13px; color: var(--ink-soft); }
