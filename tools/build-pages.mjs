@@ -511,8 +511,25 @@ ${R.alternativesHtml(alternatives, "type", ctx, brands)}
 // ---------- /insights/ ----------
 // The calculator's model: a least squares fit of how much of its list price each
 // figure keeps at Netoff (as a logarithm, so every setting is a percentage).
-// low, high and miss come from predicting each figure without having seen it.
+// ask and fresh predict the cheapest pre-owned and new price from that share.
+// record and miss come from predicting each figure without having seen it.
 const MAX_YEARS = 10;
+// Import tax, read on TAX_READ. over: the US$ value above which duty applies.
+// The UK and French duty is the top of a range, and their thresholds are £135 and €150.
+const TAX_READ = "2026-12-29";
+const SHIPPING = 40;
+const COUNTRIES = [
+  { name: "Chile", over: 500, duty: 0.06, vat: 0.19, rule: "19% VAT, plus 6% duty over US$500",
+    links: [["https://www.aduana.cl/cuanto-impuesto-se-paga-al-importar/aduana/2022-06-29/121230.html", "Aduanas"], ["https://www.sii.cl/destacados/iva_bienes/index.html", "SII"]] },
+  { name: "United States", over: 0, duty: 0.125, vat: 0, rule: "About 12.5% duty, still changing",
+    links: [["https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry", "Federal Register"], ["https://tariff.gatewaylines.com/examples/toys-9503-00-00-90-from-japan", "Gateway Lines"]] },
+  { name: "United Kingdom", over: 180, duty: 0.04, vat: 0.2, rule: "20% VAT, plus up to 4% duty over £135",
+    links: [["https://www.gov.uk/goods-sent-from-abroad/tax-and-duty", "GOV.UK"]] },
+  { name: "France", over: 175, duty: 0.047, vat: 0.2, rule: "20% VAT, plus up to 4.7% duty over €150",
+    links: [["https://www.douane.gouv.fr/en/fiche/calculation-duties-and-taxes-purchases-abroad", "French customs"]] },
+  { name: "Mexico", over: 0, duty: 0, vat: 0.335, rule: "33.5% flat by courier",
+    links: [["https://www.anam.gob.mx/mensajeria-y-paqueteria/", "ANAM"]] }
+];
 function outlookModel() {
   const sold = {};
   for (const [where, names] of Object.entries(JSON.parse(read("tools/sold-at.json")))) for (const name of names) {
@@ -525,7 +542,7 @@ function outlookModel() {
   const now = sandbox.window.PRICE_CHECK.checked.slice(0, 7);
   const figures = manuals.filter((m) => !R.isOptionSet(m) && m.msrp && sold[m.name]);
   const all = R.sortManuals(figures, "name").map((m) => ({
-    m, sold: sold[m.name], line: line(m), age: age(m), years: Math.round(age(m)),
+    m, gap: R.marketGap(m), sold: sold[m.name], line: line(m), age: age(m), years: Math.round(age(m)),
     newer: figures.some((o) => o !== m && o.design && o.design === m.design && o.release.slice(0, 7) > m.release.slice(0, 7) && o.release.slice(0, 7) <= now),
     share: m.prices && (m.prices.buyback || []).length ? Math.max(...m.prices.buyback.map((b) => b.amount)) / m.msrp : 0
   }));
@@ -545,28 +562,51 @@ function outlookModel() {
   };
   const guess = (r, b) => r.reduce((s, v, i) => s + v * b[i], 0);
   const unseen = X.map((r, i) => guess(r, fit(X.filter((_, k) => k !== i), y.filter((_, k) => k !== i))));
-  const errors = unseen.map((v, i) => y[i] - v).sort((a, b) => a - b);
+  const errors = unseen.map((v, i) => Math.abs(y[i] - v)).sort((a, b) => a - b);
   const at = (list, q) => list[Math.floor(list.length * q)];
   const b = fit(X, y).map((v) => +v.toFixed(3));
   const shares = known.map((c) => c.share).sort((p, q) => p - q);
   const middle = at(shares, 0.5);
+  const usd = (n) => Math.round(n * sandbox.window.PRICE_CHECK.jpyPerUsd);
+  const cheapest = (c, used) => {
+    const list = ((c.m.prices || {}).offers || []).filter((o) => used ? o.condition === "used" : o.condition === "new" || o.condition === "");
+    return list.length ? Math.min(...list.map((o) => o.currency === "USD" ? usd(o.amount) : o.amount)) / c.m.msrp : 0;
+  };
+  const asks = (used) => {
+    const list = known.filter((c) => cheapest(c, used));
+    return fit(list.map((c) => [1, Math.log(c.share)]), list.map((c) => Math.log(cheapest(c, used)))).map((v) => +v.toFixed(3));
+  };
+  const ask = asks(true), fresh = asks(false);
   const up = known.filter((_, i) => Math.exp(unseen[i]) / middle >= 1.15), down = known.filter((_, i) => Math.exp(unseen[i]) / middle <= 0.87);
+  const effects = { web: b[1], event: b[2], "line-00": b[3], "line-other": b[4], year: b[5], newer: b[6] };
+  const estimate = (c) => Math.exp(b[0] + (effects[c.sold] || 0) + (effects["line-" + c.line] || 0) + effects.year * c.years + (c.newer ? effects.newer : 0));
+  const hundred = (n) => Math.round(n / 100) * 100;
+  const today = (share, list) => hundred(Math.exp(fresh[0]) * share ** fresh[1] * list);
+  const figureData = all.map((c) => ({
+    name: c.m.name, series: c.m.series, image: R.thumbUrl(c.m.image), sold: c.sold, line: c.line, newer: c.newer, years: c.years, list: c.m.msrp,
+    share: +c.share.toFixed(3), ask: +cheapest(c, true).toFixed(3),
+    today: c.gap ? hundred(c.gap.yen) : today(c.share || estimate(c), c.m.msrp)
+  }));
+  const common = (list) => [...new Set(list)].sort((p, q) => list.filter((v) => v === q).length - list.filter((v) => v === p).length)[0];
+  const middleOf = (list) => [...list].sort((p, q) => p - q)[list.length >> 1];
+  const series = {};
+  for (const key of new Set(all.map((c) => c.m.series))) {
+    const own = all.filter((c) => c.m.series === key);
+    const c = { sold: common(own.map((o) => o.sold)), line: own[0].line, newer: own.filter((o) => o.newer).length * 2 > own.length,
+      years: middleOf(own.map((o) => o.years)), list: middleOf(own.map((o) => o.m.msrp)) };
+    series[key] = { ...c, count: own.length, share: 0, ask: 0, today: today(estimate(c), c.list), image: R.thumbUrl(own[own.length >> 1].m.image) };
+  }
   return {
-    choices: all,
-    record: { up: up.length, upRight: up.filter((c) => c.share > middle).length, down: down.length, downRight: down.filter((c) => c.share < middle).length },
-    model: {
-      n: known.length, base: b[0], typical: +at(shares, 0.5).toFixed(3),
-      effects: { web: b[1], event: b[2], "line-00": b[3], "line-other": b[4], year: b[5], newer: b[6] },
-      low: +Math.exp(at(errors, 0.25)).toFixed(2), high: +Math.exp(at(errors, 0.75)).toFixed(2),
-      miss: +Math.exp(at(errors.map(Math.abs).sort((p, q) => p - q), 0.5)).toFixed(2)
-    }
+    figures: figureData, series,
+    record: { n: known.length, up: up.length, upRight: up.filter((c) => c.share > middle).length, down: down.length, downRight: down.filter((c) => c.share < middle).length,
+      miss: Math.round((Math.exp(at(errors, 0.5)) - 1) * 100) },
+    model: { base: b[0], maxYears: MAX_YEARS, effects, ask, shipping: usd(SHIPPING),
+      tax: Object.fromEntries(COUNTRIES.map((c) => [c.name, { over: usd(c.over), duty: c.duty, vat: c.vat }])) }
   };
 }
 
 // The price figures are worked out from js/prices-data.js, so they move with it.
-// The tax rates and the Kämpfer example were read on the day in `read` below.
 function insights() {
-  const read = "December 29, 2026";
   const info = sandbox.window.PRICE_CHECK;
   const yen = (p) => p.currency === "USD" ? p.amount * info.jpyPerUsd : p.amount;
   const median = (list) => {
@@ -581,42 +621,30 @@ function insights() {
   const fresh = against((p) => (p.offers || []).filter((o) => o.condition === "new" || o.condition === ""), Math.min);
   const used = against((p) => (p.offers || []).filter((o) => o.condition === "used"), Math.min);
   const buyback = against((p) => p.buyback || [], Math.max);
-  const pct = (r) => `${r < 0 ? "−" : "+"}${Math.abs(Math.round(r * 100))}%`;
   const mid = (list) => median(list.map((r) => r.ratio));
   const byRatio = [...fresh].sort((a, b) => b.ratio - a.ratio);
   const link = (m) => `<a href="../metal-build/${R.slug(m.name)}/">${esc(m.name)}</a>`;
   const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
   const usd = (n) => "US$" + Math.round(n);
-  const { model, choices, record } = outlookModel();
-  const start = manuals.find((m) => m.name === "Kämpfer");
-  const group = (legend, name, options, on) => `<fieldset><legend>${legend}</legend><div class="segments">${options.map(([value, label]) =>
-    `<label><input type="radio" name="${name}" value="${value}" autocomplete="off"${value === on ? " checked" : ""}><span>${label}</span></label>`).join("")}</div></fieldset>`;
+  const { model, figures, series, record } = outlookModel();
+  const seriesOrder = Object.keys(series).sort((a, b) => series[b].count - series[a].count);
+  const effect = (key) => key ? ` <small>${R.signed(Math.exp(model.effects[key]) - 1)}</small>` : "";
+  const group = (legend, name, options) => `<fieldset><legend>${legend}</legend><div class="segments">${options.map(([value, label, key]) =>
+    `<label><input type="radio" name="${name}" value="${value}" autocomplete="off"><span>${label}${effect(key)}</span></label>`).join("")}</div></fieldset>`;
 
   // One order, landed in each country. Rates on price plus shipping.
   const example = manuals.find((m) => m.name === "Hi-ν Gundam");
   const cheapest = Math.min(...example.prices.offers.filter((o) => o.currency === "USD" && o.condition === "new").map((o) => o.amount));
-  const shipping = 40;
-  const before = cheapest + shipping;
-  const countries = [
-    ["Chile", "19% VAT on every order. Above US$500, 6% duty first.", 1.19, "",
-      [["https://www.aduana.cl/cuanto-impuesto-se-paga-al-importar/aduana/2022-06-29/121230.html", "Aduanas"], ["https://www.sii.cl/destacados/iva_bienes/index.html", "SII"]]],
-    ["United States", "12.5% on toys made in Japan or China. The US$800 exemption is suspended.", 1.125, "about ",
-      [["https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry", "Federal Register"], ["https://tariff.gatewaylines.com/examples/toys-9503-00-00-90-from-japan", "Gateway Lines"]]],
-    ["United Kingdom", "Above £135, 0 to 4% duty, then 20% VAT.", 1.04 * 1.2, "up to ",
-      [["https://www.gov.uk/goods-sent-from-abroad/tax-and-duty", "GOV.UK"]]],
-    ["France", "Above €150, 0 to 4.7% duty, then 20% VAT. Other EU countries use their own VAT rate.", 1.047 * 1.2, "up to ",
-      [["https://www.douane.gouv.fr/en/fiche/calculation-duties-and-taxes-purchases-abroad", "French customs"]]],
-    ["Mexico", "33.5% flat on courier parcels up to US$2,500. A trade agreement may lower it.", 1.335, "",
-      [["https://www.anam.gob.mx/mensajeria-y-paqueteria/", "ANAM"]]]
-  ];
-
-  const most = before * Math.max(...countries.map((c) => c[2]));
+  const before = cheapest + SHIPPING;
+  const landed = COUNTRIES.map((c) => ({ ...c, total: before * (1 + (before > c.over ? c.duty : 0)) * (1 + c.vat) }));
+  const most = Math.max(...landed.map((c) => c.total));
+  const width = (n) => (n / most * 100).toFixed(1) + "%";
 
   const title = "Metal Build price insights: resale, shipping and import tax | Mechenable";
   const description = "What Metal Build figures cost today against their list price, what import tax adds in Chile and other countries, and a calculator for which figures hold their price.";
   const url = SITE + "insights/";
   const thumb = (m) => esc("../" + R.thumbUrl(m.image));
-  const rows = (list) => list.map((r) => `            <tr><th scope="row"><span class="with-pic"><img src="${thumb(r.m)}" alt="" width="400" height="300" loading="lazy" decoding="async">${link(r.m)}</span></th><td>${pct(r.ratio)}</td></tr>`).join("\n");
+  const rows = (list) => list.map((r) => `            <tr><th scope="row"><span class="with-pic"><img src="${thumb(r.m)}" alt="" width="400" height="300" loading="lazy" decoding="async">${link(r.m)}</span></th><td>${R.signed(r.ratio)}</td></tr>`).join("\n");
 
   const body = `    <section class="tab-panel is-active" data-panel="insights">
       <div class="hero hero-slim has-pic">
@@ -624,80 +652,93 @@ function insights() {
         <div class="container hero-inner">
           ${crumbs("Insights")}
           <h1>Price insights</h1>
-          <p class="lead">What a Metal Build really costs, what tax adds, and which hold value.</p>
+          <p class="lead">What a Metal Build costs today, and what it could sell for.</p>
         </div>
       </div>
 
       <div class="section container insights">
+        <dl class="insight-figures">
+          <div><dt>${R.signed(mid(fresh))}</dt><dd>Buying new</dd></div>
+          <div><dt>${R.signed(mid(used))}</dt><dd>Buying pre-owned</dd></div>
+          <div><dt>${R.signed(mid(buyback))}</dt><dd>Selling to a shop</dd></div>
+          <div class="is-note"><dd>Against list price in Japan, <br>${R.dayLabel(info.checked)}</dd></div>
+        </dl>
+
+        <section id="calculator" class="needs-js">
+          <h2>Up or down?</h2>
+          <form class="outlook" id="outlook" data-model="${esc(JSON.stringify({ model, figures, series }))}">
+            <div class="outlook-form">
+              <div class="outlook-pick">
+                <img data-pic src="../${esc(series.Seed.image)}" alt="" width="400" height="300" decoding="async">
+                <div>
+                  <label>Series<select class="select" name="series" autocomplete="off">
+${seriesOrder.map((key) => `                    <option value="${esc(key)}"${key === "Seed" ? " selected" : ""}>${esc(seriesNames[key] || key)}</option>`).join("\n")}
+                  </select></label>
+                  <label>Release<select class="select" name="release" autocomplete="off"><option value="">Typical figure</option></select></label>
+                </div>
+              </div>
+              <div class="outlook-row">
+                <div class="outlook-pay">
+                  <label for="outlook-pay">You pay (JP¥)</label>
+                  <input class="select" id="outlook-pay" type="number" name="pay" min="1" step="any" inputmode="numeric" autocomplete="off">
+                  <div class="pay-presets"><button type="button" data-pay="list">List price</button><button type="button" data-pay="today">Today</button></div>
+                </div>
+                <label>Ship to<select class="select" name="to" autocomplete="off">
+                  <option value="">Not counted</option>
+${COUNTRIES.map((c) => `                  <option>${c.name}</option>`).join("\n")}
+                </select></label>
+              </div>
+              ${group("Sold at", "sold", [["shop", "Shops"], ["web", "Tamashii web", "web"], ["event", "Events only", "event"]])}
+              ${group("Newer version or reissue", "newer", [["no", "No"], ["yes", "Yes", "newer"]])}
+              <div class="outlook-row">
+                <label class="outlook-range"><span>Years since release <strong data-years></strong></span><input type="range" name="years" min="0" max="${MAX_YEARS}" step="1" autocomplete="off"></label>
+                <label class="outlook-range"><span>Years you keep it <strong data-keep>0</strong></span><input type="range" name="keep" min="0" max="5" step="1" value="0" autocomplete="off"></label>
+              </div>
+            </div>
+            <div class="outlook-result" data-result aria-live="polite"></div>
+          </form>
+        </section>
+
         <section id="prices">
-          <h2>Expect to pay over list price</h2>
-          <dl class="insight-figures">
-            <div><dt>${pct(mid(fresh))}</dt><dd>New, cheapest shop. Middle of ${fresh.length} releases.</dd></div>
-            <div><dt>${pct(mid(used))}</dt><dd>Pre-owned, cheapest shop. Middle of ${used.length} releases.</dd></div>
-            <div><dt>${pct(mid(buyback))}</dt><dd>What Netoff in Japan pays you. Middle of ${buyback.length} releases.</dd></div>
-          </dl>
-          <p>All three are against Bandai's list price in Japan, before shipping and tax. They are asking prices and one shop's buying price from ${R.dayLabel(info.checked)}, not completed sales. New includes shops that do not state the condition.</p>
           <div class="insight-pair">
-            <table>
-              <thead><tr><th scope="col">Furthest over list, new</th><th scope="col">Against list</th></tr></thead>
-              <tbody>
+            <div>
+              <h2>Most over list</h2>
+              <table><tbody>
 ${rows(byRatio.slice(0, 5))}
-              </tbody>
-            </table>
-            <table>
-              <thead><tr><th scope="col">Closest to list or under, new</th><th scope="col">Against list</th></tr></thead>
-              <tbody>
+              </tbody></table>
+            </div>
+            <div>
+              <h2>Closest to list</h2>
+              <table><tbody>
 ${rows(byRatio.slice(-5).reverse())}
-              </tbody>
-            </table>
+              </tbody></table>
+            </div>
           </div>
         </section>
 
         <section id="tax">
-          <h2>What shipping and tax add</h2>
-          <div class="insight-example">
-            <img src="${thumb(example)}" alt="" width="400" height="300" loading="lazy" decoding="async">
-            <p>An example: a new ${link(example)} at US$${cheapest}, plus US$${shipping} shipping. The shipping is my assumption. That is ${usd(before)} before tax.</p>
-          </div>
-          <table class="insight-tax">
-            <thead><tr><th scope="col">Country</th><th scope="col">You pay</th><th scope="col">Import tax</th></tr></thead>
-            <tbody>
-${countries.map(([name, rule, factor, word, links]) => `              <tr><th scope="row">${name}</th><td>${word}${usd(before * factor)}<svg class="tax-bar" width="100%" height="6" aria-hidden="true"><rect class="bar-track" width="${(before / most * 100).toFixed(1)}%" height="6"/><rect class="bar-tax" x="${(before / most * 100).toFixed(1)}%" width="${(before * (factor - 1) / most * 100).toFixed(1)}%" height="6"/></svg></td><td>${rule} <span>${links.map(([u, t]) => out(u, t)).join(", ")}</span></td></tr>`).join("\n")}
-            </tbody>
-          </table>
-          <p>These are estimates on price plus shipping. Couriers often add a handling fee. In Chile, a shop registered with the SII charges the VAT at checkout. Otherwise it is collected when the parcel arrives. Rates read on ${read}, and the US ones are still changing.</p>
-        </section>
-
-        <section id="outlook-section">
-          <h2>Will this go up or down?</h2>
-          <p>Pick a figure or set it up yourself. The answer compares it with the ${model.n} figures Netoff buys. Leans up means it should hold its price better than most.</p>
-          <form class="outlook needs-js" id="outlook" data-model="${esc(JSON.stringify(model))}">
-            <div class="outlook-form">
-              <div class="outlook-pick">
-                <img data-pic src="${thumb(start)}" alt="" width="400" height="300" decoding="async">
-                <label>Start from<select class="select" data-pick autocomplete="off">
-${choices.map((c) => `                  <option data-sold="${c.sold}" data-line="${c.line}" data-newer="${c.newer ? "yes" : "no"}" data-years="${c.years}" data-list="${c.m.msrp}" data-actual="${c.share ? c.share.toFixed(3) : ""}" data-image="${thumb(c.m)}"${c.m === start ? " selected" : ""}>${esc(c.m.name)}</option>`).join("\n")}
-                </select></label>
-              </div>
-              ${group("Where it was sold", "sold", [["shop", "Ordinary shops"], ["web", "Tamashii web shop"], ["event", "Event or store only"]], "web")}
-              ${group("Series", "line", [["00", "Gundam 00"], ["gundam", "Other Gundam"], ["other", "Not Gundam"]], "gundam")}
-              ${group("Newer version or reissue", "newer", [["no", "No"], ["yes", "Yes"]], "yes")}
-              <label class="outlook-years"><span>Years since release <strong data-years>3</strong></span><input type="range" name="years" min="0" max="${MAX_YEARS}" step="1" value="3" autocomplete="off"></label>
+          <h2>With shipping and tax</h2>
+          <div class="insight-tax">
+            <div class="insight-example">
+              <img src="${thumb(example)}" alt="" width="400" height="300" loading="lazy" decoding="async">
+              <p>${link(example)}, new</p>
+              <dl><div><dt>Price</dt><dd>${usd(cheapest)}</dd></div><div><dt>Shipping, assumed</dt><dd>${usd(SHIPPING)}</dd></div><div><dt>Before tax</dt><dd>${usd(before)}</dd></div></dl>
             </div>
-            <div class="outlook-result" data-result aria-live="polite"></div>
-          </form>
-          <p>It is a rough guide, not a promise, built from one shop's prices on one day. Tested on figures it had not seen, ${record.upRight} of ${record.up} that leaned up beat the middle figure, and ${record.downRight} of ${record.down} that leaned down fell short of it. Half of the estimates were off by more than ${Math.round((model.miss - 1) * 100)}%. Older figures may look better only because the popular ones stay in demand.</p>
-          <p>Metal is not a setting. I found no published weights, every Metal Build has die-cast parts, and the expensive figures do not hold their price better.</p>
-        </section>
-
-        <section id="kampfer" class="insight-story">
-          <img src="${thumb(start)}" alt="" width="400" height="300" loading="lazy" decoding="async">
-          <div>
-            <h2>Example: the Kämpfer</h2>
-            <p>A pre-owned ${link(start)} asks about 63% over its ¥39,600 list price, and Netoff pays more than the calculator expects. It could be ordered for about ten days in October 2023 (${out("https://tamashiiweb.com/item/14650/", "first")} and ${out("https://tamashiiweb.com/item/14662/", "second")} window), then nothing shipped for almost three years.</p>
-            <p>The ${link(manuals.find((m) => m.name === "Kämpfer (Metal Build Expo)"))} reissue ships from December at ¥44,000. More supply usually lowers resale prices, but I cannot show a drop yet.</p>
+            <table><tbody>
+${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="tax-total">${usd(c.total)}</td><td><svg class="tax-bar" width="100%" height="8" aria-hidden="true"><rect class="bar-track" width="${width(before)}" height="8"/><rect class="bar-tax" x="${width(before)}" width="${width(c.total - before)}" height="8"/></svg><span>${c.rule} · ${c.links.map(([u, l]) => out(u, l)).join(", ")}</span></td></tr>`).join("\n")}
+            </tbody></table>
           </div>
         </section>
+
+        <details class="insight-notes">
+          <summary>How the numbers work</summary>
+          <ul>
+            <li>Prices are what shops asked, and what Netoff in Japan paid, on ${R.dayLabel(info.checked)}. They are not completed sales. Tax rates were read on ${R.dayLabel(TAX_READ)}. The UK and France use the top of the duty range. Courier fees are extra.</li>
+            <li>The calculator is a rough guide. It learned from ${record.n} figures Netoff buys, and half of its shop estimates were off by more than ${record.miss}%. The private price is the middle between what a shop pays and the cheapest pre-owned one, before selling fees.</li>
+            <li>Years add a little because older figures sell for more today. That may not repeat.</li>
+            <li>Metal content, units made and demand are left out: I found no figures for them.</li>
+          </ul>
+        </details>
       </div>
     </section>`;
 

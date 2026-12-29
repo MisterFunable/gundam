@@ -1128,39 +1128,53 @@
     if (target) target.scrollIntoView();
   }
 
-  // ---------- Insights: "Will this go up or down?" ----------
+  // ---------- Insights: "Up or down?" ----------
   var calc = document.getElementById("outlook");
   if (calc) (function () {
-    var model = JSON.parse(calc.getAttribute("data-model"));
-    var pick = calc.querySelector("[data-pick]"), years = calc.querySelector("[name=years]");
-    var result = calc.querySelector("[data-result]"), yearsOut = calc.querySelector("[data-years]"), pic = calc.querySelector("[data-pic]");
-    function radio(name, value) {
-      if (value === undefined) return calc.querySelector("[name=" + name + "]:checked").value;
-      calc.querySelector("[name=" + name + "][value='" + value + "']").checked = true;
-    }
-    function draw() {
-      var o = pick.options[pick.selectedIndex];
-      var sold = radio("sold"), line = radio("line"), newer = radio("newer");
-      var edited = sold !== o.getAttribute("data-sold") || line !== o.getAttribute("data-line") ||
-        newer !== o.getAttribute("data-newer") || years.value !== o.getAttribute("data-years");
-      yearsOut.textContent = years.value + (years.value === years.max ? "+" : "");
-      result.innerHTML = R.outlookHtml(model, {
-        sold: sold, line: line, newer: newer === "yes", years: +years.value, edited: edited,
-        name: o.text, list: +o.getAttribute("data-list"), actual: edited ? 0 : +o.getAttribute("data-actual") || 0
-      });
-    }
-    function load() {
-      var o = pick.options[pick.selectedIndex];
-      radio("sold", o.getAttribute("data-sold"));
-      radio("line", o.getAttribute("data-line"));
-      radio("newer", o.getAttribute("data-newer"));
-      years.value = o.getAttribute("data-years");
-      pic.src = o.getAttribute("data-image");
+    var data = JSON.parse(calc.getAttribute("data-model"));
+    var result = calc.querySelector("[data-result]"), pic = calc.querySelector("[data-pic]");
+    var fields = calc.elements, start;
+    // A series brings its usual settings. A release brings its own.
+    function load(next) {
+      start = next;
+      fields.sold.value = start.sold;
+      fields.newer.value = start.newer ? "yes" : "no";
+      fields.years.value = start.years;
+      fields.pay.value = start.list;
+      if (start.image) pic.src = ROOT + start.image;
       draw();
     }
-    pick.addEventListener("change", load);
-    calc.addEventListener("input", function (e) { if (e.target !== pick) draw(); });
-    load();
+    function loadSeries() {
+      var key = fields.series.value;
+      fields.release.innerHTML = '<option value="">Typical figure</option>' + data.figures.map(function (f, i) {
+        return f.series === key ? '<option value="' + i + '">' + escapeHtml(f.name) + '</option>' : "";
+      }).join("");
+      load(data.series[key]);
+    }
+    function draw() {
+      ["years", "keep"].forEach(function (name) {
+        calc.querySelector("[data-" + name + "]").textContent = fields[name].value;
+      });
+      calc.querySelectorAll("[data-pay]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(+fields.pay.value === start[b.getAttribute("data-pay")]));
+      });
+      if (!(+fields.pay.value > 0)) { result.innerHTML = '<p>Enter what you pay.</p>'; return; }
+      result.innerHTML = R.outlookHtml(data.model, {
+        sold: fields.sold.value, line: start.line, newer: fields.newer.value === "yes", years: +fields.years.value, keep: +fields.keep.value,
+        pay: +fields.pay.value, to: fields.to.value, list: start.list, from: start, share: start.share, ask: start.ask
+      }, money());
+    }
+    fields.series.addEventListener("change", loadSeries);
+    fields.release.addEventListener("change", function () {
+      load(this.value === "" ? data.series[fields.series.value] : data.figures[+this.value]);
+    });
+    calc.addEventListener("input", function (e) { if (e.target !== fields.series && e.target !== fields.release) draw(); });
+    calc.addEventListener("submit", function (e) { e.preventDefault(); });
+    calc.addEventListener("click", function (e) {
+      var button = e.target.closest("[data-pay]");
+      if (button) { fields.pay.value = start[button.getAttribute("data-pay")]; draw(); }
+    });
+    loadSeries();
   })();
 
   if (!ratesFresh) fetchRates(0);

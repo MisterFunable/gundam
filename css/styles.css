@@ -1417,8 +1417,7 @@ footer .brand-mark { height: 48px; }
 .release-money { margin-top: 24px; }
 .release-money .rate-note { margin: 10px 0 0; }
 .release-section { margin-top: 48px; }
-.price-check > p { margin: 0 0 8px; max-width: 62ch; line-height: 1.6; }
-.price-check table { width: 100%; max-width: 760px; margin-top: 16px; border-collapse: collapse; font-size: 14px; }
+.price-check table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .price-check th, .price-check td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .price-check thead th { color: var(--ink-soft); font-weight: 400; }
 .price-check tbody th { font-weight: 600; }
@@ -1543,80 +1542,126 @@ footer .brand-mark { height: 48px; }
 .has-pic .lead a, .has-pic .crumbs a { color: #fff; }
 
 /* ---------- insights ---------- */
+.insights > * + * { margin-top: 48px; }
 .insights > section { scroll-margin-top: 90px; }
-.insights > section + section { margin-top: 56px; }
 .insights h2 { margin: 0 0 16px; }
-.insights p { max-width: 62ch; margin: 0 0 14px; line-height: 1.6; }
 .insights a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
-.insight-figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0 0 20px; max-width: 860px; }
-.insight-figures dt { font-family: var(--font-head); font-size: clamp(40px, 6vw, 68px); line-height: 1; }
-.insight-figures dd { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+.insights img { object-fit: cover; object-position: 50% 12%; background: var(--bg-soft); }
 .insights table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.insights th, .insights td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.insights thead th { color: var(--ink-soft); font-weight: 400; }
+.insights th, .insights td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-weight: 400; }
 .insights tbody th { font-weight: 600; }
-.insight-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 24px; }
-.insight-pair td, .insight-pair th:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
-.insight-tax { max-width: 860px; margin: 8px 0 18px; }
-.insight-tax td:nth-child(2) { white-space: nowrap; }
-.insight-tax td span { display: block; font-size: 13px; }
-.with-pic { display: flex; align-items: center; gap: 14px; }
-.with-pic img { width: 72px; height: 54px; flex: none; object-fit: cover; border-radius: 6px; background: var(--bg-soft); }
-.insight-pair td { vertical-align: middle; font-family: var(--font-head); font-size: 24px; line-height: 1; }
-.insight-example { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; }
-.insight-example img { width: 120px; height: 90px; flex: none; object-fit: cover; border-radius: 8px; background: var(--bg-soft); }
-.insight-example p { margin: 0; }
-.insights img { object-position: 50% 12%; }
+.is-up { color: #3fae6a; }
+.is-down { color: #e0574f; }
 [data-page="insights"] .has-pic p.lead { max-width: 48%; }
-.tax-bar { display: block; margin-top: 8px; min-width: 90px; }
-.bar-track { fill: var(--line-strong); }
-.bar-tax { fill: var(--rx-red); }
-.outlook { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin: 20px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+
+.insight-figures { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border: 1px solid var(--line); border-radius: var(--radius); }
+.insight-figures > div { padding: 20px 24px; }
+.insight-figures > div + div { border-left: 1px solid var(--line); }
+.insight-figures dt { font-family: var(--font-head); font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+.insight-figures dd { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+.insight-figures .is-note { display: flex; align-items: flex-end; }
+
+.outlook { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .outlook-form, .outlook-result { padding: 24px; min-width: 0; }
-.outlook-result { background: var(--bg-soft); }
-.outlook-pick { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
-.outlook-pick img { width: 112px; height: 84px; flex: none; object-fit: cover; border-radius: 8px; background: var(--bg-soft); }
-.outlook-pick label { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-soft); }
-.outlook-pick .select { display: block; width: 100%; margin-top: 6px; }
-.outlook fieldset { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
-.outlook legend, .outlook-years > span { padding: 0; margin-bottom: 8px; font-size: 13px; color: var(--ink-soft); }
-.segments { display: flex; flex-wrap: wrap; gap: 6px; }
-.segments label { position: relative; cursor: pointer; }
+.outlook-form { display: grid; gap: 20px; align-content: start; }
+.outlook-result { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; background: var(--bg-soft); }
+.outlook-form label, .outlook legend { font-size: 13px; color: var(--ink-soft); }
+.outlook .select { display: block; width: 100%; margin-top: 6px; }
+.outlook input.select { padding-right: 12px; background-image: none; cursor: text; font-variant-numeric: tabular-nums; }
+.outlook-pick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; }
+.outlook-pick img { width: 100%; height: 100%; max-height: 152px; border-radius: 10px; }
+.outlook-pick > div { display: grid; gap: 14px; }
+.outlook-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.outlook-pay > label { display: block; }
+.pay-presets { display: flex; gap: 14px; margin-top: 2px; }
+.pay-presets button { padding: 8px 0; border: 0; background: none; font: inherit; font-size: 13px; color: var(--rx-blue); cursor: pointer; }
+.pay-presets button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.pay-presets button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.outlook fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.outlook legend { padding: 0; margin-bottom: 8px; }
+.segments { display: flex; border: 1px solid var(--line-strong); border-radius: 10px; }
+.segments label { position: relative; flex: 1 1 auto; }
+.segments label + label { border-left: 1px solid var(--line-strong); }
 .segments input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-.segments span { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; }
-.segments input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.segments label > span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 8px; border-radius: 9px; font-size: 14px; color: var(--ink); white-space: nowrap; }
+.segments small { font-size: 12px; opacity: .7; }
+.segments input:checked + span { background: var(--ink); color: var(--bg); }
 .segments input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
-.outlook-years { display: block; }
-.outlook-years > span { display: flex; justify-content: space-between; }
-.outlook-years strong { color: var(--ink); font-size: 15px; }
-.outlook-years input { width: 100%; height: 32px; margin: 0; accent-color: var(--rx-blue); }
-.outlook-verdict { font-family: var(--font-head); font-size: clamp(38px, 5vw, 58px); line-height: 1 !important; text-transform: uppercase; }
-.outlook-verdict.is-up { color: #3fae6a; }
-.outlook-verdict.is-down { color: #e0574f; }
+.outlook-range > span { display: flex; justify-content: space-between; }
+.outlook-range strong { color: var(--ink); font-size: 15px; }
+.outlook-range input { width: 100%; height: 32px; margin: 0; accent-color: var(--rx-blue); }
+.outlook p { margin: 0; }
+.outlook-verdict { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; font-family: var(--font-head); font-size: clamp(38px, 4.6vw, 60px); line-height: 1; text-transform: uppercase; }
+.outlook-verdict span { font-size: .6em; }
 .outlook-bar { display: block; overflow: visible; }
+.bar-track { fill: var(--line-strong); }
 .bar-range { fill: var(--rx-blue); opacity: .45; }
 .bar-guess { fill: var(--rx-blue); }
-.bar-typical { fill: var(--ink-soft); }
-.bar-actual { fill: var(--rx-yellow); }
-.outlook .outlook-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 4px 0 14px; font-size: 12.5px; color: var(--ink-soft); }
+.bar-cost { fill: var(--rx-yellow); }
+.bar-tax { fill: var(--rx-red); }
+.outlook-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-soft); }
 .outlook-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--rx-blue); }
-.outlook-key .key-typical::before { width: 2px; height: 12px; border-radius: 0; background: var(--ink-soft); vertical-align: -2px; }
-.outlook-key .key-actual::before { background: var(--rx-yellow); }
-.outlook-parts { list-style: none; margin: 0 0 14px; padding: 0; font-size: 14px; }
-.outlook-parts li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
-.outlook-parts li span:last-child { color: var(--ink-soft); white-space: nowrap; }
-.outlook .outlook-real { margin: 0; }
-.insight-story { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
-.insight-story img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--bg-soft); }
-@media (max-width: 820px) { .outlook { grid-template-columns: minmax(0, 1fr); } }
+.outlook-key .key-cost::before { width: 3px; height: 12px; border-radius: 1px; background: var(--rx-yellow); vertical-align: -2px; }
+.outlook-key .key-range::before { width: 16px; height: 6px; border-radius: 3px; opacity: .45; vertical-align: 1px; }
+.outlook-result td, .outlook-result thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.outlook-result th:last-child, .outlook-result td:last-child { padding-right: 0; }
+.outlook-result table { flex: 1; }
+.outlook-result thead th { color: var(--ink-soft); }
+.outlook-result th span { display: block; font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+.outlook-result .msrp-conv { display: block; font-size: 12px; }
+.outlook-result .is-main td { font-size: 17px; font-weight: 600; }
+.outlook-result tfoot th, .outlook-result tfoot td { border-bottom: 0; }
+
+.insight-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
+.with-pic { display: flex; align-items: center; gap: 14px; }
+.with-pic img { width: 72px; height: 54px; flex: none; border-radius: 6px; }
+.insight-pair td { padding-right: 0; text-align: right; white-space: nowrap; font-family: var(--font-head); font-size: 24px; line-height: 1; }
+
+.insight-tax { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: stretch; }
+.insight-example img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 10px; }
+.insight-example p { margin: 12px 0 8px; font-weight: 600; }
+.insight-example dl { margin: 0; font-size: 14px; }
+.insight-example dl div { display: flex; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); }
+.insight-example dt { color: var(--ink-soft); }
+.insight-example dd { margin: 0; }
+.insight-tax th { width: 130px; }
+.insight-tax .tax-total { width: 96px; font-family: var(--font-head); font-size: 24px; line-height: 1; }
+.insight-tax tr:first-child > * { padding-top: 0; }
+.insight-tax td:last-child { padding-right: 0; }
+.insight-tax td span { display: block; margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+.tax-bar { display: block; }
+.insight-notes { border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; color: var(--ink-soft); }
+.insight-notes summary { cursor: pointer; }
+.insight-notes ul { margin: 12px 0 0; padding-left: 18px; columns: 2; column-gap: 40px; line-height: 1.6; }
+.insight-notes li { break-inside: avoid; margin-bottom: 8px; }
+
+/* How far the cheapest one on sale is from list price, on cards and release pages. */
+.price-gap { font-family: var(--font-mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.price-gap.is-over { color: #e0574f; }
+.price-gap.is-under { color: #3fae6a; }
+
+@media (max-width: 860px) { .outlook { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
-  .insight-figures { grid-template-columns: 1fr; gap: 16px; }
-  .insight-figures > div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; }
-  .insight-figures dt { font-size: 40px; }
-  .insight-figures dd { margin: 0; }
-  .insight-pair, .insight-story { grid-template-columns: minmax(0, 1fr); }
-  .outlook-form, .outlook-result { padding: 18px 16px; }
-  .insight-example img { width: 96px; height: 72px; }
+  .insights > * + * { margin-top: 36px; }
+  .insight-figures { grid-template-columns: repeat(3, 1fr); }
+  .insight-figures > div { padding: 14px 12px; }
+  .insight-figures dt { font-size: 34px; }
+  .insight-figures dd { font-size: 12.5px; line-height: 1.35; }
+  .insight-figures .is-note { grid-column: 1 / -1; padding: 8px 12px; border-left: 0; border-top: 1px solid var(--line); }
+  .insight-figures .is-note dd { margin: 0; }
+  .insight-figures .is-note br { display: none; }
+  .outlook-form, .outlook-result { padding: 16px; }
+  .outlook-pick, .outlook-row { gap: 14px; }
+  .manual-card .msrp-conv { font-size: 11px; letter-spacing: -.02em; }
+  .segments label > span { padding: 0 6px; font-size: 13px; gap: 4px; }
+  .segments small { font-size: 11px; }
+  .insight-pair, .insight-tax { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .insight-example { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 14px; }
+  .insight-example img { grid-row: 1 / 3; }
+  .insight-example p { margin: 0 0 4px; }
+  .insight-tax th { width: 78px; }
+  .insight-tax .tax-total { width: 82px; }
+  .insight-notes ul { columns: 1; }
 }
 
 /* ---------- contact, above the footer on every page ---------- */

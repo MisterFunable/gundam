@@ -290,7 +290,7 @@
     var priceHtml = "";
     if (price) {
       priceHtml = '<div class="card-msrp"><span class="msrp-label">List price in Japan</span> ' +
-        '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
+        '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' + gapHtml(m) +
         (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') +
         '</div>';
     }
@@ -529,6 +529,12 @@
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '')
         : "Not known"]
     ]);
+    var gap = marketGap(m);
+    if (gap) {
+      var now = priceView(gap.offer.amount, gap.offer.currency, false, ctx.money);
+      rows.push([gap.used ? "Pre-owned today" : "New today", '<span class="msrp-value">' + escapeHtml(now.original) + '</span>' +
+        (now.converted ? ' <span class="msrp-conv">' + escapeHtml(now.text) + '</span>' : '') + gapHtml(m)]);
+    }
     var action;
     if (status === "has") {
       var external = isExternal(m.pdf);
@@ -559,10 +565,28 @@
   function yenOf(price, info) {
     return price.currency === "USD" ? price.amount * info.jpyPerUsd : price.amount;
   }
-  function versusList(yen, m) {
-    if (!m.msrp) return "";
-    var pct = Math.round((yen / m.msrp - 1) * 100);
-    return pct === 0 ? "Same" : (pct > 0 ? "+" : "−") + Math.abs(pct) + "%";
+  function signed(ratio) {
+    var pct = Math.round(ratio * 100);
+    return (pct < 0 ? "\u2212" : "+") + Math.abs(pct) + "%";
+  }
+  function versusList(yen, m) { return m.msrp ? signed(yen / m.msrp - 1) : ""; }
+  // The cheapest one on sale against list price: new if there is one, else pre-owned.
+  function marketGap(m) {
+    var info = root.PRICE_CHECK, offers = (m.prices && m.prices.offers) || [];
+    if (!info || !m.msrp) return null;
+    function lowest(used) {
+      return offers.filter(function (o) { return used ? o.condition === "used" : o.condition === "new" || o.condition === ""; })
+        .sort(function (a, b) { return yenOf(a, info) - yenOf(b, info); })[0];
+    }
+    var offer = lowest(false), used = !offer;
+    offer = offer || lowest(true);
+    return offer ? { offer: offer, used: used, yen: yenOf(offer, info), ratio: yenOf(offer, info) / m.msrp - 1 } : null;
+  }
+  function gapHtml(m) {
+    var gap = marketGap(m);
+    if (!gap) return "";
+    var what = "Cheapest " + (gap.used ? "pre-owned" : "new") + " one on sale against list price, " + dayLabel(root.PRICE_CHECK.checked);
+    return ' <span class="price-gap ' + (gap.ratio > 0 ? "is-over" : "is-under") + '" title="' + what + '">' + signed(gap.ratio) + (gap.used ? " used" : "") + '</span>';
   }
   function pricesHtml(m, ctx) {
     var info = root.PRICE_CHECK, p = m.prices;
@@ -575,36 +599,13 @@
     function link(shop, page) {
       return '<a href="' + escapeHtml(info.shops[shop].url + page) + '" target="_blank" rel="noopener noreferrer nofollow">' + escapeHtml(info.shops[shop].name) + '</a>';
     }
-    function short(price) {
-      return priceView(price.amount, price.currency || "JPY", false, ctx.money).text.replace("≈ ", "≈\u00a0");
-    }
     function row(what, where, price) {
       var view = priceView(price.amount, price.currency || "JPY", false, ctx.money);
       return '<tr><th scope="row">' + what + '<span>' + where + '</span></th><td><span class="msrp-value">' + escapeHtml(view.original) + '</span>' +
         (view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : '') + '</td><td>' + versusList(yenOf(price, info), m) + '</td></tr>';
     }
-    // The first of each condition is the cheapest, because the list is sorted.
-    function lowest(condition) {
-      return offers.filter(function (o) { return o.condition === condition; })[0];
-    }
-    var fresh = lowest("new"), unsaid = lowest(""), used = lowest("used"), pre = lowest("preorder");
-    if (fresh && unsaid && yenOf(fresh, info) <= yenOf(unsaid, info)) unsaid = null;
-    var from = [[fresh, " new"], [unsaid, " with no condition stated"], [used, " pre-owned"], [pre, " on pre-order"]]
-      .filter(function (x) { return x[0]; }).map(function (x) { return short(x[0]) + x[1]; });
-    var lines = from.length
-      ? '<p><strong>Buying:</strong> the lowest I found is ' + escapeHtml(from.join(", ")) + ', before shipping and import tax.</p>'
-      : '<p><strong>Buying:</strong> none of the shops I checked had one.</p>';
-    if (pays.length) {
-      var ask = used || unsaid || fresh;
-      var top = pays[pays.length - 1];
-      var range = short(pays[0]) + (top.amount !== pays[0].amount ? " to " + short(top) : "");
-      lines += '<p><strong>Selling:</strong> ' + escapeHtml(info.shops.netoff.name) + ', a shop in Japan, pays ' + escapeHtml(range) + '. ' +
-        (ask && yenOf(ask, info) > top.amount
-          ? 'The cheapest ' + (used ? 'pre-owned one' : 'one') + ' on sale is ' + escapeHtml(short(ask)) + ', so a fair private price is between the two.'
-          : 'Take it as the least a complete one is worth.') + '</p>';
-    }
     return '<section class="release-section price-check"><div class="section-head"><div><h2>Price check</h2>' +
-      '<p>Checked ' + dayLabel(info.checked) + '. Asking prices and one shop\'s buying price, not completed sales.</p></div></div>' + lines +
+      '<p>Shop prices on ' + dayLabel(info.checked) + '</p></div></div>' +
       '<table><thead><tr><th scope="col">Shop</th><th scope="col">Price</th><th scope="col">Against list price</th></tr></thead><tbody>' +
         offers.map(function (o) { return row(CONDITIONS[o.condition], link(o.shop, o.page), o); }).join("") +
         pays.map(function (b) { return row("Shop pays you", link("netoff", b.page), b); }).join("") +
@@ -678,54 +679,58 @@
     return b.site ? ' <a href="' + escapeHtml(b.site) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.siteLabel || "Official site") + '</a>' : "";
   }
 
-  // "Will this go up or down?" on the Insights page. model is fitted by
-  // tools/build-pages.mjs: what share of its list price a figure keeps at Netoff.
-  // choice: { sold, line, years, newer, name, list, actual, edited }. Leave actual
-  // out once the reader changes a setting: it is only true for the real figure.
-  function outlook(model, choice) {
+  // "Up or down?" on the Insights page. model is fitted by tools/build-pages.mjs.
+  // c.pay and c.list are yen. c.from holds the settings the release or series
+  // started with, and c.share and c.ask what shops really paid and asked for it
+  // against list price (0 when unknown): a changed setting moves those, not a guess.
+  function outlook(model, c) {
     var e = model.effects;
-    var parts = [
-      [{ shop: "Ordinary shops", web: "Tamashii web shop", event: "Event or store exclusive" }[choice.sold], e[choice.sold] || 0],
-      [{ "00": "Gundam 00", gundam: "Other Gundam series", other: "Not a Gundam" }[choice.line], e["line-" + choice.line] || 0],
-      [plural(choice.years, "year") + " since release", e.year * choice.years],
-      [choice.newer ? "Newer version or reissue exists" : "No newer version or reissue", choice.newer ? e.newer : 0]
-    ];
-    var share = Math.exp(parts.reduce(function (sum, p) { return sum + p[1]; }, model.base));
-    var ratio = share / model.typical;
-    return { share: share, low: share * model.low, high: share * model.high, parts: parts,
-      lean: ratio >= 1.15 ? "up" : ratio <= 0.87 ? "down" : "even" };
+    function effect(s, keep) {
+      return (e[s.sold] || 0) + (e["line-" + s.line] || 0) + (s.newer ? e.newer : 0) + e.year * Math.min(model.maxYears, s.years + keep);
+    }
+    var before = effect(c.from, 0), after = effect(c, c.keep);
+    var known = c.share || Math.exp(model.base + before);
+    var share = known * Math.exp(after - before);
+    var ask = c.ask ? c.ask * Math.pow(share / known, model.ask[1]) : Math.exp(model.ask[0]) * Math.pow(share, model.ask[1]);
+    ask = Math.max(ask, share);
+    var tax = model.tax[c.to], ship = tax ? model.shipping : 0, cost = c.pay + ship;
+    if (tax) cost *= (1 + (cost > tax.over ? tax.duty : 0)) * (1 + tax.vat);
+    var middle = (share + ask) / 2 * c.list;
+    return { shop: share * c.list, middle: middle, ask: ask * c.list, cost: cost,
+      lean: middle >= cost * 1.1 ? "up" : middle <= cost * 0.9 ? "down" : "even",
+      same: after === before };
   }
-  function outlookHtml(model, choice) {
-    var o = outlook(model, choice);
-    function p(share) { return Math.round(share * 100) + "%"; }
-    // The bar runs from nothing to 125% of the list price.
-    function x(share) { return Math.min(100, share / 1.25 * 100).toFixed(1) + "%"; }
-    var yen = Math.round(o.share * choice.list / 100) * 100;
-    var gap = choice.actual ? choice.actual / o.share : 0;
-    return '<p class="outlook-verdict is-' + o.lean + '">' + { up: "Leans up", down: "Leans down", even: "Could go either way" }[o.lean] + '</p>' +
-      '<p>Figures like this keep about <strong>' + p(o.share) + '</strong> of their list price at Netoff. About half land between ' + p(o.low) + ' and ' + p(o.high) +
-      '. The middle figure keeps ' + p(model.typical) + '.</p>' +
+  function outlookHtml(model, c, money) {
+    var o = outlook(model, c);
+    function yen(v) { return formatMoney(Math.round(v / 100) * 100, "JPY"); }
+    function local(v) {
+      var view = priceView(v, "JPY", false, money);
+      return view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : "";
+    }
+    function change(v) { return signed(v / o.cost - 1); }
+    var max = Math.max(o.ask, o.cost, c.list) * 1.06;
+    function x(v) { return (v / max * 100).toFixed(1); }
+    function row(label, v, real, main) {
+      return '<tr' + (main ? ' class="is-main"' : '') + '><th scope="row">' + label + (real ? '<span>Real price</span>' : '') + '</th><td>' + yen(v) + local(v) + '</td><td class="' + (v >= o.cost ? "is-up" : "is-down") + '">' + change(v) + '</td></tr>';
+    }
+    var gain = o.middle - o.cost;
+    return '<p class="outlook-verdict is-' + o.lean + '">' + { up: "Leans up", down: "Leans down", even: "Close call" }[o.lean] +
+        ' <span>' + (gain < 0 ? "\u2212" : "+") + yen(Math.abs(gain)) + '</span></p>' +
       '<svg class="outlook-bar" width="100%" height="34" aria-hidden="true">' +
         '<rect class="bar-track" x="0" y="13" width="100%" height="8" rx="4"/>' +
-        '<rect class="bar-range" x="' + x(o.low) + '" y="13" width="' + (parseFloat(x(o.high)) - parseFloat(x(o.low))).toFixed(1) + '%" height="8" rx="4"/>' +
-        '<rect class="bar-typical" x="' + x(model.typical) + '" y="7" width="2" height="20"/>' +
-        (choice.actual ? '<circle class="bar-actual" cx="' + x(choice.actual) + '" cy="17" r="6"/>' : '') +
-        '<circle class="bar-guess" cx="' + x(o.share) + '" cy="17" r="8"/></svg>' +
-      '<p class="outlook-key"><span class="key-guess">Estimate</span><span class="key-typical">Middle figure</span>' +
-        (choice.actual ? '<span class="key-actual">Real price</span>' : '') + '</p>' +
-      '<ul class="outlook-parts">' + o.parts.map(function (part) {
-        var change = Math.round((Math.exp(part[1]) - 1) * 100);
-        return '<li><span>' + escapeHtml(part[0]) + '</span><span>' + (part[1] === 0 ? "baseline" : change === 0 ? "no real change" : (change > 0 ? "+" : "\u2212") + Math.abs(change) + "%") + '</span></li>';
-      }).join("") + '</ul>' +
-      '<p class="outlook-real">' + (choice.actual
-        ? 'Netoff really pays <strong>' + p(choice.actual) + '</strong> for ' + escapeHtml(choice.name) + ', ' +
-          (gap >= 1.2 ? 'well above the estimate. Demand is my best guess for the gap.' : gap <= 0.83 ? 'well below the estimate. Weak demand is my best guess for the gap.' : 'close to the estimate.')
-        : (choice.edited ? 'You changed the settings, so this is a what-if. ' : 'Netoff had no price for ' + escapeHtml(choice.name) + '. ') +
-          'On a list price of \u00a5' + choice.list.toLocaleString("en") + ', the estimate is about \u00a5' + yen.toLocaleString("en") + '.') + '</p>';
+        '<rect class="bar-range" x="' + x(o.shop) + '%" y="13" width="' + (x(o.ask) - x(o.shop)).toFixed(1) + '%" height="8" rx="4"/>' +
+        '<circle class="bar-guess" cx="' + x(o.middle) + '%" cy="17" r="8"/>' +
+        '<rect class="bar-cost" x="' + x(o.cost) + '%" y="4" width="3" height="26" rx="1"/></svg>' +
+      '<p class="outlook-key"><span class="key-cost">Your cost</span><span class="key-guess">Private sale</span><span class="key-range">Shop buys to shop sells</span></p>' +
+      '<table><thead><tr><th scope="col">If you sell</th><th scope="col">You get</th><th scope="col">Return</th></tr></thead><tbody>' +
+        row("To a shop", o.shop, c.share && o.same) +
+        row("Privately, middle price", o.middle, false, true) +
+        row("At the cheapest pre-owned price", o.ask, c.ask && o.same) +
+      '</tbody><tfoot><tr><th scope="row">Your cost' + (model.tax[c.to] ? '<span>With shipping and tax</span>' : '') + '</th><td>' + yen(o.cost) + local(o.cost) + '</td><td></td></tr></tfoot></table>';
   }
 
   root.MechRender = {
-    outlook: outlook, outlookHtml: outlookHtml,
+    outlook: outlook, outlookHtml: outlookHtml, marketGap: marketGap, signed: signed,
     alternativesHtml: alternativesHtml, siteLink: siteLink,
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
     tagClass: tagClass, isExternal: isExternal, asset: asset, thumbUrl: thumbUrl, largeUrl: largeUrl,
