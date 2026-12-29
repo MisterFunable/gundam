@@ -1410,17 +1410,20 @@ footer .brand-mark { height: 48px; }
 .release-facts dd { margin: 0; font-weight: 600; }
 .release-facts a, .release-help a, .release-sources a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .release-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.release-about + .release-actions { margin-top: 20px; }
 .release-actions > * { flex: 1 1 220px; width: auto; }
 .release-help { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; max-width: 60ch; }
 .release-sources { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; max-width: 62ch; }
 .release-money { margin-top: 24px; }
 .release-money .rate-note { margin: 10px 0 0; }
 .release-section { margin-top: 48px; }
-.price-check table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.price-check th, .price-check td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.price-check thead th { color: var(--ink-soft); font-weight: 400; }
-.price-check tbody th { font-weight: 600; }
+.mech-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.mech-body.is-text { grid-template-columns: minmax(0, 1fr); }
+.mech-about td { color: var(--ink-soft); }
+.mech-about td.is-in { color: var(--ink); font-weight: 600; }
+.mech-about table, .price-check table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mech-about th, .mech-about td, .price-check th, .price-check td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.mech-about thead th, .price-check thead th { color: var(--ink-soft); font-weight: 400; }
+.mech-about tbody th, .price-check tbody th { font-weight: 600; }
 .price-check tbody th span { display: block; font-weight: 400; }
 .price-check td:last-child { color: var(--ink-soft); }
 .price-check a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
@@ -1433,6 +1436,7 @@ footer .brand-mark { height: 48px; }
   .release-photo img { max-height: min(420px, 38vh); }
   .release-facts > div { grid-template-columns: 128px minmax(0, 1fr); }
   .release-section { margin-top: 36px; }
+  .mech-body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
 /* ---------- lists on a phone ---------- */

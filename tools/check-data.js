@@ -6,10 +6,10 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 const sandbox = { window: {} };
-for (const file of ["js/manuals-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js"]) {
+for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js"]) {
   vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox);
 }
-const { MANUALS, MANUAL_DESIGNS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS, PRICES, PRICE_CHECK } = sandbox.window;
+const { MANUALS, MANUAL_DESIGNS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS, PRICES, PRICE_CHECK, MECHS, SET_CONTENTS } = sandbox.window;
 
 const problems = [];
 const report = (name, text) => problems.push(`${name}: ${text}`);
@@ -62,6 +62,19 @@ for (const [key, d] of Object.entries(MANUAL_DESIGNS)) {
   if (!d.from || !d.about) report(name, "needs from and about");
   if (!d.links || !d.links.length) report(name, "no source links");
   for (const l of d.links || []) checkLink(name, l.url);
+}
+for (const key of Object.keys(MECHS)) if (!Object.hasOwn(MANUAL_DESIGNS, key)) report("MECHS", `unknown design ${key}`);
+for (const key of Object.keys(MANUAL_DESIGNS)) if (!MECHS[key] || !MECHS[key].intro) report("MECHS", `no intro for ${key}`);
+for (const name of Object.keys(SET_CONTENTS)) if (!manualNames.has(name)) report("SET_CONTENTS", `unknown release ${name}`);
+for (const m of MANUALS) {
+  const set = SET_CONTENTS[m.name], mech = MECHS[m.design];
+  if (!set) { report(m.name, "no entry in SET_CONTENTS"); continue; }
+  if (!mech || set.table === false) continue;
+  const weapons = typeof mech.weapons === "string" ? (MECHS[mech.weapons] || {}).weapons || [] : mech.weapons;
+  if (!["page", "manual", "photos"].includes(set.from)) report(m.name, `unknown contents source ${set.from}`);
+  if (set.from === "manual" ? !m.pdf : !m.product) report(m.name, `contents come from the ${set.from}, but there is no link to it`);
+  for (const w of [...(set.has || []), ...(set.parts || []), ...(set.unsure || [])]) if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
+  if (!weapons.length && !(set.also || []).length) report(m.name, "nothing to put in the weapons table");
 }
 const isAmount = (n) => typeof n === "number" && n > 0;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(PRICE_CHECK.checked) || !isAmount(PRICE_CHECK.jpyPerUsd)) report("PRICE_CHECK", "needs checked (YYYY-MM-DD) and jpyPerUsd");

@@ -511,16 +511,6 @@
     var list = (ctx.root || "") + "metal-build/";
     var price = priceView(m.msrp, "JPY", false, ctx.money);
     var origin = m.origin || {};
-    var links = origin.links || [];
-    // What to expect from the design first, then what sets this release apart.
-    var about = [origin.about, m.note].filter(Boolean).map(function (text) {
-      return '<p class="release-about">' + escapeHtml(text) + '</p>';
-    }).join("");
-    var sources = links.length
-      ? '<p class="release-sources">Read more: ' + links.map(function (l) {
-          return '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + '</a>';
-        }).join(", ") + '</p>'
-      : "";
     var rows = [
       ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>']
     ].concat(origin.from ? [["Origin", escapeHtml(origin.from)]] : [], [
@@ -549,11 +539,50 @@
         'If you have a scan or know where one is, <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">message me on Instagram</a> or <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
     }
     // The manual comes before the facts: on a phone it has to be on the first screen.
-    return about + '<div class="release-actions">' + action +
+    return '<div class="release-actions">' + action +
         (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii product page</span></a>' : '') +
       '</div>' + help + '<dl class="release-facts">' +
         rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
-      '</dl>' + sources;
+      '</dl>';
+  }
+
+  // ---------- ABOUT THE MECH ----------
+  // The weapons its wiki lists against what comes in this set. Rows are
+  // [weapon, answer, class]. See js/mechs-data.js for the fields.
+  function weaponRows(m) {
+    var mechs = root.MECHS || {}, mech = mechs[m.design], set = (root.SET_CONTENTS || {})[m.name];
+    if (!mech || !set || set.table === false) return [];
+    if (typeof mech.weapons === "string") mech = mechs[mech.weapons];
+    function listed(field, weapon) { return (set[field] || []).indexOf(weapon) !== -1; }
+    var full = set.from !== "photos" && !set.partial;
+    return mech.weapons.map(function (w) {
+      if (listed("has", w)) return set.from === "photos" ? [w, "In Bandai's photos", "is-in"] : [w, "Yes", "is-in"];
+      if (listed("parts", w)) return [w, "Parts to build it", "is-in"];
+      return full && !listed("unsure", w) ? [w, "No", ""] : [w, "Not confirmed", ""];
+    }).concat((set.also || []).map(function (w) {
+      return [w, set.from === "photos" ? "In Bandai's photos" : "Yes", "is-in"];
+    }), set.body === false ? [] : (mech.builtIn || []).map(function (w) { return [w, "Built in", ""]; }));
+  }
+  function mechHtml(m, ctx) {
+    var mech = (root.MECHS || {})[m.design];
+    if (!mech) return "";
+    var rows = weaponRows(m), set = (root.SET_CONTENTS || {})[m.name] || {};
+    function link(url, label) {
+      return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>';
+    }
+    var contents = !rows.length ? ""
+      : set.from === "manual" ? link(asset(ctx.root, m.pdf), "Bandai's manual")
+      : set.from === "page" ? link(m.product, "Bandai's product page")
+      : link(m.product, "Bandai's photos") + ", as I found no full list";
+    return '<section class="release-section mech-about"><div class="section-head"><div><h2>About the ' + escapeHtml(mech.what || "mech") + '</h2></div></div>' +
+      '<div class="mech-body' + (rows.length ? '' : ' is-text') + '"><div>' +
+        [mech.intro, m.note].filter(Boolean).map(function (text) { return '<p class="release-about">' + escapeHtml(text) + '</p>'; }).join("") +
+        '<p class="release-sources">Sources: ' + ((m.origin || {}).links || []).map(function (l) { return link(l.url, l.label); }).join(", ") +
+          (contents ? '. Set contents: ' + contents : '') + '.</p></div>' +
+      (rows.length ? '<table><thead><tr><th scope="col">Known weapons</th><th scope="col">In the set</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr><th scope="row">' + escapeHtml(r[0]) + '</th><td' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + escapeHtml(r[1]) + '</td></tr>';
+        }).join("") + '</tbody></table>' : '') + '</div></section>';
   }
 
   // ---------- PRICE CHECK ----------
@@ -627,7 +656,7 @@
       return list.map(function (o) { return manualCardHtml(o, ctx); });
     }
     var byName = "Matched by name. The product page says what each set fits.";
-    return pricesHtml(m, ctx) + (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified and Compatibility not confirmed both mean nobody has confirmed the fit on a Metal Build yet.",
+    return mechHtml(m, ctx) + pricesHtml(m, ctx) + (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified and Compatibility not confirmed both mean nobody has confirmed the fit on a Metal Build yet.",
         parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
       (related.sets.length ? section("Related option sets", byName, releases(related.sets)) : "") +
       (related.figures.length ? section("Related figures", byName, releases(related.figures)) : "") +

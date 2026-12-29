@@ -32,7 +32,7 @@ const read = (file) => readFileSync(join(ROOT, file), "utf8");
 const sandbox = { window: {} };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-for (const file of ["js/manuals-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js", "js/render.js"]) {
+for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js", "js/render.js"]) {
   vm.runInContext(read(file), sandbox, { filename: file });
 }
 const { MANUALS: manuals = [], ALTERNATIVES: alternatives = [], MANUAL_ALT_LINKS: altLinks = {},
@@ -178,7 +178,7 @@ ${rebase(shared("dialogs"), root)}
 
 ${rebase(shared("footer"), root)}
 
-${rebase(shared("scripts"), root)}
+${key === "release" ? `  <script src="${root}js/mechs-data.js"></script>\n` : ""}${rebase(shared("scripts"), root)}
 </body>
 </html>
 `;
