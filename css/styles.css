@@ -1513,6 +1513,10 @@ footer .brand-mark { height: 48px; }
   .manual-card .card-actions { justify-self: start; }
   .manual-card .manual-status.is-missing { max-width: none; }
 }
+/* Between phone and tablet the mark stands alone, so the full nav fits beside it. */
+@media (min-width: 641px) and (max-width: 860px) {
+  .nav-inner .brand span { display: none; }
+}
 /* Between phone and tablet the full nav is a little wider than the screen. */
 @media (min-width: 641px) and (max-width: 720px) {
   .tab { padding-left: 9px; padding-right: 9px; }
