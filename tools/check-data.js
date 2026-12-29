@@ -9,7 +9,7 @@ const sandbox = { window: {} };
 for (const file of ["js/manuals-data.js", "js/alternatives-data.js", "js/brands-data.js"]) {
   vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox);
 }
-const { MANUALS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS } = sandbox.window;
+const { MANUALS, MANUAL_DESIGNS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS } = sandbox.window;
 
 const problems = [];
 const report = (name, text) => problems.push(`${name}: ${text}`);
@@ -50,6 +50,18 @@ for (const m of MANUALS) {
   if (m.pdf) checkLink(m.name, m.pdf, true);
   if (m.product) checkLink(m.name, m.product);
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(m.release)) report(m.name, `release is not YYYY-MM or YYYY-MM-DD (${m.release})`);
+}
+const kinds = ["Anime", "Manga", "Novel", "Original design", "Live action", "Software"];
+const usedDesigns = new Set(MANUALS.map((m) => m.design));
+for (const m of MANUALS) if (!Object.hasOwn(MANUAL_DESIGNS, m.design)) report(m.name, `unknown design ${m.design}`);
+for (const [key, d] of Object.entries(MANUAL_DESIGNS)) {
+  const name = `design ${key}`;
+  if (!usedDesigns.has(key)) report(name, "no release uses it");
+  if (!kinds.includes(d.kind)) report(name, `unknown kind ${d.kind}`);
+  if (![true, false, null].includes(d.inAnime)) report(name, "inAnime must be true, false or null");
+  if (!d.from || !d.about) report(name, "needs from and about");
+  if (!d.links || !d.links.length) report(name, "no source links");
+  for (const l of d.links || []) checkLink(name, l.url);
 }
 for (const s of MANUAL_SOURCES) checkLink(s.label, s.url);
 for (const a of ALTERNATIVES) {

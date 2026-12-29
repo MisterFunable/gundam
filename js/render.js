@@ -239,6 +239,19 @@
     return (ctx.root || "") + "metal-build/" + slug(name) + "/";
   }
 
+  // Where the design comes from: the work on the closed line, a short preview
+  // and its sources inside.
+  function originHtml(m) {
+    var o = m.origin;
+    if (!o) return "";
+    return '<details class="origin"><summary><span class="origin-label">Origin</span> ' + escapeHtml(o.from) +
+        (o.inAnime === false ? ' <span class="origin-flag">Not in the anime</span>' : '') + '</summary>' +
+      '<p>' + escapeHtml(o.about) + (m.note ? ' ' + escapeHtml(m.note) : '') + '</p>' +
+      '<ul>' + o.links.map(function (l) {
+        return '<li><a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + '</a></li>';
+      }).join("") + '</ul></details>';
+  }
+
   // ctx: { root, today, altLinks, money }
   function manualCardHtml(m, ctx) {
     ctx = ctx || {};
@@ -296,6 +309,7 @@
             (m.type ? '<span class="tag ' + tagClass("type", m.type) + '">' + escapeHtml(m.type) + '</span>' : '') +
             releaseHtml +
           '</div>' +
+          originHtml(m) +
           priceHtml +
           altHtml +
           '<div class="card-actions">' + actionHtml + '</div>' +
@@ -596,7 +610,7 @@
     releaseLabel: releaseLabel, releaseKey: releaseKey, todayKey: todayKey, isFuture: isFuture,
     manualStatus: manualStatus, STATUS_TEXT: STATUS_TEXT, sortManuals: sortManuals,
     formatMoney: formatMoney, convert: convert, roundConverted: roundConverted, priceView: priceView,
-    manualCardHtml: manualCardHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
+    manualCardHtml: manualCardHtml, originHtml: originHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
     VENDOR_ICONS: VENDOR_ICONS, vendorFromUrl: vendorFromUrl, vendorLabel: vendorLabel,
     forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, altStatusOf: altStatusOf,
     relatedReleases: relatedReleases, partsFor: partsFor, isOptionSet: isOptionSet, beforeTamashiiManuals: beforeTamashiiManuals,
