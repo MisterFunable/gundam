@@ -13,5 +13,6 @@ window.BRANDS = [
   {"name":"MC Model","makes":"Wings of light for the Destiny."},
   {"name":"MGJ","makes":"Clear crest parts for the Astray."},
   {"name":"Minerva Hobby","makes":"Replacement heads for 1/100 kits, many with LED."},
+  {"name":"Susan Model","makes":"Parts that turn 1/100 kits of the Exia and Dynames into their Repair versions."},
   {"name":"XH Model","makes":"Sword pairs for the Astray."}
 ];
