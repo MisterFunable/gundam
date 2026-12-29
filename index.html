@@ -1,40 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="" data-page="home">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mechenable — Mech manuals, compatible parts, and references</title>
-  <meta name="description" content="A personal archive of mech reference. The Metal Build line first: every instruction manual in one searchable place (official Tamashii PDFs plus local backups), with the third-party stands, effect parts, LED kits, and cases that fit them.">
-  <meta name="keywords" content="Metal Build manuals, mech instruction manuals, Gundam torisetsu, Metal Build stands, effect parts, LED kit, action base, Bandai Spirits, mecha reference">
+  <title>Mechenable: Metal Build manuals, expansion sets and replacement parts</title>
+  <meta name="description" content="A personal archive of mech reference. Every Metal Build release I know of with the instruction manuals I've found, plus MB Alternatives: expansion sets and replacement parts from other makers, with prices.">
   <meta name="author" content="Mechenable">
   <meta name="theme-color" content="#1b2a4e">
-  <meta name="color-scheme" content="light dark">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- Only this site's own files and Google Fonts may load. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <link rel="canonical" href="https://mechenable.com/">
 
+  <script src="js/boot.js"></script>
+
+  <!-- shared:head -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Only this site's own files, Google Fonts and the exchange rates may load. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'self'">
   <!-- Icons -->
   <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" type="image/png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <!-- /shared:head -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mechenable">
-  <meta property="og:title" content="Mechenable — Mech manuals, compatible parts, and references">
-  <meta property="og:description" content="A personal archive of mech reference. Metal Build manuals in one searchable place, plus the third-party stands, effect parts, LED kits, and cases that fit them.">
+  <meta property="og:title" content="Mechenable: Metal Build manuals, expansion sets and replacement parts">
+  <meta property="og:description" content="Every Metal Build release I know of with the manuals I've found, plus expansion sets and replacement parts from other makers, with prices.">
   <meta property="og:url" content="https://mechenable.com/">
   <meta property="og:image" content="https://mechenable.com/assets/icons/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Mechenable — mech manuals and compatible parts">
+  <meta property="og:image:alt" content="Mechenable: Metal Build manuals, expansion sets and parts">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mechenable — Mech manuals, compatible parts, and references">
-  <meta name="twitter:description" content="A personal archive of mech reference. Metal Build manuals in one searchable place, plus the third-party parts that fit them.">
+  <meta name="twitter:title" content="Mechenable: Metal Build manuals, expansion sets and replacement parts">
+  <meta name="twitter:description" content="Every Metal Build release I know of with the manuals I've found, plus expansion sets and replacement parts from other makers, with prices.">
   <meta name="twitter:image" content="https://mechenable.com/assets/icons/og-image.png">
 
   <!-- Structured data -->
@@ -42,84 +45,105 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": "https://mechenable.com/#website",
     "name": "Mechenable",
     "url": "https://mechenable.com/",
-    "description": "A personal archive of mech reference: Metal Build manuals in one searchable place, plus third-party parts that fit them.",
+    "description": "A personal archive of mech reference: Metal Build releases and their instruction manuals, plus third-party expansion sets and replacement parts.",
     "inLanguage": "en"
   }
   </script>
 
+  <!-- shared:styles -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
+  <!-- /shared:styles -->
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- shared:nav -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="#home" class="brand" data-tab="home">
+      <a href="./" class="brand" data-nav="home" aria-label="Mechenable home">
         <img class="brand-mark" src="assets/icons/logo-mark.png" alt="" width="45" height="56" decoding="async">
         <span>Mechenable</span>
       </a>
-      <nav class="tabs" role="tablist" aria-label="Primary">
-        <button class="tab is-active" role="tab" aria-selected="true" aria-controls="panel-home" id="tab-home" data-tab="home">Home</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-metal-build" id="tab-metal-build" data-tab="metal-build">Metal Build</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-resources" id="tab-resources" data-tab="resources">Resources</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-about" id="tab-about" data-tab="about">About</button>
+      <nav class="tabs" aria-label="Primary">
+        <a class="tab tab-home is-active" aria-current="page" href="./" data-nav="home">Home</a>
+        <a class="tab" href="metal-build/" data-nav="metal-build">Metal Build</a>
+        <a class="tab" href="mb-alternatives/" data-nav="mb-alternatives">MB Alternatives</a>
+        <a class="tab" href="./#resources" data-nav="resources">Resources</a>
+        <a class="tab" href="./#about" data-nav="about">About</a>
       </nav>
     </div>
   </header>
+  <!-- /shared:nav -->
 
   <main id="main">
 
-    <noscript>
-      <div class="section container">
-        <div class="panel">
-          <h2>Mechenable</h2>
-          <p>76 Metal Build manuals linked to the official PDFs on <a href="https://tamashiiweb.com/support/manual/" rel="noopener noreferrer">tamashiiweb.com</a> (with local backups), plus third-party stands, effect parts, LED kits, and cases that fit them.</p>
-          <p>You'll need JavaScript on to search the catalog. Manual PDFs belong to Bandai Spirits.</p>
-        </div>
-      </div>
-    </noscript>
-
     <!-- HOME -->
-    <section class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-home" id="panel-home" data-panel="home">
-      <div class="hero">
+    <section class="tab-panel is-active" id="home" data-panel="home">
+      <div class="hero hero-home">
         <div class="container hero-inner">
           <span class="eyebrow"><span class="dot"></span> Personal archive · v1</span>
           <h1>I look this up more<br>often than I <span class="accent">should</span>.</h1>
           <p class="lead">
-            So it lives here now. Mechenable is where I keep the mech reference I keep needing. First up is the Metal Build line: every manual on one page, plus the knockoff stands, effect parts, and LEDs that fit these figures. More lines land here over time.
+            So it lives here now. Every Metal Build release I know of, the manuals I've found for them, and MB Alternatives: the expansion sets and replacement parts other makers sell. More lines land here over time.
           </p>
+          <form class="home-search" id="home-search" role="search" action="metal-build/" method="get">
+            <label class="search">
+              <input id="home-search-input" name="q" type="search" aria-label="Search Metal Build manuals" placeholder="Find a manual: hi nu, astray, eva…" autocomplete="off">
+            </label>
+            <button class="btn btn-primary" type="submit" aria-label="Search manuals">Search</button>
+          </form>
           <div class="hero-cta">
-            <button class="btn btn-primary" data-tab="metal-build" data-subtab="manuals">Browse Metal Build →</button>
-            <button class="btn" data-tab="metal-build" data-subtab="alternatives">Compatible parts</button>
+            <a class="btn" href="metal-build/" data-stat="browse">Browse all manuals →</a>
+            <a class="btn" href="mb-alternatives/">MB Alternatives →</a>
           </div>
         </div>
+      </div>
+
+      <div class="section section-tight container" id="home-newest-section" hidden>
+        <div class="section-head">
+          <h2>Newest manuals</h2>
+          <a class="text-btn" href="metal-build/">See them all →</a>
+        </div>
+        <div class="grid" id="home-newest"></div>
+      </div>
+
+      <div class="section section-tight container" id="home-alts-section" hidden>
+        <div class="section-head">
+          <div>
+            <h2>MB Alternatives</h2>
+            <p>Expansion sets and replacement parts, checked most recently.</p>
+          </div>
+          <a class="text-btn" href="mb-alternatives/" data-stat="alts">See them all →</a>
+        </div>
+        <div class="grid" id="home-alts"></div>
       </div>
 
       <div class="section container">
         <div class="about-grid">
           <div class="panel">
-            <h3>What's inside</h3>
+            <h3><a href="metal-build/">Metal Build manuals</a></h3>
             <ul>
-              <li>76 Metal Build instruction manuals</li>
+              <li data-stat="manuals">Metal Build instruction manuals</li>
               <li>Direct links to official PDFs on tamashiiweb.com</li>
-              <li>Local mirrors for hard-to-find manuals</li>
+              <li>Release dates and Bandai's list price for each</li>
               <li>Search by name, series, or type</li>
             </ul>
           </div>
           <div class="panel">
-            <h3>Compatible finds</h3>
+            <h3><a href="mb-alternatives/">MB Alternatives</a></h3>
             <ul>
-              <li>Universal action bases &amp; stands</li>
-              <li>Beam / muzzle / thruster effect parts</li>
-              <li>Micro LED kits for eyes and thrusters</li>
-              <li>Display cases sized for Metal Build</li>
+              <li data-stat="alts-line">Expansion sets and replacement parts, with the maker and a price in your currency</li>
+              <li>Backpacks, weapons, effect parts, antennas and hands</li>
+              <li>Marked as sold for Metal Build or for 1/100 kits</li>
+              <li>Each one marked Owned, Community-tested or Unverified</li>
             </ul>
           </div>
           <div class="panel">
@@ -134,81 +158,8 @@
       </div>
     </section>
 
-    <!-- METAL BUILD -->
-    <section class="tab-panel" role="tabpanel" aria-labelledby="tab-metal-build" id="panel-metal-build" data-panel="metal-build" hidden>
-      <div class="hero hero-compact">
-        <div class="container hero-inner">
-          <span class="eyebrow"><span class="dot"></span> Collection</span>
-          <h1>Metal Build</h1>
-          <p class="lead">Bandai's die-cast flagship line. Every instruction manual in one place, and the third-party parts that fit these figures. Pick a section below.</p>
-        </div>
-      </div>
-
-      <div class="section container">
-        <nav class="subtabs" role="tablist" aria-label="Metal Build sections">
-          <button class="subtab is-active" role="tab" aria-selected="true" aria-controls="subpanel-manuals" id="subtab-manuals" data-subtab="manuals">Manuals</button>
-          <button class="subtab" role="tab" aria-selected="false" aria-controls="subpanel-alternatives" id="subtab-alternatives" data-subtab="alternatives" tabindex="-1">Alternatives</button>
-        </nav>
-
-        <!-- MANUALS -->
-        <div class="subpanel is-active" role="tabpanel" aria-labelledby="subtab-manuals" id="subpanel-manuals" data-subpanel="manuals">
-          <p class="subpanel-intro">Search by name or filter by series. Links open the official PDF on Tamashii Web, with a local copy when the original's gone.</p>
-
-          <div class="controls">
-            <label class="search">
-              <input id="manuals-search" type="search" aria-label="Search manuals" placeholder="Search by name, series, or type…" autocomplete="off">
-            </label>
-            <div class="chips" id="manuals-filters" role="group" aria-label="Filter by series"></div>
-          </div>
-
-          <div class="list-bar">
-            <div class="results-count" id="manuals-count" role="status"></div>
-            <div class="selects">
-              <label>Show
-                <select id="manuals-type">
-                  <option value="All">Everything</option>
-                  <option value="Mech">Mechs</option>
-                  <option value="Option Set">Option sets</option>
-                  <option value="Figure">Figures</option>
-                </select>
-              </label>
-              <label>Sort
-                <select id="manuals-sort">
-                  <option value="series">By series</option>
-                  <option value="newest">Newest first</option>
-                  <option value="oldest">Oldest first</option>
-                  <option value="name">Name A–Z</option>
-                </select>
-              </label>
-            </div>
-          </div>
-          <div class="grid" id="manuals-grid"></div>
-
-          <div class="panel sources">
-            <h3>Source links</h3>
-            <ul id="sources-list"></ul>
-          </div>
-        </div>
-
-        <!-- ALTERNATIVES -->
-        <div class="subpanel" role="tabpanel" aria-labelledby="subtab-alternatives" id="subpanel-alternatives" data-subpanel="alternatives" hidden>
-          <p class="subpanel-intro">Third-party parts that fit these figures: stands, effect parts, LED kits, cases, and tools. No vendor ties. Each link opens the listing I found, so compare sellers before you buy.</p>
-
-          <div class="controls">
-            <label class="search">
-              <input id="alt-search" type="search" aria-label="Search alternatives" placeholder="Search parts, weapons, LEDs, cases…" autocomplete="off">
-            </label>
-            <div class="chips" id="alt-filters" role="group" aria-label="Filter by category"></div>
-          </div>
-
-          <div class="results-count" id="alt-count" role="status"></div>
-          <div class="grid" id="alt-grid"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- RESOURCES -->
-    <section class="tab-panel" role="tabpanel" aria-labelledby="tab-resources" id="panel-resources" data-panel="resources" hidden>
+    <section class="tab-panel" id="resources" data-panel="resources">
       <div class="hero">
         <div class="container hero-inner">
           <span class="eyebrow"><span class="dot"></span> Handpicked links</span>
@@ -223,6 +174,21 @@
         <div class="about-grid">
 
           <div class="panel">
+            <h3>News &amp; community</h3>
+            <ul class="res-list">
+              <li>
+                <a href="https://www.reddit.com/r/Metal_Build/" target="_blank" rel="noopener noreferrer">r/Metal_Build</a>
+                <span class="res-note">The Metal Build subreddit: figure photos, release news, and fit questions answered by other owners. A good place to start.</span>
+              </li>
+              <li>
+                <a href="https://bbs.78dm.net" target="_blank" rel="noopener noreferrer">78dm.net (BBS)</a>
+                <span class="res-tag">Login required</span>
+                <span class="res-note">Release news, leaks, and the odd scanned manual. Most threads need an account to read.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="panel">
             <h3>Reviews &amp; galleries</h3>
             <ul class="res-list">
               <li>
@@ -233,22 +199,11 @@
           </div>
 
           <div class="panel">
-            <h3>News &amp; community</h3>
-            <ul class="res-list">
-              <li>
-                <a href="https://bbs.78dm.net" target="_blank" rel="noopener noreferrer">78dm.net (BBS)</a>
-                <span class="res-tag">Login required</span>
-                <span class="res-note">Release news, leaks, and the odd scanned manual. Most threads need an account to read.</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="panel">
             <h3>Official manuals</h3>
             <ul class="res-list">
               <li>
-                <a href="https://tamashiiweb.com/support/manual/" target="_blank" rel="noopener noreferrer">Tamashii Web — Torisetsu</a>
-                <span class="res-note">Bandai Spirits' official manual index. It's the source behind the Metal Build manuals.</span>
+                <a href="https://tamashiiweb.com/support/manual/" target="_blank" rel="noopener noreferrer">Tamashii Web: Torisetsu</a>
+                <span class="res-note">Bandai Spirits' official manual index. It's the source behind most of the <a href="metal-build/">Metal Build manuals</a> here.</span>
               </li>
             </ul>
           </div>
@@ -258,7 +213,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="tab-panel" role="tabpanel" aria-labelledby="tab-about" id="panel-about" data-panel="about" hidden>
+    <section class="tab-panel" id="about" data-panel="about">
       <div class="hero">
         <div class="container hero-inner">
           <span class="eyebrow"><span class="dot"></span> Notes</span>
@@ -271,6 +226,7 @@
         <div class="panel">
           <h3>Attribution</h3>
           <ul>
+            <li>Prices in other currencies use daily rates from the open <a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener noreferrer">exchange-api</a> project. They are estimates, never a shop's price.</li>
             <li>Metal Build manual data started out on <a href="https://mydollinventory.com/" target="_blank" rel="noopener noreferrer">mydollinventory.com</a> and is now kept here.</li>
             <li>Official manuals hosted on <a href="https://tamashiiweb.com/support/manual/" target="_blank" rel="noopener noreferrer">tamashiiweb.com</a>.</li>
           </ul>
@@ -285,8 +241,8 @@
         <div class="panel">
           <h3>Privacy</h3>
           <ul>
-            <li>No accounts, cookies, ads, or tracking scripts.</li>
-            <li>Fonts come from Google Fonts. Shop and manual links open on their own sites.</li>
+            <li>No accounts, cookies, ads, or tracking scripts. Your currency choice and the day's rates are saved in your own browser.</li>
+            <li>Fonts come from Google Fonts and exchange rates from jsDelivr or Cloudflare. Shop and manual links open on their own sites.</li>
           </ul>
         </div>
       </div>
@@ -294,6 +250,7 @@
 
   </main>
 
+  <!-- shared:dialogs -->
   <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="modal-close" id="modal-close" aria-label="Close preview">×</button>
     <img id="modal-img" alt="">
@@ -311,18 +268,33 @@
     </div>
   </div>
 
+  <!-- /shared:dialogs -->
+
+  <!-- shared:footer -->
   <footer>
     <div class="container">
-      <a href="#home" class="brand" data-tab="home">
+      <a href="./" class="brand" data-nav="home">
         <img class="brand-mark" src="assets/icons/logo-mark.png" alt="" width="45" height="56" decoding="async">
         <span>Mechenable</span>
       </a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="metal-build/">Metal Build manuals</a>
+        <a href="mb-alternatives/">MB Alternatives</a>
+        <a href="./#resources" data-nav="resources">Resources</a>
+        <a href="./#about" data-nav="about">About</a>
+      </nav>
       <div>Personal reference · Not affiliated with Bandai / Bandai Spirits</div>
     </div>
   </footer>
+  <!-- /shared:footer -->
 
+  <!-- shared:scripts -->
   <script src="js/manuals-data.js"></script>
   <script src="js/alternatives-data.js"></script>
+  <script src="js/brands-data.js"></script>
+  <script src="js/rates-fallback.js"></script>
+  <script src="js/render.js"></script>
   <script src="js/app.js"></script>
+  <!-- /shared:scripts -->
 </body>
 </html>

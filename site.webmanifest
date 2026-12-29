@@ -1,7 +1,7 @@
 {
   "name": "Mechenable",
   "short_name": "Mechenable",
-  "description": "A personal mech reference: Metal Build instruction manuals and compatible third-party parts, in one searchable place.",
+  "description": "Metal Build instruction manuals, plus expansion sets and replacement parts from other makers.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

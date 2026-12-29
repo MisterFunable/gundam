@@ -1,6 +1,7 @@
 PORT ?= 8765
 HOST ?= 127.0.0.1
 PYTHON ?= python3
+NODE ?= node
 ICON_DIR := assets/icons
 MANUAL_IMG_DIR := assets/images/metal-build
 THUMB_DIR := $(MANUAL_IMG_DIR)/thumbs
@@ -13,7 +14,7 @@ THUMB_QUALITY ?= 80
 
 .DEFAULT_GOAL := help
 
-.PHONY: help serve open icons thumbs thumbs-manuals thumbs-alt check clean-icons clean-thumbs
+.PHONY: help serve open icons thumbs thumbs-manuals thumbs-alt pages check clean-icons clean-thumbs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -21,7 +22,8 @@ help: ## Show this help
 
 serve: ## Serve the site locally (PORT=8765 HOST=127.0.0.1)
 	@echo "Serving http://$(HOST):$(PORT)  (Ctrl+C to stop)"
-	@$(PYTHON) -m http.server $(PORT) --bind $(HOST)
+	@# The stock server queues 5 connections and drops scripts on image-heavy pages.
+	@$(PYTHON) -c "import http.server as h; S = h.ThreadingHTTPServer; S.request_queue_size = 128; S(('$(HOST)', $(PORT)), h.SimpleHTTPRequestHandler).serve_forever()"
 
 open: ## Open the served site in the default browser
 	@open "http://$(HOST):$(PORT)" 2>/dev/null || xdg-open "http://$(HOST):$(PORT)" 2>/dev/null || true
@@ -43,10 +45,11 @@ large-manuals: ## Generate the WebP images the zoom view loads (needs cwebp + si
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
 
-thumbs-manuals: ## Generate WebP card thumbnails from the full-res manual PNGs (needs cwebp)
+thumbs-manuals: ## Generate WebP card thumbnails from the full-res manual images (.png + .jpg) (needs cwebp)
 	@mkdir -p $(THUMB_DIR)
-	@for f in $(MANUAL_IMG_DIR)/*.png; do \
-		base=$$(basename "$$f" .png); \
+	@for f in $(MANUAL_IMG_DIR)/*.png $(MANUAL_IMG_DIR)/*.jpg; do \
+		[ -e "$$f" ] || continue; \
+		base=$$(basename "$$f"); base=$${base%.*}; \
 		cwebp -quiet -resize $(THUMB_WIDTH) 0 -q $(THUMB_QUALITY) "$$f" -o "$(THUMB_DIR)/$$base.webp" \
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
@@ -60,13 +63,21 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
 
-check: ## Verify deploy files are present and the catalog data is consistent
-	@node tools/check-data.js
-	@for f in index.html 404.html robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
+pages: ## Regenerate metal-build/, mb-alternatives/ and sitemap.xml from the data (needs node)
+	@$(NODE) tools/build-pages.mjs
+
+check: ## Verify SEO/deploy files are present and the generated pages match the data
+	@$(NODE) tools/check-data.js
+	@missing=0; \
+	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html \
+		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
+		js/boot.js js/render.js js/rates-fallback.js \
 		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo-mark.png \
 		$(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
-		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; fi; \
-	done
+		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; missing=1; fi; \
+	done; \
+	[ $$missing -eq 0 ] || { echo "Files are missing."; exit 1; }
+	@$(NODE) tools/build-pages.mjs --check
 
 clean-icons: ## Remove generated PNG icons (keeps the source SVGs)
 	rm -f $(ICON_DIR)/*.png

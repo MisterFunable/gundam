@@ -1,16 +1,17 @@
 # Mechenable
 
-A small static site for keeping mech reference in one place. The Metal Build line is the first collection: instruction manuals and the compatible third-party parts (stands, effect parts, LEDs, cases) that fit those figures. Served at [mechenable.com](https://mechenable.com/).
+A small static site for keeping mech reference in one place. The Metal Build line is the first collection: instruction manuals and the third-party expansion sets and replacement parts for those figures. Served at [mechenable.com](https://mechenable.com/).
 
 ## Local dev
 
-No build step. Use the Makefile:
+The site itself runs with no build step. One Node script (no dependencies) writes the pages search engines read; run it after changing the data. Use the Makefile:
 
 ```bash
 make serve          # http://127.0.0.1:8765
 make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
-make check          # verify deploy files and catalog data (images, links, cross-references)
+make pages          # regenerate metal-build/, mb-alternatives/ and sitemap.xml from the data (needs node)
+make check          # fails if a deploy file is missing or the generated pages are stale
 make icons          # regenerate favicons, app icons + OG image from assets/icons/mascot.png
 make thumbs         # regenerate WebP card and zoom images (needs cwebp)
 make thumbs-alt     # regenerate WebP thumbnails for the alternatives images only
@@ -20,34 +21,42 @@ make help           # list all targets
 ## Structure
 
 ```
-index.html               # Tabbed single page: Home / Metal Build (Manuals + Alternatives sub-tabs) / Resources / About
-css/styles.css           # Modern-minimal, RX-78 accent palette
-js/manuals-data.js       # Manual entries { name, series, type, image, pdf, release, product }
-js/alternatives-data.js  # Alternatives catalog + per-manual link map
-js/app.js                # Tabs, search, filters, modal, cross-linking
-assets/images/           # Metal Build cover images (full-res PNG)
-  metal-build/thumbs/    # Generated WebP card thumbnails (make thumbs)
-  metal-build/large/     # Generated WebP images for the zoom view (make thumbs)
-  alternatives/thumbs/   # Generated WebP thumbnails for alternatives (make thumbs)
-assets/manuals/          # Locally mirrored PDFs
+index.html                  # Home, plus Resources and About (#resources, #about). Hand-written.
+metal-build/index.html      # GENERATED: every release, manual link, date and list price
+mb-alternatives/index.html  # GENERATED: third-party expansion sets and replacement parts
+sitemap.xml                 # GENERATED: the three pages, each with the day its content last changed
+tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html
+tools/pages.lock.json       # GENERATED: content hash + date per page, so a rebuild changes nothing
+css/styles.css              # Modern-minimal, RX-78 accent palette
+js/manuals-data.js          # Manual entries { name, series, type, image, pdf, release, product, msrp }
+js/alternatives-data.js     # MB Alternatives catalog + per-manual link map
+js/boot.js                  # Runs first: marks JavaScript as on, redirects old addresses
+js/brands-data.js           # What each brand makes, and its official page if it has one
+js/render.js                # Card HTML, dates and money. Shared by the browser and the generator
+js/rates-fallback.js        # Dated exchange rates used when the live ones cannot be fetched
+js/app.js                   # Search, filters, currency, dialogs
+assets/images/              # Cover images (full-res)
+  metal-build/large/        # Generated WebP images for the zoom view (make thumbs)
+  metal-build/thumbs/       # Generated WebP card thumbnails (make thumbs)
+  alternatives/thumbs/      # Generated WebP thumbnails for alternatives (make thumbs)
+assets/manuals/             # Locally mirrored PDFs
 ```
+
+The generated pages are the same pages the app runs on: they arrive with the full list in the HTML (for search engines and for readers without JavaScript), then `js/app.js` redraws it with today's dates, the reader's currency and the filters in the address. Each has its own title, description, canonical URL and JSON-LD (`CollectionPage`, `BreadcrumbList`, `ItemList`). Third-party listings are deliberately not marked up as `Product` or `Offer`: nothing is sold here. Edit the blocks between `<!-- shared:... -->` comments in `index.html` to change the nav, footer or dialogs everywhere, then run `make pages`.
 
 ## Adding content
 
-- **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the PNG in `assets/images/metal-build/`, then run `make thumbs` (cards load the WebP thumb, the zoom view loads the larger WebP and links to the full-res PNG). Use `https://` links: Tamashii redirects its old `/images/item/` PDF addresses through plain `http://`, so copy the address the PDF ends up at.
-- **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`, drop the image(s) in `assets/images/alternatives/` (`.png` or `.jpg`), then run `make thumbs-alt` (cards and the detail gallery load the WebP thumb). Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic).
+- **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the image in `assets/images/metal-build/`, then run `make thumbs` and `make pages` (cards load the WebP thumb; the zoom view loads the larger WebP and links to the full-res image). Use `https://` links: Tamashii redirects its old `/images/item/` PDF addresses through plain `http://`, so copy the address the PDF ends up at. `pdf`, `image` and `product` may be `""`: a release with no PDF shows "Upcoming" when its `release` date is in the future and "Manual not found yet" otherwise, and the counts on the page (derived from the data) only call entries with a PDF manuals. `msrp` is Bandai's Japanese list price in yen, tax included.
+- **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`, drop the image(s) in `assets/images/alternatives/` (`.png` or `.jpg`), then run `make thumbs-alt` and `make pages`. Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic). Only expansion sets and replacement parts go in: no complete figures, stands, cases or decals. `madeFor` is `metal-build` or `kit` (1/100 plastic kits); `figures` are the short figure names used for labels and grouping; `code` is the maker's product code; `brand` is the maker (`""` when the listing does not say). `status` (`Owned` / `Community-tested` / `Unverified`) shows as a badge on the card; an entry without one counts as Unverified.
+- **Prices** → store what the shop showed: `priceAmount` (number or `null`), `priceCurrency` (ISO code), `priceApprox`, `priceSeen` (`YYYY-MM-DD`). The reader picks a currency (guessed from the browser's region, remembered in `localStorage`). Other currencies are converted with daily rates from the open [exchange-api](https://github.com/fawazahmed0/exchange-api) (jsDelivr first, its Cloudflare mirror second), cached for 12 hours, and always marked `≈`. The detail dialog keeps the original amount, currency and date. If the rates cannot be fetched the table in `js/rates-fallback.js` is used and the page says so; refresh that table now and then.
+- **Shareable links** → `metal-build/?series=&type=&manual=has|upcoming|missing&sort=oldest|name&q=` and `mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=price-asc|price-desc|name&group=brand|figure|none&q=&part=` (`part` opens that entry's dialog). Old `/#manuals` and `/#alternatives` links redirect, parameters included.
 - **Manual → alternatives link** → add an entry to `window.MANUAL_ALT_LINKS` keyed by the exact manual name.
 
 Run `make check` afterwards.
 
-## Shareable addresses
-
-- `?series=Seed&type=Option%20Set&sort=newest&q=strike#manuals`
-- `?category=Stand&q=base#alternatives`, or `?part=<exact part name>#alternatives` to open one part
-
 ## Content Security Policy
 
-`index.html` carries a policy that only allows this site's own files and Google Fonts. A new external script, image or font host has to be added there, and inline `style="..."` or `<script>` code is blocked.
+`index.html` carries a policy, copied into the generated pages, that only allows this site's own files, Google Fonts and the two exchange-rate hosts. A new external script, image or font host has to be added there, and inline `style="..."` or `<script>` code is blocked.
 
 ## Deploy (GitHub Pages)
 
@@ -55,6 +64,7 @@ Run `make check` afterwards.
 2. In repo settings → Pages → source = `main` / `/ (root)`.
 3. Custom domain: the root `CNAME` file serves the site at [mechenable.com](https://mechenable.com/). Set the same domain in Settings → Pages, and point DNS at GitHub (apex `A` records or a `CNAME` to `misterfunable.github.io`).
 4. The `.nojekyll` file disables Jekyll so filenames with `[`, `(`, spaces, etc. serve correctly.
+5. Commit the generated files (`metal-build/`, `mb-alternatives/`, `sitemap.xml`, `tools/pages.lock.json`). `make check` fails when they do not match the data.
 
 The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, etc.), OS cruft, and logs.
 

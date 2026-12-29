@@ -6,10 +6,10 @@ const vm = require("vm");
 
 const root = path.join(__dirname, "..");
 const sandbox = { window: {} };
-for (const file of ["js/manuals-data.js", "js/alternatives-data.js"]) {
+for (const file of ["js/manuals-data.js", "js/alternatives-data.js", "js/brands-data.js"]) {
   vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox);
 }
-const { MANUALS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS } = sandbox.window;
+const { MANUALS, MANUAL_SOURCES, ALTERNATIVES, ALT_CATEGORIES, MANUAL_ALT_LINKS, BRANDS } = sandbox.window;
 
 const problems = [];
 const report = (name, text) => problems.push(`${name}: ${text}`);
@@ -43,10 +43,10 @@ const partNames = checkUnique(ALTERNATIVES);
 const categories = new Set(ALT_CATEGORIES.map((c) => c.key));
 
 for (const m of MANUALS) {
-  for (const field of ["series", "type", "pdf", "release"]) {
+  for (const field of ["series", "type", "release"]) {
     if (!m[field]) report(m.name, `no ${field}`);
   }
-  if (m.image) checkImage(m.name, m.image, ["thumbs", "large"]);
+  if (m.image) checkImage(m.name, m.image, /\.png$/i.test(m.image) ? ["thumbs", "large"] : ["thumbs"]);
   if (m.pdf) checkLink(m.name, m.pdf, true);
   if (m.product) checkLink(m.name, m.product);
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(m.release)) report(m.name, `release is not YYYY-MM or YYYY-MM-DD (${m.release})`);
@@ -54,7 +54,9 @@ for (const m of MANUALS) {
 for (const s of MANUAL_SOURCES) checkLink(s.label, s.url);
 for (const a of ALTERNATIVES) {
   if (!categories.has(a.category)) report(a.name, `unknown category ${a.category}`);
-  checkLink(a.name, a.url);
+  if (a.url) checkLink(a.name, a.url);
+  if (a.madeFor !== "metal-build" && a.madeFor !== "kit") report(a.name, `madeFor must be metal-build or kit (${a.madeFor})`);
+  if (!a.figures || !a.figures.length) report(a.name, "no figures");
   if (a.sourceUrl) checkLink(a.name, a.sourceUrl);
   for (const image of new Set([a.image, ...(a.gallery || [])].filter(Boolean))) checkImage(a.name, image, ["thumbs"]);
   for (const name of a.compatibleWith || []) if (!manualNames.has(name)) report(a.name, `unknown manual ${name}`);
@@ -64,13 +66,7 @@ for (const [manual, parts] of Object.entries(MANUAL_ALT_LINKS)) {
   for (const part of parts) if (!partNames.has(part)) report("MANUAL_ALT_LINKS", `unknown part ${part}`);
 }
 
-const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-for (const [text, count] of html.matchAll(/(\d+) Metal Build/g)) {
-  if (Number(count) !== MANUALS.length) report("index.html", `says "${text}", the data has ${MANUALS.length}`);
-}
-for (const type of new Set(MANUALS.map((m) => m.type))) {
-  if (!html.includes(`<option value="${type}">`)) report("index.html", `no "Show" option for type ${type}`);
-}
+for (const b of BRANDS) if (b.site) checkLink(b.name, b.site);
 const noImage = MANUALS.filter((m) => !m.image).map((m) => m.name);
 if (noImage.length) console.log(`  note no image yet: ${noImage.join(", ")}`);
 

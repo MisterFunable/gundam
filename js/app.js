@@ -1,112 +1,47 @@
 (function () {
+  var R = window.MechRender;
   var manuals = window.MANUALS || [];
   var manualSources = window.MANUAL_SOURCES || [];
   var alternatives = window.ALTERNATIVES || [];
+  var seriesNames = window.MANUAL_SERIES_NAMES || {};
+  var brands = window.BRANDS || [];
   var altCategories = window.ALT_CATEGORIES || [{ key: "All", label: "All" }];
   var manualAltLinks = window.MANUAL_ALT_LINKS || {};
-  var seriesNames = window.MANUAL_SERIES_NAMES || {};
-  function seriesName(key) { return seriesNames[key] || key; }
   var altByName = alternatives.reduce(function (acc, a) { acc[a.name] = a; return acc; }, {});
 
-  function escapeHtml(str) {
-    if (str == null) return "";
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+  var escapeHtml = R.escapeHtml, matches = R.matches, plural = R.plural, manualStatus = R.manualStatus,
+    altStatusOf = R.altStatusOf;
 
-  // Search text: no case, accents or punctuation, so "kampfer", "hi nu" and
-  // "x1" find "Kämpfer", "Hi-ν" and "X-1".
-  function normalize(str) {
-    return String(str == null ? "" : str).toLowerCase().normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "").replace(/ν/g, "nu");
-  }
-  // Every word typed has to start a word of the text, in any order. The text is
-  // read twice, with punctuation removed ("x1") and as a space ("x 1").
-  function matches(text, query) {
-    var punctuation = /[^\p{L}\p{N}\s]+/gu;
-    var plain = normalize(text);
-    var hay = " " + (plain.replace(punctuation, "") + " " + plain.replace(punctuation, " ")).replace(/\s+/g, " ");
-    return normalize(query).replace(punctuation, "").split(/\s+/).filter(Boolean)
-      .every(function (word) { return hay.indexOf(" " + word) !== -1; });
+  // Every page says where the site root is ("" or "../") and which page it is:
+  // "home", "metal-build" or "mb-alternatives".
+  var html = document.documentElement;
+  var ROOT = html.getAttribute("data-root") || "";
+  var PAGE = html.getAttribute("data-page") || "home";
+  var TODAY = R.todayKey(new Date());
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
   function setFilter(container, key) {
-    container.querySelectorAll(".chip").forEach(function (c) {
+    container.querySelectorAll("[data-filter]").forEach(function (c) {
       var on = c.getAttribute("data-filter") === key;
       c.classList.toggle("is-active", on);
       c.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
-  function tagClass(prefix, val) {
-    return prefix + "-" + String(val).replace(/[^A-Za-z0-9]/g, "-");
+  function setSelect(select, value) {
+    if (select) select.value = value;
   }
 
-  function isExternal(href) {
-    return /^https?:\/\//i.test(href);
-  }
-
-  function thumbUrl(image) {
-    return image.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/thumbs/$1.webp");
-  }
-  function largeUrl(image) {
-    return image.replace(/\/([^/]+)\.(png|jpe?g)$/i, "/large/$1.webp");
-  }
-
-  // Manuals a part is listed under, whichever of the two data files says so.
-  function manualsForPart(alt) {
-    var names = (alt.compatibleWith || []).slice();
-    Object.keys(manualAltLinks).forEach(function (manual) {
-      if (manualAltLinks[manual].indexOf(alt.name) !== -1 && names.indexOf(manual) === -1) names.push(manual);
-    });
-    return names;
-  }
-
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-  function releaseLabel(release) {
-    var parts = String(release || "").split("-");
-    if (parts.length < 2) return "";
-    var month = MONTHS[parseInt(parts[1], 10) - 1];
-    if (!month) return "";
-    return parts.length > 2 ? month + " " + parseInt(parts[2], 10) + ", " + parts[0] : month + " " + parts[0];
-  }
-
-  var VENDOR_ICONS = {
-    aliexpress:
-      '<svg class="vendor-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-        '<rect x="2" y="4" width="20" height="16" rx="4" fill="#FF4747"/>' +
-        '<path d="M8.4 15.5l2.7-7h1.9l2.6 7h-1.7l-.55-1.6h-2.75l-.55 1.6H8.4zm2.55-2.95h1.95l-.98-2.9-.97 2.9z" fill="#fff"/>' +
-      '</svg>',
-    amazon:
-      '<svg class="vendor-icon" viewBox="0 0 24 24" aria-hidden="true">' +
-        '<rect x="2" y="4" width="20" height="16" rx="4" fill="#131A22"/>' +
-        '<path d="M6.5 14.5c2.6 1.6 6 2 9.5.6" stroke="#FF9900" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
-        '<path d="M15.8 14.4l1.6.9-.4-1.8" stroke="#FF9900" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
-        '<circle cx="12" cy="9.6" r="2" stroke="#fff" stroke-width="1.4" fill="none"/>' +
-        '<path d="M13.4 11l1.1 1.1" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>' +
-      '</svg>',
-    generic:
-      '<svg class="vendor-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M6 6L4 3H2"/>' +
-      '</svg>'
-  };
-
-  function vendorFromUrl(url) {
-    var u = String(url || "").toLowerCase();
-    if (u.indexOf("aliexpress") !== -1) return "aliexpress";
-    if (u.indexOf("amazon.") !== -1 || u.indexOf("amzn.") !== -1) return "amazon";
-    return "generic";
-  }
-
-  function vendorLabel(key) {
-    if (key === "aliexpress") return "AliExpress";
-    if (key === "amazon") return "Amazon";
-    return "Open link";
+  function store(key, value) {
+    try {
+      if (value === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, value);
+    } catch (e) { /* private mode or storage off: carry on without it */ }
+    return null;
   }
 
   // ---------- FOCUS TRAP ----------
@@ -126,174 +61,224 @@
     }
   }
 
-  // ---------- TABS (ARIA) ----------
-  var tabButtons = document.querySelectorAll("[data-tab]");
+  // ---------- NAV ----------
+  // Metal Build and MB Alternatives are pages of their own. Home, Resources and
+  // About share the home page, so there those three swap in place.
   var panels = document.querySelectorAll(".tab-panel");
-  var currentTab = null;
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var currentPanel = null;
 
-  // Sub-tabs live inside the Metal Build panel (Manuals / Alternatives).
-  var subTabButtons = document.querySelectorAll('.subtabs [data-subtab]');
-  var subPanels = document.querySelectorAll(".subpanel");
-  var currentSubTab = "manuals";
-  var MANUAL_DEFAULTS = { filter: "All", type: "All", sort: "series", query: "" };
-  var manualsState = Object.assign({}, MANUAL_DEFAULTS);
-  var altState = { filter: "All", query: "" };
-  var openPart = null;
-  var partPushed = false;
-
-  function currentView() {
-    return currentTab === "metal-build" ? currentSubTab : currentTab;
+  function hasPanel(name) {
+    return Array.prototype.some.call(panels, function (p) { return p.getAttribute("data-panel") === name; });
   }
 
-  // The view, search and filters live in the address, so any list can be shared
-  // and Back returns to the previous view.
-  function currentUrl() {
-    var view = currentView();
-    var params = new URLSearchParams();
-    if (view === "manuals") {
-      if (manualsState.filter !== "All") params.set("series", manualsState.filter);
-      if (manualsState.type !== "All") params.set("type", manualsState.type);
-      if (manualsState.sort !== MANUAL_DEFAULTS.sort) params.set("sort", manualsState.sort);
-      if (manualsState.query) params.set("q", manualsState.query);
-    } else if (view === "alternatives") {
-      if (altState.filter !== "All") params.set("category", altState.filter);
-      if (altState.query) params.set("q", altState.query);
-      if (openPart) params.set("part", openPart);
-    }
-    var query = params.toString();
-    return location.pathname + (query ? "?" + query : "") + "#" + view;
-  }
-  // push: a new step for Back. Otherwise the current step is updated in place.
-  function syncUrl(push) {
-    var url = currentUrl();
-    if (url === location.pathname + location.search + location.hash) return;
-    // Safari throws when the address changes too often, for example while typing.
-    try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* keep the old address */ }
-  }
-
-  function activateSubTab(name, opts) {
+  function activatePanel(name, opts) {
     opts = opts || {};
-    if (!name) return;
-    currentSubTab = name;
-    subTabButtons.forEach(function (b) {
-      var isMatch = b.getAttribute("data-subtab") === name;
-      b.classList.toggle("is-active", isMatch);
-      b.setAttribute("aria-selected", isMatch ? "true" : "false");
-      b.tabIndex = isMatch ? 0 : -1;
-    });
-    subPanels.forEach(function (p) {
-      var isMatch = p.getAttribute("data-subpanel") === name;
-      p.classList.toggle("is-active", isMatch);
-      if (isMatch) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
-    });
-    if (!opts.silent) {
-      syncUrl(true);
-      window.scrollTo(0, 0);
-    }
-  }
-
-  function activateTab(name, opts) {
-    opts = opts || {};
-    if (currentTab === name && !opts.force) {
-      if (opts.subtab) activateSubTab(opts.subtab, opts);
-      return;
-    }
-    tabButtons.forEach(function (b) {
-      var isMatch = b.getAttribute("data-tab") === name;
-      b.classList.toggle("is-active", isMatch);
-      if (b.getAttribute("role") === "tab") {
-        b.setAttribute("aria-selected", isMatch ? "true" : "false");
-        b.tabIndex = isMatch ? 0 : -1;
-      }
+    if (!hasPanel(name)) return;
+    navLinks.forEach(function (link) {
+      var on = link.getAttribute("data-nav") === name;
+      if (!link.classList.contains("tab")) return;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
     });
     panels.forEach(function (p) {
-      var isMatch = p.getAttribute("data-panel") === name;
-      p.classList.toggle("is-active", isMatch);
-      if (isMatch) { p.removeAttribute("hidden"); } else { p.setAttribute("hidden", ""); }
+      var on = p.getAttribute("data-panel") === name;
+      p.classList.toggle("is-active", on);
+      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
     });
-    currentTab = name;
-    if (opts.subtab) activateSubTab(opts.subtab, { silent: true });
+    currentPanel = name;
     if (!opts.silent) {
-      syncUrl(true);
-      window.scrollTo(0, 0);
+      if (history && history.replaceState) {
+        history.pushState(null, "", location.pathname + (name === "home" ? "" : "#" + name));
+      }
+      scrollToTop();
     }
   }
 
-  tabButtons.forEach(function (btn) {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      activateTab(btn.getAttribute("data-tab"), { subtab: btn.getAttribute("data-subtab") });
-    });
-  });
-
-  var tablist = document.querySelector('.tabs[role="tablist"]');
-  if (tablist) {
-    tablist.addEventListener("keydown", function (e) {
-      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-      var idx = tabs.indexOf(document.activeElement);
-      if (idx === -1) return;
-      var next = null;
-      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
-      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
-      else if (e.key === "Home") next = tabs[0];
-      else if (e.key === "End") next = tabs[tabs.length - 1];
-      if (next) {
+  if (PAGE === "home") {
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var name = link.getAttribute("data-nav");
+        if (!hasPanel(name) || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        next.focus();
-        activateTab(next.getAttribute("data-tab"));
-      }
-    });
-  }
-
-  subTabButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activateSubTab(btn.getAttribute("data-subtab"));
-    });
-  });
-
-  var subTablist = document.querySelector('.subtabs[role="tablist"]');
-  if (subTablist) {
-    subTablist.addEventListener("keydown", function (e) {
-      var tabs = Array.prototype.slice.call(subTablist.querySelectorAll('[role="tab"]'));
-      var idx = tabs.indexOf(document.activeElement);
-      if (idx === -1) return;
-      var next = null;
-      if (e.key === "ArrowRight") next = tabs[(idx + 1) % tabs.length];
-      else if (e.key === "ArrowLeft") next = tabs[(idx - 1 + tabs.length) % tabs.length];
-      else if (e.key === "Home") next = tabs[0];
-      else if (e.key === "End") next = tabs[tabs.length - 1];
-      if (next) {
-        e.preventDefault();
-        next.focus();
-        activateSubTab(next.getAttribute("data-subtab"));
-      }
-    });
-  }
-
-  function openFromHash() {
-    var name = (location.hash || "").replace(/^#/, "");
-    function has(attr) {
-      return Array.prototype.some.call(document.querySelectorAll("[" + attr + "]"), function (el) {
-        return el.getAttribute(attr) === name;
+        activatePanel(name);
       });
+    });
+    var openFromHash = function () {
+      var name = (location.hash || "").replace(/^#/, "");
+      if (hasPanel(name)) activatePanel(name, { silent: true });
+      else if (!currentPanel || !location.hash) activatePanel("home", { silent: true });
+    };
+    openFromHash();
+    // popstate covers Back and Forward as well as a typed #link.
+    window.addEventListener("popstate", openFromHash);
+  }
+
+  // Arrow keys still walk the main nav, as they did when it was a tab list.
+  var navBar = document.querySelector(".tabs");
+  if (navBar) {
+    navBar.addEventListener("keydown", function (e) {
+      var links = Array.prototype.slice.call(navBar.querySelectorAll(".tab"))
+        .filter(function (el) { return el.offsetParent !== null; });
+      var idx = links.indexOf(document.activeElement);
+      if (idx === -1) return;
+      var next = null;
+      if (e.key === "ArrowRight") next = links[(idx + 1) % links.length];
+      else if (e.key === "ArrowLeft") next = links[(idx - 1 + links.length) % links.length];
+      else if (e.key === "Home") next = links[0];
+      else if (e.key === "End") next = links[links.length - 1];
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+  }
+
+  // ---------- MONEY ----------
+  // Prices are stored as the shop showed them. The reader picks a currency and
+  // everything else is converted with a daily exchange rate, marked "≈".
+  var CURRENCIES = ["USD", "EUR", "GBP", "JPY", "CLP", "MXN", "ARS", "BRL", "PEN", "COP", "CAD", "AUD"];
+  var REGION_CURRENCY = { US: "USD", GB: "GBP", JP: "JPY", CL: "CLP", MX: "MXN", AR: "ARS", BR: "BRL", PE: "PEN", CO: "COP", CA: "CAD", AU: "AUD" };
+  "AT BE BG CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK".split(" ").forEach(function (region) {
+    REGION_CURRENCY[region] = "EUR";
+  });
+  var CURRENCY_KEY = "mechenable.currency";
+  var RATES_KEY = "mechenable.rates";
+  var RATES_TTL = 12 * 60 * 60 * 1000;
+  var RATES_URLS = [
+    "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json",
+    "https://latest.currency-api.pages.dev/v1/currencies/usd.min.json"
+  ];
+  var fallbackRates = window.RATES_FALLBACK || { date: "", usd: { usd: 1 } };
+
+  // Where the clock is set says more than the language: many browsers in Chile
+  // report a bare "es", or "en-US".
+  var ZONE_CURRENCY = [
+    [/^(America\/(Santiago|Punta_Arenas|Coyhaique)|Pacific\/Easter)$/, "CLP"],
+    [/^America\/(Argentina\/.+|Buenos_Aires)$/, "ARS"],
+    [/^America\/Lima$/, "PEN"],
+    [/^America\/Bogota$/, "COP"],
+    [/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Manaus|Belem|Cuiaba)$/, "BRL"],
+    [/^America\/(Mexico_City|Monterrey|Merida|Cancun|Tijuana|Chihuahua|Hermosillo|Mazatlan)$/, "MXN"],
+    [/^Asia\/Tokyo$/, "JPY"],
+    [/^Europe\/London$/, "GBP"],
+    [/^Australia\//, "AUD"]
+  ];
+
+  function guessCurrency() {
+    var zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) { /* language is next */ }
+    for (var z = 0; z < ZONE_CURRENCY.length; z++) {
+      if (ZONE_CURRENCY[z][0].test(zone)) return ZONE_CURRENCY[z][1];
     }
-    if (name && has("data-subpanel")) activateTab("metal-build", { silent: true, force: true, subtab: name });
-    else if (name === "metal-build") activateTab(name, { silent: true, force: true, subtab: "manuals" });
-    else if (name && has("data-panel")) activateTab(name, { silent: true, force: true });
-    else if (!name || !currentTab) activateTab("home", { silent: true, force: true });
+    // Then the region in "es-CL" or "zh-Hant-TW".
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    for (var i = 0; i < langs.length; i++) {
+      var region = /-([A-Za-z]{2})(?:-|$)/.exec(String(langs[i]));
+      if (region && REGION_CURRENCY[region[1].toUpperCase()]) return REGION_CURRENCY[region[1].toUpperCase()];
+    }
+    return "USD";
+  }
+
+  // Takes what a rates source sent and keeps only what can be trusted: a date,
+  // and for each currency a positive number within reach of the saved table.
+  // Returns null when most of it is unusable.
+  function readRates(data) {
+    if (!data || typeof data !== "object" || !data.usd || typeof data.usd !== "object") return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data.date))) return null;
+    var table = { usd: 1 };
+    var good = 0;
+    CURRENCIES.forEach(function (code) {
+      var key = code.toLowerCase();
+      if (key === "usd") return;
+      var value = data.usd[key];
+      var saved = fallbackRates.usd[key];
+      var ok = typeof value === "number" && isFinite(value) && value > 0 &&
+        (!saved || (value > saved / 20 && value < saved * 20));
+      if (ok) { table[key] = value; good++; }
+      else if (saved) table[key] = saved;
+    });
+    return good >= (CURRENCIES.length - 1) / 2 ? { date: String(data.date), usd: table } : null;
+  }
+
+  var savedCurrency = store(CURRENCY_KEY);
+  var currency = CURRENCIES.indexOf(savedCurrency) !== -1 ? savedCurrency : guessCurrency();
+  var rates = { date: fallbackRates.date, usd: fallbackRates.usd, source: "saved" };
+
+  function money() {
+    return { currency: currency, rates: rates.usd };
+  }
+
+  var ratesFresh = false;
+  (function loadCachedRates() {
+    var cached = null;
+    try { cached = JSON.parse(store(RATES_KEY) || "null"); } catch (e) { cached = null; }
+    var table = readRates(cached);
+    if (!table || typeof cached.fetchedAt !== "number") return;
+    // An older cache than the table shipped with the site is no use.
+    if (table.date < fallbackRates.date) return;
+    rates = { date: table.date, usd: table.usd, source: "cache" };
+    var age = Date.now() - cached.fetchedAt;
+    ratesFresh = age >= 0 && age < RATES_TTL;
+  })();
+
+  function fetchRates(index) {
+    if (index >= RATES_URLS.length || !window.fetch) return;
+    window.fetch(RATES_URLS[index]).then(function (response) {
+      if (!response.ok) throw new Error("rates " + response.status);
+      return response.json();
+    }).then(function (data) {
+      var table = readRates(data);
+      if (!table) throw new Error("rates unreadable");
+      rates = { date: table.date, usd: table.usd, source: "live" };
+      store(RATES_KEY, JSON.stringify({ fetchedAt: Date.now(), date: table.date, usd: table.usd }));
+      renderPrices();
+    }).catch(function () {
+      fetchRates(index + 1);
+    });
+  }
+
+  var currencySelects = document.querySelectorAll("[data-currency]");
+  currencySelects.forEach(function (select) {
+    select.innerHTML = CURRENCIES.map(function (code) {
+      return '<option value="' + code + '">Prices: ' + code + '</option>';
+    }).join("");
+    select.value = currency;
+    select.addEventListener("change", function () {
+      currency = select.value;
+      store(CURRENCY_KEY, currency);
+      currencySelects.forEach(function (other) { other.value = currency; });
+      renderPrices();
+    });
+  });
+
+  // Says plainly what a "≈" price is, and how old the rate behind it is.
+  function renderRateNotes() {
+    var when = R.dayLabel(rates.date) || "an unknown date";
+    var rate = rates.source === "saved"
+      ? "a saved rate from " + when + " (today's did not load)"
+      : "the rate of " + when;
+    document.querySelectorAll("[data-rate-note]").forEach(function (el) {
+      if (el.getAttribute("data-rate-note") === "msrp") {
+        el.textContent = "List prices are Bandai's for Japan, tax included." +
+          (currency === "JPY" ? "" : " ≈ converts them at " + rate + ".");
+      } else {
+        el.textContent = "Prices are what I saw at the shop. ≈ is converted at " + rate +
+          ". Open the listing for today's price.";
+      }
+    });
   }
 
   // ---------- SOURCES ----------
   var sourcesList = document.getElementById("sources-list");
+  var sourcesBox = document.getElementById("sources");
   if (sourcesList && manualSources.length) {
     sourcesList.innerHTML = manualSources.map(function (s) {
       return (
         '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' +
         '<strong>' + escapeHtml(s.label) + '</strong></a>' +
-        (s.note ? ' — <span>' + escapeHtml(s.note) + '</span>' : '') +
+        (s.note ? ' <span>' + escapeHtml(s.note) + '</span>' : '') +
         '</li>'
       );
     }).join("");
+    if (sourcesBox) sourcesBox.removeAttribute("hidden");
   }
 
   // ---------- MANUALS ----------
@@ -302,91 +287,94 @@
   var manualsSearch = document.getElementById("manuals-search");
   var manualsFilters = document.getElementById("manuals-filters");
   var manualsType = document.getElementById("manuals-type");
+  var manualsAvailability = document.getElementById("manuals-availability");
   var manualsSort = document.getElementById("manuals-sort");
-  var SORTS = {
-    series: null,
-    newest: function (a, b) { return a.release < b.release ? 1 : a.release > b.release ? -1 : 0; },
-    oldest: function (a, b) { return a.release < b.release ? -1 : a.release > b.release ? 1 : 0; },
-    name: function (a, b) { return a.name.localeCompare(b.name, "en", { numeric: true }); }
-  };
+  var manualsClear = document.getElementById("manuals-clear");
+  var manualsState = { filter: "All", type: "All", manual: "any", sort: "newest", query: "" };
+
+  var pdfTotal = manuals.filter(function (m) { return m.pdf; }).length;
+
+  function statusOf(m) {
+    return manualStatus(m, TODAY);
+  }
+
+  function manualCard(m) {
+    return R.manualCardHtml(m, { root: ROOT, today: TODAY, altLinks: manualAltLinks, seriesNames: seriesNames, money: money() });
+  }
+
+  function manualsFiltered() {
+    var s = manualsState;
+    return s.filter !== "All" || s.type !== "All" || s.manual !== "any" || s.query !== "";
+  }
 
   function renderManuals() {
     if (!manualsGrid) return;
+    var s = manualsState;
     var filtered = manuals.filter(function (m) {
-      if (manualsState.filter !== "All" && m.series !== manualsState.filter) return false;
-      if (manualsState.type !== "All" && m.type !== manualsState.type) return false;
-      return matches([m.name, m.series, seriesName(m.series), m.type, releaseLabel(m.release)].join(" "), manualsState.query);
+      var status = statusOf(m);
+      if (s.filter !== "All" && m.series !== s.filter) return false;
+      if (s.type !== "All" && m.type !== s.type) return false;
+      if (s.manual !== "any" && status !== s.manual) return false;
+      return matches([m.name, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[status] || ""].join(" "), s.query);
     });
-    if (SORTS[manualsState.sort]) filtered.sort(SORTS[manualsState.sort]);
+    var narrowed = manualsFiltered();
 
+    // "Manuals" only counts entries that have a PDF. The rest are releases.
     if (manualsCount) {
-      manualsCount.textContent = filtered.length + " / " + manuals.length + " manuals";
+      var shownPdfs = filtered.filter(function (m) { return m.pdf; }).length;
+      if (pdfTotal === manuals.length) {
+        manualsCount.textContent = narrowed
+          ? filtered.length + " of " + plural(manuals.length, "manual")
+          : plural(manuals.length, "manual");
+      } else {
+        manualsCount.textContent = (narrowed
+          ? filtered.length + " of " + plural(manuals.length, "release")
+          : plural(manuals.length, "release")) + ", " + shownPdfs + " with a manual";
+      }
     }
+    if (manualsClear) manualsClear.hidden = !narrowed;
 
     if (!filtered.length) {
-      manualsGrid.innerHTML = '<div class="no-results"><p>No manuals match your search.</p><button type="button" class="btn" data-clear="manuals">Clear search and filters</button></div>';
+      manualsGrid.innerHTML =
+        '<div class="no-results"><p>No manuals match that.</p>' +
+        '<button type="button" class="btn" data-clear="manuals">Clear search and filters</button></div>';
       return;
     }
 
-    manualsGrid.innerHTML = filtered.map(function (m) {
-      var mediaHtml = m.image
-        ? '<button type="button" class="card-media" data-zoom="' + escapeHtml(m.image) + '" data-zoom-name="' + escapeHtml(m.name) + '" aria-label="Zoom image of ' + escapeHtml(m.name) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(m.image)) + '" alt="" width="400" height="500"></button>'
-        : '<div class="card-media no-image" aria-hidden="true">PDF</div>';
+    manualsGrid.innerHTML = R.sortManuals(filtered, s.sort).map(manualCard).join("");
+  }
 
-      var pdfLabel = isExternal(m.pdf) ? "View manual" : "Download PDF";
-      var pdfIcon = isExternal(m.pdf)
-        ? '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>'
-        : '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-
-      var alts = manualAltLinks[m.name];
-      var altHtml = "";
-      if (alts && alts.length) {
-        altHtml = '<div class="alt-inline"><strong>Alternatives</strong>' +
-          alts.map(function (a) {
-            return '<a href="#alternatives" data-alt-jump="' + escapeHtml(a) + '">' + escapeHtml(a) + '</a>';
-          }).join("") +
-          '</div>';
-      }
-
-      var release = releaseLabel(m.release);
-      var releaseHtml = release ? '<span class="tag tag-date">' + escapeHtml(release) + '</span>' : "";
-
-      var productHtml = m.product
-        ? '<a class="card-source" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">Tamashii product page</a>'
-        : "";
-
-      return (
-        '<article class="card manual-card">' +
-          mediaHtml +
-          '<div class="card-body">' +
-            '<h3 class="card-name">' + escapeHtml(m.name) + '</h3>' +
-            '<div class="card-meta">' +
-              '<span class="tag ' + tagClass("series", m.series) + '" title="' + escapeHtml(seriesName(m.series)) + '">' + escapeHtml(m.series) + '</span>' +
-              '<span class="tag ' + tagClass("type", m.type) + '">' + escapeHtml(m.type) + '</span>' +
-              releaseHtml +
-            '</div>' +
-            altHtml +
-            '<div class="card-actions">' +
-              '<a class="link-btn primary" href="' + escapeHtml(m.pdf) + '" target="_blank" rel="noopener noreferrer">' +
-                pdfIcon + '<span>' + pdfLabel + '</span>' +
-              '</a>' +
-            '</div>' +
-            productHtml +
-          '</div>' +
-        '</article>'
-      );
-    }).join("");
+  // Fills in whatever is given and resets the rest. The sort order is a
+  // preference more than a filter, so it stays unless one is passed.
+  function showManuals(opts) {
+    opts = opts || {};
+    var s = manualsState;
+    s.filter = manuals.some(function (m) { return m.series === opts.series; }) ? opts.series : "All";
+    s.type = manuals.some(function (m) { return m.type === opts.type; }) ? opts.type : "All";
+    s.manual = manuals.some(function (m) { return statusOf(m) === opts.manual; }) ? opts.manual : "any";
+    if (opts.sort === "newest" || opts.sort === "oldest" || opts.sort === "name") s.sort = opts.sort;
+    s.query = (opts.query || "").trim();
+    if (manualsSearch) manualsSearch.value = s.query;
+    if (manualsFilters) setFilter(manualsFilters, s.filter);
+    setSelect(manualsType, s.type);
+    setSelect(manualsAvailability, s.manual);
+    setSelect(manualsSort, s.sort);
+    renderManuals();
   }
 
   if (manualsFilters) {
-    var seriesKeys = ["All"];
+    var seriesKeys = [];
+    var seriesCounts = {};
     manuals.forEach(function (m) {
+      if (!m.series) return;
       if (seriesKeys.indexOf(m.series) === -1) seriesKeys.push(m.series);
+      seriesCounts[m.series] = (seriesCounts[m.series] || 0) + 1;
     });
-    manualsFilters.innerHTML = seriesKeys.map(function (k) {
-      var count = k === "All" ? manuals.length : manuals.filter(function (m) { return m.series === k; }).length;
-      return '<button type="button" class="chip" data-filter="' + escapeHtml(k) + '">' + escapeHtml(seriesName(k)) + ' <span class="chip-count">' + count + '</span></button>';
-    }).join("");
+    manualsFilters.innerHTML = '<button type="button" class="chip" data-filter="All">All</button>' +
+      seriesKeys.map(function (k) {
+        return '<button type="button" class="chip" data-filter="' + escapeHtml(k) + '">' + escapeHtml(seriesNames[k] || k) +
+          ' <span class="chip-n">' + seriesCounts[k] + '</span></button>';
+      }).join("");
     manualsFilters.addEventListener("click", function (e) {
       var btn = e.target.closest(".chip");
       if (!btn) return;
@@ -397,15 +385,28 @@
     });
   }
 
-  if (manualsSearch) {
-    manualsSearch.addEventListener("input", function () {
-      manualsState.query = manualsSearch.value.trim();
-      renderManuals();
-      syncUrl();
+  if (manualsType) {
+    var typeKeys = [];
+    manuals.forEach(function (m) {
+      if (m.type && typeKeys.indexOf(m.type) === -1) typeKeys.push(m.type);
     });
+    manualsType.innerHTML = '<option value="All">Type: all</option>' + typeKeys.map(function (t) {
+      return '<option value="' + escapeHtml(t) + '">Type: ' + escapeHtml(t) + '</option>';
+    }).join("");
+    manualsType.hidden = typeKeys.length < 2;
   }
 
-  [[manualsType, "type"], [manualsSort, "sort"]].forEach(function (pair) {
+  // Only offer the availability choices this registry can answer.
+  if (manualsAvailability) {
+    Array.prototype.slice.call(manualsAvailability.options).forEach(function (o) {
+      if (o.value !== "any" && !manuals.some(function (m) { return statusOf(m) === o.value; })) {
+        manualsAvailability.removeChild(o);
+      }
+    });
+    manualsAvailability.hidden = manualsAvailability.options.length < 3;
+  }
+
+  [[manualsType, "type"], [manualsAvailability, "manual"], [manualsSort, "sort"]].forEach(function (pair) {
     if (!pair[0]) return;
     pair[0].addEventListener("change", function () {
       manualsState[pair[1]] = pair[0].value;
@@ -414,32 +415,319 @@
     });
   });
 
-  // Unknown values fall back to the defaults, so an old or edited link still works.
-  function showManuals(wanted) {
-    var known = manuals.some(function (m) { return m.series === wanted.filter; });
-    var knownType = manuals.some(function (m) { return m.type === wanted.type; });
-    manualsState.filter = known ? wanted.filter : MANUAL_DEFAULTS.filter;
-    manualsState.type = knownType ? wanted.type : MANUAL_DEFAULTS.type;
-    manualsState.sort = Object.prototype.hasOwnProperty.call(SORTS, wanted.sort) ? wanted.sort : MANUAL_DEFAULTS.sort;
-    manualsState.query = wanted.query || "";
-    if (manualsSearch) manualsSearch.value = manualsState.query;
-    if (manualsFilters) setFilter(manualsFilters, manualsState.filter);
-    if (manualsType) manualsType.value = manualsState.type;
-    if (manualsSort) manualsSort.value = manualsState.sort;
+  if (manualsSearch) {
+    manualsSearch.addEventListener("input", function () {
+      manualsState.query = manualsSearch.value.trim();
+      renderManuals();
+      syncUrl();
+    });
+  }
+
+  // ---------- MB ALTERNATIVES ----------
+  var altGrid = document.getElementById("alt-grid");
+  var altCount = document.getElementById("alt-count");
+  var altSearch = document.getElementById("alt-search");
+  var altFilters = document.getElementById("alt-filters");
+  var altStatus = document.getElementById("alt-status");
+  var altMaker = document.getElementById("alt-maker");
+  var altFor = document.getElementById("alt-for");
+  var altSort = document.getElementById("alt-sort");
+  var altGroup = document.getElementById("alt-group");
+  var altNote = document.getElementById("alt-search-note");
+  var altClear = document.getElementById("alt-clear");
+  var ALT_GROUPS = ["type", "brand", "figure", "none"];
+  var ALT_SORTS = ["default", "price-asc", "price-desc", "name"];
+  var NO_MAKER = "-";
+  var altState = { filter: "All", status: "All", madeFor: "all", maker: "All", sort: "default", group: "type", query: "", part: "" };
+
+  function makerOf(a) {
+    return a.brand || NO_MAKER;
+  }
+
+  function altCard(a) {
+    return R.altCardHtml(a, { root: ROOT, money: money() });
+  }
+
+  function altFiltered() {
+    var s = altState;
+    return s.filter !== "All" || s.status !== "All" || s.madeFor !== "all" || s.maker !== "All" || s.query !== "";
+  }
+
+  // Prices come in several currencies, so they are compared in US dollars.
+  // Anything without a price goes last, whichever way the sort runs.
+  function sortAlternatives(list, by) {
+    if (by === "default") return list;
+    return list.map(function (a, i) {
+      return { a: a, i: i, usd: R.convert(a.priceAmount, a.priceCurrency, "USD", rates.usd) };
+    }).sort(function (x, y) {
+      if (by === "name") {
+        return R.normalize(x.a.name).localeCompare(R.normalize(y.a.name), "en", { numeric: true }) || x.i - y.i;
+      }
+      if ((x.usd == null) !== (y.usd == null)) return x.usd == null ? 1 : -1;
+      if (x.usd != null && x.usd !== y.usd) return (x.usd - y.usd) * (by === "price-desc" ? -1 : 1);
+      return x.i - y.i;
+    }).map(function (x) { return x.a; });
+  }
+
+  function renderAlternatives() {
+    if (!altGrid) return;
+    var s = altState;
+    var inFilters = alternatives.filter(function (a) {
+      if (s.filter !== "All" && a.category !== s.filter) return false;
+      if (s.status !== "All" && altStatusOf(a) !== s.status) return false;
+      if (s.madeFor !== "all" && (R.forMetalBuild(a) ? "metal-build" : "kit") !== s.madeFor) return false;
+      return s.maker === "All" || makerOf(a) === s.maker;
+    });
+    function text(a) {
+      return [a.name, a.code, a.brand, a.category, a.vendor, a.notes, a.description, altStatusOf(a), R.categoryLabel(a.category), R.madeForLabel(a)]
+        .concat(a.figures || [], a.fits || [], a.compatibleWith || []).join(" ");
+    }
+    // Exact words first. If they find nothing, allow synonyms and a typo.
+    var filtered = inFilters.filter(function (a) { return matches(text(a), s.query); });
+    var close = false;
+    if (!filtered.length && s.query) {
+      filtered = inFilters.filter(function (a) { return R.matchesLoosely(text(a), s.query); });
+      close = filtered.length > 0;
+    }
+    var narrowed = altFiltered();
+
+    if (altCount) {
+      altCount.textContent = narrowed
+        ? filtered.length + " of " + plural(alternatives.length, "alternative")
+        : plural(alternatives.length, "alternative");
+    }
+    if (altClear) altClear.hidden = !narrowed;
+    if (altNote) {
+      // The same words may name a figure whose manual is on the other page.
+      var found = s.query ? manuals.filter(function (m) { return matches([m.name, m.series, seriesNames[m.series]].join(" "), s.query); }).length : 0;
+      altNote.innerHTML = (close ? "No exact match for “" + escapeHtml(s.query) + "”. These are close. " : "") +
+        (found ? '<a href="' + ROOT + 'metal-build/?q=' + encodeURIComponent(s.query) + '">' + plural(found, "Metal Build release") + " also " + (found === 1 ? "matches" : "match") + '</a>' : "");
+      altNote.hidden = !altNote.innerHTML;
+    }
+
+    if (!filtered.length) {
+      altGrid.innerHTML =
+        '<div class="no-results"><p>Nothing here matches that.</p>' +
+        '<button type="button" class="btn" data-clear="alternatives">Clear search and filters</button></div>';
+      return;
+    }
+
+    altGrid.innerHTML = R.alternativesHtml(sortAlternatives(filtered, s.sort), s.group, { root: ROOT, money: money() }, brands);
+  }
+
+  function showAlternatives(opts) {
+    opts = opts || {};
+    var s = altState;
+    s.filter = alternatives.some(function (a) { return a.category === opts.category; }) ? opts.category : "All";
+    s.status = alternatives.some(function (a) { return altStatusOf(a) === opts.status; }) ? opts.status : "All";
+    s.madeFor = (opts.madeFor === "metal-build" || opts.madeFor === "kit") && altFor && !altFor.hidden ? opts.madeFor : "all";
+    s.maker = alternatives.some(function (a) { return makerOf(a) === opts.maker; }) ? opts.maker : "All";
+    if (ALT_SORTS.indexOf(opts.sort) !== -1) s.sort = opts.sort;
+    if (ALT_GROUPS.indexOf(opts.group) !== -1) s.group = opts.group;
+    s.query = (opts.query || "").trim();
+    setSelect(altGroup, s.group);
+    if (altSearch) altSearch.value = s.query;
+    if (altFilters) setFilter(altFilters, s.filter);
+    if (altFor) setFilter(altFor, s.madeFor);
+    setSelect(altStatus, s.status);
+    setSelect(altMaker, s.maker);
+    setSelect(altSort, s.sort);
+    renderAlternatives();
+  }
+
+  if (altFilters) {
+    altFilters.innerHTML = altCategories.filter(function (c) {
+      return c.key === "All" || alternatives.some(function (a) { return a.category === c.key; });
+    }).map(function (c) {
+      return '<button type="button" class="chip" data-filter="' + escapeHtml(c.key) + '">' + escapeHtml(c.label) + '</button>';
+    }).join("");
+    altFilters.addEventListener("click", function (e) {
+      var btn = e.target.closest(".chip");
+      if (!btn) return;
+      altState.filter = btn.getAttribute("data-filter");
+      setFilter(altFilters, altState.filter);
+      renderAlternatives();
+      syncUrl();
+    });
+  }
+
+  // Sold for Metal Build, or sold for 1/100 plastic kits. The switch only
+  // shows once the list has both.
+  if (altFor) {
+    altFor.hidden = !(alternatives.some(R.forMetalBuild) && alternatives.some(function (a) { return !R.forMetalBuild(a); }));
+    altFor.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      altState.madeFor = btn.getAttribute("data-filter");
+      setFilter(altFor, altState.madeFor);
+      renderAlternatives();
+      syncUrl();
+    });
+  }
+
+  if (altStatus) {
+    var statusKeys = R.ALT_STATUSES.filter(function (s) {
+      return alternatives.some(function (a) { return altStatusOf(a) === s; });
+    });
+    altStatus.innerHTML = '<option value="All">Status: any</option>' + statusKeys.map(function (s) {
+      return '<option value="' + s + '">Status: ' + s + '</option>';
+    }).join("");
+    altStatus.hidden = statusKeys.length < 2;
+  }
+
+  if (altMaker) {
+    var makers = [];
+    alternatives.forEach(function (a) {
+      if (a.brand && makers.indexOf(a.brand) === -1) makers.push(a.brand);
+    });
+    makers.sort(function (a, b) { return R.normalize(a).localeCompare(R.normalize(b), "en"); });
+    altMaker.innerHTML = '<option value="All">Maker: all</option>' + makers.map(function (m) {
+      return '<option value="' + escapeHtml(m) + '">Maker: ' + escapeHtml(m) + '</option>';
+    }).join("") + (alternatives.some(function (a) { return !a.brand; })
+      ? '<option value="' + NO_MAKER + '">Maker: not stated</option>' : '');
+    altMaker.hidden = makers.length < 1;
+  }
+
+  [[altStatus, "status"], [altMaker, "maker"], [altSort, "sort"], [altGroup, "group"]].forEach(function (pair) {
+    if (!pair[0]) return;
+    pair[0].addEventListener("change", function () {
+      altState[pair[1]] = pair[0].value;
+      renderAlternatives();
+      syncUrl();
+    });
+  });
+
+  // Suggestions under the search box: figures, brands and what the parts are.
+  var altWords = document.getElementById("alt-words");
+  if (altWords) {
+    var words = [];
+    alternatives.forEach(function (a) {
+      (a.figures || []).concat(a.brand || [], a.name).forEach(function (w) { if (words.indexOf(w) === -1) words.push(w); });
+    });
+    altWords.innerHTML = words.sort().map(function (w) { return '<option value="' + escapeHtml(w) + '"></option>'; }).join("");
+  }
+
+  if (altSearch) {
+    altSearch.addEventListener("input", function () {
+      altState.query = altSearch.value.trim();
+      renderAlternatives();
+      syncUrl();
+    });
+  }
+
+  // ---------- ADDRESS ----------
+  // Search and filters live in the address, so a filtered list can be shared:
+  //   metal-build/?series=&type=&manual=&sort=&q=
+  //   mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=&group=brand|figure|none&q=&part=
+  // push: true adds a step for the Back button. Used when a part is opened;
+  // filters and typing only update the current address.
+  function syncUrl(push) {
+    if (!history || !history.replaceState) return;
+    var params = new URLSearchParams();
+    if (PAGE === "metal-build") {
+      if (manualsState.filter !== "All") params.set("series", manualsState.filter);
+      if (manualsState.type !== "All") params.set("type", manualsState.type);
+      if (manualsState.manual !== "any") params.set("manual", manualsState.manual);
+      if (manualsState.sort !== "newest") params.set("sort", manualsState.sort);
+      if (manualsState.query) params.set("q", manualsState.query);
+    } else if (PAGE === "mb-alternatives") {
+      if (altState.filter !== "All") params.set("cat", altState.filter);
+      if (altState.status !== "All") params.set("status", altState.status);
+      if (altState.madeFor !== "all") params.set("for", altState.madeFor);
+      if (altState.maker !== "All") params.set("maker", altState.maker);
+      if (altState.sort !== "default") params.set("sort", altState.sort);
+      if (altState.group !== "type") params.set("group", altState.group);
+      if (altState.query) params.set("q", altState.query);
+      if (altState.part) params.set("part", altState.part);
+    } else {
+      return;
+    }
+    var query = params.toString();
+    var url = location.pathname + (query ? "?" + query : "");
+    if (url === location.pathname + location.search) return;
+    // Safari throws when the address changes too often, for example while typing.
+    try { history[push ? "pushState" : "replaceState"](push ? { part: true } : history.state, "", url); } catch (e) { /* keep the old address */ }
+  }
+
+  // One handler for the link beside the count and the button in an empty list.
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-clear]");
+    if (!btn) return;
+    if (btn.getAttribute("data-clear") === "manuals") {
+      showManuals();
+      if (manualsSearch) manualsSearch.focus();
+    } else {
+      showAlternatives();
+      if (altSearch) altSearch.focus();
+    }
+    syncUrl();
+  });
+
+  // ---------- HOME ----------
+  var homeNewest = document.getElementById("home-newest");
+  var homeAlts = document.getElementById("home-alts");
+
+  function renderHome() {
+    if (homeNewest) {
+      // Home is the shortcut to a PDF, so only releases that have one.
+      var released = manuals.filter(function (m) {
+        return m.pdf && R.releaseKey(m.release) && !R.isFuture(m.release, TODAY);
+      });
+      if (released.length) {
+        homeNewest.innerHTML = R.sortManuals(released, "newest").slice(0, 4).map(manualCard).join("");
+        document.getElementById("home-newest-section").removeAttribute("hidden");
+      }
+    }
+    if (homeAlts && alternatives.length) {
+      // The ones checked most recently, which is also the ones added last.
+      var recent = alternatives.map(function (a, i) { return { a: a, i: i }; }).sort(function (x, y) {
+        var dx = x.a.priceSeen || "", dy = y.a.priceSeen || "";
+        return dx === dy ? y.i - x.i : (dx < dy ? 1 : -1);
+      }).slice(0, 4).map(function (x) { return altCard(x.a); });
+      homeAlts.innerHTML = recent.join("");
+      document.getElementById("home-alts-section").removeAttribute("hidden");
+    }
+  }
+
+  // The numbers on Home come from the data, so they cannot go stale.
+  document.querySelectorAll("[data-stat]").forEach(function (el) {
+    var stat = el.getAttribute("data-stat");
+    if (stat === "manuals" && manuals.length) {
+      el.textContent = pdfTotal + " Metal Build instruction " + (pdfTotal === 1 ? "manual" : "manuals") +
+        (pdfTotal < manuals.length ? ", out of " + plural(manuals.length, "release") + " tracked" : "");
+    } else if (stat === "browse" && manuals.length) {
+      el.textContent = "Browse all " + (pdfTotal === manuals.length ? plural(pdfTotal, "manual") : plural(manuals.length, "release")) + " →";
+    } else if (stat === "alts" && alternatives.length) {
+      el.textContent = "See all " + alternatives.length + " →";
+    } else if (stat === "alts-line" && alternatives.length) {
+      el.textContent = plural(alternatives.length, "expansion set") + " and replacement parts, with the maker and a price in your currency";
+    }
+  });
+
+  // ---------- PRICES ----------
+  // Everything that shows a price, redrawn when the currency or the rates change.
+  function renderPrices() {
+    renderRateNotes();
     renderManuals();
+    renderAlternatives();
+    renderHome();
+    if (detail && detail.classList.contains("is-open") && altByName[altState.part]) {
+      var keep = detailBody.scrollTop;
+      renderDetail(altByName[altState.part]);
+      detailBody.scrollTop = keep;
+    }
   }
 
   // ---------- IMAGE ZOOM MODAL ----------
   var modal = document.getElementById("modal");
   var modalImg = document.getElementById("modal-img");
   var modalClose = document.getElementById("modal-close");
-  var modalTrigger = null;
-
   var modalFull = document.getElementById("modal-full");
+  var modalTrigger = null;
 
   function openZoom(src, alt, trigger) {
     if (!modal || !modalImg) return;
-    modalImg.src = largeUrl(src);
+    modalImg.src = R.largeUrl(src);
     if (modalFull) modalFull.href = src;
     modalImg.alt = alt || "";
     modal.classList.add("is-open");
@@ -459,7 +747,8 @@
   document.addEventListener("click", function (e) {
     var zoomTrigger = e.target.closest("[data-zoom]");
     if (zoomTrigger) {
-      openZoom(zoomTrigger.getAttribute("data-zoom"), zoomTrigger.getAttribute("data-zoom-name"), zoomTrigger);
+      var src = zoomTrigger.getAttribute("data-zoom");
+      openZoom(src, zoomTrigger.getAttribute("data-zoom-name"), zoomTrigger);
     }
   });
   if (modal) {
@@ -468,120 +757,31 @@
     });
   }
 
-  // ---------- ALTERNATIVES ----------
-  var altGrid = document.getElementById("alt-grid");
-  var altCount = document.getElementById("alt-count");
-  var altSearch = document.getElementById("alt-search");
-  var altFilters = document.getElementById("alt-filters");
-
-  function renderAlternatives() {
-    if (!altGrid) return;
-    var filtered = alternatives.filter(function (a) {
-      if (altState.filter !== "All" && a.category !== altState.filter) return false;
-      return matches([a.name, a.category, a.vendor, a.notes].concat(a.fits, manualsForPart(a)).join(" "), altState.query);
-    });
-
-    if (altCount) altCount.textContent = filtered.length + " / " + alternatives.length + " alternatives";
-
-    if (!filtered.length) {
-      altGrid.innerHTML = '<div class="no-results"><p>No parts match your search.</p><button type="button" class="btn" data-clear="alternatives">Clear search and filters</button></div>';
-      return;
-    }
-
-    altGrid.innerHTML = filtered.map(function (a) {
-      var mediaHtml = a.image
-        ? '<div class="card-media"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(a.image)) + '" alt="" width="400" height="400"></div>'
-        : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(a.category || "ALT") + '</div>';
-
-      var fitsHtml = (a.fits && a.fits.length)
-        ? '<div class="fits">' + a.fits.map(function (f) { return '<span>' + escapeHtml(f) + '</span>'; }).join("") + '</div>'
-        : "";
-
-      var statusBadge = "";
-      if (a.status === "Owned") statusBadge = '<span class="badge badge-owned">Owned</span>';
-      else if (a.status === "Community-tested") statusBadge = '<span class="badge badge-tested">Tested</span>';
-
-      var vk = vendorFromUrl(a.url);
-      var label = vk === "generic" ? vendorLabel(vk) : "View on " + vendorLabel(vk);
-
-      return (
-        '<article class="card alt-card" data-alt-name="' + escapeHtml(a.name) + '">' +
-          mediaHtml +
-          '<div class="card-body">' +
-            '<h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog">' + escapeHtml(a.name) + '</button></h3>' +
-            '<div class="card-meta">' +
-              '<span class="tag">' + escapeHtml(a.category) + '</span>' +
-              (a.price ? '<span class="card-price">' + escapeHtml(a.price) + '</span>' : '') +
-              statusBadge +
-            '</div>' +
-            (a.notes ? '<div class="card-notes">' + escapeHtml(a.notes) + '</div>' : '') +
-            fitsHtml +
-            '<div class="card-actions">' +
-              '<a class="link-btn primary" href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener noreferrer">' +
-                VENDOR_ICONS[vk] +
-                '<span>' + escapeHtml(label) + '</span>' +
-              '</a>' +
-            '</div>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join("");
-  }
-
-  if (altFilters) {
-    altFilters.innerHTML = altCategories.filter(function (c) {
-      return c.key === "All" || alternatives.some(function (a) { return a.category === c.key; });
-    }).map(function (c) {
-      return '<button type="button" class="chip" data-filter="' + escapeHtml(c.key) + '">' + escapeHtml(c.label) + '</button>';
-    }).join("");
-    altFilters.addEventListener("click", function (e) {
-      var btn = e.target.closest(".chip");
-      if (!btn) return;
-      altState.filter = btn.getAttribute("data-filter");
-      setFilter(altFilters, altState.filter);
-      renderAlternatives();
-      syncUrl();
-    });
-  }
-
-  if (altSearch) {
-    altSearch.addEventListener("input", function () {
-      altState.query = altSearch.value.trim();
-      renderAlternatives();
-      syncUrl();
-    });
-  }
-
-  function showAlternatives(category, query) {
-    var filter = alternatives.some(function (a) { return a.category === category; }) ? category : "All";
-    // Nothing to redraw, which also keeps keyboard focus on the card just closed.
-    if (altGrid.children.length && filter === altState.filter && (query || "") === altState.query) return;
-    altState.filter = filter;
-    altState.query = query || "";
-    if (altSearch) altSearch.value = altState.query;
-    if (altFilters) setFilter(altFilters, altState.filter);
-    renderAlternatives();
-  }
-
-  document.addEventListener("click", function (e) {
-    var clear = e.target.closest("[data-clear]");
-    if (!clear) return;
-    if (clear.getAttribute("data-clear") === "manuals") {
-      showManuals({});
-      manualsSearch.focus();
-    } else {
-      showAlternatives("All", "");
-      altSearch.focus();
-    }
-    syncUrl();
-  });
-
-  // ---------- DETAIL MODAL ----------
+  // ---------- DETAIL DIALOG ----------
   var detail = document.getElementById("detail");
   var detailTitle = document.getElementById("detail-title");
   var detailBody = document.getElementById("detail-body");
   var detailCloseBtn = document.getElementById("detail-close");
   var detailTrigger = null;
+
+  // The shop's own price and the day it was seen always stay on show here,
+  // whatever currency the cards are in.
+  function detailPriceHtml(alt) {
+    var price = R.altPrice(alt, money());
+    if (!price) return '<div class="detail-price-box"><p class="detail-price-note">No price noted yet. The listing has it.</p></div>';
+    var where = alt.vendor ? " on " + escapeHtml(alt.vendor) : "";
+    var seen = R.dayLabel(alt.priceSeen);
+    var note = "Seen at " + escapeHtml(price.original) + where + (seen ? ", " + seen : ", date not noted") + ". ";
+    if (price.converted) {
+      note += "Converted at " + (rates.source === "saved" ? "a saved rate from " : "the rate of ") +
+        (R.dayLabel(rates.date) || "an unknown date") + ". ";
+    }
+    note += "The shop's price today may be different.";
+    return '<div class="detail-price-box">' +
+      '<span class="detail-price">' + escapeHtml(price.text) + '</span>' +
+      '<p class="detail-price-note">' + note + '</p>' +
+    '</div>';
+  }
 
   function renderDetail(alt) {
     detailTitle.textContent = alt.name;
@@ -593,43 +793,45 @@
         if (galleryImages.indexOf(g) === -1) galleryImages.push(g);
       });
     }
+    galleryImages = galleryImages.map(function (g) { return R.asset(ROOT, g); });
 
     var main = galleryImages.length
-      ? '<div class="detail-gallery-main"><img id="detail-main-img" src="' + escapeHtml(thumbUrl(galleryImages[0])) + '" alt="' + escapeHtml(alt.name) + '"></div>'
+      ? '<div class="detail-gallery-main"><img id="detail-main-img" src="' + escapeHtml(R.thumbUrl(galleryImages[0])) + '" data-full="' + escapeHtml(galleryImages[0]) + '" alt="' + escapeHtml(alt.name) + '"></div>'
       : '<div class="detail-gallery-main no-image">' + escapeHtml(alt.category || "No image") + '</div>';
 
     var thumbs = galleryImages.length > 1
       ? '<div class="detail-thumbs">' + galleryImages.map(function (src, i) {
-          return '<button type="button" class="detail-thumb' + (i === 0 ? " is-active" : "") + '" data-thumb="' + escapeHtml(thumbUrl(src)) + '" aria-label="Show image ' + (i + 1) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(thumbUrl(src)) + '" alt=""></button>';
+          return '<button type="button" class="detail-thumb' + (i === 0 ? " is-active" : "") + '" data-thumb="' + escapeHtml(R.thumbUrl(src)) + '" data-thumb-full="' + escapeHtml(src) + '" aria-label="Show image ' + (i + 1) + '"><img loading="lazy" decoding="async" src="' + escapeHtml(R.thumbUrl(src)) + '" data-full="' + escapeHtml(src) + '" alt=""></button>';
         }).join("") + '</div>'
       : "";
 
     var fitsHtml = (alt.fits && alt.fits.length)
-      ? '<div class="detail-section"><h3>Fits</h3><div class="detail-chips">' +
+      ? '<div class="detail-section"><h3>' + "Fits" + '</h3><div class="detail-chips">' +
           alt.fits.map(function (f) { return '<span class="tag">' + escapeHtml(f) + '</span>'; }).join("") +
         '</div></div>'
       : "";
 
     var compatHtml = "";
-    var compatible = manualsForPart(alt);
-    if (compatible.length) {
-      compatHtml = '<div class="detail-section"><h3>Compatible with</h3><div class="detail-chips">' +
-        compatible.map(function (n) {
-          return '<button type="button" class="tag link" data-manual-jump="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
+    if (alt.compatibleWith && alt.compatibleWith.length) {
+      compatHtml = '<div class="detail-section"><h3>' + "Compatible with" + '</h3><div class="detail-chips">' +
+        alt.compatibleWith.map(function (n) {
+          return '<a class="tag link" href="' + escapeHtml(R.manualUrl(n, { root: ROOT })) + '">' + escapeHtml(n) + '</a>';
         }).join("") +
       '</div></div>';
     }
 
-    var vk = vendorFromUrl(alt.url);
-    var vendorText = alt.vendor ? alt.vendor : vendorLabel(vk);
+    var vk = R.vendorFromUrl(alt.url);
+    var vendorText = alt.vendor ? alt.vendor : R.vendorLabel(vk);
 
     var actions = '<div class="detail-actions">';
     if (alt.url) {
       actions +=
-        '<a class="link-btn primary" href="' + escapeHtml(alt.url) + '" target="_blank" rel="noopener noreferrer">' +
-          VENDOR_ICONS[vk] +
-          '<span>Buy on ' + escapeHtml(vendorText) + '</span>' +
+        '<a class="link-btn primary" href="' + escapeHtml(alt.url) + '" target="_blank" rel="noopener noreferrer nofollow">' +
+          R.VENDOR_ICONS[vk] +
+          '<span>See it on ' + escapeHtml(vendorText) + '</span>' +
         '</a>';
+    } else if (alt.vendor) {
+      actions += '<p class="listing-gone">The ' + escapeHtml(alt.vendor) + ' listing is gone.</p>';
     }
     if (alt.sourceUrl) {
       actions +=
@@ -640,25 +842,35 @@
     }
     actions += '</div>';
 
-    var factsHtml = "";
-    var facts = [];
+    var facts = [
+      { k: "Maker", v: alt.brand || "Not stated on the listing", site: brands.filter(function (b) { return b.name === alt.brand && b.site; })[0] },
+      { k: "Product code", v: alt.code || "Not stated" },
+      { k: "For", v: (alt.figures || []).join(", ") || "Not stated" },
+      { k: "Kind", v: R.categoryLabel(alt.category) },
+      { k: "Sold for", v: R.madeForLabel(alt) }
+    ];
     if (alt.assembly) facts.push({ k: "Assembly", v: alt.assembly });
-    if (alt.status) facts.push({ k: "Status", v: alt.status });
-    if (facts.length) {
-      factsHtml = '<div class="detail-section"><h3>At a glance</h3><dl class="detail-facts">' +
-        facts.map(function (f) {
-          return '<dt>' + escapeHtml(f.k) + '</dt><dd>' + escapeHtml(f.v) + '</dd>';
-        }).join("") + '</dl></div>';
+    facts.push({ k: "Status", v: altStatusOf(alt) });
+    var factsHtml = '<div class="detail-section"><h3>At a glance</h3><dl class="detail-facts">' +
+      facts.map(function (f) {
+        return '<dt>' + escapeHtml(f.k) + '</dt><dd>' + escapeHtml(f.v) + (f.site ? R.siteLink(f.site) : "") + '</dd>';
+      }).join("") + '</dl></div>';
+
+    var warning = "";
+    if (altStatusOf(alt) === "Unverified") {
+      warning = '<p class="detail-warning">' + "Nobody has confirmed this fits yet. Check the listing and the photos before you buy." + '</p>';
     }
 
     detailBody.innerHTML =
       '<div class="detail-gallery">' + main + thumbs + '</div>' +
       '<div class="detail-info">' +
         '<div class="detail-meta">' +
-          '<span class="tag">' + escapeHtml(alt.category) + '</span>' +
-          (alt.price ? '<span class="detail-price">' + escapeHtml(alt.price) + '</span>' : '') +
-          '<span class="detail-vendor">' + escapeHtml(vendorText) + '</span>' +
+          (alt.category ? '<span class="tag">' + escapeHtml(R.categoryLabel(alt.category)) + '</span>' : '') +
+          R.statusBadge(alt) +
+          (alt.brand ? '<span class="detail-vendor">by ' + escapeHtml(alt.brand) + '</span>' : '') +
         '</div>' +
+        detailPriceHtml(alt) +
+        warning +
         (alt.description ? '<p class="detail-description">' + escapeHtml(alt.description) + '</p>' :
           (alt.notes ? '<p class="detail-description">' + escapeHtml(alt.notes) + '</p>' : '')) +
         factsHtml +
@@ -668,75 +880,68 @@
       '</div>';
   }
 
-  function openDetail(name, trigger) {
+  function openDetail(name, trigger, push) {
     var alt = altByName[name];
     if (!alt || !detail) return;
+    altState.part = name;
     renderDetail(alt);
     detail.removeAttribute("hidden");
     detail.classList.add("is-open");
     document.body.style.overflow = "hidden";
     detailTrigger = trigger || document.activeElement;
-    openPart = name;
+    syncUrl(push);
     setTimeout(function () { if (detailCloseBtn) detailCloseBtn.focus(); }, 20);
   }
-  function hideDetail() {
-    if (!detail || !openPart) return;
-    openPart = null;
-    partPushed = false;
+  // Closing a part that was opened from the list is the same as going Back.
+  function dismissDetail() {
+    if (history.state && history.state.part) history.back(); else closeDetail();
+  }
+  function closeDetail() {
+    if (!detail) return;
     detail.classList.remove("is-open");
     detail.setAttribute("hidden", "");
     document.body.style.overflow = "";
+    altState.part = "";
+    syncUrl();
+    // The list may have been redrawn while the dialog was open.
+    if (detailTrigger && !document.contains(detailTrigger)) {
+      detailTrigger = altGrid && Array.prototype.filter.call(altGrid.querySelectorAll(".card-link"), function (l) {
+        return l.getAttribute("data-part") === detailTrigger.getAttribute("data-part");
+      })[0];
+    }
     if (detailTrigger && typeof detailTrigger.focus === "function") detailTrigger.focus();
     detailTrigger = null;
   }
-  function closeDetail() {
-    var goBack = partPushed;
-    hideDetail();
-    // Opening the part added a step for Back, so closing it takes that step back.
-    if (goBack) history.back(); else syncUrl();
-  }
-  function partButton(name) {
-    var card = Array.prototype.filter.call(altGrid.querySelectorAll(".alt-card"), function (c) {
-      return c.getAttribute("data-alt-name") === name;
-    })[0];
-    return card && card.querySelector(".card-open");
-  }
 
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-detail-dismiss]")) { closeDetail(); return; }
+    if (e.target.closest("[data-detail-dismiss]")) { dismissDetail(); return; }
 
     var thumb = e.target.closest("[data-thumb]");
     if (thumb) {
       var src = thumb.getAttribute("data-thumb");
       var mainImg = document.getElementById("detail-main-img");
-      if (mainImg) mainImg.src = src;
+      if (mainImg) {
+        mainImg.setAttribute("data-full", thumb.getAttribute("data-thumb-full") || src);
+        mainImg.src = src;
+      }
       detailBody.querySelectorAll(".detail-thumb").forEach(function (t) {
         t.classList.toggle("is-active", t === thumb);
       });
       return;
     }
 
-    var manualJump = e.target.closest("[data-manual-jump]");
-    if (manualJump) {
-      var mName = manualJump.getAttribute("data-manual-jump");
-      hideDetail();
-      showManuals({ query: mName });
-      activateTab("metal-build", { subtab: "manuals" });
-      if (manualsSearch) manualsSearch.focus({ preventScroll: true });
-      return;
-    }
-
-    var altCard = e.target.closest(".alt-card");
-    if (altCard && !e.target.closest("a")) {
-      openDetail(altCard.getAttribute("data-alt-name"), altCard.querySelector(".card-open"));
-      syncUrl(true);
-      partPushed = true;
+    // A part's name is a real link to mb-alternatives/?part=... On that page
+    // it opens the dialog in place. A modified click still opens a new tab.
+    var partLink = e.target.closest(".card-link[data-part]");
+    if (partLink && PAGE === "mb-alternatives" && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+      e.preventDefault();
+      openDetail(partLink.getAttribute("data-part"), partLink, true);
     }
   });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      if (detail && detail.classList.contains("is-open")) { closeDetail(); return; }
+      if (detail && detail.classList.contains("is-open")) { dismissDetail(); return; }
       if (modal && modal.classList.contains("is-open")) { closeZoom(); return; }
     }
     if (e.key === "Tab") {
@@ -749,36 +954,75 @@
     }
   });
 
-  // ---------- MANUAL → ALTERNATIVE JUMP ----------
-  document.addEventListener("click", function (e) {
-    var link = e.target.closest("[data-alt-jump]");
-    if (!link) return;
-    e.preventDefault();
-    var name = link.getAttribute("data-alt-jump");
-    showAlternatives("All", "");
-    activateTab("metal-build", { subtab: "alternatives", silent: true });
-    openDetail(name, partButton(name));
-    syncUrl(true);
-    window.scrollTo(0, 0);
-  });
+  // ---------- MISSING IMAGES ----------
+  // Image errors do not bubble, so this listens on the way down. A thumbnail
+  // that is not there yet falls back to the full image, then to a placeholder.
+  document.addEventListener("error", function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== "IMG") return;
+    var full = img.getAttribute("data-full");
+    if (full) {
+      img.removeAttribute("data-full");
+      if (img.getAttribute("src") !== full) { img.src = full; return; }
+    }
+    // One more try a moment later, so a dropped connection is not reported
+    // as a photo that does not exist.
+    if (!img.hasAttribute("data-retried") && img.getAttribute("src")) {
+      var again = img.getAttribute("src");
+      img.setAttribute("data-retried", "");
+      setTimeout(function () {
+        img.src = again + (again.indexOf("?") === -1 ? "?" : "&") + "retry=1";
+      }, 1500);
+      return;
+    }
+    var holder = img.closest(".card-media, .detail-gallery-main, .detail-thumb");
+    if (!holder) return;
+    if (holder.classList.contains("detail-thumb")) { holder.hidden = true; return; }
+    holder.classList.add("no-image");
+    holder.removeAttribute("data-zoom");
+    if (holder.tagName === "BUTTON") { holder.disabled = true; holder.removeAttribute("aria-label"); }
+    holder.textContent = "No photo yet";
+  }, true);
 
-  // ---------- ADDRESS → PAGE ----------
-  function applyUrl() {
+  // ---------- START ----------
+  // The generated pages arrive with the full list already in the HTML. This
+  // redraws it with today's dates, the reader's currency and any filters in
+  // the address. Anything unknown in the address falls back to "all".
+  renderRateNotes();
+  function applyUrl(first) {
     var params = new URLSearchParams(location.search);
-    hideDetail();
-    if (modal && modal.classList.contains("is-open")) closeZoom();
-    openFromHash();
-    if (currentView() === "manuals") {
-      showManuals({ filter: params.get("series"), type: params.get("type"), sort: params.get("sort"), query: params.get("q") });
-    } else if (currentView() === "alternatives") {
-      showAlternatives(params.get("category"), params.get("q"));
-      var part = params.get("part");
-      if (part) openDetail(part, partButton(part));
+    if (PAGE === "metal-build") {
+      showManuals({
+        series: params.get("series"), type: params.get("type"), manual: params.get("manual"),
+        sort: params.get("sort"), query: params.get("q")
+      });
+    } else if (PAGE === "mb-alternatives") {
+      showAlternatives({
+        category: params.get("cat") || params.get("category"), group: params.get("group"), status: params.get("status"), madeFor: params.get("for"),
+        maker: params.get("maker"), sort: params.get("sort"), query: params.get("q")
+      });
+      var wanted = params.get("part");
+      if (wanted && altByName[wanted]) {
+        var link = Array.prototype.filter.call(altGrid.querySelectorAll(".card-link"), function (l) {
+          return l.getAttribute("data-part") === wanted;
+        })[0];
+        if (link && first) link.scrollIntoView({ block: "center" });
+        openDetail(wanted, link || null);
+      } else if (detail && detail.classList.contains("is-open")) {
+        closeDetail();
+      }
+    } else if (first) {
+      renderHome();
     }
   }
-  showManuals({});
-  showAlternatives("All", "");
-  applyUrl();
-  // popstate also fires when a #link on the page is followed.
-  window.addEventListener("popstate", applyUrl);
+  applyUrl(true);
+  if (PAGE !== "home") window.addEventListener("popstate", function () { applyUrl(false); });
+
+  // The redraw replaced the element a "#m-..." link pointed at. Go there again.
+  if (location.hash.length > 1 && PAGE !== "home") {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }
+
+  if (!ratesFresh) fetchRates(0);
 })();
