@@ -195,7 +195,7 @@ function metalBuild() {
 
   const sourcesHtml = sources.length ? `
         <details class="sources" id="sources">
-          <summary>Where these come from</summary>
+          <summary>Where the manuals come from</summary>
           <ul id="sources-list">
 ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(s.label)}</strong></a>${s.note ? ` <span>${esc(s.note)}</span>` : ""}</li>`).join("\n")}
           </ul>
@@ -213,6 +213,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
 
       <div class="section container">
         <p class="subpanel-intro">Most links open the official PDF on Tamashii Web. Some older manuals come from archived copies. Tamashii only hosts manuals from April 2022 on, so many earlier ones say not found yet.</p>
+        <p class="subpanel-intro">Many designs come from a manga, a novel or a side story and were never in the anime. Open Origin on a release for a short preview and the wiki pages behind it.</p>
 ${sourcesHtml}
         <div class="needs-js">
           <div class="controls">
@@ -227,6 +228,7 @@ ${sourcesHtml}
                 <option value="upcoming">Manual: upcoming</option>
                 <option value="missing">Manual: not found yet</option>
               </select>
+              <select class="select" id="manuals-origin" aria-label="Filter by where the design comes from"></select>
             </div>
           </div>
           <div class="chips" id="manuals-filters" role="group" aria-label="Filter by series"></div>

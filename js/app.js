@@ -288,9 +288,10 @@
   var manualsFilters = document.getElementById("manuals-filters");
   var manualsType = document.getElementById("manuals-type");
   var manualsAvailability = document.getElementById("manuals-availability");
+  var manualsOrigin = document.getElementById("manuals-origin");
   var manualsSort = document.getElementById("manuals-sort");
   var manualsClear = document.getElementById("manuals-clear");
-  var manualsState = { filter: "All", type: "All", manual: "any", sort: "newest", query: "" };
+  var manualsState = { filter: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
   var pdfTotal = manuals.filter(function (m) { return m.pdf; }).length;
 
@@ -302,21 +303,37 @@
     return R.manualCardHtml(m, { root: ROOT, today: TODAY, altLinks: manualAltLinks, seriesNames: seriesNames, money: money() });
   }
 
+  // "not-anime", or one of the kinds in MANUAL_DESIGNS.
+  function isFrom(m, origin) {
+    if (!m.origin) return false;
+    return origin === "not-anime" ? m.origin.inAnime === false : m.origin.kind === origin;
+  }
+
   function manualsFiltered() {
     var s = manualsState;
-    return s.filter !== "All" || s.type !== "All" || s.manual !== "any" || s.query !== "";
+    return s.filter !== "All" || s.type !== "All" || s.manual !== "any" || s.origin !== "any" || s.query !== "";
   }
 
   function renderManuals() {
     if (!manualsGrid) return;
     var s = manualsState;
-    var filtered = manuals.filter(function (m) {
+    var pool = manuals.filter(function (m) {
       var status = statusOf(m);
       if (s.filter !== "All" && m.series !== s.filter) return false;
       if (s.type !== "All" && m.type !== s.type) return false;
       if (s.manual !== "any" && status !== s.manual) return false;
-      return matches([m.name, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[status] || ""].join(" "), s.query);
+      return s.origin === "any" || isFrom(m, s.origin);
     });
+    var words = function (m) {
+      var o = m.origin || {};
+      return [m.name, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[statusOf(m)] || "", o.kind, o.from].join(" ");
+    };
+    var filtered = pool.filter(function (m) { return matches(words(m), s.query); });
+    // The previews name pilots and other machines, so they only count when
+    // nothing else matches: "Freedom" should not list the Justice.
+    if (!filtered.length) {
+      filtered = pool.filter(function (m) { return matches(words(m) + " " + (m.origin ? m.origin.about : "") + " " + (m.note || ""), s.query); });
+    }
     var narrowed = manualsFiltered();
 
     // "Manuals" only counts entries that have a PDF. The rest are releases.
@@ -352,12 +369,14 @@
     s.filter = manuals.some(function (m) { return m.series === opts.series; }) ? opts.series : "All";
     s.type = manuals.some(function (m) { return m.type === opts.type; }) ? opts.type : "All";
     s.manual = manuals.some(function (m) { return statusOf(m) === opts.manual; }) ? opts.manual : "any";
+    s.origin = manuals.some(function (m) { return isFrom(m, opts.origin); }) ? opts.origin : "any";
     if (opts.sort === "newest" || opts.sort === "oldest" || opts.sort === "name") s.sort = opts.sort;
     s.query = (opts.query || "").trim();
     if (manualsSearch) manualsSearch.value = s.query;
     if (manualsFilters) setFilter(manualsFilters, s.filter);
     setSelect(manualsType, s.type);
     setSelect(manualsAvailability, s.manual);
+    setSelect(manualsOrigin, s.origin);
     setSelect(manualsSort, s.sort);
     renderManuals();
   }
@@ -396,6 +415,16 @@
     manualsType.hidden = typeKeys.length < 2;
   }
 
+  if (manualsOrigin) {
+    var kinds = [];
+    manuals.forEach(function (m) {
+      if (m.origin && kinds.indexOf(m.origin.kind) === -1) kinds.push(m.origin.kind);
+    });
+    manualsOrigin.innerHTML = '<option value="any">Origin: any</option><option value="not-anime">Origin: not in the anime</option>' + kinds.sort().map(function (k) {
+      return '<option value="' + escapeHtml(k) + '">Origin: ' + escapeHtml(k.toLowerCase()) + '</option>';
+    }).join("");
+  }
+
   // Only offer the availability choices this registry can answer.
   if (manualsAvailability) {
     Array.prototype.slice.call(manualsAvailability.options).forEach(function (o) {
@@ -406,7 +435,7 @@
     manualsAvailability.hidden = manualsAvailability.options.length < 3;
   }
 
-  [[manualsType, "type"], [manualsAvailability, "manual"], [manualsSort, "sort"]].forEach(function (pair) {
+  [[manualsType, "type"], [manualsAvailability, "manual"], [manualsOrigin, "origin"], [manualsSort, "sort"]].forEach(function (pair) {
     if (!pair[0]) return;
     pair[0].addEventListener("change", function () {
       manualsState[pair[1]] = pair[0].value;
@@ -617,7 +646,7 @@
 
   // ---------- ADDRESS ----------
   // Search and filters live in the address, so a filtered list can be shared:
-  //   metal-build/?series=&type=&manual=&sort=&q=
+  //   metal-build/?series=&type=&manual=&origin=&sort=&q=
   //   mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=&group=brand|figure|none&q=&part=
   // push: true adds a step for the Back button. Used when a part is opened;
   // filters and typing only update the current address.
@@ -628,6 +657,7 @@
       if (manualsState.filter !== "All") params.set("series", manualsState.filter);
       if (manualsState.type !== "All") params.set("type", manualsState.type);
       if (manualsState.manual !== "any") params.set("manual", manualsState.manual);
+      if (manualsState.origin !== "any") params.set("origin", manualsState.origin);
       if (manualsState.sort !== "newest") params.set("sort", manualsState.sort);
       if (manualsState.query) params.set("q", manualsState.query);
     } else if (PAGE === "mb-alternatives") {
@@ -993,7 +1023,7 @@
     var params = new URLSearchParams(location.search);
     if (PAGE === "metal-build") {
       showManuals({
-        series: params.get("series"), type: params.get("type"), manual: params.get("manual"),
+        series: params.get("series"), type: params.get("type"), manual: params.get("manual"), origin: params.get("origin"),
         sort: params.get("sort"), query: params.get("q")
       });
     } else if (PAGE === "mb-alternatives") {

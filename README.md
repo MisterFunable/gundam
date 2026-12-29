@@ -28,7 +28,7 @@ sitemap.xml                 # GENERATED: the three pages, each with the day its 
 tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html
 tools/pages.lock.json       # GENERATED: content hash + date per page, so a rebuild changes nothing
 css/styles.css              # Modern-minimal, RX-78 accent palette
-js/manuals-data.js          # Manual entries { name, series, type, image, pdf, release, product, msrp }
+js/manuals-data.js          # Manual entries { name, series, type, image, pdf, release, product, msrp, design, note } and MANUAL_DESIGNS
 js/alternatives-data.js     # MB Alternatives catalog + per-manual link map
 js/boot.js                  # Runs first: marks JavaScript as on, redirects old addresses
 js/brands-data.js           # What each brand makes, and its official page if it has one
@@ -47,9 +47,10 @@ The generated pages are the same pages the app runs on: they arrive with the ful
 ## Adding content
 
 - **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the image in `assets/images/metal-build/`, then run `make thumbs` and `make pages` (cards load the WebP thumb; the zoom view loads the larger WebP and links to the full-res image). Use `https://` links: Tamashii redirects its old `/images/item/` PDF addresses through plain `http://`, so copy the address the PDF ends up at. `pdf`, `image` and `product` may be `""`: a release with no PDF shows "Upcoming" when its `release` date is in the future and "Manual not found yet" otherwise, and the counts on the page (derived from the data) only call entries with a PDF manuals. `msrp` is Bandai's Japanese list price in yen, tax included.
+- **Origin of a release** → `design` is a key of `window.MANUAL_DESIGNS` in the same file, shared by every release of that design: `{ kind, from, inAnime, about, links }`. `kind` is where it first appeared (`Anime`, `Manga`, `Novel`, `Original design`, `Live action`, `Software`), `inAnime` is `true`, `false` or `null` (does not apply), `about` is a short preview and `links` are its sources. Write `about` in your own words: Fandom and Wikipedia text is CC BY-SA. The optional `note` on the entry says what sets that release apart. The file attaches the design to each entry as `origin`.
 - **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`, drop the image(s) in `assets/images/alternatives/` (`.png` or `.jpg`), then run `make thumbs-alt` and `make pages`. Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic). Only expansion sets and replacement parts go in: no complete figures, stands, cases or decals. `madeFor` is `metal-build` or `kit` (1/100 plastic kits); `figures` are the short figure names used for labels and grouping; `code` is the maker's product code; `brand` is the maker (`""` when the listing does not say). `status` (`Owned` / `Community-tested` / `Unverified`) shows as a badge on the card; an entry without one counts as Unverified.
 - **Prices** → store what the shop showed: `priceAmount` (number or `null`), `priceCurrency` (ISO code), `priceApprox`, `priceSeen` (`YYYY-MM-DD`). The reader picks a currency (guessed from the browser's region, remembered in `localStorage`). Other currencies are converted with daily rates from the open [exchange-api](https://github.com/fawazahmed0/exchange-api) (jsDelivr first, its Cloudflare mirror second), cached for 12 hours, and always marked `≈`. The detail dialog keeps the original amount, currency and date. If the rates cannot be fetched the table in `js/rates-fallback.js` is used and the page says so; refresh that table now and then.
-- **Shareable links** → `metal-build/?series=&type=&manual=has|upcoming|missing&sort=oldest|name&q=` and `mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=price-asc|price-desc|name&group=brand|figure|none&q=&part=` (`part` opens that entry's dialog). Old `/#manuals` and `/#alternatives` links redirect, parameters included.
+- **Shareable links** → `metal-build/?series=&type=&manual=has|upcoming|missing&origin=not-anime|Manga|Novel|…&sort=oldest|name&q=` and `mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=price-asc|price-desc|name&group=brand|figure|none&q=&part=` (`part` opens that entry's dialog). Old `/#manuals` and `/#alternatives` links redirect, parameters included.
 - **Manual → alternatives link** → add an entry to `window.MANUAL_ALT_LINKS` keyed by the exact manual name.
 
 Run `make check` afterwards.
@@ -70,4 +71,4 @@ The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, 
 
 ## Attribution
 
-Manual PDFs are the property of Bandai Spirits. External links point to the official manuals on [tamashiiweb.com](https://tamashiiweb.com/support/manual/). The manual data started out on [mydollinventory.com](https://mydollinventory.com/) and is now kept here.
+Manual PDFs are the property of Bandai Spirits. External links point to the official manuals on [tamashiiweb.com](https://tamashiiweb.com/support/manual/). The manual data started out on [mydollinventory.com](https://mydollinventory.com/) and is now kept here. The origin of each design was checked on the [Gundam Wiki](https://gundam.fandom.com/) and other Fandom wikis, and on Wikipedia; every entry links to its pages.

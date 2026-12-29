@@ -622,6 +622,23 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 .tag.type-Option-Set { background: var(--surface); border-color: var(--line-strong); }
 .tag.tag-date { text-transform: none; letter-spacing: 0; color: var(--ink-soft); }
 
+/* Where the design comes from. Closed, it is one line on the card. */
+.origin { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.origin summary { cursor: pointer; color: var(--ink); overflow-wrap: anywhere; }
+.origin summary:hover { color: var(--link); }
+.origin-label { color: var(--ink-soft); }
+.origin-flag {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.origin p { margin: 8px 0; }
+.origin ul { margin: 0; padding: 0; list-style: none; }
+.origin a { display: inline-block; padding: 2px 0; color: var(--link); text-decoration: underline; overflow-wrap: anywhere; }
+
 .card-actions {
   margin-top: auto;
   display: flex;
@@ -1083,6 +1100,7 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
 .card-actions a,
 .card-actions button,
 .alt-inline a,
+.origin,
 .card-source {
   position: relative;
   z-index: 2;
@@ -1252,7 +1270,8 @@ footer .brand-mark { height: 48px; }
   }
   .selects .select { width: 100%; min-width: 0; font-size: 16px; }
   .selects:has(#alt-group) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
-  #alt-group { grid-column: 1 / -1; }
+  .selects:has(#manuals-origin) { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  #alt-group, #manuals-origin { grid-column: 1 / -1; }
   .select-sm { font-size: 16px; height: 40px; }
 
   /* Series can run to a dozen or more: one swipeable row, not five lines. */
