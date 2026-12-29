@@ -444,7 +444,7 @@ function mbAlternatives() {
       <div class="section container">
         <details class="list-about" open>
         <summary>About this list</summary>
-        <p class="subpanel-intro">No vendor ties, so compare sellers before you buy. Unverified means nobody has confirmed the fit yet. Parts sold for 1/100 kits may need work to fit a Metal Build.</p>
+        <p class="subpanel-intro">No vendor ties, so compare sellers before you buy. Unverified means nobody has confirmed the fit yet. Parts sold for 1/100 kits say Compatibility not confirmed, because they were not made for a Metal Build.</p>
         </details>
 
         <div class="needs-js list-tools">

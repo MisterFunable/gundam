@@ -223,10 +223,52 @@ a.btn { text-decoration: none; }
 }
 .btn-primary:hover { background: var(--rx-navy); border-color: var(--link); color: #fff; }
 
-/* Home gets to results fast: search in the hero, newest releases right under it. */
-.hero-home { padding: 44px 0 32px; }
-.hero-home h1 { font-size: clamp(36px, 5vw, 60px); }
-.hero-home p.lead { font-size: 17px; margin-bottom: 20px; }
+/* Home: what this is and the search on one line, then a picture per group. */
+.container.home-top { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 24px; padding-bottom: 24px; }
+.home-top h1 { margin: 0; font-family: var(--font-head); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
+.home-top .home-search { flex: 0 1 440px; margin: 0; }
+
+/* Slanted panels. Each one overlaps the next by the slant, less the gap. */
+.home-panels { --slant: 72px; --gap: 8px; display: flex; height: clamp(380px, 58vh, 560px); overflow: hidden; background: #fff; }
+.home-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  margin-left: calc(var(--gap) - var(--slant));
+  background: #0b0d11;
+  color: #fff;
+  clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+}
+.home-panel:first-child { flex-grow: 1.35; margin-left: 0; clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); }
+.home-panel:last-child { clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
+.home-panel:hover { text-decoration: none; }
+.home-panel img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease-out); }
+.home-panel.is-weapons img { object-position: 30% 50%; }
+.home-panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,10,14,.92), rgba(8,10,14,.55) 26%, rgba(8,10,14,0) 58%); }
+.home-panel-text { position: absolute; z-index: 1; left: 24px; right: calc(var(--slant) + 8px); bottom: 24px; display: grid; gap: 6px; font-size: 14px; color: rgba(255,255,255,.8); }
+.home-panel-text strong { font-family: var(--font-head); font-weight: 400; font-size: clamp(26px, 2.6vw, 38px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; color: #fff; }
+.home-panel:first-child .home-panel-text { left: max(24px, calc((100vw - 1200px) / 2 + 24px)); }
+/* The slant would cut a focus ring off, so the name carries it. */
+.home-panel:focus-visible { outline: none; }
+.home-panel:focus-visible strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+@media (hover: hover) { .home-panel:hover img { transform: scale(1.04); } }
+@media (max-width: 720px) {
+  .container.home-top { flex-direction: column; align-items: stretch; padding-top: 18px; padding-bottom: 16px; }
+  .home-top .home-search { flex: none; max-width: none; }
+  /* Stacked: the seams slope instead. */
+  .home-panels { --slant: 26px; --gap: 5px; flex-direction: column; height: auto; }
+  .home-panel, .home-panel:first-child { flex: none; height: 158px; margin: calc(var(--gap) - var(--slant)) 0 0; }
+  .home-panel, .home-panel:last-child { clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+  .home-panel:last-child { clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); }
+  .home-panel:first-child { height: 190px; margin-top: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); }
+  /* The picture keeps to the right, so the name has the dark side to itself. */
+  .home-panel img { width: 74%; margin-left: auto; }
+  .home-panel.is-manuals img { object-position: 50% 22%; }
+  .home-panel.is-parts img { object-position: 50% 34%; }
+  .home-panel::after { background: linear-gradient(to right, #0b0d11 27%, rgba(11,13,17,.45) 48%, rgba(11,13,17,0) 72%); }
+  .home-panel-text, .home-panel:first-child .home-panel-text { left: 16px; right: 40%; bottom: 22px; gap: 4px; }
+  .home-panel-text strong { font-size: 27px; }
+}
 .home-search {
   display: flex;
   gap: 8px;
@@ -1025,7 +1067,8 @@ button.card-media { border: 0; padding: 0; width: 100%; font: inherit; }
   border: 1px solid rgba(47,111,182,.4);
 }
 /* The one that should give a buyer pause, so it is the loudest of the three. */
-.badge-unverified {
+.badge-unverified,
+.badge-compatibility-not-confirmed {
   background: #fff;
   color: #a3261f;
   border: 1px dashed rgba(201,48,44,.7);
@@ -1240,9 +1283,6 @@ footer .brand-mark { height: 48px; }
   .card-body { padding: 12px; }
   .card-name { font-size: 14px; }
 
-  .hero-home { padding: 28px 0 24px; }
-  .hero-home h1 { margin: 14px 0 10px; }
-  .hero-home p.lead { font-size: 16px; margin-bottom: 16px; }
   .hero-slim { padding: 18px 0 14px; }
   .hero-slim .crumbs { font-size: 11px; }
   .hero-slim h1 { margin: 0; font-size: 32px; }
@@ -1302,7 +1342,7 @@ footer .brand-mark { height: 48px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
   .card:hover { transform: none; }
-  .card:hover .card-media img { transform: none; }
+  .card:hover .card-media img, .home-panel:hover img { transform: none; }
   .tab:active, .subtab:active, .chip:active { transform: none; }
   /* Killing the animation leaves the panel visible; restore its centering transform. */
   .detail.is-open .detail-panel { transform: translate(-50%, -50%); }
@@ -1333,7 +1373,7 @@ footer .brand-mark { height: 48px; }
   .card .tag[class*="series-"] { color: var(--ink); }
   .badge-owned { color: #f0cf6b; }
   .badge-community-tested { color: var(--rx-blue); }
-  .badge-unverified { background: transparent; color: #ff9c97; }
+  .badge-unverified, .badge-compatibility-not-confirmed { background: transparent; color: #ff9c97; }
   .detail-warning { color: #ffc2be; background: rgba(240,100,95,.12); }
 }
 

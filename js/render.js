@@ -365,8 +365,12 @@
   }
 
   // An entry that says nothing about its status has not been checked either.
-  var ALT_STATUSES = ["Owned", "Community-tested", "Unverified"];
+  // A part sold for 1/100 kits has only ever been tried on kits, so unless the
+  // owner has it, its status says that nobody has confirmed it on a Metal Build.
+  var KIT_STATUS = "Compatibility not confirmed";
+  var ALT_STATUSES = ["Owned", "Community-tested", "Unverified", KIT_STATUS];
   function altStatusOf(a) {
+    if (!forMetalBuild(a) && a.status !== "Owned") return KIT_STATUS;
     return ALT_STATUSES.indexOf(a.status) !== -1 ? a.status : "Unverified";
   }
   function statusBadge(a) {
@@ -560,7 +564,7 @@
       return list.map(function (o) { return manualCardHtml(o, ctx); });
     }
     var byName = "Matched by name. The product page says what each set fits.";
-    return (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified means nobody has confirmed the fit yet.",
+    return (parts.length ? section("MB Alternatives", "Expansion sets and parts from other makers. Unverified and Compatibility not confirmed both mean nobody has confirmed the fit on a Metal Build yet.",
         parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
       (related.sets.length ? section("Related option sets", byName, releases(related.sets)) : "") +
       (related.figures.length ? section("Related figures", byName, releases(related.figures)) : "") +
@@ -624,7 +628,7 @@
     formatMoney: formatMoney, convert: convert, roundConverted: roundConverted, priceView: priceView,
     manualCardHtml: manualCardHtml, originHtml: originHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
     VENDOR_ICONS: VENDOR_ICONS, vendorFromUrl: vendorFromUrl, vendorLabel: vendorLabel,
-    forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, altStatusOf: altStatusOf,
+    forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, KIT_STATUS: KIT_STATUS, altStatusOf: altStatusOf,
     relatedReleases: relatedReleases, partsFor: partsFor, isOptionSet: isOptionSet, beforeTamashiiManuals: beforeTamashiiManuals,
     releaseInfoHtml: releaseInfoHtml, releaseMoreHtml: releaseMoreHtml,
     statusBadge: statusBadge, altPrice: altPrice, dayLabel: dayLabel

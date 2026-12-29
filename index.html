@@ -87,25 +87,34 @@
 
     <!-- HOME -->
     <section class="tab-panel is-active" id="home" data-panel="home">
-      <div class="hero hero-home">
-        <div class="container hero-inner">
-          <span class="eyebrow"><span class="dot"></span> Personal archive · v1</span>
-          <h1>I look this up more<br>often than I <span class="accent">should</span>.</h1>
-          <p class="lead">
-            So it lives here now. Every Metal Build release I know of, the manuals I've found for them, and MB Alternatives: the expansion sets and replacement parts other makers sell. More lines land here over time.
-          </p>
-          <form class="home-search" id="home-search" role="search" action="metal-build/" method="get">
-            <label class="search">
-              <input id="home-search-input" name="q" type="search" aria-label="Search Metal Build manuals" placeholder="hi nu, astray, eva…" autocomplete="off">
-            </label>
-            <button class="btn btn-primary" type="submit" aria-label="Search manuals">Search</button>
-          </form>
-          <div class="hero-cta">
-            <a class="btn" href="metal-build/" data-stat="browse">Browse all manuals →</a>
-            <a class="btn" href="mb-alternatives/">MB Alternatives →</a>
-          </div>
-        </div>
+      <div class="container home-top">
+        <h1>Metal Build manuals and parts</h1>
+        <form class="home-search" id="home-search" role="search" action="metal-build/" method="get">
+          <label class="search">
+            <input id="home-search-input" name="q" type="search" aria-label="Search Metal Build manuals" placeholder="hi nu, astray, eva…" autocomplete="off">
+          </label>
+          <button class="btn btn-primary" type="submit" aria-label="Search manuals">Search</button>
+        </form>
       </div>
+
+      <nav class="home-panels" aria-label="Browse by group">
+        <a class="home-panel is-manuals" href="metal-build/">
+          <img src="assets/images/home/metal-build.webp" alt="" width="1200" height="995" decoding="async" fetchpriority="high">
+          <span class="home-panel-text"><strong>Manuals</strong><span data-stat="panel-manuals">Every Metal Build release</span></span>
+        </a>
+        <a class="home-panel is-sets" href="mb-alternatives/?cat=Expansion">
+          <img src="assets/images/home/expansion-sets.webp" alt="" width="954" height="440" decoding="async">
+          <span class="home-panel-text"><strong>Expansion sets</strong><span data-stat="panel-Expansion">From other makers</span></span>
+        </a>
+        <a class="home-panel is-weapons" href="mb-alternatives/?cat=Weapon">
+          <img src="assets/images/home/weapons.webp" alt="" width="680" height="520" decoding="async">
+          <span class="home-panel-text"><strong>Weapons</strong><span data-stat="panel-Weapon">From other makers</span></span>
+        </a>
+        <a class="home-panel is-parts" href="mb-alternatives/?cat=Part">
+          <img src="assets/images/home/replacement-parts.webp" alt="" width="800" height="800" decoding="async">
+          <span class="home-panel-text"><strong>Replacement parts</strong><span data-stat="panel-Part">From other makers</span></span>
+        </a>
+      </nav>
 
       <div class="section section-tight container" id="home-newest-section" hidden>
         <div class="section-head">
@@ -143,7 +152,7 @@
               <li data-stat="alts-line">Expansion sets and replacement parts, with the maker and a price in your currency</li>
               <li>Backpacks, weapons, effect parts, antennas and hands</li>
               <li>Marked as sold for Metal Build or for 1/100 kits</li>
-              <li>Each one marked Owned, Community-tested or Unverified</li>
+              <li>Kit parts say Compatibility not confirmed</li>
             </ul>
           </div>
           <div class="panel">
