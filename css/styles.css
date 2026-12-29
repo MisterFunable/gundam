@@ -1363,15 +1363,18 @@ footer .brand-mark { height: 48px; }
 .hero .release-title { text-transform: none; }
 .release-photo.no-image, .release-photo:disabled { cursor: default; font-size: 14px; }
 .release-photo:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.release-about { margin: 0 0 12px; font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.release-about + .release-facts { margin-top: 20px; }
 .release-facts { margin: 0; }
 .release-facts > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .release-facts > div:first-child { border-top: 1px solid var(--line); }
 .release-facts dt { color: var(--ink-soft); font-size: 14px; }
 .release-facts dd { margin: 0; font-weight: 600; }
-.release-facts a, .release-help a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
+.release-facts a, .release-help a, .release-sources a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .release-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .release-actions > * { flex: 1 1 220px; width: auto; }
 .release-help { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; max-width: 60ch; }
+.release-sources { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; max-width: 62ch; }
 .release-money { margin-top: 24px; }
 .release-money .rate-note { margin: 10px 0 0; }
 .release-section { margin-top: 48px; }

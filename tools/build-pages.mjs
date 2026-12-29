@@ -276,10 +276,12 @@ ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
 const releaseUrl = (m) => SITE + R.manualUrl(m.name, {});
 const byDate = R.sortManuals(manuals, "oldest");
 
-// An older release with no manual, no parts and no sibling has nothing the list
-// does not already say. Its page works, but search engines are told to skip it
-// until the data gives it something. Tamashii may still post newer manuals.
+// An older release with no origin preview, no manual, no parts and no sibling
+// has nothing the list does not already say. Its page works, but search engines
+// are told to skip it until the data gives it something. Tamashii may still post
+// newer manuals.
 function isThin(m) {
+  if (m.origin && m.origin.about) return false;
   const related = R.relatedReleases(m, manuals);
   return !m.pdf && R.beforeTamashiiManuals(m) && !R.partsFor(m, alternatives, altLinks).length &&
     !related.versions.length && !related.sets.length && !related.figures.length;

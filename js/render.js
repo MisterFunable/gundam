@@ -504,15 +504,27 @@
     var series = (ctx.seriesNames || {})[m.series] || m.series;
     var list = (ctx.root || "") + "metal-build/";
     var price = priceView(m.msrp, "JPY", false, ctx.money);
+    var origin = m.origin || {};
+    var links = origin.links || [];
+    // What to expect from the design first, then what sets this release apart.
+    var about = [origin.about, m.note].filter(Boolean).map(function (text) {
+      return '<p class="release-about">' + escapeHtml(text) + '</p>';
+    }).join("");
+    var sources = links.length
+      ? '<p class="release-sources">Read more: ' + links.map(function (l) {
+          return '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + '</a>';
+        }).join(", ") + '</p>'
+      : "";
     var rows = [
-      ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>'],
+      ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>']
+    ].concat(origin.from ? [["Origin", escapeHtml(origin.from)]] : [], [
       ["Type", escapeHtml(m.type)],
       ["Release", escapeHtml(releaseLabel(m.release) || "Not known")],
       ["List price in Japan", price
         ? '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '')
         : "Not known"]
-    ];
+    ]);
     var action;
     if (status === "has") {
       var external = isExternal(m.pdf);
@@ -528,12 +540,12 @@
         (beforeTamashiiManuals(m) ? "Tamashii Web only hosts manuals from April 2022 on, and this one is older. " : "") +
         'If you have a scan or know where one is, <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
     }
-    return '<dl class="release-facts">' +
+    return about + '<dl class="release-facts">' +
         rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
       '</dl>' +
       '<div class="release-actions">' + action +
         (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii product page</span></a>' : '') +
-      '</div>' + help;
+      '</div>' + help + sources;
   }
 
   // Everything under it. ctx also needs { manuals, alternatives, altLinks }.
