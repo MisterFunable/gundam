@@ -71,6 +71,7 @@ check: ## Verify SEO/deploy files are present and the generated pages match the 
 	@missing=0; \
 	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html \
 		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
+		googleedcbbf006d565b85.html \
 		js/boot.js js/render.js js/rates-fallback.js \
 		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo-mark.png \
 		$(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
