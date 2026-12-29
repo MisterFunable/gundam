@@ -290,10 +290,12 @@
     var priceHtml = "";
     if (price) {
       priceHtml = '<div class="card-msrp"><span class="msrp-label">List price in Japan</span> ' +
-        '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' + gapHtml(m) +
+        '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
         (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') +
         '</div>';
     }
+    var after = afterHtml(m, ctx.money);
+    if (after) priceHtml += '<div class="card-after"><div>' + AFTER_TAG + ' ' + after.gap + '</div>' + after.price + '</div>';
 
     var productHtml = m.product
       ? '<a class="card-source" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer" aria-label="Tamashii product page for ' + escapeHtml(m.name) + '">Tamashii product page</a>'
@@ -529,12 +531,8 @@
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '')
         : "Not known"]
     ]);
-    var gap = marketGap(m);
-    if (gap) {
-      var now = priceView(gap.offer.amount, gap.offer.currency, false, ctx.money);
-      rows.push([gap.used ? "Pre-owned today" : "New today", '<span class="msrp-value">' + escapeHtml(now.original) + '</span>' +
-        (now.converted ? ' <span class="msrp-conv">' + escapeHtml(now.text) + '</span>' : '') + gapHtml(m)]);
-    }
+    var after = afterHtml(m, ctx.money);
+    if (after) rows.push([AFTER_TAG, after.price + ' ' + after.gap]);
     var action;
     if (status === "has") {
       var external = isExternal(m.pdf);
@@ -582,11 +580,16 @@
     offer = offer || lowest(true);
     return offer ? { offer: offer, used: used, yen: yenOf(offer, info), ratio: yenOf(offer, info) / m.msrp - 1 } : null;
   }
-  function gapHtml(m) {
+  // Every aftermarket price is written the same way: this tag, the price, and
+  // how far it is from list price. A list price never carries the tag.
+  var AFTER_TAG = '<span class="after-tag">Aftermarket</span>';
+  function afterHtml(m, money) {
     var gap = marketGap(m);
-    if (!gap) return "";
+    if (!gap) return null;
+    var price = priceView(gap.offer.amount, gap.offer.currency, false, money);
     var what = "Cheapest " + (gap.used ? "pre-owned" : "new") + " one on sale against list price, " + dayLabel(root.PRICE_CHECK.checked);
-    return ' <span class="price-gap ' + (gap.ratio > 0 ? "is-over" : "is-under") + '" title="' + what + '">' + signed(gap.ratio) + (gap.used ? " used" : "") + '</span>';
+    return { price: '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
+      (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : ''), gap: '<span class="price-gap ' + (gap.ratio > 0 ? "is-over" : "is-under") + '" title="' + what + '">' + signed(gap.ratio) + (gap.used ? " used" : "") + '</span>' };
   }
   function pricesHtml(m, ctx) {
     var info = root.PRICE_CHECK, p = m.prices;
@@ -604,7 +607,7 @@
       return '<tr><th scope="row">' + what + '<span>' + where + '</span></th><td><span class="msrp-value">' + escapeHtml(view.original) + '</span>' +
         (view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : '') + '</td><td>' + versusList(yenOf(price, info), m) + '</td></tr>';
     }
-    return '<section class="release-section price-check"><div class="section-head"><div><h2>Price check</h2>' +
+    return '<section class="release-section price-check"><div class="section-head"><div><h2>Aftermarket prices</h2>' +
       '<p>Shop prices on ' + dayLabel(info.checked) + '</p></div></div>' +
       '<table><thead><tr><th scope="col">Shop</th><th scope="col">Price</th><th scope="col">Against list price</th></tr></thead><tbody>' +
         offers.map(function (o) { return row(CONDITIONS[o.condition], link(o.shop, o.page), o); }).join("") +
@@ -730,7 +733,7 @@
   }
 
   root.MechRender = {
-    outlook: outlook, outlookHtml: outlookHtml, marketGap: marketGap, signed: signed,
+    outlook: outlook, outlookHtml: outlookHtml, marketGap: marketGap, AFTER_TAG: AFTER_TAG, signed: signed,
     alternativesHtml: alternativesHtml, siteLink: siteLink,
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
     tagClass: tagClass, isExternal: isExternal, asset: asset, thumbUrl: thumbUrl, largeUrl: largeUrl,

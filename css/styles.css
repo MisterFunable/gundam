@@ -1597,11 +1597,11 @@ footer .brand-mark { height: 48px; }
 .bar-track { fill: var(--line-strong); }
 .bar-range { fill: var(--rx-blue); opacity: .45; }
 .bar-guess { fill: var(--rx-blue); }
-.bar-cost { fill: var(--rx-yellow); }
+.bar-cost { fill: var(--ink); }
 .bar-tax { fill: var(--rx-red); }
 .outlook-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--ink-soft); }
 .outlook-key span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--rx-blue); }
-.outlook-key .key-cost::before { width: 3px; height: 12px; border-radius: 1px; background: var(--rx-yellow); vertical-align: -2px; }
+.outlook-key .key-cost::before { width: 3px; height: 12px; border-radius: 1px; background: var(--ink); vertical-align: -2px; }
 .outlook-key .key-range::before { width: 16px; height: 6px; border-radius: 3px; opacity: .45; vertical-align: 1px; }
 .outlook-result td, .outlook-result thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
 .outlook-result th:last-child, .outlook-result td:last-child { padding-right: 0; }
@@ -1636,6 +1636,10 @@ footer .brand-mark { height: 48px; }
 .insight-notes li { break-inside: avoid; margin-bottom: 8px; }
 
 /* How far the cheapest one on sale is from list price, on cards and release pages. */
+.after-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; background: var(--rx-yellow); color: #0e1116; font-family: var(--font-body); font-size: 11px; font-weight: 600; line-height: 1.5; letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: nowrap; }
+.card-after { font-size: 12px; line-height: 1.6; }
+.insights h2 .after-tag { margin-left: 6px; }
+.insight-figures .after-tag { margin-bottom: 6px; }
 .price-gap { font-family: var(--font-mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .price-gap.is-over { color: #e0574f; }
 .price-gap.is-under { color: #3fae6a; }
@@ -1650,6 +1654,9 @@ footer .brand-mark { height: 48px; }
   .insight-figures .is-note { grid-column: 1 / -1; padding: 8px 12px; border-left: 0; border-top: 1px solid var(--line); }
   .insight-figures .is-note dd { margin: 0; }
   .insight-figures .is-note br { display: none; }
+  .insight-figures .after-tag { margin: 0 6px 0 0; }
+  /* After the button, so the button stays beside the list price. */
+  .manual-card .card-after { grid-column: 1 / -1; order: 1; }
   .outlook-form, .outlook-result { padding: 16px; }
   .outlook-pick, .outlook-row { gap: 14px; }
   .manual-card .msrp-conv { font-size: 11px; letter-spacing: -.02em; }

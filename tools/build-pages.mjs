@@ -260,7 +260,7 @@ ${sourcesHtml}
             ${currencySelect}
           </div>
         </div>
-        <p class="rate-note" data-rate-note="msrp">List prices are Bandai's for Japan, tax included.</p>
+        <p class="rate-note" data-rate-note="msrp">List prices are Bandai's for Japan, tax included. Aftermarket is what shops asked on ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>
 
         <div class="grid" id="manuals-grid">
 ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
@@ -661,7 +661,7 @@ function insights() {
           <div><dt>${R.signed(mid(fresh))}</dt><dd>Buying new</dd></div>
           <div><dt>${R.signed(mid(used))}</dt><dd>Buying pre-owned</dd></div>
           <div><dt>${R.signed(mid(buyback))}</dt><dd>Selling to a shop</dd></div>
-          <div class="is-note"><dd>Against list price in Japan, <br>${R.dayLabel(info.checked)}</dd></div>
+          <div class="is-note"><dd>${R.AFTER_TAG}<br>Against list price in Japan, <br>${R.dayLabel(info.checked)}</dd></div>
         </dl>
 
         <section id="calculator" class="needs-js">
@@ -681,7 +681,7 @@ ${seriesOrder.map((key) => `                    <option value="${esc(key)}"${key
                 <div class="outlook-pay">
                   <label for="outlook-pay">You pay (JP¥)</label>
                   <input class="select" id="outlook-pay" type="number" name="pay" min="1" step="any" inputmode="numeric" autocomplete="off">
-                  <div class="pay-presets"><button type="button" data-pay="list">List price</button><button type="button" data-pay="today">Today</button></div>
+                  <div class="pay-presets"><button type="button" data-pay="list">List price</button><button type="button" data-pay="today">Aftermarket</button></div>
                 </div>
                 <label>Ship to<select class="select" name="to" autocomplete="off">
                   <option value="">Not counted</option>
@@ -702,13 +702,13 @@ ${COUNTRIES.map((c) => `                  <option>${c.name}</option>`).join("\n"
         <section id="prices">
           <div class="insight-pair">
             <div>
-              <h2>Most over list</h2>
+              <h2>Most over list ${R.AFTER_TAG}</h2>
               <table><tbody>
 ${rows(byRatio.slice(0, 5))}
               </tbody></table>
             </div>
             <div>
-              <h2>Closest to list</h2>
+              <h2>Closest to list ${R.AFTER_TAG}</h2>
               <table><tbody>
 ${rows(byRatio.slice(-5).reverse())}
               </tbody></table>
@@ -722,7 +722,7 @@ ${rows(byRatio.slice(-5).reverse())}
             <div class="insight-example">
               <img src="${thumb(example)}" alt="" width="400" height="300" loading="lazy" decoding="async">
               <p>${link(example)}, new</p>
-              <dl><div><dt>Price</dt><dd>${usd(cheapest)}</dd></div><div><dt>Shipping, assumed</dt><dd>${usd(SHIPPING)}</dd></div><div><dt>Before tax</dt><dd>${usd(before)}</dd></div></dl>
+              <dl><div><dt>${R.AFTER_TAG}</dt><dd>${usd(cheapest)}</dd></div><div><dt>Shipping, assumed</dt><dd>${usd(SHIPPING)}</dd></div><div><dt>Before tax</dt><dd>${usd(before)}</dd></div></dl>
             </div>
             <table><tbody>
 ${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="tax-total">${usd(c.total)}</td><td><svg class="tax-bar" width="100%" height="8" aria-hidden="true"><rect class="bar-track" width="${width(before)}" height="8"/><rect class="bar-tax" x="${width(before)}" width="${width(c.total - before)}" height="8"/></svg><span>${c.rule} · ${c.links.map(([u, l]) => out(u, l)).join(", ")}</span></td></tr>`).join("\n")}

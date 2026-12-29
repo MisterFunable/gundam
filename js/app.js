@@ -257,7 +257,9 @@
       : "the rate of " + when;
     document.querySelectorAll("[data-rate-note]").forEach(function (el) {
       if (el.getAttribute("data-rate-note") === "msrp") {
+        var checked = document.querySelector(".after-tag") && window.PRICE_CHECK;
         el.textContent = "List prices are Bandai's for Japan, tax included." +
+          (checked ? " Aftermarket is what shops asked on " + R.dayLabel(checked.checked) + "." : "") +
           (currency === "JPY" ? "" : " ≈ converts them at " + rate + ".");
       } else {
         el.textContent = "Prices are what I saw at the shop. ≈ is converted at " + rate +
