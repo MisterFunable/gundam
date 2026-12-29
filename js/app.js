@@ -1029,6 +1029,62 @@
     holder.textContent = "No photo yet";
   }, true);
 
+  // ---------- PHONE LIST TOOLS ----------
+  // On a phone the search box stays under the nav while the list scrolls, and
+  // the menus wait behind a Filters button. The breakpoint matches css/styles.css.
+  var phone = window.matchMedia ? window.matchMedia("(max-width: 640px)") : { matches: false };
+  var tools = document.querySelector(".list-tools");
+  var toolsBar = tools && tools.querySelector(".controls");
+  var toolsMenus = tools && tools.querySelector(".selects");
+  var toolsToggle = tools && tools.querySelector("[data-filter-toggle]");
+  var toolsCount = toolsToggle && toolsToggle.querySelector(".filter-n");
+  var resultsBar = document.querySelector(".results-bar");
+  var resultsTools = document.querySelector(".results-tools");
+  var listAbout = document.querySelector(".list-about");
+
+  function openTools(open) {
+    tools.classList.toggle("is-open", open);
+    toolsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  // How many menus are set, so a hidden filter is never a surprise.
+  function renderToolsCount() {
+    if (!toolsCount) return;
+    var s = PAGE === "metal-build" ? manualsState : altState;
+    var set = (PAGE === "metal-build" ? [s.type !== "All", s.manual !== "any", s.origin !== "any"]
+      : [s.status !== "All", s.maker !== "All", s.madeFor !== "all"]).filter(Boolean).length;
+    toolsCount.textContent = set || "";
+    toolsCount.hidden = !set;
+    toolsToggle.setAttribute("aria-label", set ? "Filters, " + set + " in use" : "Filters");
+  }
+  function fitTools() {
+    // Sort and currency sit beside the count on a wide screen, in the menu on a phone.
+    if (phone.matches) toolsMenus.appendChild(resultsTools); else resultsBar.appendChild(resultsTools);
+    if (listAbout) { listAbout.open = !phone.matches; listAbout.classList.add("is-ready"); }
+  }
+  // A shorter list would leave the reader past its end, so go back to its start.
+  function showListStart() {
+    renderToolsCount();
+    if (!phone.matches) return;
+    var bar = toolsBar.getBoundingClientRect();
+    var top = resultsBar.getBoundingClientRect().top;
+    if (top < bar.top) window.scrollTo(0, window.scrollY + top - bar.top - toolsBar.querySelector(".search").offsetHeight - 16);
+  }
+  if (tools && toolsToggle && resultsBar && resultsTools) {
+    fitTools();
+    if (phone.addEventListener) phone.addEventListener("change", fitTools);
+    toolsToggle.addEventListener("click", function () { openTools(!tools.classList.contains("is-open")); });
+    tools.addEventListener("input", showListStart);
+    tools.addEventListener("change", showListStart);
+    tools.addEventListener("click", function (e) { if (e.target.closest("[data-filter]")) showListStart(); });
+    resultsBar.addEventListener("click", function (e) { if (e.target.closest("[data-clear]")) setTimeout(renderToolsCount, 0); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && tools.classList.contains("is-open") && tools.contains(document.activeElement)) {
+        openTools(false);
+        toolsToggle.focus();
+      }
+    });
+  }
+
   // ---------- START ----------
   // The generated pages arrive with the full list already in the HTML. This
   // redraws it with today's dates, the reader's currency and any filters in
@@ -1062,6 +1118,7 @@
     }
   }
   applyUrl(true);
+  if (tools) renderToolsCount();
   if (PAGE !== "home") window.addEventListener("popstate", function () { applyUrl(false); });
 
   // The redraw replaced the element a "#m-..." link pointed at. Go there again.

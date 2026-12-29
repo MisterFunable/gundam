@@ -289,15 +289,19 @@
       </div>
 
       <div class="section container">
+        <details class="list-about" open>
+        <summary>About this list</summary>
         <p class="subpanel-intro">No vendor ties, so compare sellers before you buy. Unverified means nobody has confirmed the fit yet. Parts sold for 1/100 kits may need work to fit a Metal Build.</p>
+        </details>
 
-        <div class="needs-js">
+        <div class="needs-js list-tools">
           <div class="controls">
             <label class="search">
               <input id="alt-search" type="search" aria-label="Search MB Alternatives" placeholder="Try astray sword, dalin, DM048…" autocomplete="off" list="alt-words">
               <datalist id="alt-words"></datalist>
             </label>
-            <div class="selects">
+            <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="alt-selects">Filters<span class="filter-n" hidden></span></button>
+            <div class="selects" id="alt-selects">
               <select class="select" id="alt-group" aria-label="Group the list">
                 <option value="type">Group: type</option>
                 <option value="brand">Group: brand</option>

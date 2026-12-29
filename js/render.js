@@ -540,12 +540,12 @@
         (beforeTamashiiManuals(m) ? "Tamashii Web only hosts manuals from April 2022 on, and this one is older. " : "") +
         'If you have a scan or know where one is, <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
     }
-    return about + '<dl class="release-facts">' +
-        rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
-      '</dl>' +
-      '<div class="release-actions">' + action +
+    // The manual comes before the facts: on a phone it has to be on the first screen.
+    return about + '<div class="release-actions">' + action +
         (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii product page</span></a>' : '') +
-      '</div>' + help + sources;
+      '</div>' + help + '<dl class="release-facts">' +
+        rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
+      '</dl>' + sources;
   }
 
   // Everything under it. ctx also needs { manuals, alternatives, altLinks }.

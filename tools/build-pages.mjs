@@ -220,15 +220,19 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
       </div>
 
       <div class="section container">
+        <details class="list-about" open>
+        <summary>About this list</summary>
         <p class="subpanel-intro">Most links open the official PDF on Tamashii Web. Some older manuals come from archived copies. Tamashii only hosts manuals from April 2022 on, so many earlier ones say not found yet.</p>
         <p class="subpanel-intro">Many designs come from a manga, a novel or a side story and were never in the anime. Open Origin on a release for a short preview and the wiki pages behind it.</p>
 ${sourcesHtml}
-        <div class="needs-js">
+        </details>
+        <div class="needs-js list-tools">
           <div class="controls">
             <label class="search">
               <input id="manuals-search" type="search" aria-label="Search manuals" placeholder="Search by name, series, or type…" autocomplete="off">
             </label>
-            <div class="selects">
+            <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="manuals-selects">Filters<span class="filter-n" hidden></span></button>
+            <div class="selects" id="manuals-selects">
               <select class="select" id="manuals-type" aria-label="Filter by type"></select>
               <select class="select" id="manuals-availability" aria-label="Filter by manual availability">
                 <option value="any">Manual: any</option>
@@ -438,15 +442,19 @@ function mbAlternatives() {
       </div>
 
       <div class="section container">
+        <details class="list-about" open>
+        <summary>About this list</summary>
         <p class="subpanel-intro">No vendor ties, so compare sellers before you buy. Unverified means nobody has confirmed the fit yet. Parts sold for 1/100 kits may need work to fit a Metal Build.</p>
+        </details>
 
-        <div class="needs-js">
+        <div class="needs-js list-tools">
           <div class="controls">
             <label class="search">
               <input id="alt-search" type="search" aria-label="Search MB Alternatives" placeholder="Try astray sword, dalin, DM048…" autocomplete="off" list="alt-words">
               <datalist id="alt-words"></datalist>
             </label>
-            <div class="selects">
+            <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="alt-selects">Filters<span class="filter-n" hidden></span></button>
+            <div class="selects" id="alt-selects">
               <select class="select" id="alt-group" aria-label="Group the list">
                 <option value="type">Group: type</option>
                 <option value="brand">Group: brand</option>
