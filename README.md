@@ -25,6 +25,7 @@ index.html                  # Home, plus Resources and About (#resources, #about
 metal-build/index.html      # GENERATED: every release, manual link, date and list price
 metal-build/<name>/         # GENERATED: one page per release, with its manual, facts, matching parts and related releases
 mb-alternatives/index.html  # GENERATED: third-party expansion sets and replacement parts
+insights/index.html         # GENERATED: price findings, import tax and why some releases go up
 sitemap.xml                 # GENERATED: every page search engines should list, with the day its content last changed
 tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html
 tools/pages.lock.json       # GENERATED: content hash + date per page, so a rebuild changes nothing
@@ -55,6 +56,7 @@ Each release page is named after the entry (`Hi-ν Gundam` becomes `metal-build/
 - **Alternative** → append to `window.ALTERNATIVES` in `js/alternatives-data.js`, drop the image(s) in `assets/images/alternatives/` (`.png` or `.jpg`), then run `make thumbs-alt` and `make pages`. Vendor icon is auto-detected from the URL (AliExpress / Amazon / generic). Only expansion sets and replacement parts go in: no complete figures, stands, cases or decals. `madeFor` is `metal-build` or `kit` (1/100 plastic kits); `figures` are the short figure names used for labels and grouping; `code` is the maker's product code; `brand` is the maker (`""` when the listing does not say). `status` (`Owned` / `Community-tested` / `Unverified`) shows as a badge on the card; an entry without one counts as Unverified. A `kit` part always shows Compatibility not confirmed, unless it is `Owned`.
 - **Prices** → store what the shop showed: `priceAmount` (number or `null`), `priceCurrency` (ISO code), `priceApprox`, `priceSeen` (`YYYY-MM-DD`). The reader picks a currency (guessed from the browser's region, remembered in `localStorage`). Other currencies are converted with daily rates from the open [exchange-api](https://github.com/fawazahmed0/exchange-api) (jsDelivr first, its Cloudflare mirror second), cached for 12 hours, and always marked `≈`. The detail dialog keeps the original amount, currency and date. If the rates cannot be fetched the table in `js/rates-fallback.js` is used and the page says so; refresh that table now and then.
 - **Price check** → `window.PRICES` in `js/prices-data.js`, keyed by the exact release name, fills the Price check section on a release page. `offers` are asking prices for items in stock (`condition` is `new`, `used`, `preorder` or `""` when the shop does not say) and `buyback` is what Netoff pays, in yen. None are completed sales. Use the barcode to tie listings together across shops, and check the title and version by eye, since versions share names. Refresh every price together and change `PRICE_CHECK.checked` and `jpyPerUsd` with them: the comparison with the list price uses that day's rate.
+- **Insights** → the percentages and the two tables come from `js/prices-data.js`. The tax rates, the worked example and the Kämpfer section are written in `insights()` in `tools/build-pages.mjs`: check them against the linked sources and change the date in `read` when you do.
 - **Shareable links** → `metal-build/?series=&type=&manual=has|upcoming|missing&origin=not-anime|Manga|Novel|…&sort=oldest|name&q=` and `mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=price-asc|price-desc|name&group=brand|figure|none&q=&part=` (`part` opens that entry's dialog). Old `/#manuals` and `/#alternatives` links redirect, parameters included.
 - **Manual → alternatives link** → add an entry to `window.MANUAL_ALT_LINKS` keyed by the exact manual name.
 
@@ -70,7 +72,7 @@ Run `make check` afterwards.
 2. In repo settings → Pages → source = `main` / `/ (root)`.
 3. Custom domain: the root `CNAME` file serves the site at [mechenable.com](https://mechenable.com/). Set the same domain in Settings → Pages, and point DNS at GitHub (apex `A` records or a `CNAME` to `misterfunable.github.io`).
 4. The `.nojekyll` file disables Jekyll so filenames with `[`, `(`, spaces, etc. serve correctly.
-5. Commit the generated files (`metal-build/` with every folder in it, `mb-alternatives/`, `sitemap.xml`, `tools/pages.lock.json`). `make check` fails when they do not match the data.
+5. Commit the generated files (`metal-build/` with every folder in it, `mb-alternatives/`, `insights/`, `sitemap.xml`, `tools/pages.lock.json`). `make check` fails when they do not match the data.
 
 The `.gitignore` excludes AI-assistant tooling folders (`.claude/`, `.cursor/`, etc.), OS cruft, and logs.
 

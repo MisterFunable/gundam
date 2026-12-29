@@ -1268,7 +1268,7 @@ footer .brand-mark { height: 48px; }
   .nav-inner { height: 56px; gap: 10px; }
   .brand-mark { height: 46px; }
   .container { padding: 0 16px; }
-  /* Five destinations do not fit beside the mark. The mark is the way home,
+  /* Six destinations do not fit beside the mark. The mark is the way home,
      and the row scrolls sideways on the narrowest phones. */
   .nav-inner { justify-content: flex-start; }
   .tabs { padding: 3px; gap: 1px; margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -1537,6 +1537,36 @@ footer .brand-mark { height: 48px; }
 .has-pic h1 { color: #fff; }
 .has-pic p.lead, .has-pic .crumbs { color: rgba(255,255,255,.78); }
 .has-pic .lead a, .has-pic .crumbs a { color: #fff; }
+
+/* ---------- insights ---------- */
+.insights > section { scroll-margin-top: 90px; }
+.insights > section + section { margin-top: 56px; }
+.insights h2 { margin: 0 0 16px; }
+.insights p { max-width: 62ch; margin: 0 0 14px; line-height: 1.6; }
+.insights a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
+.insight-figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 0 0 20px; max-width: 860px; }
+.insight-figures dt { font-family: var(--font-head); font-size: clamp(40px, 6vw, 68px); line-height: 1; }
+.insight-figures dd { margin: 8px 0 0; font-size: 14px; color: var(--ink-soft); }
+.insights table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.insights th, .insights td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.insights thead th { color: var(--ink-soft); font-weight: 400; }
+.insights tbody th { font-weight: 600; }
+.insight-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 24px; }
+.insight-pair td, .insight-pair th:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+.insight-tax { max-width: 860px; margin: 8px 0 18px; }
+.insight-tax td:nth-child(2) { white-space: nowrap; }
+.insight-tax td span { display: block; font-size: 13px; }
+.insight-reasons { max-width: 860px; margin: 20px 0; }
+.insight-reasons > div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.insight-reasons dt { font-weight: 600; }
+.insight-reasons dd { margin: 0; max-width: 62ch; line-height: 1.6; }
+@media (max-width: 640px) {
+  .insight-figures { grid-template-columns: 1fr; gap: 16px; }
+  .insight-figures > div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: center; }
+  .insight-figures dt { font-size: 40px; }
+  .insight-figures dd { margin: 0; }
+  .insight-pair, .insight-reasons > div { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---------- contact, above the footer on every page ---------- */
 .contact {

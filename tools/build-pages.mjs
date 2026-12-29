@@ -4,6 +4,7 @@
 //   metal-build/index.html       every release, manual link, date and list price
 //   metal-build/<name>/index.html  one page per release: manual, date, price, matching parts
 //   mb-alternatives/index.html   third-party expansion sets and replacement parts
+//   insights/index.html          price findings, import tax and why some releases go up
 //   sitemap.xml                  every page search engines should list, with the day it last changed
 //
 // The cards come from js/render.js, the same code the browser runs, and the
@@ -507,13 +508,139 @@ ${R.alternativesHtml(alternatives, "type", ctx, brands)}
   });
 }
 
+// ---------- /insights/ ----------
+// The price figures are worked out from js/prices-data.js, so they move with it.
+// The tax rates and the Kämpfer history were read on the day in `read` below.
+function insights() {
+  const read = "December 29, 2026";
+  const info = sandbox.window.PRICE_CHECK;
+  const yen = (p) => p.currency === "USD" ? p.amount * info.jpyPerUsd : p.amount;
+  const median = (list) => {
+    const s = [...list].sort((a, b) => a - b), h = s.length >> 1;
+    return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+  };
+  const priced = manuals.filter((m) => m.prices && m.msrp);
+  const against = (pick, best) => priced
+    .map((m) => ({ m, amounts: pick(m.prices).map(yen) }))
+    .filter((r) => r.amounts.length)
+    .map((r) => ({ m: r.m, ratio: best(...r.amounts) / r.m.msrp - 1 }));
+  const fresh = against((p) => (p.offers || []).filter((o) => o.condition === "new" || o.condition === ""), Math.min);
+  const used = against((p) => (p.offers || []).filter((o) => o.condition === "used"), Math.min);
+  const buyback = against((p) => p.buyback || [], Math.max);
+  const pct = (r) => `${r < 0 ? "−" : "+"}${Math.abs(Math.round(r * 100))}%`;
+  const mid = (list) => median(list.map((r) => r.ratio));
+  const byRatio = [...fresh].sort((a, b) => b.ratio - a.ratio);
+  const link = (m) => `<a href="../metal-build/${R.slug(m.name)}/">${esc(m.name)}</a>`;
+  const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  const usd = (n) => "US$" + Math.round(n);
+
+  // One order, landed in each country. Rates on price plus shipping.
+  const example = manuals.find((m) => m.name === "Hi-ν Gundam");
+  const cheapest = Math.min(...example.prices.offers.filter((o) => o.currency === "USD" && o.condition === "new").map((o) => o.amount));
+  const shipping = 40;
+  const before = cheapest + shipping;
+  const countries = [
+    ["Chile", "19% VAT on every order. Above US$500, 6% duty first.", 1.19, "",
+      [["https://www.aduana.cl/cuanto-impuesto-se-paga-al-importar/aduana/2022-06-29/121230.html", "Aduanas"], ["https://www.sii.cl/destacados/iva_bienes/index.html", "SII"]]],
+    ["United States", "12.5% on toys made in Japan or China. The US$800 exemption is suspended.", 1.125, "about ",
+      [["https://www.federalregister.gov/documents/2026/06/24/2026-12669/indefinite-suspension-of-the-de-minimis-exemption-for-mail-shipments-and-new-postal-informal-entry", "Federal Register"], ["https://tariff.gatewaylines.com/examples/toys-9503-00-00-90-from-japan", "Gateway Lines"]]],
+    ["United Kingdom", "Above £135, 0 to 4% duty, then 20% VAT.", 1.04 * 1.2, "up to ",
+      [["https://www.gov.uk/goods-sent-from-abroad/tax-and-duty", "GOV.UK"]]],
+    ["France", "Above €150, 0 to 4.7% duty, then 20% VAT. Other EU countries use their own VAT rate.", 1.047 * 1.2, "up to ",
+      [["https://www.douane.gouv.fr/en/fiche/calculation-duties-and-taxes-purchases-abroad", "French customs"]]],
+    ["Mexico", "33.5% flat on courier parcels up to US$2,500. A trade agreement may lower it.", 1.335, "",
+      [["https://www.anam.gob.mx/mensajeria-y-paqueteria/", "ANAM"]]]
+  ];
+
+  const title = "Metal Build price insights: resale, shipping and import tax | Mechenable";
+  const description = "What Metal Build figures cost today against their list price, what import tax adds in Chile and other countries, and why the Kämpfer went up.";
+  const url = SITE + "insights/";
+  const rows = (list) => list.map((r) => `            <tr><th scope="row">${link(r.m)}</th><td>${pct(r.ratio)}</td></tr>`).join("\n");
+
+  const body = `    <section class="tab-panel is-active" data-panel="insights">
+      <div class="hero hero-slim has-pic">
+        <img class="hero-pic" src="../assets/images/home/metal-build.webp" alt="" width="1200" height="995" decoding="async">
+        <div class="container hero-inner">
+          ${crumbs("Insights")}
+          <h1>Price insights</h1>
+          <p class="lead">What a Metal Build really costs, what tax adds, and why some go up.</p>
+        </div>
+      </div>
+
+      <div class="section container insights">
+        <section id="prices">
+          <h2>Expect to pay over list price</h2>
+          <dl class="insight-figures">
+            <div><dt>${pct(mid(fresh))}</dt><dd>New, cheapest shop. Middle of ${fresh.length} releases.</dd></div>
+            <div><dt>${pct(mid(used))}</dt><dd>Pre-owned, cheapest shop. Middle of ${used.length} releases.</dd></div>
+            <div><dt>${pct(mid(buyback))}</dt><dd>What Netoff in Japan pays you. Middle of ${buyback.length} releases.</dd></div>
+          </dl>
+          <p>All three are against Bandai's list price in Japan, before shipping and tax. They are asking prices and one shop's buying price from ${R.dayLabel(info.checked)}, not completed sales. New includes shops that do not state the condition.</p>
+          <div class="insight-pair">
+            <table>
+              <thead><tr><th scope="col">Furthest over list, new</th><th scope="col">Against list</th></tr></thead>
+              <tbody>
+${rows(byRatio.slice(0, 5))}
+              </tbody>
+            </table>
+            <table>
+              <thead><tr><th scope="col">Closest to list or under, new</th><th scope="col">Against list</th></tr></thead>
+              <tbody>
+${rows(byRatio.slice(-5).reverse())}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="tax">
+          <h2>What shipping and tax add</h2>
+          <p>An example: a new ${link(example)} at US$${cheapest}, plus US$${shipping} shipping. The shipping is my assumption. That is ${usd(before)} before tax.</p>
+          <table class="insight-tax">
+            <thead><tr><th scope="col">Country</th><th scope="col">You pay</th><th scope="col">Import tax</th></tr></thead>
+            <tbody>
+${countries.map(([name, rule, factor, word, links]) => `              <tr><th scope="row">${name}</th><td>${word}${usd(before * factor)}</td><td>${rule} <span>${links.map(([u, t]) => out(u, t)).join(", ")}</span></td></tr>`).join("\n")}
+            </tbody>
+          </table>
+          <p>These are estimates on price plus shipping. Couriers often add a handling fee. In Chile, a shop registered with the SII charges the VAT at checkout. Otherwise it is collected when the parcel arrives. Rates read on ${read}, and the US ones are still changing.</p>
+        </section>
+
+        <section id="kampfer">
+          <h2>Why the Kämpfer went up</h2>
+          <p><strong>My reading: more people wanted it than could order it in about ten days in October 2023.</strong> No more shipped for almost three years. The metal matters less than it seems.</p>
+          <p>The list price was ¥39,600. A pre-owned ${link(manuals.find((m) => m.name === "Kämpfer"))} was US$398.81 on ${R.dayLabel(info.checked)}, about 63% more.</p>
+          <dl class="insight-reasons">
+            <div><dt>Metal</dt><dd>It probably explains the high list price, but not the rise. Every Metal Build has die-cast parts, and the expensive ones do not hold their value better. The ¥44,000 God Gundam gets 24% of its list price back at Netoff. The Kämpfer gets 83%.</dd></div>
+            <div><dt>Store exclusive</dt><dd>It limits how many exist, but only matters when more people want one. Netoff pays about 51% of list for a typical Tamashii web shop figure and 48% for one sold in ordinary shops.</dd></div>
+            <div><dt>Reissue</dt><dd>With no reissue, buyers had only resellers. The ${link(manuals.find((m) => m.name === "Kämpfer (Metal Build Expo)"))} reissue took orders in ${out("https://tamashiiweb.com/item/15864/", "May 2026")} at ¥44,000 and ships from December. More supply usually lowers resale prices, so waiting may pay off. I cannot show a drop yet.</dd></div>
+            <div><dt>Demand</dt><dd>I cannot measure this one. Its strong buying price suggests it, and no other design in the line replaces it.</dd></div>
+          </dl>
+          <p>Order dates are from Tamashii Web: ${out("https://tamashiiweb.com/item/14650/", "first")} and ${out("https://tamashiiweb.com/item/14662/", "second")} window of October 2023.</p>
+        </section>
+      </div>
+    </section>`;
+
+  const data = jsonLd({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url + "#page", url, name: title.replace(" | Mechenable", ""), description, inLanguage: "en",
+        isPartOf: { "@type": "WebSite", "@id": SITE + "#website", name: "Mechenable", url: SITE }, breadcrumb: { "@id": url + "#breadcrumb" } },
+      { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Insights", item: url }
+      ] }
+    ]
+  });
+  return page({ path: "insights", title, description, body, data });
+}
+
 // ---------- sitemap, with the day each page last changed ----------
 // The lock file remembers a hash of each page and the day that hash first
 // appeared. A page whose content is unchanged keeps its date, which is what
 // makes a rebuild on another day produce the same files.
 const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
-  ["mb-alternatives/index.html", mbAlternatives()]
+  ["mb-alternatives/index.html", mbAlternatives()],
+  ["insights/index.html", insights()]
 ]);
 const releases = manuals.map(releasePage);
 for (const r of releases) {
@@ -525,6 +652,7 @@ const pages = [
   { loc: "", content: home, priority: "1.0" },
   { loc: "metal-build/", content: outputs.get("metal-build/index.html"), priority: "0.9" },
   { loc: "mb-alternatives/", content: outputs.get("mb-alternatives/index.html"), priority: "0.9" },
+  { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
   ...releases.filter((r) => !r.noindex).map((r) => ({ loc: r.path + "/", content: r.facts, priority: "0.7" }))
 ];
 
