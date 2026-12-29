@@ -59,8 +59,8 @@ window.ALTERNATIVES = [
       "Gundam Astray Blue Frame Full Weapon Equipped (Project Astray)",
       "Gundam Astray Gold Frame (Alternative Strike Ver.)"
     ],
-    notes: "Listing explicitly mentions MB. Two color options. High-confidence MB compatibility.",
-    description: "The listing description explicitly calls out MB compatibility, so this is one of the more confident buys on the list. Buying the complete pack tends to be cheaper than sourcing the pieces individually. The five buyer ratings are all 5 out of 5, and one buyer used it on an MG Astray No Name. In the video comments people like the added joints and detail over the smaller 1/144 original.",
+    notes: "Cloak pack for the Astray frame, in two colours. The listing title names MB.",
+    description: "The listing names MB, but I have not seen it on a Metal Build. Buying the complete pack tends to be cheaper than sourcing the pieces individually. The five buyer ratings are all 5 out of 5, and one buyer used it on an MG Astray No Name. In the video comments people like the added joints and detail over the smaller 1/144 original.",
     assembly: "Required",
     status: "Unverified",
     sourceUrl: "https://www.youtube.com/watch?v=6QpM6JH5n3U",
@@ -121,8 +121,8 @@ window.ALTERNATIVES = [
       "Gundam Dynames & Devise Dynames",
       "Gundam Astraea II"
     ],
-    notes: "Plastic kit copy of the GN Arms Type-D set. The listing names the MB Exia, Dynames and Astraea lines.",
-    description: "A plastic model kit of the GN Arms Type-D parts: two GN rifles, a GN shield, a GN sensor, a large missile pod, a base and connectors. The seller lists it as suitable for the MB Exia series, MB Dynames series, MB Astraea series and MB Astraea 2, as well as the MG kits. The figure is not included. The listing does not say which Metal Build releases were tested, so I have linked the Exia, Dynames and Astraea II entries on that basis only. There are YouTube reviews of this kit (Mecha News, FaceUncle DD, Model Express) but I could not confirm from their text that they show it on a Metal Build.",
+    notes: "Plastic kit copy of the GN Arms Type-D set. The listing title names MB and MG.",
+    description: "A plastic model kit of the GN Arms Type-D parts: two GN rifles, a GN shield, a GN sensor, a large missile pod, a base and connectors. This shop shows it on MG kits. Another shop lists it as suitable for the MB Exia series, MB Dynames series, MB Astraea series and MB Astraea 2. The figure is not included. Neither says which Metal Build releases were tested, so I have linked the Exia, Dynames and Astraea II entries on that basis only. There are YouTube reviews of this kit (Mecha News, FaceUncle DD, Model Express) but I could not confirm from their text that they show it on a Metal Build.",
     assembly: "Required",
     status: "Unverified",
     sourceUrl: "https://www.youtube.com/watch?v=BL9RQ9jg3Hc",
@@ -519,13 +519,13 @@ window.ALTERNATIVES = [
       "assets/images/alternatives/eclipse-backpack-01.jpg",
       "assets/images/alternatives/eclipse-backpack-02.jpg"
     ],
-    fits: ["Metal Build Strike", "Metal Build Astray"],
+    fits: ["MG 1/100 Astray", "1/100 Strike Freedom", "1/100 Buster"],
     compatibleWith: [
       "Strike Gundam (Heliopolis Rollout Ver.)",
       "Gundam Astray Blue Frame Full Weapon Equipped (Project Astray)"
     ],
-    notes: "Estimated ~99% Metal Build compatibility. Connectors look identical.",
-    description: "Visually near-identical to the Metal Build Strike, so compatibility is high-confidence. Connectors also appear to fit Metal Build Astrays, which makes this a flexible option across two lines.",
+    notes: "Winged backpack in the style of the Eclipse, sold for 1/100 kits.",
+    description: "The listing title names the MG 1/100 Astray frame, Strike Freedom and Buster. The photos show five connectors and the backpack on a Strike, without saying which one. No one has confirmed it on a Metal Build.",
     assembly: "Required",
     status: "Unverified",
     sourceUrl: "",
@@ -609,7 +609,7 @@ window.ALTERNATIVES = [
     fits: ["1/100 Justice", "1/100 Astray", "1/100 00 Qan[T]", "1/100 Exia"],
     compatibleWith: [],
     notes: "Oversized claw hands with large clear blades, in four colours.",
-    description: "Sold for 1/100 Justice, Astray, 00 Qan[T] and Exia. The listing doesn't mention Metal Build or show the wrist joint. The figure is not included.",
+    description: "The title names the 1/100 Astray, and another shop also names the Justice, 00 Qan[T] and Exia. Neither mentions Metal Build or shows the wrist joint. The figure is not included.",
     assembly: "Required",
     status: "Unverified",
     sourceUrl: "",
