@@ -28,7 +28,7 @@ serve: ## Serve the site locally (PORT=8765 HOST=127.0.0.1)
 open: ## Open the served site in the default browser
 	@open "http://$(HOST):$(PORT)" 2>/dev/null || xdg-open "http://$(HOST):$(PORT)" 2>/dev/null || true
 
-icons: ## Regenerate the logo and icons from the mascot artwork (FONT=heading font file for the link preview)
+icons: ## Regenerate the icons from the mascot artwork (FONT=heading font file for the link preview)
 	$(PYTHON) $(ICON_DIR)/build-icons.py $(if $(FONT),--font "$(FONT)")
 
 thumbs: thumbs-manuals large-manuals thumbs-alt ## Generate all WebP images (cards + zoom)
@@ -71,7 +71,7 @@ check: ## Verify SEO/deploy files are present and the generated pages match the 
 		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
 		googleedcbbf006d565b85.html \
 		js/boot.js js/render.js js/rates-fallback.js \
-		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo.webp $(ICON_DIR)/mascot.webp $(ICON_DIR)/favicon.svg \
+		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo.svg $(ICON_DIR)/mascot.webp \
 		$(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
 		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; missing=1; fi; \
 	done; \
@@ -79,7 +79,7 @@ check: ## Verify SEO/deploy files are present and the generated pages match the 
 	@$(NODE) tools/build-pages.mjs --check
 
 clean-icons: ## Remove generated PNG icons (keeps the artwork)
-	cd $(ICON_DIR) && rm -f favicon-*.png icon-*.png apple-touch-icon.png logo.webp mascot.webp
+	cd $(ICON_DIR) && rm -f favicon-*.png icon-*.png apple-touch-icon.png mascot.webp
 
 clean-thumbs: ## Remove generated WebP thumbnails (keeps the full-res originals)
 	rm -rf $(THUMB_DIR) $(ALT_THUMB_DIR)
