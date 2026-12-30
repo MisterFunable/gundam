@@ -12,7 +12,7 @@ make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
 make pages          # regenerate metal-build/, mb-alternatives/ and sitemap.xml from the data (needs node)
 make check          # fails if a deploy file is missing or the generated pages are stale
-make icons          # regenerate favicons, app icons + OG image from assets/icons/mascot.png
+make icons          # regenerate favicons, app icons + OG image from the artwork in assets/icons/
 make thumbs         # regenerate WebP card and zoom images (needs cwebp)
 make thumbs-alt     # regenerate WebP thumbnails for the alternatives images only
 make help           # list all targets

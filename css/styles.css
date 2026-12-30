@@ -101,8 +101,6 @@ button { font-family: inherit; }
   color: var(--ink);
 }
 .brand:hover { text-decoration: none; }
-/* Full-figure mascot, so it is sized by height and keeps its own aspect ratio.
-   56px fits the 64px nav with a little breathing room. */
 .brand-mark {
   height: 56px;
   width: auto;
@@ -131,6 +129,7 @@ button { font-family: inherit; }
 }
 .tab, .tab:hover { text-decoration: none; }
 .tab { white-space: nowrap; }
+.tab-short { display: none; }
 .tab:hover { color: var(--ink); }
 .tab:active { transform: scale(.97); }
 .tab.is-active {
@@ -1187,16 +1186,16 @@ footer .brand-mark { height: 48px; }
 }
 
 @media (max-width: 640px) {
-  .nav-inner { height: 56px; gap: 10px; }
-  .brand-mark { height: 46px; }
+  .nav-inner { height: 56px; gap: 8px; }
+  .brand-mark { height: 42px; }
   .container { padding: 0 16px; }
-  /* Six destinations do not fit beside the mark. The mark is the way home,
-     and the row scrolls sideways on the narrowest phones. */
+  /* The mark is the way home. Only the narrowest phones have to swipe the row. */
   .nav-inner { justify-content: flex-start; }
   .tabs { padding: 3px; gap: 1px; margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { padding: 11px 6px; font-size: 12px; line-height: 18px; flex-shrink: 0; }
-  .tab-home { display: none; }
+  .tab-home, .tab-long { display: none; }
+  .tab-short { display: inline; }
   .brand { font-size: 18px; gap: 8px; }
   /* Space is tight; the distinctive mark carries identity, so drop the nav wordmark. Footer keeps it. */
   .nav .brand > span:not(.brand-mark) { display: none; }
@@ -1410,6 +1409,12 @@ footer .brand-mark { height: 48px; }
   .card-body > .card-actions { flex: 1 1 auto; margin: 0; }
   .card-body > .card-actions:has(> :only-child) { flex-grow: 0; }
 }
+/* Smaller phones: every destination still fits without a swipe. */
+@media (max-width: 389px) {
+  .nav-inner { gap: 5px; }
+  .tabs { padding: 2px; gap: 0; }
+  .tab { padding-left: 4px; padding-right: 4px; }
+}
 /* Between phone and tablet the mark stands alone, so the full nav fits beside it. */
 @media (min-width: 641px) and (max-width: 860px) {
   .nav-inner .brand span { display: none; }
@@ -1567,13 +1572,16 @@ footer .brand-mark { height: 48px; }
 
 /* ---------- contact, above the footer on every page ---------- */
 .contact {
-  margin-top: 40px;
+  margin-top: 64px;
   padding: 76px 0 48px;
-  background: #0b0d11;
   color: #fff;
-  clip-path: polygon(0 36px, 100% 0, 100% 100%, 0 100%);
 }
+.contact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0b0d11; clip-path: polygon(0 36px, 100% 0, 100% 100%, 0 100%); }
 .contact-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+/* The mascot steps out over the slope. */
+.contact { position: relative; isolation: isolate; }
+.contact-mascot { position: absolute; right: max(24px, calc((100vw - 1200px) / 2 + 24px)); bottom: 0; width: auto; height: 236px; }
+.contact-inner { padding-right: 240px; }
 .contact h2 { margin: 0 0 8px; font-family: var(--font-head); font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
 .contact p { margin: 0; color: rgba(255,255,255,.78); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1590,7 +1598,11 @@ footer .brand-mark { height: 48px; }
   .has-pic .hero-inner > * { max-width: none; }
   .hero-slim.has-pic h1 { font-size: min(30px, 7.6vw); }
   .has-pic + .about-grid, #resources .has-pic + .section { padding-top: 20px; }
-  .contact { margin-top: 24px; padding: 56px 0 32px; clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%); }
+  .contact { margin-top: 40px; padding: 56px 0 32px; }
+  .contact::before { clip-path: polygon(0 24px, 100% 0, 100% 100%, 0 100%); }
+  .contact-inner { padding-right: 16px; }
+  .contact-text { position: relative; z-index: 1; max-width: calc(100% - 112px); }
+  .contact-mascot { right: 12px; top: -14px; bottom: auto; height: 152px; }
   .contact-links { width: 100%; }
   .contact .btn { flex: 1 1 auto; justify-content: center; }
   .contact .contact-main { flex-basis: 100%; }
