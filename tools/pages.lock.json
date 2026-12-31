@@ -1,10 +1,10 @@
 {
   "/": {
-    "hash": "a8b57392272cc81d",
-    "lastmod": "2026-12-30"
+    "hash": "bed153ec43f76dfe",
+    "lastmod": "2026-12-31"
   },
   "/metal-build/": {
-    "hash": "99452c0fafc2c2b8",
+    "hash": "9cd8ab8f84cf25de",
     "lastmod": "2026-12-31"
   },
   "/mb-alternatives/": {
@@ -18,6 +18,10 @@
   "/history/": {
     "hash": "8fb35c355ff0c43f",
     "lastmod": "2026-12-30"
+  },
+  "/revealed-chronicle/": {
+    "hash": "20ab41a54029e6cb",
+    "lastmod": "2026-12-31"
   },
   "/metal-build/god-gundam-god-gundam-ii-second/": {
     "hash": "3f65dac26bf5540f",
@@ -48,7 +52,7 @@
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-dynames-saga/": {
-    "hash": "5bab360d4ec04e75",
+    "hash": "153bea777069aa64",
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-exia-store-limited-edition/": {
@@ -56,7 +60,7 @@
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-dynames-devise-dynames/": {
-    "hash": "592ca699849df2a6",
+    "hash": "34023396a7a2961d",
     "lastmod": "2026-12-31"
   },
   "/metal-build/gn-arms-type-d-option-set/": {
@@ -64,19 +68,19 @@
     "lastmod": "2026-12-31"
   },
   "/metal-build/gn-arms-type-e/": {
-    "hash": "2c0882ab23dfe8b7",
+    "hash": "e5a5753c6a65c955",
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-devise-exia/": {
-    "hash": "64ba87bbf7577d0f",
+    "hash": "61489de9ab877b47",
     "lastmod": "2026-12-31"
   },
   "/metal-build/proto-xn-unit/": {
-    "hash": "46cd218386260d98",
+    "hash": "fa58c547ff0d7b05",
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-astraea-ii/": {
-    "hash": "d6948bb07accfd5b",
+    "hash": "5844a1a766da3d08",
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-astray-blue-frame-full-weapon-equipped-project-astray/": {
@@ -212,7 +216,7 @@
     "lastmod": "2026-12-31"
   },
   "/metal-build/1-5-gundam/": {
-    "hash": "ef0f3f74e1bb0302",
+    "hash": "014720e3c43b26e0",
     "lastmod": "2026-12-31"
   },
   "/metal-build/gundam-barbatos-4th-form-boomerang-mace/": {

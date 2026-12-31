@@ -482,6 +482,7 @@
   var manualsOrigin = document.getElementById("manuals-origin");
   var manualsSort = document.getElementById("manuals-sort");
   var manualsNote = document.getElementById("manuals-search-note");
+  var chronicleGuide = document.querySelector(".chronicle-catalog");
   var MANUAL_SORTS = ["newest", "oldest", "name", "price-asc", "price-desc"];
   var manualsState = { series: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
@@ -509,6 +510,8 @@
     var found = catalogMatches(s.query);
     var filtered = found.manuals;
     renderAlso(s.query, found, manualsNote);
+    if (chronicleGuide) chronicleGuide.hidden = !(s.series === "00" ||
+      (s.series === "All" && /revealed\s+chronicle/i.test(s.query)));
     manualsCount.textContent = plural(filtered.length, "release");
     updateFilters();
 

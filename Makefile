@@ -61,7 +61,7 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
 
-pages: ## Regenerate metal-build/ (with a page per release), mb-alternatives/, insights/, history/ and sitemap.xml from the data (needs node)
+pages: ## Regenerate the catalogs, releases, insights, history, Revealed Chronicle and sitemap (needs node)
 	@$(NODE) tools/build-pages.mjs
 
 .PHONY: check-sources
@@ -73,7 +73,7 @@ check: check-sources ## Verify SEO/deploy files are present and the generated pa
 	@$(NODE) tools/check-insights.js
 	@$(NODE) tools/check-history.mjs
 	@missing=0; \
-	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html insights/index.html history/index.html \
+	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html insights/index.html history/index.html revealed-chronicle/index.html \
 		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
 		googleedcbbf006d565b85.html \
 		js/boot.js js/render.js js/rates-fallback.js assets/images/home/proud-defender.jpg \

@@ -31,6 +31,7 @@ metal-build/index.html      # GENERATED: every release, manual link, date and li
 metal-build/<name>/         # GENERATED: one page per release, with its manual, facts, matching parts and related releases
 mb-alternatives/index.html  # GENERATED: third-party expansion sets and replacement parts
 history/index.html          # GENERATED: Metal Build history and Japanese launch dates by edition
+revealed-chronicle/index.html # GENERATED: the three Gundam 00 shorts, subtitles and related releases
 insights/index.html         # GENERATED: resale scenarios, series comparisons and import examples
 sitemap.xml                 # GENERATED: every page search engines should list, with the day its content last changed
 tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html
@@ -40,6 +41,7 @@ tools/auction-archive.json  # Historical bids, dates, conditions, bid counts and
 tools/marketplace-sales.json # Dated eBay sold prices and undated Mercari Japan orders by edition
 tools/price-archive.json    # Original Japanese launch prices, reissues and dated dealer offers
 tools/line-history.mjs      # Yearly highlights, sources and release index
+tools/revealed-chronicle.mjs # Chapter links and the Metal Build releases listed by Tamashii
 tools/market-history.mjs    # Charts, matched comparisons and auction estimates
 tools/pages.lock.json       # GENERATED: content hash + date per page, so a rebuild changes nothing
 css/styles.css              # Modern-minimal, RX-78 accent palette

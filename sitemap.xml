@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mechenable.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -24,6 +24,11 @@
     <loc>https://mechenable.com/history/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mechenable.com/revealed-chronicle/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://mechenable.com/metal-build/god-gundam-god-gundam-ii-second/</loc>

@@ -6,6 +6,7 @@
 //   mb-alternatives/index.html   third-party expansion sets and replacement parts
 //   insights/index.html          resale scenarios, series comparisons and import examples
 //   history/index.html           line milestones and every first Japanese release by year
+//   revealed-chronicle/index.html   Gundam 00 story chapters and related releases
 //   sitemap.xml                  every page search engines should list, with the day it last changed
 //
 // The cards come from js/render.js, the same code the browser runs, and the
@@ -23,6 +24,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
+import { chronicleLink, revealedChronicle } from "./revealed-chronicle.mjs";
 import { indexSources } from "./manual-sources.mjs";
 import { indexProductVideos, indexAnnouncements, releaseMedia } from "./product-videos.mjs";
 
@@ -305,6 +307,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
       <div class="section container">
 ${tools}
 
+        <a class="chronicle-catalog" href="../revealed-chronicle/" hidden>Gundam 00 Revealed Chronicle · Watch all three chapters →</a>
         <div class="grid" id="manuals-grid" data-video-releases="${[...videoReleases].join(" ")}"
           data-product-videos="${esc(JSON.stringify(featuredVideos))}">
 ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
@@ -384,10 +387,24 @@ function announcementLink(article) {
           </a>`;
 }
 
+function chroniclePage() {
+  const title = "Mobile Suit Gundam 00 Revealed Chronicle | Mechenable";
+  const description = "Watch Devise, GN Arms and Astraea II in order, check subtitle options and explore the Metal Build figures from Gundam 00 Revealed Chronicle.";
+  const { body, items } = revealedChronicle(manuals, R);
+  return page({
+    path: "revealed-chronicle", section: "metal-build", title, description, body,
+    data: structuredData({
+      url: SITE + "revealed-chronicle/", title, description, crumb: "Revealed Chronicle",
+      listName: "Gundam 00 Revealed Chronicle episodes", items
+    })
+  });
+}
+
 function releasePage(m) {
   const root = "../../";
   const slug = R.slug(m.name);
   const media = releaseMedia(productVideos.get(slug), announcements.get(slug));
+  const guide = chronicleLink(slug);
   const mediaLinks = media.map(link => link.publisher ? announcementLink(link) : productVideoLink(link)).join("");
   // today: null for the same reason as in the list.
   const references = collectorSources.get(slug);
@@ -446,7 +463,7 @@ function releasePage(m) {
 
       <div class="section container">
         <div class="release">
-          ${mediaLinks ? `<div class="release-media">${photo}${mediaLinks}</div>` : photo}
+          ${mediaLinks || guide ? `<div class="release-media">${photo}${mediaLinks}${guide}</div>` : photo}
           <div class="release-side">
             <div id="release-info"${launchAttrs}${sourceAttr}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
             <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
@@ -500,7 +517,7 @@ function releasePage(m) {
     path, noindex,
     // What the sitemap date follows: this release's own facts, not the shared
     // nav or a neighbour's card.
-    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || []), ...media]),
+    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || []), ...media, ...(guide ? [guide] : [])]),
     html: page({
       path, key: "release", section: "metal-build", attrs: ` data-release="${R.slug(m.name)}"`,
       title, description, body, data, noindex,
@@ -893,6 +910,7 @@ ${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="
 const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
   ["history/index.html", historyPage()],
+  ["revealed-chronicle/index.html", chroniclePage()],
   ["mb-alternatives/index.html", mbAlternatives()],
   ["insights/index.html", insights()]
 ]);
@@ -908,6 +926,7 @@ const pages = [
   { loc: "mb-alternatives/", content: outputs.get("mb-alternatives/index.html"), priority: "0.9" },
   { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
   { loc: "history/", content: outputs.get("history/index.html"), priority: "0.8" },
+  { loc: "revealed-chronicle/", content: outputs.get("revealed-chronicle/index.html"), priority: "0.7" },
   ...releases.filter((r) => !r.noindex).map((r) => ({ loc: r.path + "/", content: r.facts, priority: "0.7" }))
 ];
 

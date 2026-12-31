@@ -1951,6 +1951,128 @@ footer .brand-mark { height: 40px; }
   .history-details .history-scroll td:nth-child(3) { white-space: nowrap; }
 }
 
+/* Gundam 00 Revealed Chronicle */
+.chronicle-link {
+  display: grid;
+  grid-template-columns: min(27%, 160px) 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.chronicle-link:hover { text-decoration: none; border-color: var(--link); }
+.chronicle-link img { height: auto; padding: 6px; background: #fff; border-radius: 5px; }
+.chronicle-link small { display: block; margin-top: 4px; font-weight: 400; color: var(--ink-soft); }
+.chronicle-link > span:last-child { font-size: 20px; }
+.release-media .chronicle-link { padding: 12px; gap: 10px; font-size: 14px; }
+.chronicle-catalog { display: inline-block; margin: 0 0 16px; font-size: 14px; font-weight: 600; }
+.chronicle-hero {
+  background: linear-gradient(110deg, #101d36 22%, #104149 67%, #12827d);
+  color: #fff;
+  padding: 26px 0 30px;
+  --focus: #fff;
+}
+.chronicle-hero::before {
+  background: #fff;
+  clip-path: polygon(min(69%, 50% + 230px) 0, 100% 0, 100% 100%, min(62%, 50% + 150px) 100%);
+}
+.chronicle-hero .hero-inner { display: grid; grid-template-columns: 60% 30%; align-items: center; justify-content: space-between; }
+.chronicle-hero img { width: 100%; height: auto; }
+.chronicle-hero .crumbs, .chronicle-hero .crumbs a { color: #ccd9e6; }
+.chronicle-hero h1 { font-size: clamp(36px, 5vw, 62px); font-weight: 400; }
+.chronicle-hero h1 span { display: block; font: 600 14px/1.4 var(--font-body); letter-spacing: .12em; color: #75e5ce; margin-bottom: 4px; }
+.chronicle-hero p { max-width: 58ch; font-size: 15px; margin: 0 0 14px; }
+.chronicle-hero .line-links a[target] { color: #fff; font-weight: 600; }
+.chronicle-hero .icon, .chapter-actions .icon { width: 14px; height: 14px; vertical-align: -2px; }
+.chapters {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0 0;
+  padding: 0;
+  gap: 20px;
+}
+.chapter {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+.chapter:target { outline: 2px solid #129988; outline-offset: 2px; }
+.chapter-cover { position: relative; aspect-ratio: 2; overflow: hidden; background: var(--bg-soft); }
+.chapter-cover img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+#astraea-ii .chapter-cover img { object-position: 50% 30%; }
+.chapter-cover span, .chapter-cover time {
+  position: absolute;
+  color: white;
+  background: #0b172ee6;
+  padding: 4px 8px;
+  font: 600 12px/1.4 var(--font-mono);
+}
+.chapter-cover span {
+  top: 0;
+  left: 0;
+  padding: 7px 24px 7px 14px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.chapter-cover time { bottom: 10px; right: 10px; border-radius: 5px; }
+.chapter-body { display: flex; flex: 1; flex-direction: column; padding: clamp(14px, 1.6vw, 22px); }
+.chapter-heading, .chapter-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.chapter-heading h2 { margin: 0; text-transform: uppercase; font: 400 32px/1.1 var(--font-head); }
+.chapter-heading span, .chapter-body small { color: var(--ink-soft); font-size: 13px; }
+.chapter-body p { margin: 10px 0 20px; font-size: 15px; }
+.chapter-body small { margin-top: auto; }
+.chapter-actions { margin-top: 12px; }
+.chapter-actions .btn { padding-inline: 12px; }
+.chapter-actions a:last-child { font-weight: 600; font-size: 13px; padding-block: 10px; }
+.chapter-note { margin: 16px 0 32px; color: var(--ink-soft); font-size: 14px; }
+.chapter-note a { text-decoration: underline; text-underline-offset: 3px; }
+.chronicle-lineup { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
+.chronicle-lineup a { font-size: 14px; line-height: 1.35; font-weight: 600; }
+.chronicle-lineup img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius-sm); margin-bottom: 10px; }
+@media (max-width: 1180px) {
+  .chapters { gap: 12px; }
+  .chapter-actions { flex-direction: column; gap: 2px; }
+  .chapter-actions .btn { width: 100%; justify-content: center; }
+  .chronicle-lineup { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .chapters { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+  .chapter { display: grid; grid-template-columns: 36% 1fr; }
+  .chapter-cover { aspect-ratio: auto; }
+  .chapter-cover img { position: absolute; inset: 0; }
+  .chapter-actions { flex-direction: row; gap: 6px; }
+  .chapter-actions .btn { width: auto; }
+  .chronicle-hero .hero-inner { display: block; }
+  .chronicle-hero::before, .chronicle-hero img { display: none; }
+  .chronicle-guide .section-head { gap: 6px; }
+  .chronicle-guide .section-head h2 { font-size: 27px; line-height: 1.1; }
+}
+@media (max-width: 600px) {
+  .chapter { display: flex; }
+  .chapter-cover { aspect-ratio: 2; }
+  .chronicle-hero { padding: 18px 0; }
+  .chronicle-hero h1 { margin: 14px 0 8px; }
+  .chronicle-hero h1 span { font-size: 12px; }
+  .chronicle-hero p, .chapter-body p { font-size: 14px; }
+  .chronicle-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chronicle-link { font-size: 14px; padding: 12px; gap: 10px; }
+}
+@media (max-width: 370px) {
+  .chapter-actions .btn { width: 100%; justify-content: center; }
+  .chapter-actions { justify-content: center; }
+}
+
 /* ---------- contact, above the footer on every page ---------- */
 .contact {
   margin-top: 64px;
