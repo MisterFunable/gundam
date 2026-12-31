@@ -117,7 +117,7 @@ button { font-family: inherit; }
 }
 .brand:hover { text-decoration: none; }
 .brand-mark {
-  height: 50px;
+  height: 44px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -1314,7 +1314,7 @@ footer .brand { font-size: 18px; }
 .footer-nav a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
 .footer-nav a:hover { color: var(--link); }
 .text-btn { display: inline-block; }
-footer .brand-mark { height: 48px; }
+footer .brand-mark { height: 40px; }
 
 /* --- TAB PANELS --- */
 /* Entrances use animation (not transition) so they fire across display:none -> block.
