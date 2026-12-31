@@ -253,13 +253,13 @@ function metalBuild() {
   // today: null keeps "Upcoming" out of the file, so it does not change by the day.
   const ctx = { root: "../", today: null, altLinks, seriesNames, money: null };
   const sorted = R.sortManuals(manuals, "newest");
-  const pdfs = manuals.filter((m) => m.pdf).length;
-  const allHave = pdfs === manuals.length;
+  const available = manuals.filter(R.hasManual).length;
+  const allHave = available === manuals.length;
   const count = R.plural(manuals.length, "release");
   const title = "Metal Build instruction manuals and release list | Mechenable";
   const description = allHave
     ? `All ${manuals.length} Bandai Metal Build instruction manuals in one searchable list, with release dates and Japanese list prices.`
-    : `Every Bandai Metal Build release I know of (${manuals.length}), with the ${pdfs} instruction manuals found so far, release dates and Japanese list prices.`;
+    : `Every Bandai Metal Build release I know of (${manuals.length}), with the ${available} instruction manuals found so far, release dates and Japanese list prices.`;
 
   const sourcesHtml = sources.length ? `
         <details class="sources" id="sources">
@@ -279,7 +279,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
                 <option value="oldest">Oldest first</option>`,
     info: `
                 <h2>Manuals and sources</h2>
-                <p>Tamashii Web lists manuals from April 2022 onward. Some older PDFs come from archives. Open a release for the design’s origin and sources.</p>
+                <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. If a manual is missing, check the release for a related edition’s instructions or a photo review.</p>
                 <p data-rate-note="msrp">Japanese list prices include tax. Aftermarket prices are shop listings from ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>${sourcesHtml}`
   });
   const body = `    <section class="tab-panel is-active catalog" data-panel="metal-build">
@@ -338,7 +338,7 @@ function historyPage() {
 function isThin(m) {
   if (m.origin && m.origin.about) return false;
   const related = R.relatedReleases(m, manuals);
-  return !m.pdf && R.beforeTamashiiManuals(m) && !R.partsFor(m, alternatives, altLinks).length &&
+  return !R.hasManual(m) && !m.guide && R.beforeTamashiiManuals(m) && !R.partsFor(m, alternatives, altLinks).length &&
     !related.versions.length && !related.sets.length && !related.figures.length;
 }
 
@@ -364,8 +364,9 @@ function releasePage(m) {
   const date = R.releaseLabel(launch.date);
   const price = R.priceView(launch.yen, "JPY", false, null);
   const fullName = "Metal Build " + m.name;
-  const title = `${fullName}: ${m.pdf ? "manual, release date and price" : "release date and price"} | Mechenable`;
-  const description = `${m.pdf ? "Instruction manual (PDF), release date and list price" : "Release date and list price"} for the ${fullName}` +
+  const title = `${fullName}: ${R.hasManual(m) ? "manual, release date and price" : "release date and price"} | Mechenable`;
+  const format = m.manualPhotos ? "photos" : "PDF";
+  const description = `${R.hasManual(m) ? `Instruction manual (${format}), release date and list price` : "Release date and list price"} for the ${fullName}` +
     ` (${series}).${date ? ` ${planned ? "Scheduled for" : "First released"} ${date}.` : ""}${price ? ` Japanese launch price ${price.original}.` : ""}` +
     (parts.length ? ` Plus ${R.plural(parts.length, "part")} from other makers.` : "");
 

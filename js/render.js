@@ -138,11 +138,13 @@
     return key !== "" && key > String(today).slice(0, key.length);
   }
 
-  // "has" a PDF, "upcoming" (no PDF, not out yet) or "missing" (out, no PDF
-  // found). With no date to compare against, as in the generated pages, an
-  // entry without a PDF is just "nopdf": those pages must not change by the day.
+  // Only this edition's instructions count. Guides may cover another release.
+  function hasManual(m) {
+    return !!(m.pdf || m.manualPhotos);
+  }
+  // Generated pages have no "today" and must not change by the day.
   function manualStatus(m, today) {
-    if (m.pdf) return "has";
+    if (hasManual(m)) return "has";
     if (!today) return "nopdf";
     return isFuture(m.release, today) ? "upcoming" : "missing";
   }
@@ -284,7 +286,10 @@
   var MANUAL_BADGE = { has: "Manual available", upcoming: "Upcoming", missing: "Manual not found", nopdf: "No manual yet" };
   function manualBadge(m, today) {
     var status = manualStatus(m, today);
-    return '<span class="badge badge-manual-' + status + '">' + MANUAL_BADGE[status] + '</span>';
+    var label = MANUAL_BADGE[status];
+    if (m.manualPhotos) label = "Manual photos";
+    if (m.guide) label = m.guide.manuals ? (m.guide.manuals.length === 1 ? "Related PDF" : "Related PDFs") : "Photo review";
+    return '<span class="badge badge-manual-' + status + '">' + label + '</span>';
   }
 
   // ctx: { root, today, seriesNames, money }
@@ -299,11 +304,12 @@
       name: m.name, href: manualUrl(m.name, ctx), image: m.image, alt: "Metal Build " + m.name, blank: "No photo yet",
       label: [(ctx.seriesNames || {})[m.series] || m.series, m.type].filter(Boolean).join(" · "),
       line: releaseLabel(m.release),
-      status: m.pdf ? "" : manualBadge(m, ctx.today),
+      status: hasManual(m) ? "" : manualBadge(m, ctx.today),
       price: (price ? '<span class="msrp-value" title="List price in Japan">' + escapeHtml(price.original) + '</span>' +
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') : '') +
         (after ? ' <span class="card-after">' + AFTER_TAG + ' ' + after.gap + '</span>' : ''),
-      out: m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual PDF</span>' + ICON_OPEN + '</a>' : ""
+      out: m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual PDF</span>' + ICON_OPEN + '</a>'
+        : m.manualPhotos ? '<a class="link-btn primary" href="' + escapeHtml(manualUrl(m.name, ctx)) + '#manual" aria-label="Manual photos for ' + escapeHtml(m.name) + '">Manual photos</a>' : ""
     }, ctx);
   }
 
@@ -470,7 +476,29 @@
     return key !== "" && key.slice(0, 7) < TAMASHII_MANUALS_FROM;
   }
 
-  // The column beside the photo. ctx: { root, today, seriesNames, money }
+  function manualLinksHtml(m, ctx) {
+    function button(url, label) {
+      return '<a class="link-btn primary" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+        ICON_OPEN + '<span>' + escapeHtml(label) + '</span></a>';
+    }
+    var photos = m.manualPhotos, guide = m.guide;
+    var title, links, note;
+    if (photos) {
+      title = "Manual photos";
+      links = button(photos.inside, "Inside") + button(photos.outside, "Outside");
+      note = 'Photos by <a href="' + escapeHtml(photos.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(photos.credit) + '</a>';
+    } else {
+      title = guide.manuals ? (guide.manuals.length === 1 ? "Related manual" : "Related manuals") : "Photo review";
+      links = guide.manuals ? guide.manuals.map(function (name) {
+        var source = ctx.manuals.find(function (item) { return item.name === name; });
+        return button(asset(ctx.root, source.pdf), source.release.slice(0, 4) + " " + name + " (PDF)");
+      }).join("") : button(guide.url, guide.source);
+      note = escapeHtml(guide.note);
+    }
+    return '<div id="manual" class="manual-links"><strong>' + title + '</strong><div>' + links + '</div><p>' + note + '</p></div>';
+  }
+
+  // The column beside the photo. ctx: { root, today, seriesNames, money, manuals }
   function releaseInfoHtml(m, ctx) {
     var status = manualStatus(m, ctx.today);
     var series = (ctx.seriesNames || {})[m.series] || m.series;
@@ -496,18 +524,19 @@
     var after = afterHtml(m, ctx.money);
     if (after) rows.push([AFTER_TAG, after.price + ' ' + after.gap]);
     var action;
-    if (status === "has") {
+    if (m.pdf) {
       var external = isExternal(m.pdf);
       action = '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer">' +
         (external ? ICON_OPEN : ICON_DOWNLOAD) + '<span>' + (external ? "Open the manual (PDF)" : "Download the manual (PDF)") + '</span></a>';
+    } else if (m.manualPhotos || m.guide) {
+      action = manualLinksHtml(m, ctx);
     } else {
       action = '<p class="manual-status is-' + status + '">' + (status === "upcoming" ? "Not out yet, so no manual" : STATUS_TEXT[status]) + '</p>';
     }
     var help = "";
     // "nopdf" is a page with no date to go by: the release may not be out yet.
-    if (status === "missing" || (status === "nopdf" && beforeTamashiiManuals(m))) {
-      help = '<details class="release-help"><summary>About this manual</summary><p>' +
-        (beforeTamashiiManuals(m) ? "Tamashii Web only hosts manuals from April 2022 on, and this one is older. " : "") +
+    if (status === "missing" || (status === "nopdf" && (m.guide || beforeTamashiiManuals(m)))) {
+      help = '<details class="release-help"><summary>Have this edition’s manual?</summary><p>' +
         'If you have a scan or know where one is, <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">message me on Instagram</a> or <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p></details>';
     }
     // The manual comes before the facts: on a phone it has to be on the first screen.
@@ -545,9 +574,9 @@
       return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>';
     }
     var contents = !rows.length ? ""
-      : set.from === "manual" ? link(asset(ctx.root, m.pdf), "Bandai's manual")
+      : set.from === "manual" ? link(m.manualPhotos ? m.manualPhotos.inside : asset(ctx.root, m.pdf), "Bandai's manual")
       : set.from === "page" ? link(set.url || m.product, m.productLabel || (set.url ? "Bandai's announcement" : "Bandai's product page"))
-      : link(m.product, "Bandai's photos") + ", as I found no full list";
+      : link(m.product, "Bandai's photos");
     return '<section id="overview" class="release-section mech-about"><div class="section-head"><div><h2>About the ' + escapeHtml(mech.what || "mech") + '</h2></div></div>' +
       '<div class="mech-body' + (rows.length ? '' : ' is-text') + '"><div>' +
         [mech.intro, m.note].filter(Boolean).map(function (text) { return '<p class="release-about">' + escapeHtml(text) + '</p>'; }).join("") +
@@ -825,7 +854,7 @@
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
     tagClass: tagClass, isExternal: isExternal, asset: asset, thumbUrl: thumbUrl, largeUrl: largeUrl,
     releaseLabel: releaseLabel, releaseKey: releaseKey, todayKey: todayKey, isFuture: isFuture,
-    manualStatus: manualStatus, STATUS_TEXT: STATUS_TEXT, sortManuals: sortManuals,
+    hasManual: hasManual, manualStatus: manualStatus, STATUS_TEXT: STATUS_TEXT, sortManuals: sortManuals,
     formatMoney: formatMoney, convert: convert, roundConverted: roundConverted, priceView: priceView,
     saveKey: saveKey, saveButtonHtml: saveButtonHtml,
     manualCardHtml: manualCardHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,

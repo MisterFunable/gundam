@@ -183,7 +183,25 @@ for (const figure of timeline.items) {
   const section = timeline.body.split('id="' + fragment + '"')[1]?.split("</section>")[0];
   assert.ok(section?.includes('datetime="' + launch.date + '"'), figure.name);
   assert.ok(section?.includes('href="../' + R.manualUrl(figure.name, {}) + '"'), figure.name);
-  const html = R.releaseInfoHtml(figure, { seriesNames: {}, launch });
+  const html = R.releaseInfoHtml(figure, { seriesNames: {}, launch, manuals: globalThis.MANUALS });
+  const status = R.manualStatus(figure, checked);
+  const card = R.manualCardHtml(figure, { today: checked });
+  if (figure.pdf) {
+    assert.equal(status, "has", figure.name);
+    assert.ok(html.includes(figure.pdf) && card.includes(figure.pdf), figure.name);
+  } else if (figure.manualPhotos) {
+    assert.equal(status, "has", figure.name);
+    assert.match(card, /#manual"/);
+    assert.match(html, /id="manual"/);
+    for (const side of ["inside", "outside", "source"]) assert.ok(html.includes(figure.manualPhotos[side]), figure.name);
+  } else {
+    assert.equal(status, R.isFuture(figure.release, checked) ? "upcoming" : "missing", figure.name);
+    assert.doesNotMatch(card, /Manual PDF/);
+    if (figure.guide?.manuals) {
+      assert.match(html, /Related manual/);
+      for (const name of figure.guide.manuals) assert.ok(html.includes(records.get(name).m.pdf), figure.name);
+    } else if (figure.guide) assert.ok(html.includes(figure.guide.url), figure.name);
+  }
   const links = [...html.matchAll(/href="(https:\/\/myfigurecollection\.net\/[^"]*)"/g)].map(match => match[1]);
   assert.deepEqual(links, figure.mfc ? ["https://myfigurecollection.net/item/" + figure.mfc] : [], figure.name);
 }

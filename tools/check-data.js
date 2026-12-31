@@ -39,6 +39,7 @@ function checkUnique(list) {
 }
 
 const manualNames = checkUnique(MANUALS);
+const manualPdfs = new Set();
 const mfcItems = new Set();
 // MFC lists these editions as separate releases under a single item.
 // Keep the exceptions narrow so an accidental copy still fails the build.
@@ -56,7 +57,30 @@ for (const m of MANUALS) {
     if (!m[field]) report(m.name, `no ${field}`);
   }
   if (m.image) checkImage(m.name, m.image, /\.png$/i.test(m.image) ? ["thumbs", "large"] : ["thumbs"]);
-  if (m.pdf) checkLink(m.name, m.pdf, true);
+  if (m.pdf) {
+    checkLink(m.name, m.pdf, true);
+    if (manualPdfs.has(m.pdf)) report(m.name, "duplicate PDF, use a related manual for other editions");
+    manualPdfs.add(m.pdf);
+  }
+  if ([m.pdf, m.manualPhotos, m.guide].filter(Boolean).length > 1) report(m.name, "choose one type of manual or guide");
+  if (m.manualPhotos) {
+    const { inside, outside, source, credit } = m.manualPhotos;
+    if (!credit || inside === outside) report(m.name, "manual photos need two distinct sides and a credit");
+    for (const url of [inside, outside, source]) checkLink(m.name, url);
+  }
+  if (m.guide) {
+    const { note, manuals, url, source } = m.guide;
+    if (!note || !!manuals === !!url) report(m.name, "guide needs a note and either related manuals or a review");
+    if (manuals) {
+      if (!manuals.length) report(m.name, "no related manuals");
+      for (const name of manuals) {
+        if (!MANUALS.some(item => item.name === name && item.pdf)) report(m.name, `no related PDF for ${name}`);
+      }
+    } else {
+      if (!source) report(m.name, "missing review credit");
+      checkLink(m.name, url);
+    }
+  }
   if (m.product) checkLink(m.name, m.product);
   if (m.forFigure && !MANUALS.some(f => f.name === m.forFigure && f.type === "Mech" && f.series === m.series)) report(m.name, "unknown base figure");
   if (m.mfc !== undefined) {
@@ -90,7 +114,7 @@ for (const m of MANUALS) {
   if (!mech || set.table === false) continue;
   const weapons = typeof mech.weapons === "string" ? (MECHS[mech.weapons] || {}).weapons || [] : mech.weapons;
   if (!["page", "manual", "photos"].includes(set.from)) report(m.name, `unknown contents source ${set.from}`);
-  if (set.from === "manual" ? !m.pdf : !m.product) report(m.name, `contents come from the ${set.from}, but there is no link to it`);
+  if (set.from === "manual" ? !m.pdf && !m.manualPhotos : !m.product) report(m.name, `contents come from the ${set.from}, but there is no link to it`);
   for (const w of [...(set.has || []), ...(set.parts || []), ...(set.unsure || [])]) if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
   for (const [w, sold] of Object.entries(set.separate || {})) {
     if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
@@ -134,6 +158,6 @@ if (problems.length) {
   problems.forEach((p) => console.error(`  FAIL ${p}`));
   process.exit(1);
 }
-console.log(`  ok   ${MANUALS.length} manuals, ${ALTERNATIVES.length} parts`);
+console.log(`  ok   ${MANUALS.length} releases, ${manualPdfs.size} PDFs, ${MANUALS.filter(m => m.manualPhotos).length} photographed manuals, ${ALTERNATIVES.length} parts`);
 const linked = MANUALS.filter(m => m.mfc).length;
 console.log(`  ok   MyFigureCollection links on ${linked}/${MANUALS.length} releases, ${mfcItems.size} distinct entries`);

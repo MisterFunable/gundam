@@ -483,8 +483,6 @@
   var MANUAL_SORTS = ["newest", "oldest", "name", "price-asc", "price-desc"];
   var manualsState = { series: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
-  var pdfTotal = manuals.filter(function (m) { return m.pdf; }).length;
-
   function statusOf(m) {
     return manualStatus(m, TODAY);
   }
@@ -547,7 +545,7 @@
   }
 
   function quickFilters(container, choices, state, field, render) {
-    var shortLabels = { any: "All", has: "With PDF", missing: "Missing PDF", Expansion: "Sets", Part: "Replacements" };
+    var shortLabels = { any: "All", has: "Manuals", missing: "Missing", Expansion: "Sets", Part: "Replacements" };
     container.innerHTML = choices.map(function (c) {
       var label = escapeHtml(c.label);
       var text = shortLabels[c.key] ? '<span class="chip-long">' + label + '</span><span class="chip-short">' + shortLabels[c.key] + '</span>' : label;
@@ -799,9 +797,9 @@
 
   function renderHome() {
     if (homeNewest) {
-      // Home is the shortcut to a PDF, so only releases that have one.
+      // Only show instructions for the release itself.
       var released = manuals.filter(function (m) {
-        return m.pdf && R.releaseKey(m.release) && !R.isFuture(m.release, TODAY);
+        return R.hasManual(m) && R.releaseKey(m.release) && !R.isFuture(m.release, TODAY);
       });
       if (released.length) {
         homeNewest.innerHTML = R.sortManuals(released, "newest").slice(0, 4).map(manualCard).join("");
@@ -823,7 +821,7 @@
   document.querySelectorAll("[data-stat]").forEach(function (el) {
     var stat = el.getAttribute("data-stat");
     if (stat === "panel-manuals" && manuals.length) {
-      el.textContent = pdfTotal + " PDFs";
+      el.textContent = plural(manuals.filter(R.hasManual).length, "release");
     } else if (stat.indexOf("panel-") === 0) {
       var inGroup = alternatives.filter(function (a) { return a.category === stat.slice(6); }).length;
       if (inGroup) el.textContent = plural(inGroup, "item");
