@@ -4,7 +4,8 @@
 //   metal-build/index.html       every release, manual link, date and list price
 //   metal-build/<name>/index.html  one page per release: manual, date, price, matching parts
 //   mb-alternatives/index.html   third-party expansion sets and replacement parts
-//   insights/index.html          price findings, import tax and why some releases go up
+//   insights/index.html          resale scenarios, series comparisons and import examples
+//   history/index.html           line milestones and every first Japanese release by year
 //   sitemap.xml                  every page search engines should list, with the day it last changed
 //
 // The cards come from js/render.js, the same code the browser runs, and the
@@ -20,6 +21,8 @@ import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { marketHistory, median, peerStats } from "./market-history.mjs";
+import { lineHistory } from "./line-history.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://mechenable.com/";
@@ -38,6 +41,7 @@ for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js
 const { MANUALS: manuals = [], ALTERNATIVES: alternatives = [], MANUAL_ALT_LINKS: altLinks = {},
   MANUAL_SOURCES: sources = [], MANUAL_SERIES_NAMES: seriesNames = {}, BRANDS: brands = [], MechRender: R } = sandbox.window;
 const esc = R.escapeHtml;
+const history = marketHistory(manuals, seriesNames, R);
 
 // ---------- sanity checks on the data (warnings, never fatal) ----------
 const warn = (message) => console.warn("  warn " + message);
@@ -189,6 +193,61 @@ const crumbs = (name) =>
 
 const currencySelect = '<select class="select select-sm" data-currency aria-label="Show prices in"></select>';
 
+// Keep both catalogs in step. Only the primary filter and the extra menus differ.
+function catalogTools({ id, count, info, filters, sort, primary, quickLabel }) {
+  const isManual = id === "manuals";
+  const sortLabel = isManual ? "Sort releases" : "Sort parts";
+  return `        <div class="needs-js list-tools">
+          <div class="controls">
+            <label class="search">
+              <input id="${id}-search" type="search" aria-label="Search releases and parts" placeholder="Search catalog" autocomplete="off">
+            </label>
+            ${primary}
+            <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="${id}-selects">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+              Filters<span class="filter-n" hidden></span>
+            </button>
+            <div class="results-tools">
+              <select class="select" id="${id}-sort" aria-label="${sortLabel}">
+                ${sort}
+                <option value="name">Name A–Z</option>
+                <option value="price-asc">Price low to high</option>
+                <option value="price-desc">Price high to low</option>
+              </select>
+              ${currencySelect}
+            </div>
+            <div class="selects" id="${id}-selects">
+              ${filters}
+            </div>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <div class="chips needs-js" id="${id}-filters" role="group" aria-label="${quickLabel}"></div>
+          <button type="button" class="text-btn" data-clear="${isManual ? "manuals" : "alternatives"}" id="${id}-clear" hidden>Clear all</button>
+          <div class="result-summary">
+            <div class="results-count" id="${id}-count" role="status">${esc(count)}</div>
+            <details class="list-about">
+              <summary aria-label="About ${isManual ? "Metal Build manuals" : "MB Alternatives"} and prices" title="About this list and prices">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+              </summary>
+              <div class="list-info">${info}
+              </div>
+            </details>
+          </div>
+          <div class="view-toggle needs-js" role="group" aria-label="Product layout">
+            <button type="button" data-view="grid" aria-label="Grid view" title="Grid view" aria-pressed="true">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+            </button>
+            <button type="button" data-view="list" aria-label="List view" title="List view" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="applied-filters"></div>
+        <p class="search-note" id="${id}-search-note" role="status" hidden></p>`;
+}
+
 // ---------- /metal-build/ ----------
 function metalBuild() {
   // today: null keeps "Upcoming" out of the file, so it does not change by the day.
@@ -196,7 +255,7 @@ function metalBuild() {
   const sorted = R.sortManuals(manuals, "newest");
   const pdfs = manuals.filter((m) => m.pdf).length;
   const allHave = pdfs === manuals.length;
-  const count = allHave ? R.plural(manuals.length, "manual") : `${R.plural(manuals.length, "release")}, ${pdfs} with a manual`;
+  const count = R.plural(manuals.length, "release");
   const title = "Metal Build instruction manuals and release list | Mechenable";
   const description = allHave
     ? `All ${manuals.length} Bandai Metal Build instruction manuals in one searchable list, with release dates and Japanese list prices.`
@@ -204,64 +263,37 @@ function metalBuild() {
 
   const sourcesHtml = sources.length ? `
         <details class="sources" id="sources">
-          <summary>Where the manuals come from</summary>
+          <summary>Manual sources</summary>
           <ul id="sources-list">
 ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(s.label)}</strong></a>${s.note ? ` <span>${esc(s.note)}</span>` : ""}</li>`).join("\n")}
           </ul>
         </details>
 ` : "";
 
-  const body = `    <section class="tab-panel is-active" data-panel="metal-build">
+  const tools = catalogTools({
+    id: "manuals", count, quickLabel: "Manual availability",
+    primary: '<select class="select primary-filter" id="manuals-series" aria-label="Filter by series"></select>',
+    filters: `<select class="select" id="manuals-type" aria-label="Filter by type"></select>
+              <select class="select" id="manuals-origin" aria-label="Filter by design origin"></select>`,
+    sort: `<option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>`,
+    info: `
+                <h2>Manuals and sources</h2>
+                <p>Tamashii Web lists manuals from April 2022 onward. Some older PDFs come from archives. Open a release for the design’s origin and sources.</p>
+                <p data-rate-note="msrp">Japanese list prices include tax. Aftermarket prices are shop listings from ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>${sourcesHtml}`
+  });
+  const body = `    <section class="tab-panel is-active catalog" data-panel="metal-build">
       <div class="hero hero-slim has-pic">
         <img class="hero-pic" src="../assets/images/home/metal-build.webp" alt="" width="1200" height="995" decoding="async">
         <div class="container hero-inner">
           ${crumbs("Metal Build")}
-          <h1>Metal Build manuals</h1>
-          <p class="lead">Bandai's die-cast flagship line. ${allHave ? `All ${manuals.length} instruction manuals` : `Every release I know of, and the instruction manuals I've found for them`}, with release dates and list prices. Parts from other makers are in <a href="../mb-alternatives/">MB Alternatives</a>.</p>
+          <h1 class="slash-title">Metal Build manuals</h1>
+          <a class="line-catalog-link" href="../history/">Explore the line since 2011 →</a>
         </div>
       </div>
 
       <div class="section container">
-        <details class="list-about" open>
-        <summary>About this list</summary>
-        <p class="subpanel-intro">Most links open the official PDF on Tamashii Web. Some older manuals come from archived copies. Tamashii only hosts manuals from April 2022 on, so many earlier ones say not found yet.</p>
-        <p class="subpanel-intro">Many designs come from a manga, a novel or a side story and were never in the anime. Open a release to see where it comes from, with the wiki pages behind it.</p>
-${sourcesHtml}
-        </details>
-        <div class="needs-js list-tools">
-          <div class="controls">
-            <label class="search">
-              <input id="manuals-search" type="search" aria-label="Search manuals and parts" placeholder="Search manuals and parts" autocomplete="off">
-            </label>
-            <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="manuals-selects">Filters<span class="filter-n" hidden></span></button>
-            <div class="selects" id="manuals-selects">
-              <select class="select" id="manuals-type" aria-label="Filter by type"></select>
-              <select class="select" id="manuals-availability" aria-label="Filter by manual availability">
-                <option value="any">Manual: any</option>
-                <option value="has">Manual: available</option>
-                <option value="upcoming">Manual: upcoming</option>
-                <option value="missing">Manual: not found yet</option>
-              </select>
-              <select class="select" id="manuals-origin" aria-label="Filter by where the design comes from"></select>
-            </div>
-          </div>
-          <div class="chips" id="manuals-filters" role="group" aria-label="Filter by series"></div>
-        </div>
-
-        <div class="results-bar">
-          <div class="results-count" id="manuals-count" role="status">${esc(count)}</div>
-          <button type="button" class="text-btn" data-clear="manuals" id="manuals-clear" hidden>Clear filters</button>
-          <div class="results-tools needs-js">
-            <select class="select select-sm" id="manuals-sort" aria-label="Sort manuals">
-              <option value="newest">Sort: newest</option>
-              <option value="oldest">Sort: oldest</option>
-              <option value="name">Sort: name</option>
-            </select>
-            ${currencySelect}
-          </div>
-        </div>
-        <p class="search-note" id="manuals-search-note" role="status" hidden></p>
-        <p class="rate-note" data-rate-note="msrp">List prices are Bandai's for Japan, tax included. Aftermarket is what shops asked on ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>
+${tools}
 
         <div class="grid" id="manuals-grid">
 ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
@@ -282,7 +314,22 @@ ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
 
 // ---------- /metal-build/<name>/ ----------
 const releaseUrl = (m) => SITE + R.manualUrl(m.name, {});
-const byDate = R.sortManuals(manuals, "oldest");
+const { body: historyBody, items: byDate } = lineHistory({
+  records: history.records, checked: sandbox.window.PRICE_CHECK.checked, R, seriesNames
+});
+
+function historyPage() {
+  const title = "Metal Build history and releases by year | Mechenable";
+  const description = "Explore Metal Build from 2011 to today. Browse milestones, figures and option sets by year with Japanese launch prices and links to individual price histories.";
+  return page({
+    path: "history", title, description, body: historyBody,
+    data: structuredData({
+      url: SITE + "history/", title, description, crumb: "Metal Build history",
+      listName: "Metal Build releases in chronological order",
+      items: byDate.map(m => ({ name: m.name, url: releaseUrl(m) }))
+    })
+  });
+}
 
 // An older release with no origin preview, no manual, no parts and no sibling
 // has nothing the list does not already say. Its page works, but search engines
@@ -312,12 +359,14 @@ function releasePage(m) {
   const url = releaseUrl(m);
   const series = seriesNames[m.series] || m.series;
   const parts = R.partsFor(m, alternatives, altLinks);
-  const date = R.releaseLabel(m.release);
-  const price = R.priceView(m.msrp, "JPY", false, null);
+  const launch = history.records.get(m.name).launch;
+  const planned = R.isFuture(launch.date, sandbox.window.PRICE_CHECK.checked);
+  const date = R.releaseLabel(launch.date);
+  const price = R.priceView(launch.yen, "JPY", false, null);
   const fullName = "Metal Build " + m.name;
   const title = `${fullName}: ${m.pdf ? "manual, release date and price" : "release date and price"} | Mechenable`;
   const description = `${m.pdf ? "Instruction manual (PDF), release date and list price" : "Release date and list price"} for the ${fullName}` +
-    ` (${series}).${date ? ` Release: ${date}.` : ""}${price ? ` ${price.original} in Japan.` : ""}` +
+    ` (${series}).${date ? ` ${planned ? "Scheduled for" : "First released"} ${date}.` : ""}${price ? ` Japanese launch price ${price.original}.` : ""}` +
     (parts.length ? ` Plus ${R.plural(parts.length, "part")} from other makers.` : "");
 
   const large = m.image ? R.largeUrl(m.image) : "";
@@ -328,14 +377,32 @@ function releasePage(m) {
     : '<div class="release-photo no-image" aria-hidden="true">No photo yet</div>';
 
   const at = byDate.indexOf(m);
+  const year = launch.date.slice(0, 4);
+  const launchAttrs = launch.date !== m.release || launch.yen !== m.msrp
+    ? ` data-launch-date="${launch.date}" data-launch-yen="${launch.yen}"` : "";
   const step = (o, label, side) => o
     ? `<a class="${side}" href="${esc(R.manualUrl(o.name, { root }))}"><span>${label}</span> ${esc(o.name)}</a>` : "<span></span>";
+
+  const related = R.relatedReleases(m, manuals);
+  const jumps = [
+    '<a href="#overview">Overview</a>',
+    '<a href="#history">Price history</a>',
+    m.prices && '<a href="#prices">Shop prices</a>',
+    parts.length && `<a href="#parts">Parts (${parts.length})</a>`,
+    related.sets.length && '<a href="#option-sets">Option sets</a>',
+    related.figures.length && '<a href="#figures">Figures</a>',
+    related.versions.length && '<a href="#versions">Versions</a>'
+  ].filter(Boolean);
 
   const body = `    <article class="tab-panel is-active" data-panel="release">
       <div class="hero hero-slim">
         <div class="container hero-inner">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">Home</a> <span aria-hidden="true">/</span> <a href="../">Metal Build</a> <span aria-hidden="true">/</span> <span class="release-crumb" aria-current="page">${esc(m.name)}</span></nav>
-          <h1 class="release-title">${esc(m.name)}</h1>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">Home</a> <span aria-hidden="true">/</span> <a href="../" id="back-to-catalog">Metal Build</a></nav>
+          <div class="release-heading">
+            <h1 class="release-title">${esc(m.name)}</h1>
+            ${R.saveButtonHtml(m.name, false)}
+          </div>${jumps.length > 1 ? `
+          <nav class="release-jumps" aria-label="On this page">${jumps.join("")}</nav>` : ""}
         </div>
       </div>
 
@@ -343,13 +410,18 @@ function releasePage(m) {
         <div class="release">
           ${photo}
           <div class="release-side">
-            <div id="release-info">${R.releaseInfoHtml(m, ctx)}</div>
+            <div id="release-info"${launchAttrs}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
+            <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
             <div class="release-money needs-js">
               ${currencySelect}
-              <p class="rate-note" data-rate-note="msrp"></p>
+              <details class="price-info">
+                <summary>About prices</summary>
+                <p class="rate-note" data-rate-note="msrp"></p>
+              </details>
             </div>
           </div>
         </div>
+        ${history.release(m)}
         <div id="release-more">${R.releaseMoreHtml(m, ctx)}</div>
         <nav class="release-steps" aria-label="Releases by date">
           ${step(byDate[at - 1], "← Released before", "is-prev")}
@@ -390,7 +462,7 @@ function releasePage(m) {
     path, noindex,
     // What the sitemap date follows: this release's own facts, not the shared
     // nav or a neighbour's card.
-    facts: JSON.stringify([title, description, m, parts]),
+    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name)]),
     html: page({
       path, key: "release", section: "metal-build", attrs: ` data-release="${R.slug(m.name)}"`,
       title, description, body, data, noindex,
@@ -420,10 +492,7 @@ function makersSection() {
   return `
 
         <section class="makers" aria-labelledby="makers-title">
-          <div class="section-head"><div>
-            <h2 id="makers-title">Who makes these</h2>
-            <p>The number is how many of their items are here. Most of these brands sell through shops and have no site of their own, so I link one only where I found it.</p>
-          </div></div>
+          <div class="section-head"><h2 id="makers-title">Browse by maker</h2></div>
           <ul class="makers-list">
 ${rows.join("\n")}
           </ul>
@@ -436,65 +505,43 @@ function mbAlternatives() {
   const title = "MB Alternatives: expansion sets and replacement parts for Metal Build | Mechenable";
   const description = `${count("Expansion")} expansion sets, ${count("Weapon")} weapons and ${count("Part")} replacement parts from other makers for Bandai Metal Build, each with its maker, the price I saw and whether the fit is confirmed.`;
 
-  const body = `    <section class="tab-panel is-active" data-panel="mb-alternatives">
+  const tools = catalogTools({
+    id: "alt", count: R.plural(alternatives.length, "part"), quickLabel: "Part category",
+    primary: '<select class="select primary-filter" id="alt-figure" aria-label="Filter by figure"></select>',
+    filters: `<select class="select" id="alt-for" aria-label="Sold for">
+                <option value="all">All platforms</option>
+                <option value="metal-build">For Metal Build</option>
+                <option value="kit">For 1/100 kits</option>
+              </select>
+              <select class="select" id="alt-maker" aria-label="Filter by maker"></select>
+              <select class="select" id="alt-status" aria-label="Filter by fit status"></select>
+              <select class="select" id="alt-group" aria-label="Group parts">
+                <option value="none">No grouping</option>
+                <option value="type">Group by type</option>
+                <option value="brand">Group by brand</option>
+                <option value="figure">Group by figure</option>
+              </select>`,
+    sort: '<option value="default">As listed</option>',
+    info: `
+                <h2>Fit and prices</h2>
+                <p>These third-party parts are sold for Metal Build figures or 1/100 kits. Unverified parts have no confirmed fit. Check kit compatibility before buying.</p>
+                <p data-rate-note="shop">Prices reflect past listings. Check the shop for today’s price.</p>
+                <a href="#makers-title">Browse by maker →</a>`
+  });
+  const body = `    <section class="tab-panel is-active catalog" data-panel="mb-alternatives">
       <div class="hero hero-slim has-pic">
-        <img class="hero-pic" src="../assets/images/home/expansion-sets.webp" alt="" width="954" height="440" decoding="async">
+        <img class="hero-pic" src="../assets/images/home/proud-defender.jpg" alt="" width="1800" height="1286" decoding="async">
         <div class="container hero-inner">
           ${crumbs("MB Alternatives")}
-          <h1>MB Alternatives</h1>
-          <p class="lead">Expansion sets and replacement parts from other makers. Each one has its maker, the price I saw and how sure the fit is. The manuals are in <a href="../metal-build/">Metal Build</a>.</p>
+          <h1 class="slash-title">MB Alternatives</h1>
         </div>
       </div>
 
       <div class="section container">
-        <details class="list-about" open>
-        <summary>About this list</summary>
-        <p class="subpanel-intro">No vendor ties, so compare sellers before you buy. Unverified means nobody has confirmed the fit yet. Parts sold for 1/100 kits say Compatibility not confirmed, because they were not made for a Metal Build.</p>
-        </details>
-
-        <div class="needs-js list-tools">
-          <div class="controls">
-            <label class="search">
-              <input id="alt-search" type="search" aria-label="Search manuals and parts" placeholder="Search manuals and parts" autocomplete="off">
-            </label>
-            <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="alt-selects">Filters<span class="filter-n" hidden></span></button>
-            <div class="selects" id="alt-selects">
-              <select class="select" id="alt-group" aria-label="Group the list">
-                <option value="type">Group: type</option>
-                <option value="brand">Group: brand</option>
-                <option value="figure">Group: figure</option>
-                <option value="none">Group: none</option>
-              </select>
-              <select class="select" id="alt-maker" aria-label="Filter by maker"></select>
-              <select class="select" id="alt-status" aria-label="Filter by status"></select>
-            </div>
-          </div>
-          <div class="segmented" id="alt-for" role="group" aria-label="What the part is sold for" hidden>
-            <button type="button" class="subtab is-active" data-filter="all" aria-pressed="true">Everything</button>
-            <button type="button" class="subtab" data-filter="metal-build" aria-pressed="false">For Metal Build</button>
-            <button type="button" class="subtab" data-filter="kit" aria-pressed="false">For 1/100 kits</button>
-          </div>
-          <div class="chips" id="alt-filters" role="group" aria-label="Filter by category"></div>
-        </div>
-
-        <div class="results-bar">
-          <div class="results-count" id="alt-count" role="status">${esc(R.plural(alternatives.length, "alternative"))}</div>
-          <button type="button" class="text-btn" data-clear="alternatives" id="alt-clear" hidden>Clear filters</button>
-          <div class="results-tools needs-js">
-            <select class="select select-sm" id="alt-sort" aria-label="Sort MB Alternatives">
-              <option value="default">Sort: as listed</option>
-              <option value="price-asc">Sort: price, low first</option>
-              <option value="price-desc">Sort: price, high first</option>
-              <option value="name">Sort: name</option>
-            </select>
-            ${currencySelect}
-          </div>
-        </div>
-        <p class="search-note" id="alt-search-note" role="status" hidden></p>
-        <p class="rate-note" data-rate-note="shop">Prices are what I saw at the shop. Open the listing for today's price.</p>
+${tools}
 
         <div class="grid" id="alt-grid">
-${R.alternativesHtml(alternatives, "type", ctx, brands)}
+${R.alternativesHtml(alternatives, "none", ctx, brands)}
         </div>
         <section class="also" id="also" hidden></section>${makersSection()}
       </div>
@@ -511,11 +558,6 @@ ${R.alternativesHtml(alternatives, "type", ctx, brands)}
 }
 
 // ---------- /insights/ ----------
-// The calculator's model: a least squares fit of how much of its list price each
-// figure keeps at Netoff (as a logarithm, so every setting is a percentage).
-// ask and fresh predict the cheapest pre-owned and new price from that share.
-// record and miss come from predicting each figure without having seen it.
-const MAX_YEARS = 10;
 // Import tax, read on TAX_READ. over: the US$ value above which duty applies.
 // The UK and French duty is the top of a range, and their thresholds are £135 and €150.
 const TAX_READ = "2026-12-29";
@@ -532,120 +574,81 @@ const COUNTRIES = [
   { name: "Mexico", over: 0, duty: 0, vat: 0.335, rule: "33.5% flat by courier",
     links: [["https://www.anam.gob.mx/mensajeria-y-paqueteria/", "ANAM"]] }
 ];
-function outlookModel() {
-  const sold = {};
-  for (const [where, names] of Object.entries(JSON.parse(read("tools/sold-at.json")))) for (const name of names) {
-    if (!manualNames.has(name)) warn(`tools/sold-at.json has an unknown manual: "${name}"`);
-    sold[name] = where;
-  }
-  const [year, month] = sandbox.window.PRICE_CHECK.checked.split("-").map(Number);
-  const age = (m) => { const [y, mo] = m.release.split("-").map(Number); return Math.min(MAX_YEARS, Math.max(0, year - y + (month - (mo || 1)) / 12)); };
-  const line = (m) => m.series === "00" ? "00" : ["FC", "UC", "Seed", "IBO"].includes(m.series) ? "gundam" : "other";
-  const now = sandbox.window.PRICE_CHECK.checked.slice(0, 7);
-  const figures = manuals.filter((m) => !R.isOptionSet(m) && m.msrp && sold[m.name]);
-  const all = R.sortManuals(figures, "name").map((m) => ({
-    m, gap: R.marketGap(m), sold: sold[m.name], line: line(m), age: age(m), years: Math.round(age(m)),
-    newer: figures.some((o) => o !== m && o.design && o.design === m.design && o.release.slice(0, 7) > m.release.slice(0, 7) && o.release.slice(0, 7) <= now),
-    share: m.prices && (m.prices.buyback || []).length ? Math.max(...m.prices.buyback.map((b) => b.amount)) / m.msrp : 0
-  }));
-  const known = all.filter((c) => c.share);
-  const row = (c) => [1, c.sold === "web", c.sold === "event", c.line === "00", c.line === "other", c.age, c.newer].map(Number);
-  const X = known.map(row), y = known.map((c) => Math.log(c.share));
-  const fit = (X, y) => {
-    const n = X[0].length;
-    const A = X[0].map((_, i) => [...X[0].map((_, j) => X.reduce((s, r) => s + r[i] * r[j], 0)), X.reduce((s, r, k) => s + r[i] * y[k], 0)]);
-    for (let i = 0; i < n; i++) {
-      let p = i;
-      for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[p][i])) p = k;
-      [A[i], A[p]] = [A[p], A[i]];
-      for (let k = 0; k < n; k++) if (k !== i) { const q = A[k][i] / A[i][i]; A[k] = A[k].map((v, j) => v - q * A[i][j]); }
-    }
-    return A.map((r, i) => r[n] / r[i]);
-  };
-  const guess = (r, b) => r.reduce((s, v, i) => s + v * b[i], 0);
-  const unseen = X.map((r, i) => guess(r, fit(X.filter((_, k) => k !== i), y.filter((_, k) => k !== i))));
-  const errors = unseen.map((v, i) => Math.abs(y[i] - v)).sort((a, b) => a - b);
-  const at = (list, q) => list[Math.floor(list.length * q)];
-  const b = fit(X, y).map((v) => +v.toFixed(3));
-  const shares = known.map((c) => c.share).sort((p, q) => p - q);
-  const middle = at(shares, 0.5);
-  const usd = (n) => Math.round(n * sandbox.window.PRICE_CHECK.jpyPerUsd);
-  const cheapest = (c, used) => {
-    const list = ((c.m.prices || {}).offers || []).filter((o) => used ? o.condition === "used" : o.condition === "new" || o.condition === "");
-    return list.length ? Math.min(...list.map((o) => o.currency === "USD" ? usd(o.amount) : o.amount)) / c.m.msrp : 0;
-  };
-  const asks = (used) => {
-    const list = known.filter((c) => cheapest(c, used));
-    return fit(list.map((c) => [1, Math.log(c.share)]), list.map((c) => Math.log(cheapest(c, used)))).map((v) => +v.toFixed(3));
-  };
-  const ask = asks(true), fresh = asks(false);
-  const up = known.filter((_, i) => Math.exp(unseen[i]) / middle >= 1.15), down = known.filter((_, i) => Math.exp(unseen[i]) / middle <= 0.87);
-  const effects = { web: b[1], event: b[2], "line-00": b[3], "line-other": b[4], year: b[5], newer: b[6] };
-  const estimate = (c) => Math.exp(b[0] + (effects[c.sold] || 0) + (effects["line-" + c.line] || 0) + effects.year * c.years + (c.newer ? effects.newer : 0));
-  const hundred = (n) => Math.round(n / 100) * 100;
-  const today = (share, list) => hundred(Math.exp(fresh[0]) * share ** fresh[1] * list);
-  const figureData = all.map((c) => ({
-    name: c.m.name, series: c.m.series, image: R.thumbUrl(c.m.image), sold: c.sold, line: c.line, newer: c.newer, years: c.years, list: c.m.msrp,
-    share: +c.share.toFixed(3), ask: +cheapest(c, true).toFixed(3),
-    today: c.gap ? hundred(c.gap.yen) : today(c.share || estimate(c), c.m.msrp)
-  }));
-  const common = (list) => [...new Set(list)].sort((p, q) => list.filter((v) => v === q).length - list.filter((v) => v === p).length)[0];
-  const middleOf = (list) => [...list].sort((p, q) => p - q)[list.length >> 1];
-  const series = {};
-  for (const key of new Set(all.map((c) => c.m.series))) {
-    const own = all.filter((c) => c.m.series === key);
-    const c = { sold: common(own.map((o) => o.sold)), line: own[0].line, newer: own.filter((o) => o.newer).length * 2 > own.length,
-      years: middleOf(own.map((o) => o.years)), list: middleOf(own.map((o) => o.m.msrp)) };
-    series[key] = { ...c, count: own.length, share: 0, ask: 0, today: today(estimate(c), c.list), image: R.thumbUrl(own[own.length >> 1].m.image) };
-  }
-  return {
-    figures: figureData, series,
-    record: { n: known.length, up: up.length, upRight: up.filter((c) => c.share > middle).length, down: down.length, downRight: down.filter((c) => c.share < middle).length,
-      miss: Math.round((Math.exp(at(errors, 0.5)) - 1) * 100) },
-    model: { base: b[0], maxYears: MAX_YEARS, effects, ask, shipping: usd(SHIPPING),
-      tax: Object.fromEntries(COUNTRIES.map((c) => [c.name, { over: usd(c.over), duty: c.duty, vat: c.vat }])) }
-  };
-}
-
-// The price figures are worked out from js/prices-data.js, so they move with it.
 function insights() {
   const info = sandbox.window.PRICE_CHECK;
-  const yen = (p) => p.currency === "USD" ? p.amount * info.jpyPerUsd : p.amount;
-  const median = (list) => {
-    const s = [...list].sort((a, b) => a - b), h = s.length >> 1;
-    return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
-  };
-  const priced = manuals.filter((m) => m.prices && m.msrp);
-  const against = (pick, best) => priced
-    .map((m) => ({ m, amounts: pick(m.prices).map(yen) }))
-    .filter((r) => r.amounts.length)
-    .map((r) => ({ m: r.m, ratio: best(...r.amounts) / r.m.msrp - 1 }));
-  const fresh = against((p) => (p.offers || []).filter((o) => o.condition === "new" || o.condition === ""), Math.min);
-  const used = against((p) => (p.offers || []).filter((o) => o.condition === "used"), Math.min);
-  const buyback = against((p) => p.buyback || [], Math.max);
-  const mid = (list) => median(list.map((r) => r.ratio));
-  const byRatio = [...fresh].sort((a, b) => b.ratio - a.ratio);
+  const figures = R.insightFigures(manuals, info);
+  const released = figures.map(f => history.records.get(f.name));
+  for (const f of figures) {
+    const record = history.records.get(f.name);
+    const { recent, launch } = record;
+    f.launch = launch.yen;
+    f.debut = Number(launch.date.slice(0,4));
+    f.peers = peerStats(record, released, R);
+    f.mercari = record.mercariPrice && Math.round(record.mercariPrice);
+    f.mercariCount = record.mercari.length;
+    f.sold = recent.price === null ? null : Math.round(recent.price);
+    f.sales = recent.n;
+  }
+  const fresh = R.quoteStats(figures, "fresh"), used = R.quoteStats(figures, "used"), buyback = R.quoteStats(figures, "bid");
+  const byRatio = figures.filter((f) => f.fresh).map((f) => ({ m: f, ratio: f.fresh / f.list - 1 })).sort((a, b) => b.ratio - a.ratio);
   const link = (m) => `<a href="../metal-build/${R.slug(m.name)}/">${esc(m.name)}</a>`;
-  const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`;
+  const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
   const usd = (n) => "US$" + Math.round(n);
-  const { model, figures, series, record } = outlookModel();
-  const seriesOrder = Object.keys(series).sort((a, b) => series[b].count - series[a].count);
-  const effect = (key) => key ? ` <small>${R.signed(Math.exp(model.effects[key]) - 1)}</small>` : "";
-  const group = (legend, name, options) => `<fieldset><legend>${legend}</legend><div class="segments">${options.map(([value, label, key]) =>
-    `<label><input type="radio" name="${name}" value="${value}" autocomplete="off"><span>${label}${effect(key)}</span></label>`).join("")}</div></fieldset>`;
+  const toYen = (n) => Math.round(n * info.jpyPerUsd);
+  const model = { shipping: toYen(SHIPPING), tax: Object.fromEntries(COUNTRIES.map((c) => [
+    c.name, { over: toYen(c.over), duty: c.duty, vat: c.vat }
+  ])) };
+  const series = {};
+  for (const key of new Set(figures.map((f) => f.series))) {
+    const own = figures.filter((f) => f.series === key);
+    const errors = own.filter(f => f.peers && f.sold).map(f =>
+      Math.abs(f.peers.price / history.records.get(f.name).recent.price - 1));
+    series[key] = { name: seriesNames[key] || key,
+      accuracy: errors.length >= 3 ? { n: errors.length, error: median(errors) } : null,
+      sold: R.quoteStats(own, "sold"),
+      fresh: R.quoteStats(own, "fresh"), used: R.quoteStats(own, "used"), bid: R.quoteStats(own, "bid") };
+  }
+  const seriesOrder = Object.keys(series).sort((a, b) => series[a].name.localeCompare(series[b].name, "en"));
+  const initial = figures.find((f) => f.name === "Strike Freedom Gundam (Revival Ver.)") || figures[0];
+  const channels = JSON.parse(read("tools/sold-at.json"));
+  const byName = new Map(manuals.map((m) => [m.name, m]));
+  const debut = f => history.records.get(f.name).launch.date.slice(0, 7);
+  function newer(f) {
+    const m = byName.get(f.name);
+    return figures.some((o) => {
+      const other = byName.get(o.name);
+      return m.design && other.design === m.design && debut(other) > debut(m);
+    });
+  }
+  function older(f) {
+    const [y, month] = debut(f).split("-").map(Number);
+    const [year, now] = info.checked.split("-").map(Number);
+    return (year - y) * 12 + now - month >= 60;
+  }
+  function factor(label, groups) {
+    return `<div><h3>${label}</h3><dl>${groups.map(([text, filter]) => {
+      const stats = R.quoteStats(figures.filter(filter), "bid");
+      return `<div><dt>${text} <small>(${stats?.count || 0})</small></dt><dd>${stats ? R.signed(stats.median) : "—"}</dd></div>`;
+    }).join("")}</dl></div>`;
+  }
+  const comparisons = [
+    factor("Original distribution", [["Retail", (f) => channels.shop.includes(f.name)], ["Web exclusive", (f) => channels.web.includes(f.name)], ["Event or store debut", (f) => channels.event.includes(f.name)]]),
+    factor("Same design", [["Later release exists", newer], ["No later release", (f) => !newer(f)]]),
+    factor("Time since release", [["Under 5 years", (f) => !older(f)], ["5 years or more", older]])
+  ].join("");
 
   // One order, landed in each country. Rates on price plus shipping.
   const example = manuals.find((m) => m.name === "Hi-ν Gundam");
   const cheapest = Math.min(...example.prices.offers.filter((o) => o.currency === "USD" && o.condition === "new").map((o) => o.amount));
   const before = cheapest + SHIPPING;
-  const landed = COUNTRIES.map((c) => ({ ...c, total: before * (1 + (before > c.over ? c.duty : 0)) * (1 + c.vat) }));
+  const landed = COUNTRIES.map((c) => ({ ...c, total: R.importTotal(cheapest, SHIPPING, c) }));
   const most = Math.max(...landed.map((c) => c.total));
   const width = (n) => (n / most * 100).toFixed(1) + "%";
 
   const title = "Metal Build price insights: resale, shipping and import tax | Mechenable";
-  const description = "What Metal Build figures cost today against their list price, what import tax adds in Chile and other countries, and a calculator for which figures hold their price.";
+  const description = "Track Metal Build auction results and buyback offers over time. Compare price changes by series and test resale scenarios with fees, shipping and import costs.";
   const url = SITE + "insights/";
-  const thumb = (m) => esc("../" + R.thumbUrl(m.image));
+  const thumb = (m) => esc("../" + (m === example ? R.thumbUrl(m.image) : m.image));
   const rows = (list) => list.map((r) => `            <tr><th scope="row"><span class="with-pic"><img src="${thumb(r.m)}" alt="" width="400" height="300" loading="lazy" decoding="async">${link(r.m)}</span></th><td>${R.signed(r.ratio)}</td></tr>`).join("\n");
 
   const body = `    <section class="tab-panel is-active" data-panel="insights">
@@ -653,73 +656,154 @@ function insights() {
         <img class="hero-pic" src="../assets/images/home/metal-build.webp" alt="" width="1200" height="995" decoding="async">
         <div class="container hero-inner">
           ${crumbs("Insights")}
-          <h1>Price insights</h1>
-          <p class="lead">What a Metal Build costs today, and what it could sell for.</p>
+          <h1 class="slash-title">Price insights</h1>
         </div>
       </div>
 
       <div class="section container insights">
+        <nav class="insight-nav" aria-label="Price insights">
+          <a href="#history">Price history</a>
+          <a href="#sales" class="needs-js">Sold prices</a>
+          <a href="#calculator" class="needs-js">Resale calculator</a>
+          <a href="#by-series">Vs. list price</a>
+          <a href="#drivers">Speculation</a>
+          <a href="#prices">Top premiums</a>
+          <a href="#tax">Import costs</a>
+        </nav>
         <dl class="insight-figures">
-          <div><dt>${R.signed(mid(fresh))}</dt><dd>Buying new</dd></div>
-          <div><dt>${R.signed(mid(used))}</dt><dd>Buying pre-owned</dd></div>
-          <div><dt>${R.signed(mid(buyback))}</dt><dd>Selling to a shop</dd></div>
-          <div class="is-note"><dd>${R.AFTER_TAG}<br>Against list price in Japan, <br>${R.dayLabel(info.checked)}</dd></div>
+          <div class="is-note"><dt class="sr-only">Price comparison</dt><dd>Median vs. Japanese list price<br><time datetime="${info.checked}">${R.dayLabel(info.checked)}</time></dd></div>
+          ${[[fresh, "New asking price"], [used, "Used asking price"], [buyback, "Shop buyback"]].map(([stats, label]) =>
+            `<div><dt>${R.signed(stats.median)}</dt><dd>${label}<span>${stats.count} figures</span></dd></div>`).join("")}
         </dl>
 
+        ${history.insights()}
+
         <section id="calculator" class="needs-js">
-          <h2>Up or down?</h2>
-          <form class="outlook" id="outlook" data-model="${esc(JSON.stringify({ model, figures, series }))}">
+          <div class="insight-heading">
+            <div>
+              <h2>Resale calculator</h2>
+              <p>Try a resale price and see what you’d keep after costs. Auction estimates use ${history.recentLabel} winning bids.</p>
+            </div>
+            ${currencySelect}
+          </div>
+          <form class="outlook" id="outlook" data-model="${esc(JSON.stringify({ model, figures, series, initial: initial.name }))}">
             <div class="outlook-form">
               <div class="outlook-pick">
-                <img data-pic src="../${esc(series.Seed.image)}" alt="" width="400" height="300" decoding="async">
+                <a data-release-link href="../metal-build/${R.slug(initial.name)}/"><img data-pic src="../${esc(initial.image)}" alt="${esc(initial.name)}" width="400" height="300" decoding="async"></a>
                 <div>
-                  <label>Series<select class="select" name="series" autocomplete="off">
-${seriesOrder.map((key) => `                    <option value="${esc(key)}"${key === "Seed" ? " selected" : ""}>${esc(seriesNames[key] || key)}</option>`).join("\n")}
+                  <label>Series / universe<select class="select" name="series" autocomplete="off">
+${seriesOrder.map((key) => `                    <option value="${esc(key)}"${key === initial.series ? " selected" : ""}>${esc(series[key].name)}</option>`).join("\n")}
                   </select></label>
-                  <label>Release<select class="select" name="release" autocomplete="off"><option value="">Typical figure</option></select></label>
+                  <label>Release<select class="select" name="release" autocomplete="off"></select></label>
                 </div>
               </div>
               <div class="outlook-row">
-                <div class="outlook-pay">
-                  <label for="outlook-pay">You pay (JP¥)</label>
-                  <input class="select" id="outlook-pay" type="number" name="pay" min="1" step="any" inputmode="numeric" autocomplete="off">
-                  <div class="pay-presets"><button type="button" data-pay="list">List price</button><button type="button" data-pay="today">Aftermarket</button></div>
+                <div>
+                  <label>You pay (JP¥)<input class="select" type="number" name="pay" required min="1" max="999999999" inputmode="numeric" autocomplete="off"></label>
+                  <div class="pay-presets"><button type="button" data-pay="launch">Launch</button><button type="button" data-pay="list">List</button><button type="button" data-pay="fresh">New ask</button><button type="button" data-pay="used">Used ask</button></div>
                 </div>
-                <label>Ship to<select class="select" name="to" autocomplete="off">
-                  <option value="">Not counted</option>
+                <div>
+                  <label>Resale price (JP¥)<input class="select" type="number" name="sale" required min="1" max="999999999" inputmode="numeric" autocomplete="off"></label>
+                  <div class="pay-presets"><button type="button" data-sale="sold">Auction median</button><button type="button" data-sale="mercari" hidden></button><button type="button" data-sale="list">List</button><button type="button" data-sale="fresh">New ask</button><button type="button" data-sale="used">Used ask</button></div>
+                </div>
+              </div>
+              <div class="scenario-slider">
+                <label for="premium">Resale vs. list price <strong data-premium></strong></label>
+                <input type="range" name="premium" id="premium" min="-90" max="250" step="1" autocomplete="off">
+                <p data-benchmark></p>
+                <div class="series-presets">
+                  <button type="button" data-sale="peers" hidden></button>
+                  <button type="button" data-sale="seriesSold" hidden></button>
+                  <button type="button" data-sale="seriesNew" hidden></button>
+                  <button type="button" data-sale="seriesUsed" hidden></button>
+                </div>
+                <details class="peer-info" hidden>
+                  <summary>How the series estimate works</summary>
+                  <p data-peer-method></p>
+                  <p data-peer-check></p>
+                  <ul></ul>
+                </details>
+                <p data-preview></p>
+              </div>
+              <div class="outlook-row">
+                <label>Selling fee (%)<input class="select" type="number" name="fee" required min="0" max="99" step="0.01" value="10" inputmode="decimal" autocomplete="off"></label>
+                <label>Other selling costs (JP¥)<input class="select" name="expenses" type="number" min="0" max="999999999" value="0" required inputmode="numeric" autocomplete="off"></label>
+              </div>
+              <div class="outlook-row">
+                <label>Import tax example<select class="select" name="to" autocomplete="off">
+                  <option value="">No tax added</option>
 ${COUNTRIES.map((c) => `                  <option>${c.name}</option>`).join("\n")}
                 </select></label>
+                <label>Shipping to you (JP¥)<input class="select" name="shipping" type="number" required min="0" max="999999999" value="0" inputmode="numeric" autocomplete="off"></label>
               </div>
-              ${group("Sold at", "sold", [["shop", "Shops"], ["web", "Tamashii web", "web"], ["event", "Events only", "event"]])}
-              ${group("Newer version or reissue", "newer", [["no", "No"], ["yes", "Yes", "newer"]])}
-              <div class="outlook-row">
-                <label class="outlook-range"><span>Years since release <strong data-years></strong></span><input type="range" name="years" min="0" max="${MAX_YEARS}" step="1" autocomplete="off"></label>
-                <label class="outlook-range"><span>Years you keep it <strong data-keep>0</strong></span><input type="range" name="keep" min="0" max="5" step="1" value="0" autocomplete="off"></label>
-              </div>
+              <div class="outlook-foot"><span>10% is an example fee. <a href="#tax">Import assumptions</a></span><button type="button" class="text-btn" data-reset>Reset</button></div>
             </div>
-            <div class="outlook-result" data-result aria-live="polite"></div>
+            <div class="outlook-result" data-result aria-live="polite" aria-atomic="true"></div>
           </form>
+          <details class="outlook-steps">
+            <summary>Compare gains and losses at different resale prices</summary>
+            <p class="insight-caption" data-scenario-caption></p>
+            <table>
+              <thead><tr><th scope="col">Vs. list</th><th scope="col">Sale price</th><th scope="col">Net gain or loss</th><th scope="col">Return on cost</th></tr></thead>
+              <tbody id="scenario-rows"></tbody>
+            </table>
+          </details>
+        </section>
+
+        <section id="by-series">
+          <div class="insight-heading">
+            <div>
+              <h2>Series vs. list price</h2>
+              <p>Compare current Japanese list prices with shop quotes from ${R.dayLabel(info.checked)} or median winning bids from ${history.recentLabel}. <a href="#history">Compare launch prices</a> for the original figures.</p>
+            </div>
+            <div class="series-tools needs-js">
+              <select class="select select-sm" id="quote-kind" aria-label="Price comparison">
+                <option value="fresh">New asking prices</option><option value="sold">Winning bids</option><option value="used">Used asking prices</option><option value="bid">Shop buybacks</option>
+              </select>
+              <select class="select select-sm" id="series-sort" aria-label="Sort series">
+                <option value="desc">Highest change</option><option value="asc">Lowest change</option><option value="count">Most quotes</option><option value="name">Series A–Z</option>
+              </select>
+            </div>
+          </div>
+          <div class="series-table">
+            <table>
+              <caption class="sr-only" id="series-caption">New asking prices compared with list price by series</caption>
+              <thead><tr><th scope="col">Series</th><th scope="col">Figures</th><th scope="col">Median %</th><th scope="col">Median JP¥</th><th scope="col">Observed range</th></tr></thead>
+              <tbody id="series-rows">${R.seriesRowsHtml(series, "fresh", "desc", "../")}</tbody>
+            </table>
+          </div>
+          <p class="insight-caption">The range shows the smallest and largest differences from list. Yen and percentage differences have separate medians. Each figure needs three auctions to enter the winning bid comparison.</p>
+        </section>
+
+        <section id="drivers">
+          <div class="insight-heading"><div>
+            <h2>What collectors speculate on</h2>
+            <p>Collectors may bet on limited supply, a long wait for a reissue or demand for an older design. Compare median shop buyback quotes against list price across ${buyback.count} figures.</p>
+          </div></div>
+          <div class="drivers">${comparisons}</div>
+          <p class="insight-caption">Counts in parentheses show how many figures had a quote. Groups overlap. These differences can also reflect which designs were released.</p>
         </section>
 
         <section id="prices">
           <div class="insight-pair">
             <div>
-              <h2>Most over list ${R.AFTER_TAG}</h2>
+              <h2>Highest new premiums</h2>
               <table><tbody>
 ${rows(byRatio.slice(0, 5))}
               </tbody></table>
             </div>
             <div>
-              <h2>Closest to list ${R.AFTER_TAG}</h2>
+              <h2>Closest to list, new</h2>
               <table><tbody>
-${rows(byRatio.slice(-5).reverse())}
+${rows([...byRatio].sort((a, b) => Math.abs(a.ratio) - Math.abs(b.ratio)).slice(0, 5))}
               </tbody></table>
             </div>
           </div>
         </section>
 
         <section id="tax">
-          <h2>With shipping and tax</h2>
+          <h2>Import cost examples</h2>
+          <p class="insight-caption">Illustrative rates from ${R.dayLabel(TAX_READ)}, with US$${SHIPPING} shipping. Check local rules and courier fees before ordering.</p>
           <div class="insight-tax">
             <div class="insight-example">
               <img src="${thumb(example)}" alt="" width="400" height="300" loading="lazy" decoding="async">
@@ -735,10 +819,16 @@ ${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="
         <details class="insight-notes">
           <summary>How the numbers work</summary>
           <ul>
-            <li>Prices are what shops asked, and what Netoff in Japan paid, on ${R.dayLabel(info.checked)}. They are not completed sales. Tax rates were read on ${R.dayLabel(TAX_READ)}. The UK and France use the top of the duty range. Courier fees are extra.</li>
-            <li>The calculator is a rough guide. It learned from ${record.n} figures Netoff buys, and half of its shop estimates were off by more than ${record.miss}%. The private price is the middle between what a shop pays and the cheapest pre-owned one, before selling fees.</li>
-            <li>Years add a little because older figures sell for more today. That may not repeat.</li>
-            <li>Metal content, units made and demand are left out: I found no figures for them.</li>
+            <li>Winning bids come from a sample of closed Yahoo! Japan auctions for new, unused or unopened items. Prices exclude separate shipping charges. An auction result does not confirm payment or delivery. Each release page lists dates and sources.</li>
+            <li>Earlier results include <a href="https://kougaction.xii.jp/items/about/">Kougaction’s high-price archive</a> and <a href="https://auc.yamato-gp.net/top.php">Toys King’s sales archive</a>. These samples are selective. They appear in price histories only, with the original bid count. Shipping and condition may be unknown.</li>
+            <li>eBay sales use the displayed sold price in the original currency, excluding separate shipping. Hidden accepted offers are excluded. Mercari Japan prices include delivery and have no verified sale date. The optional Mercari preset uses at least three new or unused sold items. Neither source enters the timed Yahoo! Japan estimates.</li>
+            <li>Launch prices use the first Japanese release of each edition. Reissue prices and tax changes can affect the current catalog list. Archived buybacks are separate snapshots from different shops. Each figure contributes one percentage change. Netoff histories follow one listing per release, even when other printings have different quotes.</li>
+            <li>Shop quotes come from ${R.dayLabel(info.checked)}. The snapshot uses JP¥${info.jpyPerUsd} per US dollar. Converted display amounts use the site’s exchange rates.</li>
+            <li>Only released figures with list prices count. Option sets, preorders and listings with unknown condition are excluded. Each figure contributes its lowest new or used ask and highest buyback offer where available.</li>
+            <li>The purchase price starts at the catalog list price. Select Launch to use the original price when it differs. Resale starts at the median of three or more recent winning bids. Where that’s missing, it uses the series estimate within the sample’s release years, then the lowest used ask or list price.</li>
+            <li>The series estimate uses the typical ratio of winning bids to Netoff buybacks for at least three other figures in the same series and quarter. The other presets apply median differences to today’s list price. Past results can’t predict future sales.</li>
+            <li>Break-even covers purchase, shipping, estimated tax and other selling costs after the percentage selling fee. Fees and break-even round up to whole yen. Annualized rates describe the change between two prices. Years without records stay blank.</li>
+            <li>Import examples apply any modeled duty to price plus shipping, then VAT to that total including duty. The examples use the upper duty rate for the UK and France.</li>
           </ul>
         </details>
       </div>
@@ -764,6 +854,7 @@ ${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="
 // makes a rebuild on another day produce the same files.
 const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
+  ["history/index.html", historyPage()],
   ["mb-alternatives/index.html", mbAlternatives()],
   ["insights/index.html", insights()]
 ]);
@@ -778,6 +869,7 @@ const pages = [
   { loc: "metal-build/", content: outputs.get("metal-build/index.html"), priority: "0.9" },
   { loc: "mb-alternatives/", content: outputs.get("mb-alternatives/index.html"), priority: "0.9" },
   { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
+  { loc: "history/", content: outputs.get("history/index.html"), priority: "0.8" },
   ...releases.filter((r) => !r.noindex).map((r) => ({ loc: r.path + "/", content: r.facts, priority: "0.7" }))
 ];
 

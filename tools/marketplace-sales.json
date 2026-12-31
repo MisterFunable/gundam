@@ -1,0 +1,258 @@
+{
+  "ebay": {
+    "Zeta Gundam": [
+      {"id":"267695718098","date":"2026-09-03","currency":"CAD","amount":360,"condition":"used"}
+    ],
+    "GN Arms Type-E": [
+      {"id":"287411116401","date":"2026-07-27","currency":"USD","amount":525,"condition":"new"}
+    ],
+    "Gundam Devise Exia": [
+      {"id":"146639886738","date":"2026-09-10","currency":"USD","amount":220,"condition":"new"}
+    ],
+    "Destiny Gundam Full Package (Metal Build Festival 2024)": [
+      {"id":"177882261299","date":"2026-09-02","currency":"USD","amount":519.99,"condition":"new"}
+    ],
+    "Strike Gundam (Heliopolis Rollout Ver.)": [
+      {"id":"198405274449","date":"2026-07-01","currency":"USD","amount":185,"condition":"new"}
+    ],
+    "Evangelion Unit-00 & Unit-00 Kai": [
+      {"id":"298197105440","date":"2026-06-06","currency":"USD","amount":280,"condition":"used"}
+    ],
+    "Providence Gundam (Climax Battle Ver.)": [
+      {"id":"286936055513","date":"2026-07-13","currency":"USD","amount":844.99,"condition":"new"}
+    ],
+    "Hyper Mega Launcher Option Set": [
+      {"id":"267730161290","date":"2026-09-10","currency":"USD","amount":219.99,"condition":"new"}
+    ],
+    "Arbalest Ver.IV": [
+      {"id":"176541547899","date":"2026-07-08","currency":"USD","amount":165,"condition":"used"}
+    ],
+    "Gunbarrel Striker": [
+      {"id":"163513409775","date":"2026-10-28","currency":"USD","amount":341.94,"condition":"new"}
+    ],
+    "Evangelion Unit-02": [
+      {"id":"137213193675","date":"2026-12-09","currency":"USD","amount":345,"condition":"new"}
+    ],
+    "Gundam Astray Blue Frame Second Revise": [
+      {"id":"306509170226","date":"2026-09-20","currency":"USD","amount":390,"condition":"used"}
+    ],
+    "Gundam Dynames Repair III": [
+      {"id":"267558184854","date":"2026-08-12","currency":"USD","amount":345,"condition":"new"}
+    ],
+    "Gundam Astraea Type-X Finsternis": [
+      {"id":"387227139317","date":"2026-06-21","currency":"USD","amount":338.84,"condition":"used"}
+    ]
+  },
+  "mercari": {
+    "God Gundam & God Gundam II (Second)": [
+      {"id":"m67308509496","yen":33000},
+      {"id":"m22620654312","yen":29900},
+      {"id":"m96190465717","yen":29600},
+      {"id":"m78518882474","yen":32000},
+      {"id":"m54344627258","yen":29000}
+    ],
+    "Zeta Gundam": [
+      {"id":"m37051285145","yen":44000},
+      {"id":"m52848361135","yen":42500},
+      {"id":"m11672720403","yen":44000},
+      {"id":"m83377902130","yen":50000},
+      {"id":"m56058116823","yen":44000},
+      {"id":"m51411235706","yen":41300},
+      {"id":"m57509231905","yen":41000}
+    ],
+    "Kämpfer": [
+      {"id":"m11047865636","yen":50000},
+      {"id":"m96312227537","yen":60999},
+      {"id":"m51436905948","yen":82000},
+      {"id":"m52879435186","yen":56000}
+    ],
+    "Providence Gundam": [
+      {"id":"m18446134706","yen":46800}
+    ],
+    "Evangelion Unit-00 & Unit-00 Kai": [
+      {"id":"m37082221030","yen":31600},
+      {"id":"m98519566105","yen":32000}
+    ],
+    "Crossbone Gundam X-0 Full Cloth": [
+      {"id":"m64786721344","yen":44000},
+      {"id":"m69805539767","yen":38500},
+      {"id":"m92553046096","yen":42000},
+      {"id":"m10054416141","yen":38500},
+      {"id":"m76300658536","yen":42380}
+    ],
+    "Crossbone Gundam X-1 (Patchwork)": [
+      {"id":"m27215742334","yen":25400},
+      {"id":"m39768396997","yen":25000},
+      {"id":"m70633813782","yen":27500}
+    ],
+    "Crossbone Gundam X-1 Half Cloth (Kincade Custom)": [
+      {"id":"m42226445198","yen":32100},
+      {"id":"m24392388991","yen":40900}
+    ],
+    "Crossbone Gundam X-1": [
+      {"id":"m16866921583","yen":29999}
+    ],
+    "Evangelion Unit-01 30th with the Spear of Gaius": [
+      {"id":"m72893880047","yen":34000},
+      {"id":"m85600680657","yen":36000}
+    ],
+    "Gundam Barbatos (4th Form) + Boomerang Mace": [
+      {"id":"m46586834064","yen":31000},
+      {"id":"m97410886542","yen":36000},
+      {"id":"m88170895341","yen":33000}
+    ],
+    "Hi-ν Gundam (Metal Build Expo)": [
+      {"id":"m85400513301","yen":47800},
+      {"id":"m61485454805","yen":44500},
+      {"id":"m14849451102","yen":44500},
+      {"id":"m15406236780","yen":42000},
+      {"id":"m68739033180","yen":45555}
+    ],
+    "Evangelion Unit-00 & Unit-00 Kai 30th with the Spear of Longinus": [
+      {"id":"m11916238391","yen":33000},
+      {"id":"m79801983478","yen":35000}
+    ],
+    "Evangelion Unit-02 30th with the Spear of Cassius": [
+      {"id":"m50653990758","yen":34999},
+      {"id":"m22451866157","yen":35500},
+      {"id":"m12455963775","yen":31000},
+      {"id":"m88729913600","yen":34900}
+    ],
+    "Force Impulse Gundam": [
+      {"id":"m17328723471","yen":35000},
+      {"id":"m39529428149","yen":36000}
+    ],
+    "Kamen Rider Zero-One": [
+      {"id":"m28510327731","yen":18000},
+      {"id":"m20579807979","yen":27800},
+      {"id":"m47486010595","yen":24480},
+      {"id":"m25107770714","yen":22000},
+      {"id":"m93333506017","yen":25000},
+      {"id":"m79143505310","yen":26800},
+      {"id":"m57943351431","yen":22500},
+      {"id":"m26064325576","yen":27999}
+    ],
+    "Lancelot Albion Zero (Dragon Scale)": [
+      {"id":"m70117975740","yen":31000},
+      {"id":"m23396127471","yen":34499},
+      {"id":"m39619690481","yen":29300},
+      {"id":"m28524579197","yen":31000},
+      {"id":"m41232485955","yen":33500}
+    ],
+    "Lancelot Albion (Dragon Scale)": [
+      {"id":"m94994721467","yen":33000},
+      {"id":"m59943977609","yen":36000}
+    ],
+    "Marishiten -Pure Elements Guren- (Dragon Scale)": [
+      {"id":"m50554839243","yen":29800}
+    ],
+    "Guren S.E.I.T.E.N. Eight Elements (Dragon Scale)": [
+      {"id":"m64118167593","yen":33000},
+      {"id":"m19443178064","yen":31000},
+      {"id":"m29870819172","yen":31000}
+    ],
+    "Sirbine -White Hallows- (Dragon Scale)": [
+      {"id":"m30166900196","yen":34690},
+      {"id":"m89639066968","yen":45500},
+      {"id":"m28410106417","yen":31500}
+    ],
+    "Sirbine (Dragon Scale)": [
+      {"id":"m41349791290","yen":25000},
+      {"id":"m23287667558","yen":33999},
+      {"id":"m95262469660","yen":34600},
+      {"id":"m69570779637","yen":36000}
+    ],
+    "Bellvine (Dragon Scale)": [
+      {"id":"m39470580475","yen":40000},
+      {"id":"m35923551662","yen":37000},
+      {"id":"m88309997775","yen":36000},
+      {"id":"m80978180411","yen":40999}
+    ],
+    "Ryujinmaru (Dragon Scale) 35th Anniversary Edition": [
+      {"id":"m54842110092","yen":22500},
+      {"id":"m33637615943","yen":19899}
+    ],
+    "Ryuoumaru (Dragon Scale)": [
+      {"id":"m23646664003","yen":25000},
+      {"id":"m79614533316","yen":22800},
+      {"id":"m41802609224","yen":23950},
+      {"id":"m63975775377","yen":22500}
+    ],
+    "Gundam F91": [
+      {"id":"m67504855460","yen":36000}
+    ],
+    "Gundam F91 MSV Option Set": [
+      {"id":"m82137170993","yen":9900}
+    ],
+    "Arbalest Ver.IV": [
+      {"id":"m80709154084","yen":29000}
+    ],
+    "Gernsback Ver.IV": [
+      {"id":"m17585446453","yen":36800}
+    ],
+    "Gunbarrel Striker": [
+      {"id":"m16148963349","yen":27000}
+    ],
+    "Great Mazinger": [
+      {"id":"m27636949256","yen":25000}
+    ],
+    "Evangelion Unit-02": [
+      {"id":"m14291745855","yen":16000}
+    ],
+    "Evangelion Unit-01 (EVA2020)": [
+      {"id":"m66214006176","yen":32000},
+      {"id":"m26841555037","yen":32800},
+      {"id":"m69283616879","yen":22000},
+      {"id":"m80375703874","yen":38000}
+    ],
+    "Evangelion Unit-02 (EVA2020)": [
+      {"id":"m23170508651","yen":33000},
+      {"id":"m85580631835","yen":29600}
+    ],
+    "Gundam F91 (Chronicle White Ver.)": [
+      {"id":"m55770154638","yen":49500},
+      {"id":"m92167251952","yen":49000},
+      {"id":"m84267060845","yen":45600}
+    ],
+    "Crossbone Gundam X-1 Full Cloth": [
+      {"id":"m97695399565","yen":48500},
+      {"id":"m46842238922","yen":37100},
+      {"id":"m44877832702","yen":40000}
+    ],
+    "Strike Gundam (Metal Build 10th Ver.)": [
+      {"id":"m18331565316","yen":19000}
+    ],
+    "Nirvash type ZERO RS": [
+      {"id":"m89314731979","yen":32500},
+      {"id":"m64208980159","yen":32000},
+      {"id":"m84950490040","yen":31999},
+      {"id":"m50372809294","yen":31999},
+      {"id":"m31433947634","yen":32222}
+    ],
+    "Hatsune Miku": [
+      {"id":"m41255458058","yen":29999},
+      {"id":"m46086539861","yen":31500},
+      {"id":"m61016601892","yen":29800},
+      {"id":"m73308560555","yen":29980},
+      {"id":"m61668462572","yen":31000},
+      {"id":"m28654466323","yen":29200},
+      {"id":"m64310443733","yen":28500},
+      {"id":"m71377657309","yen":27000},
+      {"id":"m88560397685","yen":29999},
+      {"id":"m80236453137","yen":28000},
+      {"id":"m71253063656","yen":30000}
+    ],
+    "God Gundam (Meikyo Shisui)": [
+      {"id":"m45353571158","yen":38000},
+      {"id":"m32114143515","yen":36800},
+      {"id":"m26820003766","yen":39000},
+      {"id":"m82187667256","yen":38500},
+      {"id":"m73260285212","yen":41500},
+      {"id":"m27923159412","yen":44999}
+    ],
+    "Kämpfer (Metal Build Expo)": [
+      {"id":"m95328961167","yen":45500},
+      {"id":"m38615391978","yen":46000}
+    ]
+  }
+}

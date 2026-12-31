@@ -61,16 +61,18 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 			&& echo "  ok   $$base.webp" || echo "  FAIL $$base"; \
 	done
 
-pages: ## Regenerate metal-build/ (with a page per release), mb-alternatives/, insights/ and sitemap.xml from the data (needs node)
+pages: ## Regenerate metal-build/ (with a page per release), mb-alternatives/, insights/, history/ and sitemap.xml from the data (needs node)
 	@$(NODE) tools/build-pages.mjs
 
 check: ## Verify SEO/deploy files are present and the generated pages match the data
 	@$(NODE) tools/check-data.js
+	@$(NODE) tools/check-insights.js
+	@$(NODE) tools/check-history.mjs
 	@missing=0; \
-	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html insights/index.html \
+	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html insights/index.html history/index.html \
 		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
 		googleedcbbf006d565b85.html \
-		js/boot.js js/render.js js/rates-fallback.js \
+		js/boot.js js/render.js js/rates-fallback.js assets/images/home/proud-defender.jpg \
 		$(ICON_DIR)/mascot.png $(ICON_DIR)/favicon-32.png $(ICON_DIR)/logo.webp $(ICON_DIR)/mascot.webp $(ICON_DIR)/favicon.svg \
 		$(ICON_DIR)/og-image.png $(ICON_DIR)/apple-touch-icon.png; do \
 		if [ -e "$$f" ]; then echo "  ok   $$f"; else echo "  MISS $$f"; missing=1; fi; \

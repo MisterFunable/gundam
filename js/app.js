@@ -1,7 +1,6 @@
 (function () {
   var R = window.MechRender;
   var manuals = window.MANUALS || [];
-  var manualSources = window.MANUAL_SOURCES || [];
   var alternatives = window.ALTERNATIVES || [];
   var seriesNames = window.MANUAL_SERIES_NAMES || {};
   var brands = window.BRANDS || [];
@@ -62,8 +61,8 @@
   }
 
   // ---------- NAV ----------
-  // Metal Build and MB Alternatives are pages of their own. Home, Resources and
-  // About share the home page, so there those three swap in place.
+  // Metal Build and MB Alternatives are pages of their own. Home, Saved,
+  // Resources and About swap in place.
   var panels = document.querySelectorAll(".tab-panel");
   var navLinks = document.querySelectorAll("[data-nav]");
   var currentPanel = null;
@@ -87,10 +86,10 @@
       if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
     });
     currentPanel = name;
+    if (name === "saved") renderSaved();
     if (!opts.silent) {
-      if (history && history.replaceState) {
-        history.pushState(null, "", location.pathname + (name === "home" ? "" : "#" + name));
-      }
+      var nextHash = name === "home" ? "" : "#" + name;
+      if (location.hash !== nextHash) history.pushState(null, "", location.pathname + nextHash);
       scrollToTop();
     }
   }
@@ -109,9 +108,32 @@
       if (hasPanel(name)) activatePanel(name, { silent: true });
       else if (!currentPanel || !location.hash) activatePanel("home", { silent: true });
     };
-    openFromHash();
     // popstate covers Back and Forward as well as a typed #link.
     window.addEventListener("popstate", openFromHash);
+  }
+
+  // The less frequent links collapse behind More on small screens.
+  var navToggle = document.querySelector(".nav-toggle");
+  if (navToggle) {
+    var menu = document.getElementById("nav-more");
+    function toggleNavigation(open) {
+      navToggle.setAttribute("aria-expanded", String(open));
+    }
+    navToggle.addEventListener("click", function () {
+      toggleNavigation(navToggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("click", function (e) {
+      if (!navToggle.contains(e.target)) toggleNavigation(false);
+    });
+    document.addEventListener("focusin", function (e) {
+      if (!menu.contains(e.target) && !navToggle.contains(e.target)) toggleNavigation(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navToggle.getAttribute("aria-expanded") === "true") {
+        toggleNavigation(false);
+        navToggle.focus();
+      }
+    });
   }
 
   // Arrow keys still walk the main nav, as they did when it was a tab list.
@@ -238,7 +260,7 @@
   var currencySelects = document.querySelectorAll("[data-currency]");
   currencySelects.forEach(function (select) {
     select.innerHTML = CURRENCIES.map(function (code) {
-      return '<option value="' + code + '">Prices: ' + code + '</option>';
+      return '<option value="' + code + '">' + code + '</option>';
     }).join("");
     select.value = currency;
     select.addEventListener("change", function () {
@@ -253,35 +275,114 @@
   function renderRateNotes() {
     var when = R.dayLabel(rates.date) || "an unknown date";
     var rate = rates.source === "saved"
-      ? "a saved rate from " + when + " (today's did not load)"
-      : "the rate of " + when;
+      ? "saved rates from " + when
+      : "rates from " + when;
     document.querySelectorAll("[data-rate-note]").forEach(function (el) {
       if (el.getAttribute("data-rate-note") === "msrp") {
         var checked = document.querySelector(".after-tag") && window.PRICE_CHECK;
-        el.textContent = "List prices are Bandai's for Japan, tax included." +
-          (checked ? " Aftermarket is what shops asked on " + R.dayLabel(checked.checked) + "." : "") +
-          (currency === "JPY" ? "" : " ≈ converts them at " + rate + ".");
+        el.textContent = "Japanese list prices include tax." +
+          (checked ? " Aftermarket prices are shop listings from " + R.dayLabel(checked.checked) + "." : "") +
+          (currency === "JPY" ? "" : " Estimates (≈) use " + rate + ".");
       } else {
-        el.textContent = "Prices are what I saw at the shop. ≈ is converted at " + rate +
-          ". Open the listing for today's price.";
+        el.textContent = "Estimates (≈) use " + rate + ". Check the listing for today’s price.";
       }
     });
   }
 
-  // ---------- SOURCES ----------
-  var sourcesList = document.getElementById("sources-list");
-  var sourcesBox = document.getElementById("sources");
-  if (sourcesList && manualSources.length) {
-    sourcesList.innerHTML = manualSources.map(function (s) {
-      return (
-        '<li><a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer">' +
-        '<strong>' + escapeHtml(s.label) + '</strong></a>' +
-        (s.note ? ' <span>' + escapeHtml(s.note) + '</span>' : '') +
-        '</li>'
-      );
-    }).join("");
-    if (sourcesBox) sourcesBox.removeAttribute("hidden");
+  // The native disclosure also works when JavaScript is unavailable.
+  var about = document.querySelector(".list-about");
+  if (about) {
+    document.addEventListener("click", function (e) {
+      if (!about.contains(e.target) || e.target.closest('a[href^="#"]')) about.open = false;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && about.open) {
+        about.open = false;
+        about.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("focusin", function (e) {
+      if (!about.contains(e.target)) about.open = false;
+    });
   }
+
+  // ---------- BOOKMARKS ----------
+  // Use the same stable release and part keys as the catalog anchors.
+  var SAVED_KEY = "mechenable.saved";
+  var savedGrid = document.getElementById("saved-grid");
+  var savedCount = document.getElementById("saved-count");
+  var items = new Map();
+  manuals.forEach(function (m) { items.set(R.saveKey(m.name, false), m); });
+  alternatives.forEach(function (a) { items.set(R.saveKey(a.name, true), a); });
+
+  function readSaved() {
+    try {
+      var keys = JSON.parse(store(SAVED_KEY) || "[]");
+      return new Set(keys.filter(function (key) { return items.has(key); }));
+    } catch (e) { return new Set(); }
+  }
+  var saved = readSaved();
+
+  function syncBookmarks() {
+    savedCount.hidden = !saved.size;
+    savedCount.textContent = saved.size;
+    savedCount.parentElement.setAttribute("aria-label", "Saved items, " + saved.size);
+    document.querySelectorAll("[data-save]").forEach(function (button) {
+      var on = saved.has(button.dataset.save);
+      button.setAttribute("aria-pressed", String(on));
+      button.title = on ? "Remove from saved" : "Save";
+    });
+  }
+
+  function renderSaved() {
+    if (!savedGrid) return;
+    savedGrid.innerHTML = saved.size ? Array.from(saved).reverse().map(function (key) {
+      var item = items.get(key);
+      var ctx = { root: ROOT, money: money(), noId: true, today: TODAY, seriesNames: seriesNames };
+      return key.startsWith("p-") ? R.altCardHtml(item, ctx) : R.manualCardHtml(item, ctx);
+    }).join("") : '<div class="no-results"><p>Use the bookmark on a release or part to save it here.</p>' +
+      '<a class="btn" href="metal-build/">Browse releases</a> <a class="btn" href="mb-alternatives/">Browse parts</a></div>';
+    syncBookmarks();
+  }
+
+  document.addEventListener("click", function (e) {
+    var button = e.target.closest("[data-save]");
+    if (!button) return;
+    var key = button.dataset.save;
+    var msg = document.getElementById("save-message");
+    var next = new Set(saved);
+    if (!next.delete(key)) next.add(key);
+    var data = JSON.stringify(Array.from(next));
+    store(SAVED_KEY, data);
+    if (store(SAVED_KEY) !== data) {
+      msg.className = "save-error";
+      msg.textContent = "Couldn’t save changes. Allow browser storage to use bookmarks.";
+      setTimeout(function () { msg.className = "sr-only"; }, 5000);
+      return;
+    }
+    saved = next;
+    msg.textContent = items.get(key).name + (saved.has(key) ? " saved" : " removed from saved items");
+    if (savedGrid && savedGrid.contains(button)) {
+      var index = Array.from(savedGrid.querySelectorAll("[data-save]")).indexOf(button);
+      renderSaved();
+      var remaining = savedGrid.querySelectorAll("[data-save]");
+      (remaining[index] || remaining[index - 1] || savedGrid.querySelector("a")).focus();
+    } else syncBookmarks();
+  });
+
+  function refreshSaved() {
+    saved = readSaved();
+    if (currentPanel === "saved") renderSaved();
+    else syncBookmarks();
+  }
+  window.addEventListener("storage", function (e) {
+    if (e.key === SAVED_KEY || !e.key) refreshSaved();
+  });
+  window.addEventListener("pageshow", function (e) {
+    if (!e.persisted) return;
+    refreshSaved();
+    if (tools) setView(store(layoutKey));
+  });
 
   // ---------- SEARCH WORDS ----------
   // One search for both lists. Exact words first. Only when neither list has
@@ -296,6 +397,7 @@
       .concat(a.figures || [], a.fits || [], a.compatibleWith || []).join(" ");
   }
   function searchAll(query) {
+    if (!query) return { manuals: manuals, parts: alternatives };
     function find(test) {
       return {
         manuals: manuals.filter(function (m) { return test(releaseWords(m), m); }),
@@ -314,6 +416,31 @@
     }
     return found;
   }
+  // A preview and the grid behind it must honor the same filters.
+  function catalogMatches(query) {
+    var found = searchAll(query);
+    if (manualsGrid) {
+      var mState = manualsState;
+      found.manuals = found.manuals.filter(function (m) {
+        return (mState.series === "All" || m.series === mState.series) &&
+          (mState.type === "All" || m.type === mState.type) &&
+          (mState.manual === "any" || statusOf(m) === mState.manual) &&
+          (mState.origin === "any" || isFrom(m, mState.origin));
+      });
+    }
+    if (altGrid) {
+      var aState = altState;
+      found.parts = found.parts.filter(function (a) {
+        return (aState.category === "All" || a.category === aState.category) &&
+          (aState.figure === "All" || (a.figures || []).indexOf(aState.figure) !== -1) &&
+          (aState.status === "All" || altStatusOf(a) === aState.status) &&
+          (aState.madeFor === "all" || (R.forMetalBuild(a) ? "metal-build" : "kit") === aState.madeFor) &&
+          (aState.maker === "All" || makerOf(a) === aState.maker);
+      });
+    }
+    return found;
+  }
+
   // The other list's matches, under this one, so a search shows both.
   var also = document.getElementById("also");
   var ALSO_MAX = 8;
@@ -340,7 +467,7 @@
   var TRY = ["Astray", "Hi-Nu", "KOSMOS"];
   function noResultsHtml(kind, state) {
     return '<div class="no-results"><p>' + (state.query ? "No " + kind + " for “" + escapeHtml(state.query) + "”." : "No " + kind + " match these filters.") + '</p>' +
-      '<button type="button" class="btn" data-clear="' + (kind === "manuals" ? "manuals" : "alternatives") + '">Clear search and filters</button></div>';
+      '<button type="button" class="btn" data-clear="' + (kind === "releases" ? "manuals" : "alternatives") + '">Clear search and filters</button></div>';
   }
 
   // ---------- MANUALS ----------
@@ -349,12 +476,12 @@
   var manualsSearch = document.getElementById("manuals-search");
   var manualsFilters = document.getElementById("manuals-filters");
   var manualsType = document.getElementById("manuals-type");
-  var manualsAvailability = document.getElementById("manuals-availability");
+  var manualsSeries = document.getElementById("manuals-series");
   var manualsOrigin = document.getElementById("manuals-origin");
   var manualsSort = document.getElementById("manuals-sort");
   var manualsNote = document.getElementById("manuals-search-note");
-  var manualsClear = document.getElementById("manuals-clear");
-  var manualsState = { filter: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
+  var MANUAL_SORTS = ["newest", "oldest", "name", "price-asc", "price-desc"];
+  var manualsState = { series: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
   var pdfTotal = manuals.filter(function (m) { return m.pdf; }).length;
 
@@ -372,47 +499,19 @@
     return origin === "not-anime" ? m.origin.inAnime === false : m.origin.kind === origin;
   }
 
-  function manualsFiltered() {
-    var s = manualsState;
-    return s.filter !== "All" || s.type !== "All" || s.manual !== "any" || s.origin !== "any" || s.query !== "";
-  }
-
   function renderManuals() {
     if (!manualsGrid) return;
     var s = manualsState;
-    var pool = manuals.filter(function (m) {
-      var status = statusOf(m);
-      if (s.filter !== "All" && m.series !== s.filter) return false;
-      if (s.type !== "All" && m.type !== s.type) return false;
-      if (s.manual !== "any" && status !== s.manual) return false;
-      return s.origin === "any" || isFrom(m, s.origin);
-    });
-    var found = searchAll(s.query);
-    var filtered = pool.filter(function (m) { return found.manuals.indexOf(m) !== -1; });
+    var found = catalogMatches(s.query);
+    var filtered = found.manuals;
     renderAlso(s.query, found, manualsNote);
-    var narrowed = manualsFiltered();
+    manualsCount.textContent = plural(filtered.length, "release");
+    updateFilters();
 
-    // "Manuals" only counts entries that have a PDF. The rest are releases.
-    if (manualsCount) {
-      var shownPdfs = filtered.filter(function (m) { return m.pdf; }).length;
-      if (pdfTotal === manuals.length) {
-        manualsCount.textContent = narrowed
-          ? filtered.length + " of " + plural(manuals.length, "manual")
-          : plural(manuals.length, "manual");
-      } else {
-        manualsCount.textContent = (narrowed
-          ? filtered.length + " of " + plural(manuals.length, "release")
-          : plural(manuals.length, "release")) + ", " + shownPdfs + " with a manual";
-      }
-    }
-    if (manualsClear) manualsClear.hidden = !narrowed;
-
-    if (!filtered.length) {
-      manualsGrid.innerHTML = noResultsHtml("manuals", s);
-      return;
-    }
-
-    manualsGrid.innerHTML = R.sortManuals(filtered, s.sort).map(manualCard).join("");
+    manualsGrid.innerHTML = filtered.length
+      ? R.sortManuals(filtered, s.sort).map(manualCard).join("")
+      : noResultsHtml("releases", s);
+    syncBookmarks();
   }
 
   // Fills in whatever is given and resets the rest. The sort order is a
@@ -420,42 +519,60 @@
   function showManuals(opts) {
     opts = opts || {};
     var s = manualsState;
-    s.filter = manuals.some(function (m) { return m.series === opts.series; }) ? opts.series : "All";
+    s.series = manuals.some(function (m) { return m.series === opts.series; }) ? opts.series : "All";
     s.type = manuals.some(function (m) { return m.type === opts.type; }) ? opts.type : "All";
     s.manual = manuals.some(function (m) { return statusOf(m) === opts.manual; }) ? opts.manual : "any";
     s.origin = manuals.some(function (m) { return isFrom(m, opts.origin); }) ? opts.origin : "any";
-    if (opts.sort === "newest" || opts.sort === "oldest" || opts.sort === "name") s.sort = opts.sort;
+    if (MANUAL_SORTS.indexOf(opts.sort) !== -1) s.sort = opts.sort;
     s.query = (opts.query || "").trim();
     if (manualsSearch) manualsSearch.value = s.query;
-    if (manualsFilters) setFilter(manualsFilters, s.filter);
+    if (manualsFilters) setFilter(manualsFilters, s.manual);
     setSelect(manualsType, s.type);
-    setSelect(manualsAvailability, s.manual);
+    setSelect(manualsSeries, s.series);
     setSelect(manualsOrigin, s.origin);
     setSelect(manualsSort, s.sort);
     renderManuals();
   }
 
-  if (manualsFilters) {
-    var seriesKeys = [];
-    var seriesCounts = {};
-    manuals.forEach(function (m) {
-      if (!m.series) return;
-      if (seriesKeys.indexOf(m.series) === -1) seriesKeys.push(m.series);
-      seriesCounts[m.series] = (seriesCounts[m.series] || 0) + 1;
+  // Frequencies come from the catalog, including figures that share a part.
+  function populateSelect(select, keys, all, names) {
+    var counts = new Map();
+    keys.forEach(function (key) { counts.set(key, (counts.get(key) || 0) + 1); });
+    function label(key) { return (names && names[key]) || key; }
+    var choices = Array.from(counts.keys()).sort(function (a, b) {
+      return label(a).localeCompare(label(b), "en", { numeric: true });
     });
-    manualsFilters.innerHTML = '<button type="button" class="chip" data-filter="All">All</button>' +
-      seriesKeys.map(function (k) {
-        return '<button type="button" class="chip" data-filter="' + escapeHtml(k) + '">' + escapeHtml(seriesNames[k] || k) +
-          ' <span class="chip-n">' + seriesCounts[k] + '</span></button>';
-      }).join("");
-    manualsFilters.addEventListener("click", function (e) {
-      var btn = e.target.closest(".chip");
+    select.add(new Option(all, "All"));
+    choices.forEach(function (key) { select.add(new Option(label(key) + " (" + counts.get(key) + ")", key)); });
+  }
+
+  function quickFilters(container, choices, state, field, render) {
+    var shortLabels = { any: "All", has: "With PDF", missing: "Missing PDF", Expansion: "Sets", Part: "Replacements" };
+    container.innerHTML = choices.map(function (c) {
+      var label = escapeHtml(c.label);
+      var text = shortLabels[c.key] ? '<span class="chip-long">' + label + '</span><span class="chip-short">' + shortLabels[c.key] + '</span>' : label;
+      return '<button type="button" class="chip" data-filter="' + escapeHtml(c.key) + '">' + text + '</button>';
+    }).join("");
+    container.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter]");
       if (!btn) return;
-      manualsState.filter = btn.getAttribute("data-filter");
-      setFilter(manualsFilters, manualsState.filter);
-      renderManuals();
+      state[field] = btn.dataset.filter;
+      setFilter(container, state[field]);
+      render();
       syncUrl();
     });
+  }
+
+  if (manualsFilters) {
+    populateSelect(manualsSeries, manuals.map(function (m) { return m.series; }), "All series", seriesNames);
+    quickFilters(manualsFilters, [
+      { key: "any", label: "All releases" },
+      { key: "has", label: "With manual" },
+      { key: "upcoming", label: "Upcoming" },
+      { key: "missing", label: "Missing manual" }
+    ].filter(function (c) {
+      return c.key === "any" || manuals.some(function (m) { return statusOf(m) === c.key; });
+    }), manualsState, "manual", renderManuals);
   }
 
   if (manualsType) {
@@ -463,8 +580,8 @@
     manuals.forEach(function (m) {
       if (m.type && typeKeys.indexOf(m.type) === -1) typeKeys.push(m.type);
     });
-    manualsType.innerHTML = '<option value="All">Type: all</option>' + typeKeys.map(function (t) {
-      return '<option value="' + escapeHtml(t) + '">Type: ' + escapeHtml(t) + '</option>';
+    manualsType.innerHTML = '<option value="All">All types</option>' + typeKeys.map(function (t) {
+      return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>';
     }).join("");
     manualsType.hidden = typeKeys.length < 2;
   }
@@ -474,22 +591,12 @@
     manuals.forEach(function (m) {
       if (m.origin && kinds.indexOf(m.origin.kind) === -1) kinds.push(m.origin.kind);
     });
-    manualsOrigin.innerHTML = '<option value="any">Origin: any</option><option value="not-anime">Origin: not in the anime</option>' + kinds.sort().map(function (k) {
-      return '<option value="' + escapeHtml(k) + '">Origin: ' + escapeHtml(k.toLowerCase()) + '</option>';
+    manualsOrigin.innerHTML = '<option value="any">All origins</option><option value="not-anime">Not in the anime</option>' + kinds.sort().map(function (k) {
+      return '<option value="' + escapeHtml(k) + '">' + escapeHtml(k) + '</option>';
     }).join("");
   }
 
-  // Only offer the availability choices this registry can answer.
-  if (manualsAvailability) {
-    Array.prototype.slice.call(manualsAvailability.options).forEach(function (o) {
-      if (o.value !== "any" && !manuals.some(function (m) { return statusOf(m) === o.value; })) {
-        manualsAvailability.removeChild(o);
-      }
-    });
-    manualsAvailability.hidden = manualsAvailability.options.length < 3;
-  }
-
-  [[manualsType, "type"], [manualsAvailability, "manual"], [manualsOrigin, "origin"], [manualsSort, "sort"]].forEach(function (pair) {
+  [[manualsType, "type"], [manualsSeries, "series"], [manualsOrigin, "origin"], [manualsSort, "sort"]].forEach(function (pair) {
     if (!pair[0]) return;
     pair[0].addEventListener("change", function () {
       manualsState[pair[1]] = pair[0].value;
@@ -517,11 +624,11 @@
   var altSort = document.getElementById("alt-sort");
   var altGroup = document.getElementById("alt-group");
   var altNote = document.getElementById("alt-search-note");
-  var altClear = document.getElementById("alt-clear");
+  var altFigure = document.getElementById("alt-figure");
   var ALT_GROUPS = ["type", "brand", "figure", "none"];
   var ALT_SORTS = ["default", "price-asc", "price-desc", "name"];
   var NO_MAKER = "-";
-  var altState = { filter: "All", status: "All", madeFor: "all", maker: "All", sort: "default", group: "type", query: "", part: "" };
+  var altState = { category: "All", status: "All", madeFor: "all", maker: "All", figure: "All", sort: "default", group: "none", query: "", part: "" };
 
   function makerOf(a) {
     return a.brand || NO_MAKER;
@@ -529,11 +636,6 @@
 
   function altCard(a) {
     return R.altCardHtml(a, { root: ROOT, money: money() });
-  }
-
-  function altFiltered() {
-    var s = altState;
-    return s.filter !== "All" || s.status !== "All" || s.madeFor !== "all" || s.maker !== "All" || s.query !== "";
   }
 
   // Prices come in several currencies, so they are compared in US dollars.
@@ -555,46 +657,37 @@
   function renderAlternatives() {
     if (!altGrid) return;
     var s = altState;
-    var inFilters = alternatives.filter(function (a) {
-      if (s.filter !== "All" && a.category !== s.filter) return false;
-      if (s.status !== "All" && altStatusOf(a) !== s.status) return false;
-      if (s.madeFor !== "all" && (R.forMetalBuild(a) ? "metal-build" : "kit") !== s.madeFor) return false;
-      return s.maker === "All" || makerOf(a) === s.maker;
-    });
-    var found = searchAll(s.query);
-    var filtered = inFilters.filter(function (a) { return found.parts.indexOf(a) !== -1; });
+    var found = catalogMatches(s.query);
+    var filtered = found.parts;
     renderAlso(s.query, found, altNote);
-    var narrowed = altFiltered();
+    altCount.textContent = plural(filtered.length, "part");
+    updateFilters();
 
-    if (altCount) {
-      altCount.textContent = narrowed
-        ? filtered.length + " of " + plural(alternatives.length, "alternative")
-        : plural(alternatives.length, "alternative");
-    }
-    if (altClear) altClear.hidden = !narrowed;
-
-    if (!filtered.length) {
-      altGrid.innerHTML = noResultsHtml("parts", s);
-      return;
-    }
-
-    altGrid.innerHTML = R.alternativesHtml(sortAlternatives(filtered, s.sort), s.group, { root: ROOT, money: money() }, brands);
+    // A part can list multiple figures. Don't repeat it under other figure
+    // headings when a single figure has already been selected.
+    var group = s.figure !== "All" && s.group === "figure" ? "none" : s.group;
+    altGrid.innerHTML = filtered.length
+      ? R.alternativesHtml(sortAlternatives(filtered, s.sort), group, { root: ROOT, money: money() }, brands)
+      : noResultsHtml("parts", s);
+    syncBookmarks();
   }
 
   function showAlternatives(opts) {
     opts = opts || {};
     var s = altState;
-    s.filter = alternatives.some(function (a) { return a.category === opts.category; }) ? opts.category : "All";
+    s.category = alternatives.some(function (a) { return a.category === opts.category; }) ? opts.category : "All";
     s.status = alternatives.some(function (a) { return altStatusOf(a) === opts.status; }) ? opts.status : "All";
     s.madeFor = (opts.madeFor === "metal-build" || opts.madeFor === "kit") && altFor && !altFor.hidden ? opts.madeFor : "all";
+    s.figure = alternatives.some(function (a) { return (a.figures || []).indexOf(opts.figure) !== -1; }) ? opts.figure : "All";
     s.maker = alternatives.some(function (a) { return makerOf(a) === opts.maker; }) ? opts.maker : "All";
     if (ALT_SORTS.indexOf(opts.sort) !== -1) s.sort = opts.sort;
     if (ALT_GROUPS.indexOf(opts.group) !== -1) s.group = opts.group;
     s.query = (opts.query || "").trim();
     setSelect(altGroup, s.group);
     if (altSearch) altSearch.value = s.query;
-    if (altFilters) setFilter(altFilters, s.filter);
-    if (altFor) setFilter(altFor, s.madeFor);
+    if (altFilters) setFilter(altFilters, s.category);
+    setSelect(altFor, s.madeFor);
+    setSelect(altFigure, s.figure);
     setSelect(altStatus, s.status);
     setSelect(altMaker, s.maker);
     setSelect(altSort, s.sort);
@@ -602,41 +695,19 @@
   }
 
   if (altFilters) {
-    altFilters.innerHTML = altCategories.filter(function (c) {
+    populateSelect(altFigure, alternatives.flatMap(function (a) { return a.figures || []; }), "All figures");
+    quickFilters(altFilters, altCategories.filter(function (c) {
       return c.key === "All" || alternatives.some(function (a) { return a.category === c.key; });
-    }).map(function (c) {
-      return '<button type="button" class="chip" data-filter="' + escapeHtml(c.key) + '">' + escapeHtml(c.label) + '</button>';
-    }).join("");
-    altFilters.addEventListener("click", function (e) {
-      var btn = e.target.closest(".chip");
-      if (!btn) return;
-      altState.filter = btn.getAttribute("data-filter");
-      setFilter(altFilters, altState.filter);
-      renderAlternatives();
-      syncUrl();
-    });
-  }
-
-  // Sold for Metal Build, or sold for 1/100 plastic kits. The switch only
-  // shows once the list has both.
-  if (altFor) {
+    }), altState, "category", renderAlternatives);
     altFor.hidden = !(alternatives.some(R.forMetalBuild) && alternatives.some(function (a) { return !R.forMetalBuild(a); }));
-    altFor.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-filter]");
-      if (!btn) return;
-      altState.madeFor = btn.getAttribute("data-filter");
-      setFilter(altFor, altState.madeFor);
-      renderAlternatives();
-      syncUrl();
-    });
   }
 
   if (altStatus) {
     var statusKeys = R.ALT_STATUSES.filter(function (s) {
       return alternatives.some(function (a) { return altStatusOf(a) === s; });
     });
-    altStatus.innerHTML = '<option value="All">Status: any</option>' + statusKeys.map(function (s) {
-      return '<option value="' + s + '">Status: ' + s + '</option>';
+    altStatus.innerHTML = '<option value="All">All fit statuses</option>' + statusKeys.map(function (s) {
+      return '<option value="' + s + '">' + s + '</option>';
     }).join("");
     altStatus.hidden = statusKeys.length < 2;
   }
@@ -647,14 +718,14 @@
       if (a.brand && makers.indexOf(a.brand) === -1) makers.push(a.brand);
     });
     makers.sort(function (a, b) { return R.normalize(a).localeCompare(R.normalize(b), "en"); });
-    altMaker.innerHTML = '<option value="All">Maker: all</option>' + makers.map(function (m) {
-      return '<option value="' + escapeHtml(m) + '">Maker: ' + escapeHtml(m) + '</option>';
+    altMaker.innerHTML = '<option value="All">All makers</option>' + makers.map(function (m) {
+      return '<option value="' + escapeHtml(m) + '">' + escapeHtml(m) + '</option>';
     }).join("") + (alternatives.some(function (a) { return !a.brand; })
-      ? '<option value="' + NO_MAKER + '">Maker: not stated</option>' : '');
+      ? '<option value="' + NO_MAKER + '">Maker unknown</option>' : '');
     altMaker.hidden = makers.length < 1;
   }
 
-  [[altStatus, "status"], [altMaker, "maker"], [altSort, "sort"], [altGroup, "group"]].forEach(function (pair) {
+  [[altFigure, "figure"], [altFor, "madeFor"], [altStatus, "status"], [altMaker, "maker"], [altSort, "sort"], [altGroup, "group"]].forEach(function (pair) {
     if (!pair[0]) return;
     pair[0].addEventListener("change", function () {
       altState[pair[1]] = pair[0].value;
@@ -674,26 +745,27 @@
   // ---------- ADDRESS ----------
   // Search and filters live in the address, so a filtered list can be shared:
   //   metal-build/?series=&type=&manual=&origin=&sort=&q=
-  //   mb-alternatives/?cat=&status=&for=metal-build|kit&maker=&sort=&group=brand|figure|none&q=&part=
+  //   mb-alternatives/?cat=&status=&for=metal-build|kit&figure=&maker=&sort=&group=type|brand|figure&q=&part=
   // push: true adds a step for the Back button. Used when a part is opened;
   // filters and typing only update the current address.
   function syncUrl(push) {
     if (!history || !history.replaceState) return;
     var params = new URLSearchParams();
     if (PAGE === "metal-build") {
-      if (manualsState.filter !== "All") params.set("series", manualsState.filter);
+      if (manualsState.series !== "All") params.set("series", manualsState.series);
       if (manualsState.type !== "All") params.set("type", manualsState.type);
       if (manualsState.manual !== "any") params.set("manual", manualsState.manual);
       if (manualsState.origin !== "any") params.set("origin", manualsState.origin);
       if (manualsState.sort !== "newest") params.set("sort", manualsState.sort);
       if (manualsState.query) params.set("q", manualsState.query);
     } else if (PAGE === "mb-alternatives") {
-      if (altState.filter !== "All") params.set("cat", altState.filter);
+      if (altState.category !== "All") params.set("cat", altState.category);
       if (altState.status !== "All") params.set("status", altState.status);
       if (altState.madeFor !== "all") params.set("for", altState.madeFor);
+      if (altState.figure !== "All") params.set("figure", altState.figure);
       if (altState.maker !== "All") params.set("maker", altState.maker);
       if (altState.sort !== "default") params.set("sort", altState.sort);
-      if (altState.group !== "type") params.set("group", altState.group);
+      if (altState.group !== "none") params.set("group", altState.group);
       if (altState.query) params.set("q", altState.query);
       if (altState.part) params.set("part", altState.part);
     } else {
@@ -706,7 +778,7 @@
     try { history[push ? "pushState" : "replaceState"](push ? { part: true } : history.state, "", url); } catch (e) { /* keep the old address */ }
   }
 
-  // One handler for the link beside the count and the button in an empty list.
+  // Both Clear all and the empty state reset just the search and filters.
   document.addEventListener("click", function (e) {
     var btn = e.target.closest("[data-clear]");
     if (!btn) return;
@@ -718,6 +790,7 @@
       if (altSearch) altSearch.focus();
     }
     syncUrl();
+    showListStart();
   });
 
   // ---------- HOME ----------
@@ -750,10 +823,10 @@
   document.querySelectorAll("[data-stat]").forEach(function (el) {
     var stat = el.getAttribute("data-stat");
     if (stat === "panel-manuals" && manuals.length) {
-      el.textContent = pdfTotal === manuals.length ? "All " + pdfTotal : pdfTotal + " of " + plural(manuals.length, "release");
+      el.textContent = pdfTotal + " PDFs";
     } else if (stat.indexOf("panel-") === 0) {
       var inGroup = alternatives.filter(function (a) { return a.category === stat.slice(6); }).length;
-      if (inGroup) el.textContent = inGroup + " from other makers";
+      if (inGroup) el.textContent = plural(inGroup, "item");
     } else if (stat === "alts" && alternatives.length) {
       el.textContent = "See all " + alternatives.length + " →";
     }
@@ -766,9 +839,27 @@
   var releaseMore = document.getElementById("release-more");
   var release = PAGE === "release" && manuals.filter(function (m) { return R.slug(m.name) === html.getAttribute("data-release"); })[0];
 
+  // A release reached from a catalog links back to the same search and card.
+  if (release && document.referrer) {
+    var from = new URL(document.referrer);
+    var back = document.getElementById("back-to-catalog");
+    var source = [new URL("../", location.href), new URL("../../mb-alternatives/", location.href)].find(function (url) {
+      return from.origin === url.origin && from.pathname === url.pathname;
+    });
+    if (source && from.search) {
+      source.search = from.search;
+      if (!source.searchParams.has("part")) source.hash = R.saveKey(release.name, false);
+      back.href = source.href;
+      back.textContent = "Back to results";
+    }
+  }
+
   function renderRelease() {
     if (!release || !releaseInfo || !releaseMore) return;
     var ctx = { root: ROOT, today: TODAY, altLinks: manualAltLinks, seriesNames: seriesNames, money: money(), manuals: manuals, alternatives: alternatives };
+    if (releaseInfo.dataset.launchDate) {
+      ctx.launch = { date: releaseInfo.dataset.launchDate, yen: Number(releaseInfo.dataset.launchYen) };
+    }
     releaseInfo.innerHTML = R.releaseInfoHtml(release, ctx);
     releaseMore.innerHTML = R.releaseMoreHtml(release, ctx);
   }
@@ -777,14 +868,16 @@
   // Everything that shows a price, redrawn when the currency or the rates change.
   function renderPrices() {
     renderRateNotes();
+    if (drawOutlook) drawOutlook();
     renderManuals();
     renderAlternatives();
     renderHome();
     renderRelease();
+    if (currentPanel === "saved") renderSaved();
+    else if (!tools) syncBookmarks();
     if (detail && detail.classList.contains("is-open") && altByName[altState.part]) {
-      var keep = detailBody.scrollTop;
-      renderDetail(altByName[altState.part]);
-      detailBody.scrollTop = keep;
+      var priceBox = detailBody.querySelector(".detail-price-box");
+      if (priceBox) priceBox.outerHTML = detailPriceHtml(altByName[altState.part]);
     }
   }
 
@@ -841,12 +934,11 @@
     if (!price) return '<div class="detail-price-box"><p class="detail-price-note">No price noted yet. The listing has it.</p></div>';
     var where = alt.vendor ? " on " + escapeHtml(alt.vendor) : "";
     var seen = R.dayLabel(alt.priceSeen);
-    var note = "Seen at " + escapeHtml(price.original) + where + (seen ? ", " + seen : ", date not noted") + ". ";
+    var note = (price.converted ? "Listed at " + escapeHtml(price.original) : "Listed") + where + (seen ? ", " + seen : "") + ". ";
     if (price.converted) {
       note += "Converted at " + (rates.source === "saved" ? "a saved rate from " : "the rate of ") +
         (R.dayLabel(rates.date) || "an unknown date") + ". ";
     }
-    note += "The shop's price today may be different.";
     return '<div class="detail-price-box">' +
       '<span class="detail-price">' + escapeHtml(price.text) + '</span>' +
       '<p class="detail-price-note">' + note + '</p>' +
@@ -855,6 +947,9 @@
 
   function renderDetail(alt) {
     detailTitle.textContent = alt.name;
+    var previousSave = detail.querySelector(".detail-header .save-btn");
+    if (previousSave) previousSave.remove();
+    detailTitle.insertAdjacentHTML("afterend", R.saveButtonHtml(alt.name, true));
 
     var galleryImages = [];
     if (alt.image) galleryImages.push(alt.image);
@@ -941,11 +1036,11 @@
         '</div>' +
         detailPriceHtml(alt) +
         warning +
+        actions +
         (alt.description ? '<p class="detail-description">' + escapeHtml(alt.description) + '</p>' :
           (alt.notes ? '<p class="detail-description">' + escapeHtml(alt.notes) + '</p>' : '')) +
         factsHtml +
         fitsHtml +
-        actions +
         '<p class="detail-tell">Tried it? <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">Tell me how it fits</a>.</p>' +
       '</div>';
   }
@@ -955,8 +1050,10 @@
     if (!alt || !detail) return;
     altState.part = name;
     renderDetail(alt);
+    syncBookmarks();
     detail.removeAttribute("hidden");
     detail.classList.add("is-open");
+    detailBody.scrollTop = 0;
     document.body.style.overflow = "hidden";
     detailTrigger = trigger || document.activeElement;
     syncUrl(push);
@@ -979,7 +1076,7 @@
         return l.getAttribute("data-part") === detailTrigger.getAttribute("data-part");
       })[0];
     }
-    if (detailTrigger && typeof detailTrigger.focus === "function") detailTrigger.focus();
+    if (detailTrigger && typeof detailTrigger.focus === "function") detailTrigger.focus({ preventScroll: true });
     detailTrigger = null;
   }
 
@@ -1063,7 +1160,7 @@
     if (!input) return;
     var holder = input.closest(".search").parentNode;
     var list = document.createElement("div"), say = document.createElement("div");
-    var at = -1, best = "manuals";
+    var at = -1;
     list.className = "preview";
     list.id = "search-preview";
     list.hidden = true;
@@ -1109,22 +1206,24 @@
     function draw() {
       var query = input.value.trim();
       if (!query) { close(); say.textContent = ""; return; }
-      var found = searchAll(query), m = found.manuals.length, p = found.parts.length;
+      var found = catalogMatches(query), m = found.manuals.length, p = found.parts.length;
       var showM = Math.min(m, Math.max(PREVIEW_MAX / 2, PREVIEW_MAX - p)), showP = Math.min(p, PREVIEW_MAX - showM);
-      best = p > 0 && (!m || PAGE === "mb-alternatives") ? "parts" : "manuals";
+      var best = p > 0 && (!m || PAGE === "mb-alternatives") ? "parts" : "manuals";
+      var sameList = (best === "parts" && altGrid) || (best === "manuals" && manualsGrid);
+      var allUrl = sameList ? location.pathname + location.search : listUrl(best, query);
       list.innerHTML = m + p
         ? (found.close ? '<p class="preview-note">No exact match. These are close.</p>' : '') +
-          group("Manuals", m, ranked(R.sortManuals(found.manuals, "newest"), query).slice(0, showM).map(function (x) {
+          group("Releases", m, ranked(R.sortManuals(found.manuals, "newest"), query).slice(0, showM).map(function (x) {
             return row(R.manualUrl(x.name, { root: ROOT }), x, [x.type, seriesNames[x.series] || x.series].join(" · "), R.manualBadge(x, TODAY));
           })) +
           group("Parts", p, ranked(found.parts, query).slice(0, showP).map(function (x) {
             return row(R.partUrl(x.name, { root: ROOT }), x, [R.categoryLabel(x.category), x.brand].filter(Boolean).join(" · "), R.statusBadge(x), true);
           })) +
-          '<a role="option" aria-selected="false" tabindex="-1" class="preview-all" href="' + escapeHtml(listUrl(best, query)) + '">See all ' + (m + p > 1 ? (m + p) + " results" : "results") + '</a>'
+          '<a role="option" aria-selected="false" tabindex="-1" class="preview-all" href="' + escapeHtml(allUrl) + '">Show ' + (best === "parts" ? plural(p, "part") : plural(m, "release")) + '</a>'
         : '<p class="preview-note">Nothing for “' + escapeHtml(query) + '”. Try a figure, a series or a maker.</p><div class="preview-try">' +
           TRY.map(function (w) { return '<button type="button" role="option" aria-selected="false" tabindex="-1" class="chip" data-try="' + w + '">' + w + '</button>'; }).join("") + '</div>';
       options().forEach(function (o, i) { o.id = "search-option-" + i; });
-      say.textContent = m + p ? plural(m, "manual") + ", " + plural(p, "part") : "No results";
+      say.textContent = m + p ? plural(m, "release") + ", " + plural(p, "part") : "No results";
       at = -1;
       input.removeAttribute("aria-activedescendant");
       list.hidden = false;
@@ -1145,7 +1244,8 @@
       }
       if (!e.target.closest("a") || e.metaKey || e.ctrlKey || e.shiftKey) return;
       // On a list page the results are already behind the preview.
-      if (e.target.closest(".preview-all") && PAGE !== "home") { e.preventDefault(); input.blur(); }
+      var all = e.target.closest(".preview-all");
+      if (all && all.pathname === location.pathname) { e.preventDefault(); input.blur(); }
       close();
     });
     input.addEventListener("keydown", function (e) {
@@ -1162,7 +1262,7 @@
         if (!list.hidden && at >= 0) { e.preventDefault(); options()[at].click(); } else if (PAGE !== "home") close();
       }
     });
-    // Enter on Home goes to the list that has the most to show.
+    // Prefer releases on Home unless only parts match.
     if (input.form) input.form.addEventListener("submit", function (e) {
       var query = input.value.trim();
       if (!query) return;
@@ -1172,54 +1272,95 @@
     });
   });
 
-  // ---------- PHONE LIST TOOLS ----------
-  // On a phone the search box stays under the nav while the list scrolls, and
-  // the menus wait behind a Filters button. The breakpoint matches css/styles.css.
-  var phone = window.matchMedia ? window.matchMedia("(max-width: 640px)") : { matches: false };
+  // ---------- CATALOG CONTROLS ----------
   var tools = document.querySelector(".list-tools");
-  var toolsBar = tools && tools.querySelector(".controls");
-  var toolsMenus = tools && tools.querySelector(".selects");
-  var toolsToggle = tools && tools.querySelector("[data-filter-toggle]");
-  var toolsCount = toolsToggle && toolsToggle.querySelector(".filter-n");
-  var resultsBar = document.querySelector(".results-bar");
-  var resultsTools = document.querySelector(".results-tools");
-  var listAbout = document.querySelector(".list-about");
+  var layoutKey = "mechenable.layout";
+  var compact = window.matchMedia("(max-width: 760px)");
+  var toolsBar, toolsMenus, primaryFilter, resultsTools, toolsToggle, activeFilters;
+  var filterControls = PAGE === "metal-build" ? [manualsSeries, manualsType, manualsOrigin] : [altFigure, altFor, altMaker, altStatus];
 
   function openTools(open) {
     tools.classList.toggle("is-open", open);
-    toolsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toolsToggle.setAttribute("aria-expanded", String(open));
   }
-  // How many menus are set, so a hidden filter is never a surprise.
-  function renderToolsCount() {
-    if (!toolsCount) return;
-    var s = PAGE === "metal-build" ? manualsState : altState;
-    var set = (PAGE === "metal-build" ? [s.type !== "All", s.manual !== "any", s.origin !== "any"]
-      : [s.status !== "All", s.maker !== "All", s.madeFor !== "all"]).filter(Boolean).length;
-    toolsCount.textContent = set || "";
-    toolsCount.hidden = !set;
-    toolsToggle.setAttribute("aria-label", set ? "Filters, " + set + " in use" : "Filters");
+
+  function updateFilters() {
+    var active = filterControls.filter(function (select) { return select.selectedIndex > 0; });
+    var hiddenCount = active.filter(function (select) { return toolsMenus.contains(select); }).length;
+    var count = toolsToggle.querySelector(".filter-n");
+    count.textContent = hiddenCount;
+    count.hidden = !hiddenCount;
+    var search = manualsSearch || altSearch;
+    var quickSet = manualsGrid ? manualsState.manual !== "any" : altState.category !== "All";
+    document.querySelector(".results-bar [data-clear]").hidden = !active.length && !search.value && !quickSet;
+    activeFilters.innerHTML = active.map(function (select) {
+      var text = escapeHtml(select.selectedOptions[0].textContent.replace(/ \(\d+\)$/, ""));
+      return '<button class="chip" type="button" data-remove="' + select.id + '" aria-label="Remove ' + text + '">' + text + ' <span aria-hidden="true">×</span></button>';
+    }).join("");
   }
+
+  // Keep the chosen value and the same event listeners at both sizes.
   function fitTools() {
-    // Sort and currency sit beside the count on a wide screen, in the menu on a phone.
-    if (phone.matches) toolsMenus.appendChild(resultsTools); else resultsBar.appendChild(resultsTools);
-    if (listAbout) { listAbout.open = !phone.matches; listAbout.classList.add("is-ready"); }
+    if (compact.matches) {
+      toolsMenus.prepend(primaryFilter);
+      toolsMenus.appendChild(resultsTools);
+    } else {
+      toolsBar.insertBefore(primaryFilter, toolsToggle);
+      toolsBar.insertBefore(resultsTools, toolsMenus);
+    }
+    updateFilters();
   }
-  // A shorter list would leave the reader past its end, so go back to its start.
+
   function showListStart() {
-    renderToolsCount();
-    if (!phone.matches) return;
-    var bar = toolsBar.getBoundingClientRect();
-    var top = resultsBar.getBoundingClientRect().top;
-    if (top < bar.top) window.scrollTo(0, window.scrollY + top - bar.top - toolsBar.querySelector(".search").offsetHeight - 16);
+    var offset = tools.parentElement.getBoundingClientRect().top - document.querySelector(".nav").offsetHeight;
+    if (offset < -1) window.scrollBy(0, offset);
   }
-  if (tools && toolsToggle && resultsBar && resultsTools) {
+
+  function setView(view) {
+    var list = view === "list";
+    document.querySelector(".catalog").classList.toggle("list-view", list);
+    document.querySelectorAll("[data-view]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String((btn.dataset.view === "list") === list));
+    });
+  }
+
+  if (tools) {
+    toolsBar = tools.querySelector(".controls");
+    toolsMenus = tools.querySelector(".selects");
+    toolsToggle = tools.querySelector("[data-filter-toggle]");
+    primaryFilter = tools.querySelector(".primary-filter");
+    resultsTools = tools.querySelector(".results-tools");
+    activeFilters = document.getElementById("applied-filters");
     fitTools();
-    if (phone.addEventListener) phone.addEventListener("change", fitTools);
-    toolsToggle.addEventListener("click", function () { openTools(!tools.classList.contains("is-open")); });
-    tools.addEventListener("input", showListStart);
-    tools.addEventListener("change", showListStart);
-    tools.addEventListener("click", function (e) { if (e.target.closest("[data-filter]")) showListStart(); });
-    resultsBar.addEventListener("click", function (e) { if (e.target.closest("[data-clear]")) setTimeout(renderToolsCount, 0); });
+    compact.addEventListener("change", fitTools);
+    setView(store(layoutKey));
+    toolsToggle.addEventListener("click", function () {
+      openTools(!tools.classList.contains("is-open"));
+    });
+    // Keep an expanded phone menu from covering the catalog or search preview.
+    toolsBar.querySelector("input").addEventListener("focus", function () {
+      if (compact.matches) openTools(false);
+    });
+    activeFilters.addEventListener("click", function (e) {
+      var remove = e.target.closest("[data-remove]");
+      if (!remove) return;
+      var select = document.getElementById(remove.dataset.remove);
+      select.selectedIndex = 0;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+      (activeFilters.querySelector("button") || toolsToggle).focus();
+    });
+    document.querySelectorAll("[data-view]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setView(btn.dataset.view);
+        store(layoutKey, btn.dataset.view);
+      });
+    });
+    tools.addEventListener("input", function (e) {
+      if (e.target.type === "search") showListStart();
+    });
+    tools.addEventListener("change", function (e) {
+      if (e.target.tagName === "SELECT" && !e.target.hasAttribute("data-currency")) showListStart();
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && tools.classList.contains("is-open") && tools.contains(document.activeElement)) {
         openTools(false);
@@ -1243,10 +1384,10 @@
     } else if (PAGE === "mb-alternatives") {
       showAlternatives({
         category: params.get("cat") || params.get("category"), group: params.get("group"), status: params.get("status"), madeFor: params.get("for"),
-        maker: params.get("maker"), sort: params.get("sort"), query: params.get("q")
+        figure: params.get("figure"), maker: params.get("maker"), sort: params.get("sort"), query: params.get("q")
       });
       var wanted = params.get("part");
-      if (wanted && altByName[wanted]) {
+      if (wanted && Object.hasOwn(altByName, wanted)) {
         var link = Array.prototype.filter.call(altGrid.querySelectorAll(".card-link"), function (l) {
           return l.getAttribute("data-part") === wanted;
         })[0];
@@ -1261,8 +1402,21 @@
     }
   }
   applyUrl(true);
-  if (tools) renderToolsCount();
+  if (PAGE === "home") openFromHash();
+  if (!tools && currentPanel !== "saved") syncBookmarks();
   if (PAGE !== "home") window.addEventListener("popstate", function () { applyUrl(false); });
+
+  // Jumping to a year from the chart or a release opens that year's lineup.
+  if (PAGE === "history") {
+    var showLineup = function () {
+      var hash = location.hash;
+      if (!/^#year-\d{4}$/.test(hash)) return;
+      var lineup = document.querySelector(hash + " .line-releases");
+      if (lineup) lineup.open = true;
+    };
+    showLineup();
+    window.addEventListener("hashchange", showLineup);
+  }
 
   // The redraw replaced the element a "#m-..." link pointed at. Go there again.
   if (location.hash.length > 1 && PAGE !== "home") {
@@ -1270,53 +1424,332 @@
     if (target) target.scrollIntoView();
   }
 
-  // ---------- Insights: "Up or down?" ----------
+  // ---------- RELEASE PRICE HISTORY ----------
+  document.querySelectorAll(".history-plot").forEach(function (plot) {
+    var tip = document.createElement("span"), active;
+    tip.className = "plot-readout";
+    tip.hidden = true;
+    plot.appendChild(tip);
+    var dots = Array.from(plot.querySelectorAll(".plot-dot"), function (dot) {
+      var title = dot.querySelector("title");
+      title.remove();
+      return { node: dot, label: title.textContent, x: parseFloat(dot.getAttribute("cx")) / 100,
+        y: parseFloat(dot.getAttribute("cy")) / 100 };
+    });
+    function highlight(point) {
+      if (active === point) return;
+      if (active) active.node.classList.remove("is-active");
+      active = point;
+      tip.hidden = !point;
+      if (!point) return;
+      point.node.classList.add("is-active");
+      tip.textContent = point.label;
+      tip.classList.toggle("at-bottom", point.y < 0.5);
+    }
+    function inspect(e) {
+      var box = plot.getBoundingClientRect(), nearest, radius = e.pointerType === "mouse" ? 15 : 28;
+      dots.forEach(function (dot) {
+        var distance = Math.hypot(box.left + dot.x * box.width - e.clientX, box.top + dot.y * box.height - e.clientY);
+        if (distance < radius) {
+          nearest = dot;
+          radius = distance;
+        }
+      });
+      highlight(nearest);
+    }
+    plot.addEventListener("pointerdown", inspect);
+    plot.addEventListener("pointermove", inspect);
+    plot.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") highlight(); });
+    document.addEventListener("pointerdown", function (e) { if (!plot.contains(e.target)) highlight(); });
+  });
+  var chartRange = document.querySelector(".plot-range");
+  if (chartRange) chartRange.addEventListener("click", function (e) {
+    var selected = e.target.closest("[data-show]");
+    if (!selected) return;
+    chartRange.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(selected === b));
+    });
+    document.querySelectorAll(".history-plot").forEach(function (plot) {
+      plot.hidden = plot.dataset.range !== selected.dataset.show;
+    });
+    ["archive", "reissue", "sale", "oldbid", "buyback"].forEach(function (kind) {
+      var key = document.querySelector(".key-" + kind);
+      if (key) key.hidden = !document.querySelector(".history-plot:not([hidden]) .is-" + kind);
+    });
+  });
+  var historyYear = document.querySelector(".history-details select");
+  if (historyYear) {
+    historyYear.addEventListener("change", function () {
+      document.querySelectorAll(".history-details [data-year]").forEach(function (row) {
+        row.hidden = !!historyYear.value && historyYear.value !== row.dataset.year;
+      });
+      document.querySelector(".history-details .history-scroll").scrollTop = 0;
+    });
+    var requestedYear = new URLSearchParams(location.search).get("year");
+    if (requestedYear && Array.from(historyYear.options).some(function (o) { return o.value === requestedYear; })) {
+      historyYear.value = requestedYear;
+      historyYear.closest("details").open = true;
+      historyYear.dispatchEvent(new Event("change"));
+    }
+  }
+
+  // ---------- INSIGHTS ----------
   var calc = document.getElementById("outlook");
+  var drawOutlook;
   if (calc) (function () {
     var data = JSON.parse(calc.getAttribute("data-model"));
-    var result = calc.querySelector("[data-result]"), pic = calc.querySelector("[data-pic]");
-    var fields = calc.elements, start;
-    // A series brings its usual settings. A release brings its own.
-    function load(next) {
-      start = next;
-      fields.sold.value = start.sold;
-      fields.newer.value = start.newer ? "yes" : "no";
-      fields.years.value = start.years;
-      fields.pay.value = start.list;
-      if (start.image) pic.src = ROOT + start.image;
-      draw();
-    }
-    function loadSeries() {
-      var key = fields.series.value;
-      fields.release.innerHTML = '<option value="">Typical figure</option>' + data.figures.map(function (f, i) {
-        return f.series === key ? '<option value="' + i + '">' + escapeHtml(f.name) + '</option>' : "";
-      }).join("");
-      load(data.series[key]);
-    }
-    function draw() {
-      ["years", "keep"].forEach(function (name) {
-        calc.querySelector("[data-" + name + "]").textContent = fields[name].value;
+    var result = calc.querySelector("[data-result]");
+    var fields = calc.elements, figure, presets;
+    var customShipping = false;
+    var kind = document.getElementById("quote-kind");
+    var order = document.getElementById("series-sort");
+    var scenarioRows = document.getElementById("scenario-rows");
+    var scenarioCaption = document.querySelector("[data-scenario-caption]");
+    var preview = calc.querySelector("[data-preview]");
+    var historyKind = document.getElementById("history-kind");
+    function showHistory() {
+      document.querySelectorAll("[data-period]").forEach(function (panel) {
+        panel.hidden = panel.dataset.period !== historyKind.value;
       });
-      calc.querySelectorAll("[data-pay]").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(+fields.pay.value === start[b.getAttribute("data-pay")]));
-      });
-      if (!(+fields.pay.value > 0)) { result.innerHTML = '<p>Enter what you pay.</p>'; return; }
-      result.innerHTML = R.outlookHtml(data.model, {
-        sold: fields.sold.value, line: start.line, newer: fields.newer.value === "yes", years: +fields.years.value, keep: +fields.keep.value,
-        pay: +fields.pay.value, to: fields.to.value, list: start.list, from: start, share: start.share, ask: start.ask
-      }, money());
     }
-    fields.series.addEventListener("change", loadSeries);
-    fields.release.addEventListener("change", function () {
-      load(this.value === "" ? data.series[fields.series.value] : data.figures[+this.value]);
+    historyKind.addEventListener("change", showHistory);
+    showHistory();
+
+    // Build the item-level sale table only when opened. Never infer a sale
+    // date from the posting date, or convert an old sale at today's rate.
+    var browser = document.getElementById("sales");
+    document.querySelector('.insight-nav a[href="#sales"]').addEventListener("click", function () {
+      browser.open = true;
     });
-    calc.addEventListener("input", function (e) { if (e.target !== fields.series && e.target !== fields.release) draw(); });
+    browser.addEventListener("toggle", function initSales() {
+      if (!browser.open) return;
+      browser.removeEventListener("toggle", initSales);
+      var archive = JSON.parse(browser.dataset.transactions);
+      var search = browser.querySelector("input");
+      var market = browser.querySelectorAll("select")[0], year = browser.querySelectorAll("select")[1];
+      var period = new URLSearchParams(location.search).get("period");
+      if (period && Array.from(year.options).some(function (o) { return o.value === period; })) year.value = period;
+      var body = browser.querySelector("tbody");
+      var sales = [];
+      archive.records.forEach(function (r) {
+        function add(key, date, id, price, condition) {
+          sales.push({ item: r, key: key, date: date, id: id, price: price, condition: condition });
+        }
+        r.yahoo.forEach(function (s) {
+          var old = s[4];
+          add(old ? old.market : "yahoo", s[0], old ? old.url : s[2], R.formatMoney(s[1], "JPY"),
+            old ? old.detail : archive.excluded[s[3]] || "New or unopened");
+        });
+        r.ebay.forEach(function (s) {
+          add("ebay", s.date, s.id, (s.currency === "CAD" ? "CA$" : "US$") + s.amount.toFixed(2), s.condition === "new" ? "New" : "Used");
+        });
+        r.mercari.forEach(function (s) {
+          add("mercari", "", s.id, R.formatMoney(s.yen, "JPY"), "New or unused");
+        });
+      });
+      sales.sort(function (a,b) { return (a.date || "unknown").localeCompare(b.date || "unknown"); });
+      function showSales() {
+        var term = R.normalize(search.value).trim();
+        var releases = new Set(archive.records.filter(function (r) {
+          return R.matches(r.name + " " + r.series, term);
+        }));
+        var matches = sales.filter(function (s) {
+          var inPeriod = year.value === "earlier" ? s.date && s.date < archive.cutoff :
+            year.value === "before-2022" ? s.date && s.date < "2022-01-01" :
+            !year.value || (s.date.slice(0,4) || "unknown") === year.value;
+          return (!market.value || s.key === market.value) && inPeriod && releases.has(s.item);
+        });
+        var undated = matches.filter(function (s) { return !s.date; }).length;
+        var note = undated < matches.length ? "Oldest first. " : "";
+        if (matches.some(function (s) { return s.key === "koug"; })) note += "Kougaction selects high prices. ";
+        if (matches.some(function (s) { return s.key === "koug" || s.key === "toys"; })) note += "Archived bids are excluded from estimates. ";
+        if (undated) note += "Mercari prices include shipping and have no sale date.";
+        else if (market.value === "ebay" || market.value === "yahoo") note += "Prices exclude separate shipping.";
+        browser.querySelector("[role=status]").textContent = matches.length ?
+          matches.length + (matches.length === 1 ? " sale" : " sales") + " · " + note : "No matching sales";
+        body.innerHTML = matches.map(function (s) {
+          var source = archive.markets[s.key];
+          return '<tr><th scope="row"><a href="' + R.manualUrl(s.item.name, {root: ROOT}) + '#history">' + R.escapeHtml(s.item.name) +
+            '</a><small>' + R.escapeHtml(s.item.series + " · " + s.condition) + '</small></th><td>' + (R.dayLabel(s.date) || "Undated") +
+            '</td><td><a target="_blank" rel="noopener noreferrer nofollow" href="' + R.escapeHtml(source[1] + s.id) + '">' + source[0] +
+            ' ↗</a></td><td>' + s.price + '</td></tr>';
+        }).join("");
+        browser.querySelector(".history-scroll").scrollTop = 0;
+      }
+      search.addEventListener("input", showSales);
+      market.addEventListener("change", function () {
+        if (market.value === "mercari") year.value = "unknown";
+        else if (year.value === "unknown") year.value = "";
+        year.disabled = market.value === "mercari";
+        showSales();
+      });
+      year.addEventListener("change", function () {
+        if (year.value === "unknown") market.value = "";
+        showSales();
+      });
+      showSales();
+    });
+    if (location.hash === "#sales") {
+      browser.open = true;
+      browser.scrollIntoView();
+    }
+    var picker = document.querySelector(".history-picker");
+    var rows = picker.querySelectorAll("tbody tr");
+    picker.querySelector("input").addEventListener("input", function (e) {
+      var query = R.normalize(e.target.value).trim();
+      var shown = 0;
+      rows.forEach(function (row) {
+        row.hidden = !R.matches(row.cells[0].textContent, query);
+        if (!row.hidden) shown++;
+      });
+      picker.querySelector("p").hidden = !!shown;
+      picker.querySelector(".history-scroll").scrollTop = 0;
+    });
+
+    function updateTable() {
+      document.getElementById("series-rows").innerHTML = R.seriesRowsHtml(data.series, kind.value, order.value, ROOT);
+      document.getElementById("series-caption").textContent = kind.selectedOptions[0].text + " compared with list price by series";
+    }
+    kind.addEventListener("change", updateTable);
+    order.addEventListener("change", updateTable);
+    updateTable();
+
+    function loadFigure() {
+      figure = data.figures[fields.release.value];
+      var pic = calc.querySelector("[data-pic]");
+      pic.alt = figure.name;
+      pic.src = ROOT + figure.image;
+      calc.querySelector("[data-release-link]").href = R.manualUrl(figure.name, { root: ROOT }) + "#history";
+      var series = data.series[figure.series];
+      presets = { list: figure.list, launch: figure.launch !== figure.list ? figure.launch : null,
+        fresh: figure.fresh, used: figure.used, sold: figure.sold, mercari: figure.mercari };
+      calc.querySelector('[data-sale="mercari"]').textContent = "Mercari median (" + figure.mercariCount + ", undated)";
+      function seriesButton(key, label, stats) {
+        var price = R.seriesEstimate(figure.list, stats);
+        presets[key] = price;
+        var button = calc.querySelector('[data-sale="' + key + '"]');
+        button.textContent = price ? label + " " + R.signed(stats.median) + " (" + stats.count + " figures) · " + R.formatMoney(price, "JPY") : "";
+      }
+      seriesButton("seriesSold", "Auctions", series.sold);
+      seriesButton("seriesNew", "New ask", series.fresh);
+      seriesButton("seriesUsed", "Used ask", series.used);
+      var info = calc.querySelector(".peer-info");
+      info.open = false;
+      info.hidden = !figure.peers;
+      var peers = figure.peers;
+      var withinYears = peers && figure.debut >= peers.first && figure.debut <= peers.last;
+      if (peers) {
+        presets.peers = peers.price;
+        calc.querySelector('[data-sale="peers"]').textContent = "Series estimate · " + R.formatMoney(peers.price, "JPY") +
+          " (" + peers.names.length + " figures)" + (withinYears ? "" : " · Outside sample years");
+        info.querySelector("[data-peer-method]").textContent = "Typical Netoff offer " +
+          R.formatMoney(peers.reference, "JPY") + " × " + peers.ratio.toFixed(2) +
+          ", the median auction-to-buyback ratio for the " + series.name + " figures below (" +
+          peers.first + "–" + peers.last + "). Each has at least three eligible winning bids. Monthly buyback medians carry equal weight.";
+        var check = series.accuracy;
+        info.querySelector("[data-peer-check]").textContent = check ?
+          "When we hid each figure’s own auction results, the median error was " +
+          (100 * check.error).toFixed(1) + "% across " + check.n + " figures in the sample. Individual errors can be larger." : "";
+        var list = info.querySelector("ul");
+        list.replaceChildren();
+        figure.peers.names.forEach(function (name) {
+          var item = document.createElement("li"), a = document.createElement("a");
+          a.href = R.manualUrl(name, { root: ROOT }) + "#history";
+          a.textContent = name;
+          item.appendChild(a);
+          list.appendChild(item);
+        });
+      }
+      fields.pay.value = figure.list;
+      fields.sale.value = figure.sold || (withinYears && presets.peers) || figure.used || figure.list;
+      var benchmark = presets.seriesSold || presets.seriesNew || presets.seriesUsed
+        ? "Compare " + series.name + " resale scenarios"
+        : "Series estimates need at least three comparable figures in " + series.name + ".";
+      calc.querySelector("[data-benchmark]").textContent = benchmark;
+      drawOutlook();
+    }
+
+    function loadSeries(preferred) {
+      var key = fields.series.value;
+      fields.release.replaceChildren();
+      var firstQuoted, firstSold;
+      data.figures.forEach(function (f, i) {
+        if (f.series !== key) return;
+        fields.release.add(new Option(f.name, i));
+        if (firstQuoted === undefined && f.used) firstQuoted = i;
+        if (firstSold === undefined && f.sold) firstSold = i;
+        if (f.name === preferred) fields.release.value = i;
+      });
+      if (!preferred && firstSold !== undefined) fields.release.value = firstSold;
+      else if (!preferred && firstQuoted !== undefined) fields.release.value = firstQuoted;
+      loadFigure();
+    }
+
+    drawOutlook = function () {
+      var premium = fields.sale.valueAsNumber / figure.list - 1;
+      var percent = fields.sale.validity.valid ? Math.max(-99, Math.round(premium * 100)) : 0;
+      fields.premium.min = Math.min(-90, percent);
+      fields.premium.max = Math.max(250, percent);
+      fields.premium.value = percent;
+      var change = fields.sale.validity.valid ? R.signed(premium) : "—";
+      fields.premium.setAttribute("aria-valuetext", change);
+      calc.querySelector("[data-premium]").textContent = change;
+      calc.querySelectorAll("[data-pay], [data-sale]").forEach(function (b) {
+        var price = presets[b.dataset.pay || b.dataset.sale];
+        b.hidden = !price;
+        b.setAttribute("aria-pressed", String(price === (b.dataset.pay ? fields.pay : fields.sale).valueAsNumber));
+      });
+      if (!calc.checkValidity()) {
+        result.innerHTML = '<p>Enter whole yen amounts. Purchase and sale must be positive. Fees can range from 0% to 99%.</p>';
+        preview.textContent = "";
+        scenarioCaption.textContent = "Complete the calculator to compare sale prices.";
+        scenarioRows.replaceChildren();
+        return;
+      }
+      var scenario = {
+        figure: figure, history: R.manualUrl(figure.name, { root: ROOT }) + "#history",
+        pay: fields.pay.valueAsNumber, sale: fields.sale.valueAsNumber,
+        shipping: fields.shipping.valueAsNumber, to: fields.to.value,
+        fee: fields.fee.valueAsNumber, expenses: fields.expenses.valueAsNumber
+      };
+      result.innerHTML = R.outlookHtml(data.model, scenario, money());
+      preview.textContent = "Net result " + result.querySelector("[data-gain]").textContent;
+      scenarioCaption.textContent = figure.name + " at your purchase price, with your fees, shipping and tax settings.";
+      scenarioRows.innerHTML = R.scenarioRowsHtml(data.model, scenario);
+    };
+
+    fields.series.addEventListener("change", function () { loadSeries(); });
+    fields.release.addEventListener("change", loadFigure);
+    fields.to.addEventListener("change", function () {
+      if (!customShipping) fields.shipping.value = fields.to.value ? data.model.shipping : 0;
+      drawOutlook();
+    });
+    calc.addEventListener("input", function (e) {
+      if (e.target.tagName === "SELECT") return;
+      if (e.target === fields.shipping) customShipping = true;
+      if (e.target === fields.premium) fields.sale.value = Math.round(figure.list * (1 + fields.premium.valueAsNumber / 100));
+      drawOutlook();
+    });
     calc.addEventListener("submit", function (e) { e.preventDefault(); });
     calc.addEventListener("click", function (e) {
-      var button = e.target.closest("[data-pay]");
-      if (button) { fields.pay.value = start[button.getAttribute("data-pay")]; draw(); }
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.hasAttribute("data-reset")) {
+        customShipping = false;
+        fields.fee.value = fields.fee.defaultValue;
+        fields.expenses.value = fields.shipping.value = 0;
+        fields.to.value = "";
+        loadFigure();
+      } else if (b.dataset.pay || b.dataset.sale) {
+        var input = b.dataset.pay ? fields.pay : fields.sale;
+        input.value = presets[b.dataset.pay || b.dataset.sale];
+        drawOutlook();
+      }
     });
-    loadSeries();
+    var requested = new URLSearchParams(location.search).get("figure");
+    var selected = requested && data.figures.find(function (f) { return R.slug(f.name) === requested; });
+    if (selected) fields.series.value = selected.series;
+    loadSeries(selected ? selected.name : data.initial);
   })();
 
   if (!ratesFresh) fetchRates(0);

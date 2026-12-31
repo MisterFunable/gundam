@@ -1,0 +1,117 @@
+{
+  "archivedAuctions": {
+    "Destiny Gundam": [
+      {"date":"2015-07-06","yen":45000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2015-07?page=2"}
+    ],
+    "Strike Freedom Gundam": [
+      {"date":"2017-04-09","yen":38499,"bids":14,"condition":"good","url":"https://kougaction.xii.jp/items/show/4/2017-04?page=2"},
+      {"date":"2017-09-21","yen":42800,"bids":1,"condition":"good","url":"https://kougaction.xii.jp/items/show/4/2017-09?page=2"},
+      {"date":"2018-02-24","yen":55000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2018-02/"},
+      {"date":"2020-07-06","yen":31000,"bids":7,"condition":"used","url":"https://kougaction.xii.jp/items/show/4/2020-07?page=5"},
+      {"date":"2020-08-31","yen":30728,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=7"},
+      {"date":"2021-04-29","yen":38500,"bids":2,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2021-04?page=5"}
+    ],
+    "00 Qan[T]": [
+      {"date":"2017-12-10","yen":31000,"bids":3,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2017-12?direction=asc&sort=bids"}
+    ],
+    "Gundam Avalanche Exia": [
+      {"date":"2018-02-04","yen":33371,"bids":7,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2018-02?page=3"},
+      {"date":"2020-11-10","yen":33455,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-11?direction=asc&sort=bids"}
+    ],
+    "Gundam Exia (10th Anniversary Edition)": [
+      {"date":"2018-05-23","yen":52000,"bids":7,"condition":"new","url":"https://kougaction.xii.jp/items/show/28/2018-05?direction=asc&page=3&sort=endtime"},
+      {"date":"2018-05-23","yen":52000,"bids":3,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/28/2018-05?direction=asc&page=3&sort=endtime"},
+      {"date":"2018-05-27","yen":55001,"bids":15,"condition":"new","url":"https://kougaction.xii.jp/items/show/28/2018-05?direction=asc&page=3&sort=endtime"},
+      {"date":"2018-05-28","yen":58000,"bids":20,"condition":"new","url":"https://kougaction.xii.jp/items/show/28/2018-05?direction=asc&page=3&sort=endtime"},
+      {"date":"2018-05-29","yen":56000,"bids":6,"condition":"new","url":"https://kougaction.xii.jp/items/show/28/2018-05?direction=asc&page=3&sort=endtime"},
+      {"date":"2018-10-08","yen":52000,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/28/2018-10?page=3"},
+      {"date":"2020-10-02","yen":38500,"bids":2,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-10?page=3"}
+    ],
+    "Aile Strike Gundam": [
+      {"date":"2018-08-12","yen":28920,"bids":9,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2018-08?page=4"},
+      {"date":"2020-06-24","yen":30500,"bids":2,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2020-06?page=5"}
+    ],
+    "Strike Freedom Gundam (Soul Blue Ver.)": [
+      {"date":"2019-02-10","yen":36000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/121/2019-02/"},
+      {"date":"2019-11-10","yen":32791,"bids":38,"condition":"new","url":"https://www.auc.yamato-gp.net/list/detail.php?date=2019-11-10&ids=781169&pages=4"},
+      {"date":"2020-03-19","yen":31600,"bids":30,"condition":"new","url":"https://auc.yamato-gp.net/list/detail.php?date=2020-03-19&ids=1033893&pages=1"}
+    ],
+    "Evangelion Unit-01": [
+      {"date":"2019-02-23","yen":35500,"bids":6,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-23","yen":34300,"bids":4,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=4"},
+      {"date":"2019-02-23","yen":34000,"bids":3,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=4"},
+      {"date":"2019-02-24","yen":34500,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=4"},
+      {"date":"2019-02-24","yen":34000,"bids":8,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=4"},
+      {"date":"2019-02-24","yen":33800,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=4"},
+      {"date":"2019-02-26","yen":36100,"bids":9,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-26","yen":36000,"bids":8,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-26","yen":36000,"bids":16,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-26","yen":36000,"bids":3,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-27","yen":36001,"bids":10,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-28","yen":37100,"bids":4,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-02-28","yen":37000,"bids":4,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-02?page=3"},
+      {"date":"2019-03-01","yen":36500,"bids":3,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-02","yen":34000,"bids":9,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-02","yen":33500,"bids":2,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-02","yen":33000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-03","yen":34000,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-03","yen":33780,"bids":5,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-03","yen":33500,"bids":5,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-05","yen":32500,"bids":2,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-07","yen":33600,"bids":20,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-09","yen":33000,"bids":22,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-10","yen":33000,"bids":20,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=4"},
+      {"date":"2019-03-10","yen":32000,"bids":7,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-03-11","yen":31500,"bids":10,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-03-15","yen":31500,"bids":4,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-03-16","yen":32000,"bids":7,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-03-17","yen":31500,"bids":21,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-03-22","yen":31800,"bids":2,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-03-24","yen":32500,"bids":5,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-03?page=5"},
+      {"date":"2019-04-11","yen":33000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-04?page=3"},
+      {"date":"2019-04-15","yen":33000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-04?page=3"},
+      {"date":"2019-04-19","yen":33000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-04?page=3"},
+      {"date":"2019-04-28","yen":33000,"bids":3,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-04?page=3"},
+      {"date":"2019-04-29","yen":30500,"bids":7,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-04?page=3"},
+      {"date":"2019-06-17","yen":30000,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-06?direction=asc&sort=price"},
+      {"date":"2019-06-18","yen":32000,"bids":1,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2019-06?direction=asc&sort=price"},
+      {"date":"2019-06-27","yen":31000,"bids":3,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2019-06?direction=asc&sort=price"}
+    ],
+    "High Maneuver Test Pack for Gundam Astraea": [
+      {"date":"2020-05-30","yen":20000,"bids":26,"condition":"new","url":"https://auc.yamato-gp.net/list/detail.php?date=2020-05-30&ids=1131018&pages=1"}
+    ],
+    "Freedom Gundam Concept 2": [
+      {"date":"2020-08-08","yen":34000,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-09","yen":34500,"bids":5,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-10","yen":34500,"bids":4,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-10","yen":33500,"bids":40,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-11","yen":34100,"bids":4,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-11","yen":33500,"bids":7,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-13","yen":33000,"bids":3,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-14","yen":33500,"bids":17,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-14","yen":32500,"bids":28,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2020-08-15","yen":31501,"bids":10,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-08?page=6"},
+      {"date":"2021-04-11","yen":28182,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2021-04?direction=asc&sort=price"},
+      {"date":"2021-04-29","yen":28182,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2021-04?direction=asc&sort=price"},
+      {"date":"2021-07-21","yen":34500,"bids":34,"condition":"asis","url":"https://kougaction.xii.jp/items/show/4/2021-07?direction=desc&page=6&sort=price"}
+    ],
+    "Crossbone Gundam X-1": [
+      {"date":"2020-11-27","yen":32567,"bids":1,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-11?direction=asc&sort=bids"}
+    ],
+    "Destiny Gundam (Soul Red Ver.)": [
+      {"date":"2020-12-13","yen":36500,"bids":9,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2020-12?page=4"}
+    ],
+    "Gundam Exia Repair IV": [
+      {"date":"2021-03-21","yen":32501,"bids":13,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2021-03?page=6"},
+      {"date":"2021-03-21","yen":30500,"bids":8,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2021-03?page=7"}
+    ],
+    "Gundam F91 (Chronicle White Ver.)": [
+      {"date":"2021-03-27","yen":34001,"bids":7,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2021-03?page=6"},
+      {"date":"2021-03-28","yen":33200,"bids":7,"condition":"unknown","url":"https://kougaction.xii.jp/items/show/4/2021-03?page=6"},
+      {"date":"2021-04-04","yen":33500,"bids":2,"condition":"new","url":"https://kougaction.xii.jp/items/show/4/2021-04?page=5"}
+    ],
+    "Trans-Am Raiser Full Particle Ver. (10th Anniversary)": [
+      {"date":"2021-11-30","yen":49005,"bids":23,"condition":"new","url":"https://auc.yamato-gp.net/list/detail.php?date=2021-11-30&ids=1950612&pages=1"}
+    ]
+  }
+}

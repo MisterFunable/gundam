@@ -157,6 +157,10 @@
       if (by === "name") {
         return normalize(a.m.name).localeCompare(normalize(b.m.name), "en", { numeric: true }) || a.i - b.i;
       }
+      if (by === "price-asc" || by === "price-desc") {
+        if (!a.m.msrp !== !b.m.msrp) return a.m.msrp ? -1 : 1;
+        if (a.m.msrp && a.m.msrp !== b.m.msrp) return (a.m.msrp - b.m.msrp) * (by === "price-asc" ? 1 : -1);
+      }
       if (!a.key !== !b.key) return a.key ? -1 : 1;
       if (a.key !== b.key) return (a.key < b.key ? -1 : 1) * (by === "oldest" ? 1 : -1);
       return a.i - b.i;
@@ -240,27 +244,36 @@
   }
 
   // ---------- CARDS ----------
-  // Releases and parts share one card: the photo, the name and "View details"
-  // open the details, Zoom enlarges the photo, and the arrow leaves the site.
-  // c: { id, kind, name, href, part, image, alt, blank, lines, badges, price, out, more }
+  // The whole card opens the item. Save, zoom and external links are separate controls.
+  function saveKey(name, part) {
+    return (part ? "p-" : "m-") + slug(name);
+  }
+  function saveButtonHtml(name, part) {
+    return '<button type="button" class="save-btn needs-js" data-save="' + saveKey(name, part) +
+      '" aria-pressed="false" aria-label="Save ' + escapeHtml(name) + '" title="Save">' +
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg></button>';
+  }
   var ICON_ZOOM = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>';
   function cardHtml(c, ctx) {
     var name = escapeHtml(c.name);
     var to = 'href="' + escapeHtml(c.href) + '"' + (c.part ? ' data-part="' + name + '"' : '');
     return (
-      '<article class="card ' + c.kind + '"' + (c.id ? ' id="' + c.id + '"' : '') + '>' +
+      '<article class="card ' + c.kind + '"' + (ctx.noId ? '' : ' id="' + saveKey(c.name, c.part) + '"') + '>' +
         (c.image
-          ? '<div class="card-media">' + cardImg(c.image, c.alt, ctx) + '</div>' +
-            '<button type="button" class="zoom-btn" data-zoom-name="' + name + '" data-zoom="' + escapeHtml(asset(ctx.root, c.image)) + '" aria-label="Zoom photo of ' + name + '">' + ICON_ZOOM + '<span>Zoom</span></button>'
+          ? '<div class="card-media">' + cardImg(c.image, c.alt, ctx) +
+            '<button type="button" class="zoom-btn needs-js" data-zoom-name="' + name + '" data-zoom="' + escapeHtml(asset(ctx.root, c.image)) + '" aria-label="Zoom photo of ' + name + '">' + ICON_ZOOM + '</button></div>'
           : '<div class="card-media no-image" aria-hidden="true">' + escapeHtml(c.blank) + '</div>') +
+        saveButtonHtml(c.name, c.part) +
         '<div class="card-body">' +
-          '<h3 class="card-name"><a class="card-link" ' + to + '>' + name + '</a></h3>' +
-          c.lines.filter(Boolean).map(function (line) { return '<p class="card-line">' + escapeHtml(line) + '</p>'; }).join("") +
-          '<div class="card-meta">' + c.badges + '</div>' +
+          '<div class="card-summary">' +
+            '<p class="card-kicker">' + escapeHtml(c.label) + '</p>' +
+            '<h3 class="card-name"><a class="card-link" ' + to + '>' + name + '</a></h3>' +
+            (c.line ? '<p class="card-line">' + escapeHtml(c.line) + '</p>' : '') +
+          '</div>' +
           (c.price ? '<div class="card-price">' + c.price + '</div>' : '') +
           (c.more || "") +
-          '<div class="card-actions">' +
-            '<a class="link-btn" ' + to + ' tabindex="-1" aria-label="View details: ' + name + '">View details</a>' +
+          '<div class="card-actions">' + (c.status || "") +
+            (!c.status || !c.out ? '<span class="card-details" aria-hidden="true">Details →</span>' : '') +
             (c.out || "") +
           '</div>' +
         '</div>' +
@@ -282,14 +295,15 @@
     var price = priceView(m.msrp, "JPY", false, ctx.money);
     var after = afterHtml(m, ctx.money);
     return cardHtml({
-      id: "m-" + slug(m.name), kind: "manual-card" + (m.pdf ? "" : " is-pending"),
+      kind: "manual-card",
       name: m.name, href: manualUrl(m.name, ctx), image: m.image, alt: "Metal Build " + m.name, blank: "No photo yet",
-      lines: [[(ctx.seriesNames || {})[m.series] || m.series, releaseLabel(m.release)].filter(Boolean).join(" · ")],
-      badges: '<span class="tag">' + escapeHtml(m.type) + '</span>' + manualBadge(m, ctx.today),
+      label: [(ctx.seriesNames || {})[m.series] || m.series, m.type].filter(Boolean).join(" · "),
+      line: releaseLabel(m.release),
+      status: m.pdf ? "" : manualBadge(m, ctx.today),
       price: (price ? '<span class="msrp-value" title="List price in Japan">' + escapeHtml(price.original) + '</span>' +
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') : '') +
         (after ? ' <span class="card-after">' + AFTER_TAG + ' ' + after.gap + '</span>' : ''),
-      out: m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual</span>' + ICON_OPEN + '</a>' : ""
+      out: m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual PDF</span>' + ICON_OPEN + '</a>' : ""
     }, ctx);
   }
 
@@ -388,10 +402,11 @@
       }).join(", ") + '</p>' : '');
 
     return cardHtml({
-      id: ctx.noId ? "" : "p-" + slug(a.name), kind: "alt-card",
+      kind: "alt-card",
       name: a.name, href: partUrl(a.name, ctx), part: true, image: a.image, alt: a.name + (a.brand ? " by " + a.brand : ""), blank: categoryLabel(a.category),
-      lines: [[a.brand || "Maker not stated", a.code].filter(Boolean).join(" · "), intendedFor(a)],
-      badges: '<span class="tag">' + escapeHtml(categoryLabel(a.category)) + '</span>' + statusBadge(a),
+      label: [a.brand, a.code || categoryLabel(a.category)].filter(Boolean).join(" · "),
+      line: intendedFor(a),
+      status: statusBadge(a),
       price: price
         ? '<span class="msrp-value"' + (price.converted ? ' title="Seen at ' + escapeHtml(price.original) + '. Converted at a current exchange rate."' : '') + '>' + escapeHtml(price.text) + '</span>'
         : (a.url ? 'No price yet' : 'Listing gone'),
@@ -459,18 +474,24 @@
     var status = manualStatus(m, ctx.today);
     var series = (ctx.seriesNames || {})[m.series] || m.series;
     var list = (ctx.root || "") + "metal-build/";
-    var price = priceView(m.msrp, "JPY", false, ctx.money);
+    var launch = ctx.launch || { date: m.release, yen: m.msrp };
+    var later = launch.date !== m.release;
+    function priceLabel(yen) {
+      var price = priceView(yen, "JPY", false, ctx.money);
+      if (!price) return "Not known";
+      return '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
+        (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '');
+    }
     var origin = m.origin || {};
     var rows = [
       ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>']
     ].concat(origin.from ? [["Origin", escapeHtml(origin.from) + (origin.inAnime === false ? ' <span class="origin-flag">Not in the anime</span>' : '')]] : [], [
       ["Type", escapeHtml(m.type)],
-      ["Release", escapeHtml(releaseLabel(m.release) || "Not known")],
-      ["List price in Japan", price
-        ? '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
-          (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '')
-        : "Not known"]
+      [later ? "First release" : "Release", escapeHtml(releaseLabel(launch.date) || "Not known")]
     ]);
+    if (launch.yen !== m.msrp) rows.push(["Launch price", priceLabel(launch.yen)]);
+    if (later) rows.push(["Later release", escapeHtml(releaseLabel(m.release))]);
+    rows.push([launch.yen !== m.msrp ? "Current list in Japan" : "List price in Japan", priceLabel(m.msrp)]);
     var after = afterHtml(m, ctx.money);
     if (after) rows.push([AFTER_TAG, after.price + ' ' + after.gap]);
     var action;
@@ -484,13 +505,14 @@
     var help = "";
     // "nopdf" is a page with no date to go by: the release may not be out yet.
     if (status === "missing" || (status === "nopdf" && beforeTamashiiManuals(m))) {
-      help = '<p class="release-help">' +
+      help = '<details class="release-help"><summary>About this manual</summary><p>' +
         (beforeTamashiiManuals(m) ? "Tamashii Web only hosts manuals from April 2022 on, and this one is older. " : "") +
-        'If you have a scan or know where one is, <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">message me on Instagram</a> or <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>';
+        'If you have a scan or know where one is, <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">message me on Instagram</a> or <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p></details>';
     }
     // The manual comes before the facts: on a phone it has to be on the first screen.
     return '<div class="release-actions">' + action +
-        (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii product page</span></a>' : '') +
+        (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii Web</span></a>' : '') +
+        (m.mfc ? '<a class="link-btn" href="https://myfigurecollection.net/item/' + escapeHtml(m.mfc) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>MyFigureCollection</span></a>' : '') +
       '</div>' + help + '<dl class="release-facts">' +
         rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
       '</dl>';
@@ -525,7 +547,7 @@
       : set.from === "manual" ? link(asset(ctx.root, m.pdf), "Bandai's manual")
       : set.from === "page" ? link(m.product, "Bandai's product page")
       : link(m.product, "Bandai's photos") + ", as I found no full list";
-    return '<section class="release-section mech-about"><div class="section-head"><div><h2>About the ' + escapeHtml(mech.what || "mech") + '</h2></div></div>' +
+    return '<section id="overview" class="release-section mech-about"><div class="section-head"><div><h2>About the ' + escapeHtml(mech.what || "mech") + '</h2></div></div>' +
       '<div class="mech-body' + (rows.length ? '' : ' is-text') + '"><div>' +
         [mech.intro, m.note].filter(Boolean).map(function (text) { return '<p class="release-about">' + escapeHtml(text) + '</p>'; }).join("") +
         '<p class="release-sources">Sources: ' + ((m.origin || {}).links || []).map(function (l) { return link(l.url, l.label); }).join(", ") +
@@ -544,21 +566,24 @@
     return price.currency === "USD" ? price.amount * info.jpyPerUsd : price.amount;
   }
   function signed(ratio) {
-    var pct = Math.round(ratio * 100);
-    return (pct < 0 ? "\u2212" : "+") + Math.abs(pct) + "%";
+    var pct = Math.round(Math.abs(ratio) * 100) || Math.round(Math.abs(ratio) * 10000) / 100;
+    return pct ? (ratio < 0 ? "\u2212" : "+") + pct + "%" : "0%";
   }
   function versusList(yen, m) { return m.msrp ? signed(yen / m.msrp - 1) : ""; }
+  function lowestOffer(prices, condition, info) {
+    return (prices.offers || []).reduce(function (best, offer) {
+      if (offer.condition !== condition || !(offer.amount > 0)) return best;
+      return !best || yenOf(offer, info) < yenOf(best, info) ? offer : best;
+    }, null);
+  }
   // The cheapest one on sale against list price: new if there is one, else pre-owned.
   function marketGap(m) {
-    var info = root.PRICE_CHECK, offers = (m.prices && m.prices.offers) || [];
-    if (!info || !m.msrp) return null;
-    function lowest(used) {
-      return offers.filter(function (o) { return used ? o.condition === "used" : o.condition === "new" || o.condition === ""; })
-        .sort(function (a, b) { return yenOf(a, info) - yenOf(b, info); })[0];
-    }
-    var offer = lowest(false), used = !offer;
-    offer = offer || lowest(true);
-    return offer ? { offer: offer, used: used, yen: yenOf(offer, info), ratio: yenOf(offer, info) / m.msrp - 1 } : null;
+    var info = root.PRICE_CHECK;
+    if (!info || !m.msrp || !m.prices) return null;
+    var offer = lowestOffer(m.prices, "new", info) || lowestOffer(m.prices, "used", info);
+    if (!offer) return null;
+    var amount = Math.round(yenOf(offer, info));
+    return { offer: offer, used: offer.condition === "used", yen: amount, ratio: amount / m.msrp - 1 };
   }
   // Every aftermarket price is written the same way: this tag, the price, and
   // how far it is from list price. A list price never carries the tag.
@@ -585,9 +610,9 @@
     function row(what, where, price) {
       var view = priceView(price.amount, price.currency || "JPY", false, ctx.money);
       return '<tr><th scope="row">' + what + '<span>' + where + '</span></th><td><span class="msrp-value">' + escapeHtml(view.original) + '</span>' +
-        (view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : '') + '</td><td>' + versusList(yenOf(price, info), m) + '</td></tr>';
+        (view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : '') + '</td><td>' + versusList(Math.round(yenOf(price, info)), m) + '</td></tr>';
     }
-    return '<section class="release-section price-check"><div class="section-head"><div><h2>Aftermarket prices</h2>' +
+    return '<section id="prices" class="release-section price-check"><div class="section-head"><div><h2>Aftermarket prices</h2>' +
       '<p>Shop prices on ' + dayLabel(info.checked) + '</p></div></div>' +
       '<table><thead><tr><th scope="col">Shop</th><th scope="col">Price</th><th scope="col">Against list price</th></tr></thead><tbody>' +
         offers.map(function (o) { return row(CONDITIONS[o.condition], link(o.shop, o.page), o); }).join("") +
@@ -599,19 +624,19 @@
   function releaseMoreHtml(m, ctx) {
     var related = relatedReleases(m, ctx.manuals);
     var parts = partsFor(m, ctx.alternatives, ctx.altLinks);
-    function section(title, note, cards, kind) {
-      return '<section class="release-section"><div class="section-head"><div><h2>' + title + '</h2>' +
+    function section(id, title, note, cards, kind) {
+      return '<section id="' + id + '" class="release-section"><div class="section-head"><div><h2>' + title + '</h2>' +
         (note ? '<p>' + note + '</p>' : '') + '</div></div><div class="grid' + (kind || "") + '">' + cards.join("") + '</div></section>';
     }
     function releases(list) {
       return list.map(function (o) { return manualCardHtml(o, ctx); });
     }
     var byName = "Matched by name. The product page says what each set fits.";
-    return mechHtml(m, ctx) + pricesHtml(m, ctx) + (parts.length ? section("MB Alternatives", "From other makers. Check the fit status before you buy.",
+    return mechHtml(m, ctx) + pricesHtml(m, ctx) + (parts.length ? section("parts", "MB Alternatives", "From other makers. Check the fit status before you buy.",
         parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
-      (related.sets.length ? section("Related option sets", byName, releases(related.sets)) : "") +
-      (related.figures.length ? section("Related figures", byName, releases(related.figures)) : "") +
-      (related.versions.length ? section("Other versions", "", releases(related.versions)) : "");
+      (related.sets.length ? section("option-sets", "Related option sets", byName, releases(related.sets)) : "") +
+      (related.figures.length ? section("figures", "Related figures", byName, releases(related.figures)) : "") +
+      (related.versions.length ? section("versions", "Other versions", "", releases(related.versions)) : "");
   }
 
   // ---------- GROUPS ----------
@@ -662,57 +687,138 @@
     return b.site ? ' <a href="' + escapeHtml(b.site) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.siteLabel || "Official site") + '</a>' : "";
   }
 
-  // "Up or down?" on the Insights page. model is fitted by tools/build-pages.mjs.
-  // c.pay and c.list are yen. c.from holds the settings the release or series
-  // started with, and c.share and c.ask what shops really paid and asked for it
-  // against list price (0 when unknown): a changed setting moves those, not a guess.
-  function outlook(model, c) {
-    var e = model.effects;
-    function effect(s, keep) {
-      return (e[s.sold] || 0) + (e["line-" + s.line] || 0) + (s.newer ? e.newer : 0) + e.year * Math.min(model.maxYears, s.years + keep);
-    }
-    var before = effect(c.from, 0), after = effect(c, c.keep);
-    var known = c.share || Math.exp(model.base + before);
-    var share = known * Math.exp(after - before);
-    var ask = c.ask ? c.ask * Math.pow(share / known, model.ask[1]) : Math.exp(model.ask[0]) * Math.pow(share, model.ask[1]);
-    ask = Math.max(ask, share);
-    var tax = model.tax[c.to], ship = tax ? model.shipping : 0, cost = c.pay + ship;
-    if (tax) cost *= (1 + (cost > tax.over ? tax.duty : 0)) * (1 + tax.vat);
-    var middle = (share + ask) / 2 * c.list;
-    return { shop: share * c.list, middle: middle, ask: ask * c.list, cost: cost,
-      lean: middle >= cost * 1.1 ? "up" : middle <= cost * 0.9 ? "down" : "even",
-      same: after === before };
+  // Each comparison has one observation per released figure, regardless of how
+  // many shops listed it. A missing quote stays missing, never zero or imputed.
+  function insightFigures(manuals, check) {
+    var released = manuals.filter(function (m) {
+      return !isOptionSet(m) && m.msrp > 0 && releaseKey(m.release) && !isFuture(m.release, check.checked);
+    });
+    return sortManuals(released, "name").map(function (m) {
+      var prices = m.prices || {};
+      function low(condition) {
+        var quote = lowestOffer(prices, condition, check);
+        return quote ? Math.round(yenOf(quote, check)) : null;
+      }
+      var bids = prices.buyback || [];
+      return {
+        name: m.name, series: m.series, list: m.msrp, image: m.image ? thumbUrl(m.image) : "",
+        fresh: low("new"), used: low("used"),
+        bid: bids.length ? Math.max.apply(null, bids.map(function (b) { return b.amount; })) : null
+      };
+    });
   }
+
+  function quoteStats(figures, key) {
+    var quoted = figures.filter(function (f) { return f[key] > 0; });
+    if (!quoted.length) return null;
+    function median(nums) {
+      var mid = Math.floor(nums.length / 2);
+      return nums.length % 2 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+    }
+    function ascending(a, b) { return a - b; }
+    var ratios = quoted.map(function (f) { return f[key] / f.list - 1; }).sort(ascending);
+    var gains = quoted.map(function (f) { return f[key] - f.list; }).sort(ascending);
+    return { count: quoted.length, median: median(ratios), change: Math.round(median(gains)), low: ratios[0], high: ratios[ratios.length - 1] };
+  }
+
+  function yen(v) { return formatMoney(Math.round(v), "JPY"); }
+  function difference(v) { return (v < 0 ? "−" : v > 0 ? "+" : "") + yen(Math.abs(v)); }
+  function trend(v) { return v > 0 ? "is-up" : v < 0 ? "is-down" : ""; }
+  function seriesEstimate(list, stats) {
+    return stats && stats.count >= 3 ? Math.round(list * (1 + stats.median)) : null;
+  }
+
+  function seriesRowsHtml(series, key, sort, rootPath) {
+    var rows = Object.keys(series).map(function (id) {
+      return { id: id, name: series[id].name, stats: series[id][key] };
+    });
+    rows.sort(function (a, b) {
+      var names = a.name.localeCompare(b.name, "en");
+      if (sort === "name") return names;
+      var x = a.stats, y = b.stats;
+      if (!x || !y) return Number(!x) - Number(!y) || names;
+      if (sort === "count") return y.count - x.count || names;
+      return (x.median - y.median) * (sort === "asc" ? 1 : -1) || names;
+    });
+    return rows.map(function (row) {
+      var s = row.stats;
+      var name = '<th scope="row"><a href="' + rootPath + 'metal-build/?series=' + encodeURIComponent(row.id) + '">' + escapeHtml(row.name) + '</a></th>';
+      if (!s) return '<tr>' + name + '<td>0</td><td colspan="3" class="no-quotes">No comparison</td></tr>';
+      var range = s.count === 1 ? "Single figure" : signed(s.low) + " to " + signed(s.high);
+      var unit = s.count === 1 ? " figure" : " figures";
+      return '<tr>' + name + '<td>' + s.count + '<span class="quote-unit">' + unit + '</span></td><td class="series-change ' + trend(s.median) + '">' + signed(s.median) +
+        '</td><td>' + difference(s.change) + '</td><td>' + range + '</td></tr>';
+    }).join("");
+  }
+
+  // Static country presets for the existing illustrative import examples.
+  function importTotal(price, shipping, tax) {
+    var base = price + shipping;
+    return tax ? base * (1 + (base > tax.over ? tax.duty : 0)) * (1 + tax.vat) : base;
+  }
+
+  // A what-if sale, not a price prediction. All inputs are whole yen except
+  // the percentage fee. Round fees and break-even up to the next whole yen.
+  function outlook(model, c) {
+    if (![c.pay, c.sale, c.shipping, c.expenses].every(function (n) {
+      return Number.isSafeInteger(n) && n >= 0 && n <= 999999999;
+    }) || !c.pay || !c.sale || !Number.isFinite(c.fee) || c.fee < 0 || c.fee > 99) return null;
+    var bp = Math.round(c.fee * 100);
+    var cost = Math.round(importTotal(c.pay, c.shipping, model.tax[c.to]));
+    var fees = Math.ceil(c.sale * bp / 10000);
+    var net = c.sale - fees - c.expenses;
+    return {
+      cost: cost, tax: cost - c.pay - c.shipping, fees: fees, net: net, gain: net - cost,
+      breakEven: Math.ceil((cost + c.expenses) * 10000 / (10000 - bp))
+    };
+  }
+
   function outlookHtml(model, c, money) {
     var o = outlook(model, c);
-    function yen(v) { return formatMoney(Math.round(v / 100) * 100, "JPY"); }
+    if (!o) return '<p>Enter positive purchase and sale prices, nonnegative costs and a fee between 0% and 99%.</p>';
     function local(v) {
-      var view = priceView(v, "JPY", false, money);
-      return view.converted ? ' <span class="msrp-conv">' + escapeHtml(view.text) + '</span>' : "";
+      var view = priceView(Math.abs(v), "JPY", false, money);
+      return view.converted ? '<span class="msrp-conv">' + escapeHtml(v < 0 ? view.text.replace("≈ ", "≈ −") : view.text) + '</span>' : "";
     }
-    function change(v) { return signed(v / o.cost - 1); }
-    var max = Math.max(o.ask, o.cost, c.list) * 1.06;
-    function x(v) { return (v / max * 100).toFixed(1); }
-    function row(label, v, real, main) {
-      return '<tr' + (main ? ' class="is-main"' : '') + '><th scope="row">' + label + (real ? '<span>Real price</span>' : '') + '</th><td>' + yen(v) + local(v) + '</td><td class="' + (v >= o.cost ? "is-up" : "is-down") + '">' + change(v) + '</td></tr>';
+    function row(label, value) {
+      return '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
     }
-    var gain = o.middle - o.cost;
-    return '<p class="outlook-verdict is-' + o.lean + '">' + { up: "Leans up", down: "Leans down", even: "Close call" }[o.lean] +
-        ' <span>' + (gain < 0 ? "\u2212" : "+") + yen(Math.abs(gain)) + '</span></p>' +
-      '<svg class="outlook-bar" width="100%" height="34" aria-hidden="true">' +
-        '<rect class="bar-track" x="0" y="13" width="100%" height="8" rx="4"/>' +
-        '<rect class="bar-range" x="' + x(o.shop) + '%" y="13" width="' + (x(o.ask) - x(o.shop)).toFixed(1) + '%" height="8" rx="4"/>' +
-        '<circle class="bar-guess" cx="' + x(o.middle) + '%" cy="17" r="8"/>' +
-        '<rect class="bar-cost" x="' + x(o.cost) + '%" y="4" width="3" height="26" rx="1"/></svg>' +
-      '<p class="outlook-key"><span class="key-cost">Your cost</span><span class="key-guess">Private sale</span><span class="key-range">Shop buys to shop sells</span></p>' +
-      '<table><thead><tr><th scope="col">If you sell</th><th scope="col">You get</th><th scope="col">Return</th></tr></thead><tbody>' +
-        row("To a shop", o.shop, c.share && o.same) +
-        row("Privately, middle price", o.middle, false, true) +
-        row("At the cheapest pre-owned price", o.ask, c.ask && o.same) +
-      '</tbody><tfoot><tr><th scope="row">Your cost' + (model.tax[c.to] ? '<span>With shipping and tax</span>' : '') + '</th><td>' + yen(o.cost) + local(o.cost) + '</td><td></td></tr></tfoot></table>';
+    var f = c.figure;
+    var gap = Math.abs(o.breakEven - f.list) * 100 / f.list;
+    var comparison = o.breakEven === f.list ? 'Break-even matches list price. ' :
+      'Break-even is ' + (gap < 1 ? 'less than 1%' : 'about ' + Math.round(gap) + '%') + (o.breakEven > f.list ? ' above' : ' below') + ' list. ';
+    var reference = f.sold || f.used;
+    if (reference) {
+      var delta = o.breakEven - reference;
+      var label = f.sold ? 'the median winning bid' : 'the lowest used ask';
+      comparison += delta ? 'That’s ' + yen(Math.abs(delta)) + (delta > 0 ? ' above ' : ' below ') + label + '.' : 'That matches ' + label + '.';
+    } else comparison += 'No used listing was recorded.';
+    return '<div class="outlook-summary"><div><p>Break-even sale price</p><strong>' + yen(o.breakEven) + '</strong>' + local(o.breakEven) + '</div>' +
+      '<div><p>Net gain or loss</p><strong data-gain class="' + trend(o.gain) + '">' + difference(o.gain) + '</strong>' + local(o.gain) + '</div></div>' +
+      '<p class="outlook-comparison">' + comparison + '</p>' +
+      '<dl class="outlook-costs">' + row("Purchase + shipping + tax", yen(o.cost)) +
+      (c.to ? row("Estimated tax included", yen(o.tax)) : "") +
+      row("Sale fees + other selling costs", yen(o.fees + c.expenses)) +
+      row("Sale proceeds after fees and costs", yen(o.net)) + row("Return on total cost", signed(o.gain / o.cost)) + '</dl>' +
+      '<div class="outlook-quotes"><h3>Price references <span>vs. list ' + yen(f.list) + '</span></h3><dl>' +
+      [["sold", "Auction median (" + f.sales + ")"], ["fresh", "New asking price"], ["used", "Used asking price"], ["bid", "Shop buyback"]].map(function (pair) {
+        var v = f[pair[0]];
+        return row(pair[1], v ? yen(v) + ' <span class="' + trend(v - f.list) + '">' + signed(v / f.list - 1) + '</span>' : pair[0] === "sold" ? "Under 3 sales" : "No quote");
+      }).join("") + '</dl><a href="' + escapeHtml(c.history) + '">See release history →</a></div>';
+  }
+
+  function scenarioRowsHtml(model, c) {
+    return [-20, 0, 10, 20, 30, 50, 100].map(function (pct) {
+      var sale = Math.round(c.figure.list * (100 + pct) / 100);
+      var o = outlook(model, Object.assign({}, c, { sale: sale }));
+      return '<tr><th scope="row">' + signed(pct / 100) + '</th><td>' + yen(sale) + '</td><td class="' + trend(o.gain) + '">' +
+        difference(o.gain) + '</td><td>' + signed(o.gain / o.cost) + '</td></tr>';
+    }).join("");
   }
 
   root.MechRender = {
+    scenarioRowsHtml: scenarioRowsHtml, seriesEstimate: seriesEstimate,
+    insightFigures: insightFigures, quoteStats: quoteStats, seriesRowsHtml: seriesRowsHtml, importTotal: importTotal,
     outlook: outlook, outlookHtml: outlookHtml, marketGap: marketGap, AFTER_TAG: AFTER_TAG, ICON_ZOOM: ICON_ZOOM, ICON_OPEN: ICON_OPEN, signed: signed,
     alternativesHtml: alternativesHtml, siteLink: siteLink,
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
@@ -720,6 +826,7 @@
     releaseLabel: releaseLabel, releaseKey: releaseKey, todayKey: todayKey, isFuture: isFuture,
     manualStatus: manualStatus, STATUS_TEXT: STATUS_TEXT, sortManuals: sortManuals,
     formatMoney: formatMoney, convert: convert, roundConverted: roundConverted, priceView: priceView,
+    saveKey: saveKey, saveButtonHtml: saveButtonHtml,
     manualCardHtml: manualCardHtml, altCardHtml: altCardHtml, partUrl: partUrl, manualUrl: manualUrl,
     VENDOR_ICONS: VENDOR_ICONS, vendorFromUrl: vendorFromUrl, vendorLabel: vendorLabel,
     forMetalBuild: forMetalBuild, madeForLabel: madeForLabel, categoryLabel: categoryLabel, ALT_STATUSES: ALT_STATUSES, KIT_STATUS: KIT_STATUS, altStatusOf: altStatusOf, fitConfirmed: fitConfirmed, intendedFor: intendedFor, relatedLabel: relatedLabel, manualBadge: manualBadge,

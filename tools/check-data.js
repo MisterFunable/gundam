@@ -39,6 +39,15 @@ function checkUnique(list) {
 }
 
 const manualNames = checkUnique(MANUALS);
+const mfcItems = new Set();
+// MFC lists these editions as separate releases under a single item.
+// Keep the exceptions narrow so an accidental copy still fails the build.
+const sharedMfcItems = new Map([
+  [978198, ["Aile Striker", "Aile Striker (Metal Build 10th Ver.)", "Aile Striker (Store Limited Edition)"]],
+  [856898, ["Launcher Striker", "Launcher Striker (Metal Build 10th Ver.)", "Launcher Striker (Store Limited Edition)"]],
+  [856897, ["Sword Striker", "Sword Striker (Metal Build 10th Ver.)"]],
+  [1703433, ["Kämpfer", "Kämpfer (Metal Build Expo)"]]
+]);
 const partNames = checkUnique(ALTERNATIVES);
 const categories = new Set(ALT_CATEGORIES.map((c) => c.key));
 
@@ -49,6 +58,13 @@ for (const m of MANUALS) {
   if (m.image) checkImage(m.name, m.image, /\.png$/i.test(m.image) ? ["thumbs", "large"] : ["thumbs"]);
   if (m.pdf) checkLink(m.name, m.pdf, true);
   if (m.product) checkLink(m.name, m.product);
+  if (m.mfc !== undefined) {
+    const shared = sharedMfcItems.get(m.mfc);
+    if (!Number.isSafeInteger(m.mfc) || m.mfc < 1 || (shared ? !shared.includes(m.name) : mfcItems.has(m.mfc))) {
+      report(m.name, "invalid or duplicate MyFigureCollection item ID");
+    }
+    mfcItems.add(m.mfc);
+  }
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(m.release)) report(m.name, `release is not YYYY-MM or YYYY-MM-DD (${m.release})`);
 }
 const kinds = ["Anime", "Manga", "Novel", "Original design", "Live action", "Software"];
@@ -117,3 +133,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`  ok   ${MANUALS.length} manuals, ${ALTERNATIVES.length} parts`);
+const linked = MANUALS.filter(m => m.mfc).length;
+console.log(`  ok   MyFigureCollection links on ${linked}/${MANUALS.length} releases, ${mfcItems.size} distinct entries`);
