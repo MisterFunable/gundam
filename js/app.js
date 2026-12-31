@@ -424,7 +424,7 @@
       found.manuals = found.manuals.filter(function (m) {
         return (mState.series === "All" || m.series === mState.series) &&
           (mState.type === "All" || m.type === mState.type) &&
-          (mState.manual === "any" || statusOf(m) === mState.manual) &&
+          matchesManual(m, mState.manual) &&
           (mState.origin === "any" || isFrom(m, mState.origin));
       });
     }
@@ -472,6 +472,7 @@
 
   // ---------- MANUALS ----------
   var manualsGrid = document.getElementById("manuals-grid");
+  var videoReleases = new Set(((manualsGrid && manualsGrid.dataset.videoReleases) || "").split(" ").filter(Boolean));
   var manualsCount = document.getElementById("manuals-count");
   var manualsSearch = document.getElementById("manuals-search");
   var manualsFilters = document.getElementById("manuals-filters");
@@ -483,12 +484,14 @@
   var MANUAL_SORTS = ["newest", "oldest", "name", "price-asc", "price-desc"];
   var manualsState = { series: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
-  function statusOf(m) {
-    return manualStatus(m, TODAY);
+  function matchesManual(m, filter) {
+    if (filter === "video") return videoReleases.has(R.slug(m.name));
+    return filter === "any" || manualStatus(m, TODAY) === filter;
   }
 
   function manualCard(m) {
-    return R.manualCardHtml(m, { root: ROOT, today: TODAY, seriesNames: seriesNames, money: money() });
+    return R.manualCardHtml(m, { root: ROOT, today: TODAY, seriesNames: seriesNames, money: money(),
+      videoReleases: videoReleases, preferVideo: manualsState.manual === "video" });
   }
 
   // "not-anime", or one of the kinds in MANUAL_DESIGNS.
@@ -519,7 +522,7 @@
     var s = manualsState;
     s.series = manuals.some(function (m) { return m.series === opts.series; }) ? opts.series : "All";
     s.type = manuals.some(function (m) { return m.type === opts.type; }) ? opts.type : "All";
-    s.manual = manuals.some(function (m) { return statusOf(m) === opts.manual; }) ? opts.manual : "any";
+    s.manual = manuals.some(function (m) { return matchesManual(m, opts.manual); }) ? opts.manual : "any";
     s.origin = manuals.some(function (m) { return isFrom(m, opts.origin); }) ? opts.origin : "any";
     if (MANUAL_SORTS.indexOf(opts.sort) !== -1) s.sort = opts.sort;
     s.query = (opts.query || "").trim();
@@ -566,10 +569,11 @@
     quickFilters(manualsFilters, [
       { key: "any", label: "All releases" },
       { key: "has", label: "With manual" },
+      { key: "video", label: "Videos" },
       { key: "upcoming", label: "Upcoming" },
       { key: "missing", label: "Missing manual" }
     ].filter(function (c) {
-      return c.key === "any" || manuals.some(function (m) { return statusOf(m) === c.key; });
+      return manuals.some(function (m) { return matchesManual(m, c.key); });
     }), manualsState, "manual", renderManuals);
   }
 
@@ -834,6 +838,7 @@
   // The page arrives complete. This adds what depends on the reader: whether
   // the release is out yet, and prices in their currency.
   var releaseInfo = document.getElementById("release-info");
+  var references = releaseInfo && JSON.parse(releaseInfo.dataset.manualSources || "[]");
   var releaseMore = document.getElementById("release-more");
   var release = PAGE === "release" && manuals.filter(function (m) { return R.slug(m.name) === html.getAttribute("data-release"); })[0];
 
@@ -855,6 +860,7 @@
   function renderRelease() {
     if (!release || !releaseInfo || !releaseMore) return;
     var ctx = { root: ROOT, today: TODAY, altLinks: manualAltLinks, seriesNames: seriesNames, money: money(), manuals: manuals, alternatives: alternatives };
+    ctx.references = references;
     if (releaseInfo.dataset.launchDate) {
       ctx.launch = { date: releaseInfo.dataset.launchDate, yen: Number(releaseInfo.dataset.launchYen) };
     }

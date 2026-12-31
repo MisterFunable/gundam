@@ -23,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
+import { indexSources } from "./manual-sources.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://mechenable.com/";
@@ -41,6 +42,8 @@ for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js
 const { MANUALS: manuals = [], ALTERNATIVES: alternatives = [], MANUAL_ALT_LINKS: altLinks = {},
   MANUAL_SOURCES: sources = [], MANUAL_SERIES_NAMES: seriesNames = {}, BRANDS: brands = [], MechRender: R } = sandbox.window;
 const esc = R.escapeHtml;
+const collectorSources = indexSources(new Set(manuals.map(m => R.slug(m.name))));
+const videoReleases = new Set([...collectorSources].filter(([, links]) => links.some(s => s.at)).map(([slug]) => slug));
 const history = marketHistory(manuals, seriesNames, R);
 
 // ---------- sanity checks on the data (warnings, never fatal) ----------
@@ -251,7 +254,7 @@ function catalogTools({ id, count, info, filters, sort, primary, quickLabel }) {
 // ---------- /metal-build/ ----------
 function metalBuild() {
   // today: null keeps "Upcoming" out of the file, so it does not change by the day.
-  const ctx = { root: "../", today: null, altLinks, seriesNames, money: null };
+  const ctx = { root: "../", today: null, altLinks, seriesNames, money: null, videoReleases };
   const sorted = R.sortManuals(manuals, "newest");
   const available = manuals.filter(R.hasManual).length;
   const allHave = available === manuals.length;
@@ -279,7 +282,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
                 <option value="oldest">Oldest first</option>`,
     info: `
                 <h2>Manuals and sources</h2>
-                <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. If a manual is missing, check the release for a related edition’s instructions or a photo review.</p>
+                <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. Videos show individual pages. Releases with only excerpts still appear under “Missing manual”. <a href="https://github.com/MisterFunable/gundam/blob/main/CONTRIBUTING.md">Contribute a source</a></p>
                 <p data-rate-note="msrp">Japanese list prices include tax. Aftermarket prices are shop listings from ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>${sourcesHtml}`
   });
   const body = `    <section class="tab-panel is-active catalog" data-panel="metal-build">
@@ -295,7 +298,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
       <div class="section container">
 ${tools}
 
-        <div class="grid" id="manuals-grid">
+        <div class="grid" id="manuals-grid" data-video-releases="${[...videoReleases].join(" ")}">
 ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
         </div>
         <section class="also" id="also" hidden></section>
@@ -355,7 +358,9 @@ function webpSize(file) {
 function releasePage(m) {
   const root = "../../";
   // today: null for the same reason as in the list.
-  const ctx = { root, today: null, altLinks, seriesNames, money: null, manuals, alternatives };
+  const references = collectorSources.get(R.slug(m.name));
+  const sourceAttr = references ? ` data-manual-sources="${esc(JSON.stringify(references))}"` : "";
+  const ctx = { root, today: null, altLinks, seriesNames, money: null, manuals, alternatives, references };
   const url = releaseUrl(m);
   const series = seriesNames[m.series] || m.series;
   const parts = R.partsFor(m, alternatives, altLinks);
@@ -411,7 +416,7 @@ function releasePage(m) {
         <div class="release">
           ${photo}
           <div class="release-side">
-            <div id="release-info"${launchAttrs}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
+            <div id="release-info"${launchAttrs}${sourceAttr}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
             <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
             <div class="release-money needs-js">
               ${currencySelect}
@@ -458,12 +463,12 @@ function releasePage(m) {
   });
 
   const path = "metal-build/" + R.slug(m.name);
-  const noindex = isThin(m);
+  const noindex = !references && isThin(m);
   return {
     path, noindex,
     // What the sitemap date follows: this release's own facts, not the shared
     // nav or a neighbour's card.
-    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name)]),
+    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || [])]),
     html: page({
       path, key: "release", section: "metal-build", attrs: ` data-release="${R.slug(m.name)}"`,
       title, description, body, data, noindex,

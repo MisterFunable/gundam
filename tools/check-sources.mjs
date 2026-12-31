@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { indexSources } from "./manual-sources.mjs";
+import "../js/render.js";
+
+const R = globalThis.MechRender;
+globalThis.window = globalThis;
+await import("../js/manuals-data.js");
+const manuals = window.MANUALS;
+const releases = new Map(manuals.map(m => [R.slug(m.name), m]));
+const index = indexSources(releases);
+const context = { manuals, today: "2099-01-01", seriesNames: window.MANUAL_SERIES_NAMES || {} };
+let count = 0;
+for (const [slug, references] of index) {
+  const figure = releases.get(slug);
+  const html = R.releaseInfoHtml(figure, { ...context, references });
+  for (const link of references) {
+    assert.ok(html.includes('href="' + R.escapeHtml(link.url) + '"'), slug);
+    assert.ok(html.includes(R.escapeHtml(link.credit)) && html.includes(R.escapeHtml(link.label)), slug);
+    count++;
+  }
+}
+
+// Exercise each accepted format independently of what is currently in the catalog.
+const release = "strike-gundam";
+const clip = { release, credit: "A & B", label: "<diagram>", url: "https://www.youtube.com/watch?v=T3b4oIXQbP4", at: "12:50" };
+const part = { ...clip, url: "https://www.bilibili.com/video/BV1kXdcYQEnS/?p=2", at: "0:40" };
+const article = { release, credit: "Collector", label: "Page one", url: "https://example.org/instructions" };
+const references = indexSources(releases, [clip, part, article]).get(release);
+assert.deepEqual(references.map(link => link.url), [clip.url + "&t=770s", part.url + "&t=40", article.url]);
+for (const invalid of [
+  { release: "unknown-edition" }, { credit: " " }, { label: "" }, { time: "1:05" },
+  { at: "1:61" }, { at: undefined }, { url: clip.url + "&t=5" }, { url: "https://example.org/article" },
+  { url: "javascript:alert(0)", at: undefined }, { url: "http://example.org", at: undefined },
+  { url: "https://www.bilibili.com/video/invalid", at: undefined }
+]) {
+  assert.throws(() => indexSources(releases, [{ ...clip, ...invalid }]), /entry 1/);
+}
+assert.throws(() => indexSources(releases, [clip, clip]), /duplicate/);
+
+const figure = { ...releases.get(release), pdf: null, manualPhotos: null };
+const html = R.releaseInfoHtml(figure, { ...context, references });
+assert.match(html, /&lt;diagram&gt;/);
+assert.match(html, /A &amp; B/);
+assert.match(html, /issues\/new\?title=/);
+assert.match(html, /edit\/main\/sources\/manuals\.json/);
+assert.equal(R.manualStatus(figure, context.today), "missing");
+const cards = { videoReleases: new Set([release]) };
+assert.match(R.manualCardHtml(figure, cards), /#manual-excerpts/);
+const complete = { ...figure, pdf: "https://example.org/manual.pdf" };
+assert.match(R.manualCardHtml(complete, cards), /Manual PDF/);
+assert.match(R.manualCardHtml(complete, { ...cards, preferVideo: true }), /#manual-excerpts/);
+console.log("Checked " + count + " collector links for " + index.size + " releases.");

@@ -296,6 +296,7 @@
   function manualCardHtml(m, ctx) {
     ctx = ctx || {};
     var external = m.pdf && isExternal(m.pdf);
+    var video = ctx.videoReleases && ctx.videoReleases.has(slug(m.name));
     // Bandai's Japanese list price, then how far the aftermarket is from it.
     var price = priceView(m.msrp, "JPY", false, ctx.money);
     var after = afterHtml(m, ctx.money);
@@ -304,12 +305,14 @@
       name: m.name, href: manualUrl(m.name, ctx), image: m.image, alt: "Metal Build " + m.name, blank: "No photo yet",
       label: [(ctx.seriesNames || {})[m.series] || m.series, m.type].filter(Boolean).join(" · "),
       line: releaseLabel(m.release),
-      status: hasManual(m) ? "" : manualBadge(m, ctx.today),
+      status: hasManual(m) || video ? "" : manualBadge(m, ctx.today),
       price: (price ? '<span class="msrp-value" title="List price in Japan">' + escapeHtml(price.original) + '</span>' +
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') : '') +
         (after ? ' <span class="card-after">' + AFTER_TAG + ' ' + after.gap + '</span>' : ''),
-      out: m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual PDF</span>' + ICON_OPEN + '</a>'
-        : m.manualPhotos ? '<a class="link-btn primary" href="' + escapeHtml(manualUrl(m.name, ctx)) + '#manual" aria-label="Manual photos for ' + escapeHtml(m.name) + '">Manual photos</a>' : ""
+      out: video && (ctx.preferVideo || !hasManual(m)) ? '<a class="link-btn primary" href="' + escapeHtml(manualUrl(m.name, ctx)) + '#manual-excerpts" aria-label="Manual clips for ' + escapeHtml(m.name) + '">Manual clips</a>'
+        : m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual PDF</span>' + ICON_OPEN + '</a>'
+        : m.manualPhotos ? '<a class="link-btn primary" href="' + escapeHtml(manualUrl(m.name, ctx)) + '#manual" aria-label="Manual photos for ' + escapeHtml(m.name) + '">Manual photos</a>'
+        : ""
     }, ctx);
   }
 
@@ -480,6 +483,33 @@
     return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>';
   }
 
+  function collectorLinksHtml(references) {
+    if (!references || !references.length) return "";
+    var clips = references.filter(function (entry) { return entry.at; });
+    var heading = clips.length === references.length ? "Manual excerpts on video" : "Collector sources";
+    var sameCredit = references.every(function (entry) { return entry.credit === references[0].credit; });
+    return '<section id="manual-excerpts" class="manual-excerpts"><header><strong>' + heading + '</strong>' +
+      (sameCredit ? '<small>' + escapeHtml(references[0].credit) + '</small>' : '') + '</header>' +
+      references.map(function (entry) {
+        var time = entry.at ? '<b><span aria-hidden="true">▶</span> ' + escapeHtml(entry.at) + '</b>' : '';
+        return '<a href="' + escapeHtml(entry.url) + '" target="_blank" rel="noopener noreferrer">' + time +
+          '<span>' + escapeHtml(entry.label) + (sameCredit ? '' : '<small>' + escapeHtml(entry.credit) + '</small>') + '</span>' + ICON_OPEN + '</a>';
+      }).join("") + '</section>';
+  }
+
+  function sourceHelp(m) {
+    var repo = "https://github.com/MisterFunable/gundam";
+    var issue = repo + "/issues/new?title=" + encodeURIComponent("Manual source for " + m.name) +
+      "&body=" + encodeURIComponent("Release: " + m.name + "\nhttps://mechenable.com/metal-build/" + slug(m.name) +
+        "/\n\nPublic URL: \nCreator: \nTimestamp (m:ss) or page: \nVisible instructions: \nHow I identified the edition: ");
+    return '<details class="release-help"><summary>Have a manual or video to share?</summary><p>' +
+      sourceLink(issue, "Suggest a source on GitHub") + ' or ' +
+      sourceLink("https://www.instagram.com/mechenable/", "message me on Instagram") + '.</p><p>' +
+      'To open a pull request, ' + sourceLink(repo + "/edit/main/sources/manuals.json", "edit the source index") +
+      ' using <code>' + escapeHtml(slug(m.name)) + '</code>. ' +
+      sourceLink(repo + "/blob/main/CONTRIBUTING.md", "See examples") + '</p></details>';
+  }
+
   function manualLinksHtml(m, ctx) {
     function button(url, label) {
       return '<a class="link-btn primary" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -544,14 +574,13 @@
     var help = "";
     // "nopdf" is a page with no date to go by: the release may not be out yet.
     if (status === "missing" || (status === "nopdf" && (m.guide || beforeTamashiiManuals(m)))) {
-      help = '<details class="release-help"><summary>Have this edition’s manual?</summary><p>' +
-        'If you have a scan or know where one is, <a href="https://www.instagram.com/mechenable/" target="_blank" rel="noopener noreferrer">message me on Instagram</a> or <a href="https://github.com/MisterFunable/gundam/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p></details>';
+      help = sourceHelp(m);
     }
     // The manual comes before the facts: on a phone it has to be on the first screen.
-    return '<div class="release-actions">' + action +
+    return (!hasManual(m) ? collectorLinksHtml(ctx.references) : '') + '<div class="release-actions">' + action +
         (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>' + escapeHtml(m.productLabel || "Tamashii Web") + '</span></a>' : '') +
         (m.mfc ? '<a class="link-btn" href="https://myfigurecollection.net/item/' + escapeHtml(m.mfc) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>MyFigureCollection</span></a>' : '') +
-      '</div>' + help + '<dl class="release-facts">' +
+      '</div>' + (hasManual(m) ? collectorLinksHtml(ctx.references) : '') + help + '<dl class="release-facts">' +
         rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
       '</dl>';
   }

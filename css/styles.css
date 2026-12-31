@@ -1431,6 +1431,34 @@ footer .brand-mark { height: 40px; }
 .manual-links p a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .release-help { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; max-width: 60ch; }
 .release-help summary { cursor: pointer; }
+.release-help code { overflow-wrap: anywhere; user-select: all; }
+.manual-excerpts {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 18px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+  overflow-wrap: anywhere;
+}
+.release-actions + .manual-excerpts { margin-top: 18px; }
+.manual-excerpts header { display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline; justify-content: space-between; }
+.manual-excerpts small { display: block; font-size: 13px; color: var(--ink-soft); font-weight: 400; }
+.manual-excerpts a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.manual-excerpts a:hover, .manual-excerpts a:focus-visible { border-color: var(--rx-blue); color: var(--rx-blue); }
+.manual-excerpts b { min-width: 62px; white-space: nowrap; color: var(--rx-blue); font-variant-numeric: tabular-nums; }
+.manual-excerpts b span { font-size: 11px; }
+.manual-excerpts .icon { margin-left: auto; flex: none; width: 15px; height: 15px; color: var(--ink-soft); }
 .release-sources { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.7; max-width: 62ch; }
 .release-money { margin-top: 18px; display: flex; align-items: flex-start; gap: 14px; }
 .release-money .rate-note { margin: 10px 0 0; }

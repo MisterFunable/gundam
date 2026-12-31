@@ -2,6 +2,10 @@
 
 A small static site for keeping mech reference in one place. The Metal Build line is the first collection: instruction manuals and the third-party expansion sets and replacement parts for those figures. Served at [mechenable.com](https://mechenable.com/).
 
+## Contribute a manual or video
+
+Found a page we missed? [Send a source or propose an edit](CONTRIBUTING.md). The [video index](https://mechenable.com/metal-build/?manual=video) links to the moment each diagram appears. These excerpts are separate from the count of complete manuals.
+
 ## Local dev
 
 The site itself runs with no build step. One Node script (no dependencies) writes the pages search engines read; run it after changing the data. Use the Makefile:
@@ -12,6 +16,7 @@ make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
 make pages          # regenerate release, catalog, history and insights pages plus sitemap.xml from the data (needs node)
 make check          # fails if a deploy file is missing or the generated pages are stale
+make check-sources  # validate collector links, release names and timestamps without regenerating pages
 make icons          # regenerate favicons, app icons + OG image from the artwork in assets/icons/
 make thumbs         # regenerate WebP card and zoom images (needs cwebp)
 make thumbs-alt     # regenerate WebP thumbnails for the alternatives images only
@@ -29,6 +34,7 @@ history/index.html          # GENERATED: Metal Build history and Japanese launch
 insights/index.html         # GENERATED: resale scenarios, series comparisons and import examples
 sitemap.xml                 # GENERATED: every page search engines should list, with the day its content last changed
 tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html
+sources/manuals.json        # Collector contributions, one entry per timestamp or reference
 tools/price-history.json    # Dated Netoff buyback offers and Yahoo! Japan auction results in yen
 tools/auction-archive.json  # Historical bids, dates, conditions, bid counts and archive links
 tools/marketplace-sales.json # Dated eBay sold prices and undated Mercari Japan orders by edition

@@ -64,7 +64,11 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 pages: ## Regenerate metal-build/ (with a page per release), mb-alternatives/, insights/, history/ and sitemap.xml from the data (needs node)
 	@$(NODE) tools/build-pages.mjs
 
-check: ## Verify SEO/deploy files are present and the generated pages match the data
+.PHONY: check-sources
+check-sources: ## Check the collector source index without rebuilding the site
+	@$(NODE) tools/check-sources.mjs
+
+check: check-sources ## Verify SEO/deploy files are present and the generated pages match the data
 	@$(NODE) tools/check-data.js
 	@$(NODE) tools/check-insights.js
 	@$(NODE) tools/check-history.mjs
