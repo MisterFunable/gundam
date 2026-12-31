@@ -39,6 +39,18 @@ Use a YouTube watch URL or a Bilibili video URL such as `https://www.bilibili.co
 
 For articles, photos or PDFs, leave out `at`. Link to the original public HTTPS source and credit the creator. Leave the media on the creator’s site. If you found a complete manual, mention that in your submission so the maintainer can verify every page and update the manual count.
 
+For a partial manual in a public photo gallery, you can also include `photo` to open the diagram directly. Keep the original listing in `url` so readers can verify the edition. Include the photo number and mention any obscured areas. List each useful photo separately, with the same credit for photos from the same listing.
+
+```json
+{
+  "release": "00-gundam-trans-am-raiser",
+  "credit": "お宝創庫 on Mercari (photo 5)",
+  "url": "https://jp.mercari.com/shops/product/rJdTZaBBUDxcC9yatpJW38",
+  "photo": "https://assets.mercari-shops-static.com/-/large/plain/czLx5koEiSGPBrFcmVpS7S.jpg@jpg",
+  "label": "2011 manual cover"
+}
+```
+
 ## Review and publish
 
 Run `make check-sources` to validate the index locally. Reviewers should open each link, confirm the edition and check the diagrams at the stated time. For a data-only submission, the maintainer runs `make pages` and `make check` and commits the regenerated files before publishing. The index alone never changes whether a release has a complete manual.

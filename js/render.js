@@ -485,16 +485,21 @@
 
   function collectorLinksHtml(references) {
     if (!references || !references.length) return "";
-    var clips = references.filter(function (entry) { return entry.at; });
-    var heading = clips.length === references.length ? "Manual excerpts on video" : "Reference material";
-    var sameCredit = references.every(function (entry) { return entry.credit === references[0].credit; });
+    var heading = references.every(function (entry) { return entry.at; }) ? "Manual excerpts on video" :
+      references.every(function (entry) { return entry.photo; }) ? "Manual photos (partial)" : "Reference material";
+    var sameCredit = references.every(function (entry) { return !entry.photo && entry.credit === references[0].credit; });
+    var sources = new Map();
+    references.forEach(function (entry) {
+      if (entry.photo) sources.set(entry.url, sourceLink(entry.url, entry.credit));
+    });
     return '<section id="manual-excerpts" class="manual-excerpts"><header><strong>' + heading + '</strong>' +
       (sameCredit ? '<small>' + escapeHtml(references[0].credit) + '</small>' : '') + '</header>' +
       references.map(function (entry) {
         var time = entry.at ? '<b><span aria-hidden="true">▶</span> ' + escapeHtml(entry.at) + '</b>' : '';
-        return '<a href="' + escapeHtml(entry.url) + '" target="_blank" rel="noopener noreferrer">' + time +
-          '<span>' + escapeHtml(entry.label) + (sameCredit ? '' : '<small>' + escapeHtml(entry.credit) + '</small>') + '</span>' + ICON_OPEN + '</a>';
-      }).join("") + '</section>';
+        return '<a href="' + escapeHtml(entry.photo || entry.url) + '" target="_blank" rel="noopener noreferrer">' + time +
+          '<span>' + escapeHtml(entry.label) + (sameCredit || entry.photo ? '' : '<small>' + escapeHtml(entry.credit) + '</small>') + '</span>' + ICON_OPEN + '</a>';
+      }).join("") +
+      (sources.size ? '<small class="photo-credits">' + Array.from(sources.values()).join("<br>") + '</small>' : '') + '</section>';
   }
 
   function sourceHelp(m) {

@@ -15,6 +15,7 @@ for (const [slug, references] of index) {
   const html = R.releaseInfoHtml(figure, { ...context, references });
   for (const link of references) {
     assert.ok(html.includes('href="' + R.escapeHtml(link.url) + '"'), slug);
+    if (link.photo) assert.ok(html.includes('href="' + R.escapeHtml(link.photo) + '"'), slug);
     assert.ok(html.includes(R.escapeHtml(link.credit)) && html.includes(R.escapeHtml(link.label)), slug);
     count++;
   }
@@ -38,6 +39,18 @@ for (const invalid of [
 assert.throws(() => indexSources(releases, [clip, clip]), /duplicate/);
 
 const figure = { ...releases.get(release), pdf: null, manualPhotos: null };
+const photo = { ...article, photo: "https://example.org/stand.jpg" };
+const detail = { ...photo, photo: "https://example.org/close-up.jpg", label: "Lock detail" };
+const photos = indexSources(releases, [photo, detail]).get(release);
+const partial = R.releaseInfoHtml(figure, { ...context, references: photos });
+assert.ok(partial.includes("Manual photos (partial)"));
+assert.ok(partial.includes(photo.photo) && partial.includes(detail.photo));
+assert.equal(partial.split(article.url).length - 1, 1, "credit a shared listing once");
+assert.throws(() => indexSources(releases, [photo, photo]), /duplicate/);
+assert.throws(() => indexSources(releases, [{ ...clip, photo: detail.photo }]), /separate entries/);
+for (const invalid of ["javascript:alert(0)", "http://example.org/image", "https://user@example.org", null, article.url]) {
+  assert.throws(() => indexSources(releases, [{ ...article, photo: invalid }]), /entry 1/);
+}
 const html = R.releaseInfoHtml(figure, { ...context, references });
 assert.match(html, /&lt;diagram&gt;/);
 assert.match(html, /A &amp; B/);

@@ -1442,7 +1442,8 @@ footer .brand-mark { height: 40px; }
 .release-actions + .manual-excerpts { margin-top: 18px; }
 .manual-excerpts header { display: flex; flex-wrap: wrap; gap: 3px 12px; align-items: baseline; justify-content: space-between; }
 .manual-excerpts small { display: block; font-size: 13px; color: var(--ink-soft); font-weight: 400; }
-.manual-excerpts a {
+.manual-excerpts .photo-credits a { display: inline-block; padding: 4px 0; color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
+.manual-excerpts > a {
   display: flex;
   gap: 10px;
   align-items: center;
@@ -1455,7 +1456,7 @@ footer .brand-mark { height: 40px; }
   font-size: 14px;
   font-weight: 600;
 }
-.manual-excerpts a:hover, .manual-excerpts a:focus-visible { border-color: var(--rx-blue); color: var(--rx-blue); }
+.manual-excerpts > a:hover, .manual-excerpts > a:focus-visible { border-color: var(--rx-blue); color: var(--rx-blue); }
 .manual-excerpts b { min-width: 62px; white-space: nowrap; color: var(--rx-blue); font-variant-numeric: tabular-nums; }
 .manual-excerpts b span { font-size: 11px; }
 .manual-excerpts .icon { margin-left: auto; flex: none; width: 15px; height: 15px; color: var(--ink-soft); }
