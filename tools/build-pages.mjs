@@ -143,10 +143,10 @@ function page({ path, key = path, section = path, attrs = "", title, description
   const url = SITE + path + "/";
   const root = "../".repeat(path.split("/").length);
   let head = rebase(shared("head"), root);
-  // The subtitle reader is the only page with a click-to-load video frame.
+  // Only the chapter guide embeds video, and only after a click.
   if (key === "revealed-chronicle") {
-    head = head.replace("default-src 'none';", "default-src 'none'; frame-src https://v.qq.com/txp/iframe/player.html;")
-      .replace("and the exchange rates may load.", "and the exchange rates load by default. Tencent Video loads on request.");
+    head = head.replace("default-src 'none';", "default-src 'none'; frame-src https://v.qq.com/txp/iframe/player.html https://www.youtube-nocookie.com/embed/;")
+      .replace("and the exchange rates may load.", "and the exchange rates load by default. Tencent Video and YouTube load on request.");
   }
   const size = image.width ? `
   <meta property="og:image:width" content="${image.width}">

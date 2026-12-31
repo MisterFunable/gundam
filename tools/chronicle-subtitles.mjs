@@ -43,7 +43,7 @@ export function subtitlesFor({ id, duration, name }) {
   }).join(" ");
   const videoUrl = "https://v.qq.com/txp/iframe/player.html?vid=" + video;
   const html = `
-        <section class="subtitle-reader" id="${id}-subtitles" aria-labelledby="${id}-heading" tabindex="-1">
+        <section class="chronicle-player subtitle-reader" id="${id}-subtitles" aria-labelledby="${id}-heading" tabindex="-1">
           <div class="reader-heading">
             <h2 id="${id}-heading">${name} subtitles</h2>
             <a href="#${id}" aria-label="Close subtitles and return to ${name}">Close ×</a>
@@ -62,6 +62,11 @@ export function subtitlesFor({ id, duration, name }) {
                 <button type="button" data-embed="${videoUrl}" class="btn">Load ${name} on Tencent Video</button>
               </div>
               <div class="reader-cue" aria-hidden="true"></div>
+              <div class="reader-sync" hidden>
+                <span role="status"></span>
+                <button type="button" data-fullscreen hidden>Full screen with subtitles</button>
+                <button type="button" data-unload>Captions only</button>
+              </div>
               <div class="reader-controls">
                 <button type="button" data-play>Start captions</button>
                 <button type="button" data-shift="-1" aria-label="Move captions back one second">−1s</button>
@@ -69,7 +74,7 @@ export function subtitlesFor({ id, duration, name }) {
                 <output>0:00</output>
                 <input type="range" min="0" max="${Math.ceil(cues.at(-1).end)}" step="0.25" value="0" aria-label="Caption time">
               </div>
-              <p>The timer runs separately. Start it when the video starts and adjust it to match the player.</p>
+              <p class="reader-hint">Load the video to sync automatically, or use the controls above to read at your own pace.</p>
             </div>
             <ol class="reader-lines" aria-label="${name} dialogue">${cues.map(c => `
               <li data-start="${c.start}" data-end="${c.end}"><time>${clock(c.start).slice(3,8)}</time><div><span lang="ja">${c["ja-ruby"]}</span><span lang="en">${c.en}</span></div></li>`).join("")}
@@ -78,5 +83,5 @@ export function subtitlesFor({ id, duration, name }) {
           <div class="reader-downloads"><strong>Download WebVTT</strong> ${downloads}</div>
           <p>Fan translations of <a href="${source}" target="_blank" rel="noopener noreferrer">AE Media’s Chinese captions</a>. Japanese wording may differ from the audio. Timed to the story on <a href="${videoUrl}" target="_blank" rel="noopener noreferrer">Tencent Video</a>, excluding the product promo.</p>
         </section>`;
-  return { html, files };
+  return { html, files, videoUrl };
 }

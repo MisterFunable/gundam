@@ -14,8 +14,8 @@
 
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- Only this site's own files, Google Fonts and the exchange rates load by default. Tencent Video loads on request. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://v.qq.com/txp/iframe/player.html; script-src 'self'; connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+  <!-- Only this site's own files, Google Fonts and the exchange rates load by default. Tencent Video and YouTube load on request. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://v.qq.com/txp/iframe/player.html https://www.youtube-nocookie.com/embed/; script-src 'self'; connect-src https://cdn.jsdelivr.net https://latest.currency-api.pages.dev; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'self'">
   <!-- Icons -->
   <link rel="icon" href="../assets/icons/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -148,14 +148,14 @@
 
   <main id="main">
     <section class="tab-panel is-active" data-panel="revealed-chronicle">
-      <div class="hero chronicle-hero">
+      <div class="hero chronicle-hero" id="chronicle">
         <div class="container hero-inner">
           <div>
             <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../metal-build/?series=00">Metal Build</a></nav>
             <h1><span>Mobile Suit Gundam 00</span>Revealed Chronicle</h1>
             <p>Three short stories follow Celestial Being’s Double Drive experiments during and after the first season of <i>Gundam 00</i>.</p>
             <div class="line-links">
-              <a href="https://www.youtube.com/watch?v=fOfp4z8EG0Q" target="_blank" rel="noopener noreferrer">Official trailer <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
+              <a href="#trailer" data-watch>Official trailer · YouTube</a>
               <a href="https://tamashiiweb.com/item_character/gundam_oo_rc/?wovn=en" target="_blank" rel="noopener noreferrer">Story and cast <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
             </div>
           </div>
@@ -172,14 +172,13 @@
           <div class="chapter-body">
             <div class="chapter-heading"><h2>Devise</h2><span>April 2022</span></div>
             <p>After Setsuna’s mission in Azadistan, Celestial Being tests the Double Drive system on Exia and Dynames.</p>
-            <small>English and Chinese captions · KY\\JustKY</small>
+            <small>YouTube · English and Chinese CC</small>
             <div class="chapter-actions">
-              <a class="btn btn-primary" href="https://www.youtube.com/watch?v=nVLtUO5vR0w" target="_blank" rel="noopener noreferrer" aria-label="Watch Devise on YouTube">
-                <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>Watch on YouTube
+              <a class="btn btn-primary needs-js" data-watch href="#devise-video" aria-label="Watch Devise on this page">
+                <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>Watch here
               </a>
-              <a href="https://www.nicovideo.jp/watch/sm40274185" target="_blank" rel="noopener noreferrer" aria-label="Devise on Nico Nico">Nico Nico <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
             </div>
-            <span class="read-subs">English available on YouTube CC</span>
+            <div class="chapter-sources"><a href="https://www.youtube.com/watch?v=nVLtUO5vR0w" target="_blank" rel="noopener noreferrer" aria-label="Devise on YouTube">YouTube <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a><a href="https://www.nicovideo.jp/watch/sm40274185" target="_blank" rel="noopener noreferrer" aria-label="Devise on Nico Nico">Nico Nico <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a></div>
           </div>
         </li>
         <li id="gn-arms" class="chapter">
@@ -190,14 +189,14 @@
           <div class="chapter-body">
             <div class="chapter-heading"><h2>GN Arms</h2><span>November 2022</span></div>
             <p>With the UN’s new GN-X units closing in, Lasse brings the GN Arms to the Ptolemaios and considers deploying the Astraea II.</p>
-            <small>Japanese audio · Chinese subtitles on Bilibili</small>
+            <small>Tencent Video · English + 日本語 · Furigana</small>
             <div class="chapter-actions">
-              <a class="btn btn-primary" href="https://www.nicovideo.jp/watch/sm41390109" target="_blank" rel="noopener noreferrer" aria-label="Watch GN Arms on Nico Nico">
-                <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>Watch on Nico Nico
+              <a class="btn btn-primary needs-js" data-watch href="#gn-arms-subtitles" aria-label="Watch GN Arms on this page">
+                <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>Watch with subtitles
               </a>
-              <a href="https://www.bilibili.com/video/BV1Ch4y1s7QN/" target="_blank" rel="noopener noreferrer" aria-label="GN Arms on Bilibili">Bilibili <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
+              <a class="read-subs" href="#gn-arms-subtitles" aria-label="Read GN Arms in English and Japanese">Transcript ↓</a>
             </div>
-            <a class="read-subs" href="#gn-arms-subtitles" aria-label="Open English and Japanese subtitles for GN Arms">Subtitles · English / <span lang="ja">日本語</span> ↓</a>
+            <div class="chapter-sources"><a href="https://v.qq.com/txp/iframe/player.html?vid=l3365qjzkgi" target="_blank" rel="noopener noreferrer" aria-label="GN Arms on Tencent">Tencent <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a><a href="https://www.nicovideo.jp/watch/sm41390109" target="_blank" rel="noopener noreferrer" aria-label="GN Arms on Nico Nico">Nico Nico <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a><a href="https://www.bilibili.com/video/BV1Ch4y1s7QN/" target="_blank" rel="noopener noreferrer" aria-label="GN Arms on Bilibili">Bilibili <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a></div>
           </div>
         </li>
         <li id="astraea-ii" class="chapter">
@@ -208,20 +207,45 @@
           <div class="chapter-body">
             <div class="chapter-heading"><h2>Astraea II</h2><span>May 2023</span></div>
             <p>As Celestial Being rebuilds at Lagrange 3, Ian sends Tieria to test the Proto XN Unit aboard the Astraea II.</p>
-            <small>Chinese subtitles · Figure promo after 6:30</small>
+            <small>Tencent Video · English + 日本語 · Furigana</small>
             <div class="chapter-actions">
-              <a class="btn btn-primary" href="https://v.qq.com/txp/iframe/player.html?vid=y3516x91qgq" target="_blank" rel="noopener noreferrer" aria-label="Watch Astraea II on Tencent Video">
-                <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>Watch on Tencent Video
+              <a class="btn btn-primary needs-js" data-watch href="#astraea-ii-subtitles" aria-label="Watch Astraea II on this page">
+                <svg width="13" height="14" viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1v12l11-6z" fill="currentColor"/></svg>Watch with subtitles
               </a>
-              <a href="https://www.aemedia.org/2023/06/gundam-00-revealed-chronicle-ep3-astraea2.html" target="_blank" rel="noopener noreferrer" aria-label="Astraea II on AE Media">AE Media <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
+              <a class="read-subs" href="#astraea-ii-subtitles" aria-label="Read Astraea II in English and Japanese">Transcript ↓</a>
             </div>
-            <a class="read-subs" href="#astraea-ii-subtitles" aria-label="Open English and Japanese subtitles for Astraea II">Subtitles · English / <span lang="ja">日本語</span> ↓</a>
+            <div class="chapter-sources"><a href="https://v.qq.com/txp/iframe/player.html?vid=y3516x91qgq" target="_blank" rel="noopener noreferrer" aria-label="Astraea II on Tencent">Tencent <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a><a href="https://www.aemedia.org/2023/06/gundam-00-revealed-chronicle-ep3-astraea2.html" target="_blank" rel="noopener noreferrer" aria-label="Astraea II on AE Media">AE Media <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a></div>
           </div>
         </li>
         </ol>
-        <p class="chapter-note">All three chapters have Japanese audio. Chapters 2 and 3 include a bilingual reader with optional furigana.</p>
+        <details class="chapter-note">
+          <summary>Original YouTube uploads · Private</summary>
+          <a href="https://www.youtube.com/watch?v=LLtzyOBQCJc" target="_blank" rel="noopener noreferrer">Devise <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a> <a href="https://www.youtube.com/watch?v=cU3SV0D7DpU" target="_blank" rel="noopener noreferrer">GN Arms <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a> <a href="https://www.youtube.com/watch?v=_BwMhfx6sm8" target="_blank" rel="noopener noreferrer">Astraea II <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a>
+        </details>
 
-        <section class="subtitle-reader" id="gn-arms-subtitles" aria-labelledby="gn-arms-heading" tabindex="-1">
+        <section class="chronicle-player youtube-player" id="trailer" aria-labelledby="trailer-heading" tabindex="-1">
+          <div class="reader-heading">
+            <h2 id="trailer-heading">Official trailer</h2>
+            <a href="#chronicle" aria-label="Close Official trailer">Close ×</a>
+          </div>
+          <div class="reader-video needs-js">
+            <button type="button" data-embed="https://www.youtube-nocookie.com/embed/fOfp4z8EG0Q?playsinline=1&amp;cc_lang_pref=en&amp;cc_load_policy=1" class="btn">Load Official trailer on YouTube</button>
+          </div>
+          <p>Gundam Channel International · 1:17 <a href="https://www.youtube.com/watch?v=fOfp4z8EG0Q" target="_blank" rel="noopener noreferrer">Open on YouTube <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a></p>
+        </section>
+
+        <section class="chronicle-player youtube-player" id="devise-video" aria-labelledby="devise-video-heading" tabindex="-1">
+          <div class="reader-heading">
+            <h2 id="devise-video-heading">Devise</h2>
+            <a href="#devise" aria-label="Close Devise">Close ×</a>
+          </div>
+          <div class="reader-video needs-js">
+            <button type="button" data-embed="https://www.youtube-nocookie.com/embed/nVLtUO5vR0w?playsinline=1&amp;cc_lang_pref=en&amp;cc_load_policy=1" class="btn">Load Devise on YouTube</button>
+          </div>
+          <p>KY\\JustKY · Select CC for English or Chinese. <a href="https://www.youtube.com/watch?v=nVLtUO5vR0w" target="_blank" rel="noopener noreferrer">Open on YouTube <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg></a></p>
+        </section>
+
+        <section class="chronicle-player subtitle-reader" id="gn-arms-subtitles" aria-labelledby="gn-arms-heading" tabindex="-1">
           <div class="reader-heading">
             <h2 id="gn-arms-heading">GN Arms subtitles</h2>
             <a href="#gn-arms" aria-label="Close subtitles and return to GN Arms">Close ×</a>
@@ -240,6 +264,11 @@
                 <button type="button" data-embed="https://v.qq.com/txp/iframe/player.html?vid=l3365qjzkgi" class="btn">Load GN Arms on Tencent Video</button>
               </div>
               <div class="reader-cue" aria-hidden="true"></div>
+              <div class="reader-sync" hidden>
+                <span role="status"></span>
+                <button type="button" data-fullscreen hidden>Full screen with subtitles</button>
+                <button type="button" data-unload>Captions only</button>
+              </div>
               <div class="reader-controls">
                 <button type="button" data-play>Start captions</button>
                 <button type="button" data-shift="-1" aria-label="Move captions back one second">−1s</button>
@@ -247,7 +276,7 @@
                 <output>0:00</output>
                 <input type="range" min="0" max="377" step="0.25" value="0" aria-label="Caption time">
               </div>
-              <p>The timer runs separately. Start it when the video starts and adjust it to match the player.</p>
+              <p class="reader-hint">Load the video to sync automatically, or use the controls above to read at your own pace.</p>
             </div>
             <ol class="reader-lines" aria-label="GN Arms dialogue">
               <li data-start="2.75" data-end="6"><time>00:02</time><div><span lang="ja">ユニオン、ＡＥＵ、そして<ruby>人類革新連盟<rt>じんるいかくしんれんめい</rt></ruby>が、</span><span lang="en">The Union, the AEU and the Human Reform League</span></div></li>
@@ -341,7 +370,7 @@
           <div class="reader-downloads"><strong>Download WebVTT</strong> <a href="subtitles/gn-arms.en.vtt" download lang="en">English</a> <a href="subtitles/gn-arms.ja.vtt" download lang="ja">日本語</a> <a href="subtitles/gn-arms.ja-ruby.vtt" download lang="ja">日本語 + ふりがな</a></div>
           <p>Fan translations of <a href="https://www.aemedia.org/2022/11/gundam-00-revealed-chronicle-ep2-gn-arms.html" target="_blank" rel="noopener noreferrer">AE Media’s Chinese captions</a>. Japanese wording may differ from the audio. Timed to the story on <a href="https://v.qq.com/txp/iframe/player.html?vid=l3365qjzkgi" target="_blank" rel="noopener noreferrer">Tencent Video</a>, excluding the product promo.</p>
         </section>
-        <section class="subtitle-reader" id="astraea-ii-subtitles" aria-labelledby="astraea-ii-heading" tabindex="-1">
+        <section class="chronicle-player subtitle-reader" id="astraea-ii-subtitles" aria-labelledby="astraea-ii-heading" tabindex="-1">
           <div class="reader-heading">
             <h2 id="astraea-ii-heading">Astraea II subtitles</h2>
             <a href="#astraea-ii" aria-label="Close subtitles and return to Astraea II">Close ×</a>
@@ -360,6 +389,11 @@
                 <button type="button" data-embed="https://v.qq.com/txp/iframe/player.html?vid=y3516x91qgq" class="btn">Load Astraea II on Tencent Video</button>
               </div>
               <div class="reader-cue" aria-hidden="true"></div>
+              <div class="reader-sync" hidden>
+                <span role="status"></span>
+                <button type="button" data-fullscreen hidden>Full screen with subtitles</button>
+                <button type="button" data-unload>Captions only</button>
+              </div>
               <div class="reader-controls">
                 <button type="button" data-play>Start captions</button>
                 <button type="button" data-shift="-1" aria-label="Move captions back one second">−1s</button>
@@ -367,7 +401,7 @@
                 <output>0:00</output>
                 <input type="range" min="0" max="387" step="0.25" value="0" aria-label="Caption time">
               </div>
-              <p>The timer runs separately. Start it when the video starts and adjust it to match the player.</p>
+              <p class="reader-hint">Load the video to sync automatically, or use the controls above to read at your own pace.</p>
             </div>
             <ol class="reader-lines" aria-label="Astraea II dialogue">
               <li data-start="3.5" data-end="7"><time>00:03</time><div><span lang="ja">ガンダム<ruby>掃討<rt>そうとう</rt></ruby><ruby>作戦<rt>さくせん</rt></ruby>「フォーリンエンジェル」は、</span><span lang="en">Operation Fallen Angels, the offensive against the Gundams,</span></div></li>
