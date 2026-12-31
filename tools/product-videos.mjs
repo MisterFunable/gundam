@@ -51,6 +51,7 @@ export function indexProductVideos(releases, entries) {
 
 // Launch articles stay out of the video filter, even when a publisher embeds a clip.
 const publications = new Map([
+  ["www.atpress.ne.jp", ["@Press", "Japanese"]],
   ["tw.gundam-official.com", ["Gundam Official", "Traditional Chinese"]],
   ["gundam-official.com", ["Gundam Official", "Japanese"]],
   ["hobby.dengeki.com", ["Dengeki Hobby", "Japanese"]],
@@ -62,17 +63,30 @@ export function indexAnnouncements(releases, entries) {
   const index = new Map();
   for (const [i, entry] of entries.entries()) {
     const error = message => { throw new Error(`sources/announcements.json entry ${i + 1}: ${message}`); };
-    const { release, url } = entry || {};
+    const { release, url, issuer, featured } = entry || {};
     if (!releases.has(release)) error("unknown release " + release);
-    if (index.has(release)) error("duplicate announcement for " + release);
-    if (Object.keys(entry).length !== 2 || typeof url !== "string" || !URL.canParse(url)) error("expected release and url");
+    if (Object.keys(entry).some(key => !["release", "url", "issuer", "featured"].includes(key))) error("unknown field");
+    if (typeof url !== "string" || !URL.canParse(url)) error("expected an article URL");
+    if (featured !== undefined && typeof featured !== "boolean") error("expected a boolean for featured");
     const link = new URL(url);
     const publication = publications.get(link.host);
     if (!publication || link.protocol !== "https:" || link.username || link.password || link.pathname === "/") {
       error("expected an HTTPS article from a known publisher");
     }
     const [publisher, language] = publication;
-    index.set(release, { url: link.href, publisher, language });
+    // The syndication service hosts releases from many companies.
+    if (link.host === "www.atpress.ne.jp") {
+      if (issuer !== "Bandai" || !/^\/news\/\d+$/.test(link.pathname)) error("expected a Bandai press release");
+    } else if (issuer !== undefined) error("issuer is only used for syndicated press releases");
+    if (!index.has(release)) index.set(release, []);
+    const articles = index.get(release);
+    if (articles.some(article => article.url === link.href)) error("duplicate announcement for " + release);
+    if (featured && articles.some(article => article.featured)) error("multiple featured announcements for " + release);
+    articles.push({ url: link.href, publisher, language, issuer, featured });
   }
   return index;
+}
+
+export function releaseMedia(videos = [], articles = []) {
+  return [...articles.filter(a => a.featured), ...videos, ...articles.filter(a => !a.featured)];
 }

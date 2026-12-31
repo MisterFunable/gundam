@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { indexSources } from "./manual-sources.mjs";
-import { indexProductVideos, indexAnnouncements } from "./product-videos.mjs";
+import { indexProductVideos, indexAnnouncements, releaseMedia } from "./product-videos.mjs";
 import "../js/render.js";
 
 const R = globalThis.MechRender;
@@ -110,10 +110,21 @@ const productIndex = indexProductVideos(releases, entries);
 console.log("Checked " + entries.length + " product video links for " + productIndex.size + " releases.");
 
 const notice = { release, url: "https://hobby.dengeki.com/news/411875/" };
-assert.equal(indexAnnouncements(releases, [notice]).get(release).language, "Japanese");
+const press = { release, url: "https://www.atpress.ne.jp/news/49048", issuer: "Bandai", featured: true };
+const articles = indexAnnouncements(releases, [notice, press]).get(release);
+assert.equal(articles[0].language, "Japanese");
+assert.equal(articles[1].issuer, "Bandai");
+assert.deepEqual(releaseMedia(videos, articles), [articles[1], ...videos, articles[0]]);
+assert.deepEqual(releaseMedia(videos), videos);
+assert.deepEqual(releaseMedia(undefined, articles), [articles[1], articles[0]]);
 assert.throws(() => indexAnnouncements(releases, [notice, notice]), /duplicate/);
+assert.throws(() => indexAnnouncements(releases, [press, { ...notice, featured: true }]), /multiple featured/);
+for (const invalid of [
+  { ...notice, issuer: "Bandai" }, { ...notice, featured: "true" }, { ...notice, title: "test" },
+  { ...press, issuer: undefined }, { ...press, url: "https://www.atpress.ne.jp/company/123" }
+]) assert.throws(() => indexAnnouncements(releases, [invalid]), /entry 1/);
 for (const url of ["https://example.org/news/", "http://figsoku.net/story", "https://hobby.dengeki.com/", "javascript:void(0)"]) {
   assert.throws(() => indexAnnouncements(releases, [{ release, url }]), /entry 1/);
 }
 const notices = indexAnnouncements(releases, JSON.parse(readFileSync(new URL("../sources/announcements.json", import.meta.url), "utf8")));
-console.log("Checked " + notices.size + " written announcements.");
+console.log("Checked " + [...notices.values()].flat().length + " written announcements for " + notices.size + " releases.");

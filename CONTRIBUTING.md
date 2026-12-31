@@ -29,7 +29,9 @@ Choose the video kind that best describes what viewers will see.
 
 Give the full runtime in minutes and seconds. For longer programs add an optional `at` such as `"12:35"` to start at the product segment. A video featuring several releases can have one row per edition. In the pull request, mention where the edition is identified. For option sets, look for the separate package or a demonstration of the included parts.
 
-Keep contemporary launch and preorder articles in [sources/announcements.json](sources/announcements.json) alongside videos. Use `release` and `url`. The publisher and language come from the domain list in [tools/product-videos.mjs](tools/product-videos.mjs). These articles appear only on the release page.
+Keep contemporary launch and preorder articles in [sources/announcements.json](sources/announcements.json) alongside videos. Add one row per article with `release` and `url`. The publisher and language come from the domain list in [tools/product-videos.mjs](tools/product-videos.mjs). For Bandai press releases syndicated by @Press, verify the company named on the page and include `"issuer": "Bandai"`.
+
+If the only videos are collector reviews or unboxings, use `"featured": true` on one official announcement to show it above the videos. Other articles follow the videos. The Product videos filter always opens the first video. When linking a shared promo, check the title and closing cards for each product name and credit the channel that uploaded the copy.
 
 ## Manuals and assembly footage
 

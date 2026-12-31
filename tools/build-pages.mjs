@@ -24,7 +24,7 @@ import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
 import { indexSources } from "./manual-sources.mjs";
-import { indexProductVideos, indexAnnouncements } from "./product-videos.mjs";
+import { indexProductVideos, indexAnnouncements, releaseMedia } from "./product-videos.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://mechenable.com/";
@@ -377,19 +377,18 @@ function productVideoLink(video) {
 }
 
 function announcementLink(article) {
+  const label = article.issuer ? article.issuer + " press release" : "Read announcement";
   return `<a class="release-announcement" href="${esc(article.url)}" target="_blank" rel="noopener noreferrer">
             <svg width="30" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>
-            <span>Read announcement<small>${esc(article.publisher)} · ${esc(article.language)}</small></span>${R.ICON_OPEN}
+            <span>${esc(label)}<small>${esc(article.publisher)} · ${esc(article.language)}</small></span>${R.ICON_OPEN}
           </a>`;
 }
 
 function releasePage(m) {
   const root = "../../";
   const slug = R.slug(m.name);
-  const videos = productVideos.get(slug) || [];
-  const article = announcements.get(slug);
-  const media = article ? [...videos, article] : videos;
-  const mediaLinks = videos.map(productVideoLink).join("") + (article ? announcementLink(article) : "");
+  const media = releaseMedia(productVideos.get(slug), announcements.get(slug));
+  const mediaLinks = media.map(link => link.publisher ? announcementLink(link) : productVideoLink(link)).join("");
   // today: null for the same reason as in the list.
   const references = collectorSources.get(slug);
   const sourceAttr = references ? ` data-manual-sources="${esc(JSON.stringify(references))}"` : "";
