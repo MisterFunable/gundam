@@ -1419,6 +1419,15 @@ footer .brand-mark { height: 40px; }
 .release-facts > div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .release-facts > div:first-child { border-top: 1px solid var(--line); }
 .release-facts dt { color: var(--ink-soft); font-size: 14px; }
+.origin-logo { margin-top: 6px; width: 104px; height: 40px; object-fit: contain; object-position: left center; }
+/* G Generation's marks have transparent margins built into the canvas. */
+.origin-logo.is-wide, .origin-logo.is-padded { object-fit: cover; object-position: center; }
+.origin-logo.is-padded { width: 72px; }
+@media (prefers-color-scheme: dark) {
+  .origin-logo { background: #fff; border-radius: 4px; object-position: center; padding: 3px; }
+  .origin-logo.is-wide, .origin-logo.is-padded { padding-block: 1px; }
+}
+.origin-logo.is-reverse { background: #1b2a4e; border-radius: 4px; padding: 5px; object-position: center; }
 .release-facts dd { margin: 0; font-weight: 600; }
 .release-facts a, .release-help a, .release-sources a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }
 .release-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -1481,6 +1490,8 @@ footer .brand-mark { height: 40px; }
 .mech-about th, .mech-about td, .price-check th, .price-check td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .mech-about thead th, .price-check thead th { color: var(--ink-soft); font-weight: 400; }
 .mech-about tbody th, .price-check tbody th { font-weight: 600; }
+.mech-about td.weapon-set { width: 46%; vertical-align: middle; overflow-wrap: anywhere; }
+.weapon-set span { display: block; font-size: 13px; }
 .price-check tbody th span { display: block; font-weight: 400; }
 .price-check td:last-child { color: var(--ink-soft); }
 .price-check a { color: var(--rx-blue); text-decoration: underline; text-underline-offset: 3px; }

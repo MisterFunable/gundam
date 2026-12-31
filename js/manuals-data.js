@@ -54,12 +54,12 @@ window.MANUALS = [
     pdf: "https://tamashiiweb.com/storage/images/products/imported/item_0000014713_YcMekuyB_300.pdf",
     release: "2024-04", product: "https://tamashiiweb.com/item/14713/", msrp: 24200,
     design: "gnarms", forFigure: "Gundam Dynames",
-    note: "To build the Super Substratospheric Altitude Gun for Dynames, split the GN Twin Rifle, fit the sensor to one rifle and unfold the shield into a tripod. The manual shows the setup on pages 7–8." },
+    note: "To convert GN Arms Type-E to Type-D, replace its swords with the twin rifle and missile container. The container also doubles as a Tail Unit for Kyrios. To build the Super Substratospheric Altitude Gun for Dynames, split the rifle, fit the sensor and unfold the shield into a tripod (manual, pages 7–8)." },
   { name: "GN Arms Type-E", mfc: 857370, series: "00", type: "Option Set",
     image: "assets/images/metal-build/GN Arms Type-E.png",
     pdf: "https://tamashiiweb.com/storage/manuals/products/item_0000015577_xCbYmqf1_300.pdf",
     release: "2026-01", product: "https://tamashiiweb.com/item/15577/", msrp: 64900,
-    design: "gnarms" },
+    design: "gnarms", note: "Each large GN sword has a beam gun on its inner face. The Type-D set replaces both sword units with a twin rifle and a missile container for Dynames." },
   { name: "Gundam Devise Exia", mfc: 1493345, series: "00", type: "Mech",
     image: "assets/images/metal-build/Gundam Devise Exia.png",
     pdf: "https://tamashiiweb.com/storage/images/products/imported/item_0000013948_B2EQOMiU_300.pdf",
@@ -174,12 +174,12 @@ window.MANUALS = [
     image: "assets/images/metal-build/Astray Ddraig Head Option Set.png",
     pdf: "https://tamashiiweb.com/storage/images/products/imported/item_0000013930_kbYwtfBz_300.pdf",
     release: "2022-09", product: "https://tamashiiweb.com/item/13930/", msrp: 4400,
-    design: "reddragon", note: "This set is the dragon head." },
+    design: "reddragon", note: "The Ddraig Head set includes the head and javelin. The Caletvwlch blades shown in the instructions come in a separate set." },
   { name: "Caletvwlch Option Set", mfc: 845668, series: "Seed", type: "Option Set",
     image: "assets/images/metal-build/Caletvwlch Option Set.png",
     pdf: "https://tamashiiweb.com/storage/images/products/imported/item_0000013931_2PUX3JVU_300.pdf",
     release: "2019-12", product: "https://tamashiiweb.com/item/13006/", msrp: 4950,
-    design: "reddragon", note: "This set is the Caletvwlch weapons. The wiki also lists them for a Draig version of the Strike." },
+    design: "reddragon", note: "Page 6 of the manual shows how to attach the Caletvwlch to the original Astray Red Frame and Red Frame Kai." },
   { name: "Gundam Astray Red Dragonics", mfc: 1075355, series: "Seed", type: "Mech",
     image: "assets/images/metal-build/Gundam Astray Red Dragonics.png",
     pdf: "https://tamashiiweb.com/storage/images/products/imported/item_0000013927_ja3aQKFL_300.pdf",
@@ -781,7 +781,7 @@ window.MANUALS = [
       note: "See the weapons, stand joints and Gerbera Straight on the revised figure."
     },
     release: "2025-03", product: "https://tamashiiweb.com/item/15202/", msrp: 36300,
-    design: "red" },
+    design: "red", note: "The Caletvwlch manual lists the original Red Frame and Red Frame Kai. Fit on this revised Project Astray body is unconfirmed." },
   { name: "Launcher Striker (Store Limited Edition)", mfc: 856898, series: "Seed", type: "Option Set",
     image: "assets/images/metal-build/Launcher Striker (Store Limited Edition).jpg",
     pdf: "", guide: {
@@ -825,7 +825,7 @@ window.MANUALS = [
     image: "assets/images/metal-build/HWS Option Set for Hi-ν Gundam.jpg",
     pdf: "https://tamashiiweb.com/storage/manuals/products/item_15862_manual.pdf",
     release: "2026-11", product: "https://tamashiiweb.com/item/15862/", msrp: 19800,
-    design: "hws" },
+    design: "hws", note: "The HWS includes parts for the Hyper Mega Rifle and Shield. The Hyper Mega Bazooka Launcher is a separate release for Hi-ν Gundam." },
   { name: "Hyper Mega Bazooka Launcher (Metal Build Expo)", mfc: 3394334, series: "UC", type: "Option Set",
     image: "assets/images/metal-build/Hyper Mega Bazooka Launcher (Metal Build Expo).jpg",
     pdf: "https://tamashiiweb.com/storage/manuals/products/item_15863_manual.pdf",
@@ -898,12 +898,12 @@ window.MANUALS = [
     image: "assets/images/metal-build/Gundam Kyrios.jpg",
     pdf: "",
     release: "2027-06", product: "https://tamashiiweb.com/item/16258/", msrp: 38500,
-    design: "kyrios" },
+    design: "kyrios", note: "In flight mode, Kyrios can use the large missile container from GN Arms Type-D as its Tail Unit. The Tail Booster is a different part." },
   { name: "GN Arms Type-K Option Set", mfc: 3925916, series: "00", type: "Option Set",
     image: "assets/images/metal-build/GN Arms Type-K Option Set.jpg",
     pdf: "",
     release: "2027-07", product: "https://tamashiiweb.com/item/16317/", msrp: 8250,
-    design: "gnarmsk" }
+    design: "gnarmsk", forFigure: "Gundam Kyrios" }
 ];
 
 window.MANUAL_SOURCES = [
@@ -1026,6 +1026,9 @@ window.MANUAL_DESIGNS = {
   gnarms: { kind: "Anime", from: "Mobile Suit Gundam 00 (TV, 2007)", inAnime: true,
     about: "Support machines from the end of the first season. They join with a Gundam to add heavy weapons and thrust: Type-E for Exia, Type-D for Dynames.",
     links: [
+      { label: "Hobby Watch on Type-E (Japanese)", url: "https://hobby.watch.impress.co.jp/docs/news/2047596.html" },
+      { label: "Type-E sword and beam gun details", url: "https://www.gundamkitscollection.com/2022/11/metal-build-gn-arms-type-e-release-info.html" },
+      { label: "Bandai on the Kyrios Tail Unit (Japanese)", url: "https://hobby.watch.impress.co.jp/docs/interview/2155390.html" },
       { label: "Gundam Wiki: GNR-001E/D GN Arms Type-E/D", url: "https://gundam.fandom.com/wiki/GNR-001E/D_GN_Arms_Type-E/D" }
     ] },
   gnarmsk: { kind: "Original design", from: "Bandai option set for Gundam 00", inAnime: false,
@@ -1037,6 +1040,7 @@ window.MANUAL_DESIGNS = {
   kyrios: { kind: "Anime", from: "Mobile Suit Gundam 00 (TV, 2007)", inAnime: true,
     about: "Allelujah Haptism's Gundam from the first season, the one of the four that changes into a flight form.",
     links: [
+      { label: "Hobby Watch interview with Bandai (Japanese)", url: "https://hobby.watch.impress.co.jp/docs/interview/2155390.html" },
       { label: "Gundam Wiki: GN-003 Gundam Kyrios", url: "https://gundam.fandom.com/wiki/GN-003_Gundam_Kyrios" }
     ] },
   protoxn: { kind: "Original design", from: "Gundam 00: Revealed Chronicle (2022 project)", inAnime: false,
@@ -1533,6 +1537,65 @@ window.MANUAL_DESIGNS = {
       { label: "Wikipedia: Knight's & Magic", url: "https://en.wikipedia.org/wiki/Knight%27s_%26_Magic" }
     ] }
 };
+
+// Use the design, since a single catalog series spans several different works.
+// Related titles can share a mark. The full credit stays in "from".
+// Image sources and originals are listed in assets/images/origins/README.md.
+(function (designs) {
+  function mark(image, keys, style) {
+    keys.forEach(function (key) {
+      designs[key].logo = { image: "assets/images/origins/" + image, style: style || "" };
+    });
+  }
+  mark("gundam-seed.png", ["providence", "strike", "freedom", "aile", "launcher", "sword", "rouge", "justice", "meteor", "swordlauncher", "perfect"]);
+  mark("gundam-seed-destiny.webp", ["destiny", "sf", "impulse", "ootori", "heine"]);
+  mark("gundam-seed-astray.png", ["blueframe", "goldframe", "flight", "red", "divine", "reddragon"]);
+  mark("gundam-seed-ce73-stargazer.png", ["noir"]);
+  mark("seed-astray-r.png", ["mina", "powered"], "padded");
+  mark("seed-astray-pots.png", ["hana"], "padded");
+  mark("seed-vs-astray.png", ["redkai", "blue2r"], "padded");
+  mark("seed-msv.png", ["sniperpack", "lightning", "iwsp", "gunbarrel", "lohengrin"], "padded");
+
+  mark("gundam-00.png", ["exia", "gnarms", "dynames", "kyrios", "raiser", "exiarepair", "gnarmsk", "exiar4", "dynamesr3"]);
+  mark("gundam-00-awott.png", ["qant"]);
+  mark("00-f.png", ["astraeaf"], "wide");
+  mark("00-i.png", ["g15"], "wide");
+  mark("00-p.png", ["astraea", "astraeatest", "finsternis", "avalung"], "wide");
+  mark("00-v.png", ["seven", "avalanche", "avalanchedash", "fullsaber", "exiar3", "seveng", "blaster"], "wide");
+  var chronicle = ["dynamessaga", "devisedynames", "devise", "protoxn", "astraea2"];
+  mark("gundam-00-rc.webp", chronicle);
+  chronicle.forEach(function (key) {
+    designs[key].flag = "Outside the TV series";
+    designs[key].links.push(
+      { label: "Official story and cast", url: "https://tamashiiweb.com/item_character/gundam_oo_rc/?wovn=en" },
+      { label: "Official trailer", url: "https://www.youtube.com/watch?v=fOfp4z8EG0Q" },
+      { label: "MAHQ episode guide", url: "https://www.mahq.net/gundam00revealed/" }
+    );
+  });
+
+  mark("g-gundam.png", ["god"]);
+  mark("z-gundam.png", ["zeta"]);
+  mark("gundam-cca-bc.webp", ["hinu", "hinubazooka", "hws"]);
+  mark("gundam-0080.png", ["kampfer"]);
+  mark("gundam-f91.png", ["f91"]);
+  mark("f91-msv.png", ["f91msv"], "padded");
+  mark("cb-gundam.png", ["x0", "patchwork", "x1full", "halfcloth", "x1", "harrison", "x2", "x3"]);
+  mark("g-tekketsu.png", ["barbatos"]);
+  mark("evangelion.png", ["eva00", "eva01", "eva02", "evaarms", "spears"]);
+  mark("full-metal-panic.png", ["laevatein", "xl3", "arbalest", "gernsback"], "reverse");
+  mark("krider-zero-one.png", ["zeroone", "arkone"]);
+  mark("codegeass-resurrection.webp", ["albionzero"]);
+  mark("codegeass-lelouch.webp", ["albion", "guren"]);
+  mark("codegeass-almaria.webp", ["marishiten"]);
+  mark("aulabattler-dunbine.png", ["sirbine", "bellvine"]);
+  mark("mashin-hero-wataru-series.png", ["ryujinmaru", "ryuoumaru"]);
+  mark("getter-go.jpg", ["shingetter"]);
+  mark("mazinger-z.webp", ["mazinger"]);
+  mark("greatmazinger.webp", ["great"]);
+  mark("eureka-seven.png", ["nirvash"], "reverse");
+  mark("hatsune-miku.png", ["miku"]);
+  mark("knights-magic.webp", ["ikaruga"]);
+})(window.MANUAL_DESIGNS);
 
 // Every entry gets its design as "origin", so nothing else has to look it up.
 window.MANUALS.forEach(function (m) {

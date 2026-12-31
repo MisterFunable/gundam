@@ -115,6 +115,8 @@ for (const [key, d] of Object.entries(MANUAL_DESIGNS)) {
   if (!kinds.includes(d.kind)) report(name, `unknown kind ${d.kind}`);
   if (![true, false, null].includes(d.inAnime)) report(name, "inAnime must be true, false or null");
   if (!d.from || !d.about) report(name, "needs from and about");
+  if (!d.logo || !d.logo.image) report(name, "missing origin logo");
+  else checkFile(name, d.logo.image);
   if (!d.links || !d.links.length) report(name, "no source links");
   for (const l of d.links || []) checkLink(name, l.url);
 }
@@ -130,11 +132,14 @@ for (const m of MANUALS) {
   if (!["page", "manual", "photos"].includes(set.from)) report(m.name, `unknown contents source ${set.from}`);
   if (set.from === "manual" ? !m.pdf && !m.manualPhotos : !m.product) report(m.name, `contents come from the ${set.from}, but there is no link to it`);
   for (const w of [...(set.has || []), ...(set.parts || []), ...(set.unsure || [])]) if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
+  for (const [mode, part] of Object.entries(set.modes || {})) {
+    if (!(set.has || []).includes(part)) report(m.name, `${mode} requires an unlisted part: ${part}`);
+  }
   for (const [w, sold] of Object.entries(set.separate || {})) {
     if (!weapons.includes(w)) report(m.name, `weapon not listed for ${m.design}: ${w}`);
     const other = SET_CONTENTS[sold];
     if (!manualNames.has(sold) || !other) report(m.name, `${w}: unknown release ${sold}`);
-    else if (![...(other.has || []), ...(other.also || [])].includes(w)) report(m.name, `${sold} does not list ${w}`);
+    else if (![...(other.has || []), ...(other.also || []), ...Object.keys(other.modes || {})].includes(w)) report(m.name, `${sold} does not list ${w}`);
   }
   if (!weapons.length && !(set.also || []).length) report(m.name, "nothing to put in the weapons table");
 }

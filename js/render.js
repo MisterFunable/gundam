@@ -453,16 +453,20 @@
       return key.length > best.length && text.indexOf(" " + key + " ") !== -1 ? key : best;
     }, "");
   }
-  // Worked out from the names alone, newest first:
+  // Match both the names and the exact weapon links, newest first:
   // { versions, sets (for a figure), figures (for an option set) }.
   function relatedReleases(m, manuals) {
     var key = figureKey(m.name);
     var others = sortManuals(manuals.filter(function (o) { return o !== m && o.series === m.series; }), "newest");
     var named = isOptionSet(m) ? namedFigure(m, manuals) : "";
+    function supplies(option, figure) {
+      var contents = (root.SET_CONTENTS || {})[figure.name];
+      return contents && contents.separate && Object.values(contents.separate).indexOf(option.name) !== -1;
+    }
     return {
       versions: others.filter(function (o) { return isOptionSet(o) === isOptionSet(m) && figureKey(o.name) === key; }),
-      sets: isOptionSet(m) ? [] : others.filter(function (o) { return isOptionSet(o) && namedFigure(o, manuals) === key; }),
-      figures: named ? others.filter(function (o) { return !isOptionSet(o) && figureKey(o.name) === named; }) : []
+      sets: isOptionSet(m) ? [] : others.filter(function (o) { return isOptionSet(o) && (supplies(o, m) || namedFigure(o, manuals) === key); }),
+      figures: !isOptionSet(m) ? [] : others.filter(function (o) { return !isOptionSet(o) && (supplies(m, o) || (named && figureKey(o.name) === named)); })
     };
   }
   function partsFor(m, alternatives, altLinks) {
@@ -554,10 +558,12 @@
       return '<span class="msrp-value">' + escapeHtml(price.original) + '</span>' +
         (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '');
     }
-    var origin = m.origin || {};
+    var origin = m.origin || {}, logo = origin.logo;
+    var mark = logo ? '<img class="origin-logo' + (logo.style ? ' is-' + escapeHtml(logo.style) : '') +
+      '" src="' + escapeHtml(asset(ctx.root, logo.image)) + '" alt="" width="104" height="40" decoding="async">' : '';
     var rows = [
       ["Series", '<a href="' + escapeHtml(list + "?series=" + encodeURIComponent(m.series)) + '">' + escapeHtml(series) + '</a>']
-    ].concat(origin.from ? [["Origin", escapeHtml(origin.from) + (origin.inAnime === false ? ' <span class="origin-flag">Not in the anime</span>' : '')]] : [], [
+    ].concat(origin.from ? [["Origin" + mark, escapeHtml(origin.from) + (origin.inAnime === false ? ' <span class="origin-flag">' + escapeHtml(origin.flag || "Not in the anime") + '</span>' : '')]] : [], [
       ["Type", escapeHtml(m.type)],
       [later ? "First release" : "Release", escapeHtml(releaseLabel(launch.date) || "Not known")]
     ]);
@@ -606,6 +612,8 @@
       return full && !listed("unsure", w) ? [w, "No", ""] : [w, "Not confirmed", ""];
     }).concat((set.also || []).map(function (w) {
       return [w, set.from === "photos" ? "In Bandai's photos" : "Yes", "is-in"];
+    }), Object.keys(set.modes || {}).map(function (w) {
+      return [w, "Uses " + set.modes[w], "is-in"];
     }), set.body === false ? [] : (mech.builtIn || []).map(function (w) { return [w, "Built in", ""]; }));
   }
   function mechHtml(m, ctx) {
@@ -622,8 +630,15 @@
         '<p class="release-sources">Sources: ' + ((m.origin || {}).links || []).map(function (l) { return sourceLink(l.url, l.label); }).join(", ") +
           (contents ? '. Set contents: ' + contents : '') + '.</p></div>' +
       (rows.length ? '<table><thead><tr><th scope="col">Known weapons</th><th scope="col">In the set</th></tr></thead><tbody>' +
-        rows.map(function (r) {
-          return '<tr><th scope="row">' + escapeHtml(r[0]) + '</th><td' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + (r[3] ? '<a href="' + escapeHtml((ctx.root || "") + "metal-build/" + slug(r[3]) + "/") + '">' + escapeHtml(r[1]) + '</a>' : escapeHtml(r[1])) + '</td></tr>';
+        rows.map(function (r, i) {
+          var heading = '<tr><th scope="row">' + escapeHtml(r[0]) + '</th>';
+          if (!r[3]) return heading + '<td' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + escapeHtml(r[1]) + '</td></tr>';
+          // A pack can supply several consecutive weapons. Name and link it once.
+          if (i && rows[i - 1][3] === r[3]) return heading + '</tr>';
+          var span = 1;
+          while (rows[i + span] && rows[i + span][3] === r[3]) span++;
+          return heading + '<td class="weapon-set" rowspan="' + span + '"><span>' + escapeHtml(r[1]) + '</span>' +
+            '<a href="' + escapeHtml(manualUrl(r[3], ctx)) + '">' + escapeHtml(r[3]) + '</a></td></tr>';
         }).join("") + '</tbody></table>' : '') + '</div></section>';
   }
 
@@ -700,11 +715,11 @@
     function releases(list) {
       return list.map(function (o) { return manualCardHtml(o, ctx); });
     }
-    var byName = "Matched by name. The product page says what each set fits.";
+    var fitNote = "Check the product page for compatible editions.";
     return mechHtml(m, ctx) + pricesHtml(m, ctx) + (parts.length ? section("parts", "MB Alternatives", "From other makers. Check the fit status before you buy.",
         parts.map(function (a) { return altCardHtml(a, ctx); }), " alt-list") : "") +
-      (related.sets.length ? section("option-sets", "Related option sets", byName, releases(related.sets)) : "") +
-      (related.figures.length ? section("figures", "Related figures", byName, releases(related.figures)) : "") +
+      (related.sets.length ? section("option-sets", "Related option sets", fitNote, releases(related.sets)) : "") +
+      (related.figures.length ? section("figures", "Related figures", fitNote, releases(related.figures)) : "") +
       (related.versions.length ? section("versions", "Other versions", "", releases(related.versions)) : "");
   }
 
