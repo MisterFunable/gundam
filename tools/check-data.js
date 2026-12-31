@@ -83,13 +83,14 @@ for (const m of MANUALS) {
   }
   if (m.guide) {
     const { note, manuals, url, source } = m.guide;
-    if (!note || !!manuals === !!url) report(m.name, "guide needs a note and either related manuals or a review");
+    if (!note || (!manuals && !url)) report(m.name, "guide needs a note and related manuals or a review");
     if (manuals) {
       if (!manuals.length) report(m.name, "no related manuals");
       for (const name of manuals) {
         if (!MANUALS.some(item => item.name === name && item.pdf)) report(m.name, `no related PDF for ${name}`);
       }
-    } else {
+    }
+    if (url || source) {
       if (!source) report(m.name, "missing review credit");
       checkLink(m.name, url);
     }

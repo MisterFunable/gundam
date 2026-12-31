@@ -501,6 +501,7 @@
         return button(asset(ctx.root, source.pdf), source.release.slice(0, 4) + " " + name + " (PDF)");
       }).join("") : button(guide.url, guide.source);
       note = escapeHtml(guide.note);
+      if (guide.manuals && guide.url) note += " " + sourceLink(guide.url, "Setup photos by " + guide.source);
     }
     return '<div id="manual" class="manual-links"><strong>' + title + '</strong><div>' + links + '</div><p>' + note + '</p></div>';
   }

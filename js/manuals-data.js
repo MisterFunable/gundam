@@ -485,7 +485,8 @@ window.MANUALS = [
     image: "assets/images/metal-build/Destiny Gundam (Full Package).jpg",
     pdf: "", guide: {
       manuals: ["Destiny Gundam", "Destiny Gundam Wings of Light Option Set"],
-      note: "The two manuals cover the figure and wing effects separately. The Full Package has different markings."
+      source: "KirinStation", url: "https://kirinstation.seesaa.net/article/201610article_7.html",
+      note: "The PDFs cover the figure and wings separately. Choose a short, medium or long support to set the wing angle on the Full Package."
     },
     release: "2016-10", product: "https://tamashiiweb.com/item/11271/", msrp: 28600,
     design: "destiny" },
@@ -611,7 +612,8 @@ window.MANUALS = [
     image: "assets/images/metal-build/Strike Gundam.jpg",
     pdf: "", guide: {
       manuals: ["Aile Strike Gundam"],
-      note: "Use the body and weapon diagrams. This release leaves out the Aile Striker pack."
+      source: "TOYHOUND", url: "https://toy-hound.com/metal-build-strike-review/",
+      note: "Use the PDF for the body and weapons. The 2019 Strike has a revised stand joint and comes without the Aile Striker pack."
     },
     release: "2019-06", product: "https://tamashiiweb.com/item/12955/", msrp: 16297,
     design: "strike" },

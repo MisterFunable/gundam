@@ -214,7 +214,11 @@ for (const figure of timeline.items) {
     if (figure.guide?.manuals) {
       assert.match(html, /Related manual/);
       for (const name of figure.guide.manuals) assert.ok(html.includes(records.get(name).m.pdf), figure.name);
-    } else if (figure.guide) assert.ok(html.includes(figure.guide.url), figure.name);
+    }
+    if (figure.guide?.url) {
+      assert.ok(html.includes(R.escapeHtml(figure.guide.url)), figure.name);
+      assert.ok(html.includes(R.escapeHtml(figure.guide.source)), figure.name);
+    }
   }
   const links = [...html.matchAll(/href="(https:\/\/myfigurecollection\.net\/[^"]*)"/g)].map(match => match[1]);
   assert.deepEqual(links, figure.mfc ? ["https://myfigurecollection.net/item/" + figure.mfc] : [], figure.name);
