@@ -310,7 +310,7 @@ window.SET_CONTENTS = {
   "1.5 Gundam": { from: "manual", has: ["GN Buster Rifle", "GN Shield", "GN Beam Sabers"] },
   "Gundam Barbatos (4th Form) + Boomerang Mace": { from: "manual", has: ["Mace", "Long sword"], also: ["Boomerang Mace"] },
   "Gundam Barbatos Option Set": { from: "manual", also: ["460mm rifle cannons", "Small sword"], body: false },
-  "00 Gundam Seven Sword": { from: "photos", has: ["GN Buster Sword II", "GN Sword II Long", "GN Sword II Short", "GN Katars", "GN Beam Sabers"] },
+  "00 Gundam Seven Sword": { from: "manual", has: ["GN Buster Sword II", "GN Sword II Long", "GN Sword II Short", "GN Katars", "GN Beam Sabers"], also: ["GN Sword II × 2 (standard 00 Gundam)"] },
   "00 Gundam Seven Sword G": { from: "photos", has: ["GN Sword II Blaster", "GN Buster Sword II", "GN Sword II Long", "GN Sword II Short", "GN Katars", "GN Beam Sabers"] },
   "GN Sword II Blaster": { from: "photos", has: ["GN Sword II Blaster"], body: false },
   "0 Raiser + GN Sword III": { from: "manual", has: ["GN Sword III"], also: ["GN Shield II × 2"], body: false },

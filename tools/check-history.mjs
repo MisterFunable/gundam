@@ -130,6 +130,7 @@ console.log("  ok   auction archive sources, dates, bid counts and isolation fro
 // snapshot as a diagnostic, without assuming a fixed level of accuracy.
 globalThis.window = globalThis;
 await import("../js/manuals-data.js");
+await import("../js/mechs-data.js");
 await import("../js/prices-data.js");
 const history = marketHistory(globalThis.MANUALS, {}, R);
 const { records } = history;
@@ -137,6 +138,12 @@ const checked = globalThis.PRICE_CHECK.checked;
 const timeline = lineHistory({ records, R, checked, seriesNames: globalThis.MANUAL_SERIES_NAMES });
 assert.equal(new Set(timeline.items).size, records.size);
 assert.equal(timeline.items[0].name, "00 Gundam Seven Sword");
+const seven = records.get("00 Gundam Seven Sword").m;
+assert.equal(seven.manualPhotos.pages.length, 5);
+assert.equal(seven.manualPhotos.pages[0].label, "Parts list");
+const overview = R.releaseMoreHtml(seven, { manuals: globalThis.MANUALS, alternatives: [], seriesNames: {} }).split("</section>")[0];
+assert.ok(overview.includes('href="' + R.escapeHtml(seven.manualPhotos.pages[0].url) + '"'));
+assert.match(overview, /GN Sword II × 2/);
 assert.equal(records.get(timeline.items[0].name).launch.yen, 14490);
 assert.equal(records.get("00 Gundam (Trans-Am Raiser)").launch.date, "2011-11-25");
 assert.equal(records.get("Destiny Gundam (Heine Custom)").launch.date, "2015-10-30");
@@ -193,7 +200,14 @@ for (const figure of timeline.items) {
     assert.equal(status, "has", figure.name);
     assert.match(card, /#manual"/);
     assert.match(html, /id="manual"/);
-    for (const side of ["inside", "outside", "source"]) assert.ok(html.includes(figure.manualPhotos[side]), figure.name);
+    const { pages, source, credit, cover } = figure.manualPhotos;
+    for (const page of pages) {
+      assert.ok(html.includes('href="' + R.escapeHtml(page.url) + '"'), figure.name);
+      assert.ok(html.includes('<span>' + R.escapeHtml(page.label) + '</span>'), figure.name);
+    }
+    for (const value of [source, credit, ...(cover ? [cover.url, cover.source, cover.credit] : [])]) {
+      assert.ok(html.includes(R.escapeHtml(value)), figure.name);
+    }
   } else {
     assert.equal(status, R.isFuture(figure.release, checked) ? "upcoming" : "missing", figure.name);
     assert.doesNotMatch(card, /Manual PDF/);

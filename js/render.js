@@ -476,6 +476,10 @@
     return key !== "" && key.slice(0, 7) < TAMASHII_MANUALS_FROM;
   }
 
+  function sourceLink(url, label) {
+    return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>';
+  }
+
   function manualLinksHtml(m, ctx) {
     function button(url, label) {
       return '<a class="link-btn primary" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
@@ -485,8 +489,11 @@
     var title, links, note;
     if (photos) {
       title = "Manual photos";
-      links = button(photos.inside, "Inside") + button(photos.outside, "Outside");
-      note = 'Photos by <a href="' + escapeHtml(photos.source) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(photos.credit) + '</a>';
+      links = photos.pages.map(function (page) { return button(page.url, page.label); }).join("");
+      note = "Instructions from " + sourceLink(photos.source, photos.credit);
+      if (photos.cover) {
+        note += " · " + sourceLink(photos.cover.url, "Cover photo") + " by " + sourceLink(photos.cover.source, photos.cover.credit);
+      }
     } else {
       title = guide.manuals ? (guide.manuals.length === 1 ? "Related manual" : "Related manuals") : "Photo review";
       links = guide.manuals ? guide.manuals.map(function (name) {
@@ -570,17 +577,14 @@
     var mech = (root.MECHS || {})[m.design];
     if (!mech) return "";
     var rows = weaponRows(m), set = (root.SET_CONTENTS || {})[m.name] || {};
-    function link(url, label) {
-      return '<a href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(label) + '</a>';
-    }
     var contents = !rows.length ? ""
-      : set.from === "manual" ? link(m.manualPhotos ? m.manualPhotos.inside : asset(ctx.root, m.pdf), "Bandai's manual")
-      : set.from === "page" ? link(set.url || m.product, m.productLabel || (set.url ? "Bandai's announcement" : "Bandai's product page"))
-      : link(m.product, "Bandai's photos");
+      : set.from === "manual" ? sourceLink(m.manualPhotos ? m.manualPhotos.pages[0].url : asset(ctx.root, m.pdf), "Bandai's manual")
+      : set.from === "page" ? sourceLink(set.url || m.product, m.productLabel || (set.url ? "Bandai's announcement" : "Bandai's product page"))
+      : sourceLink(m.product, "Bandai's photos");
     return '<section id="overview" class="release-section mech-about"><div class="section-head"><div><h2>About the ' + escapeHtml(mech.what || "mech") + '</h2></div></div>' +
       '<div class="mech-body' + (rows.length ? '' : ' is-text') + '"><div>' +
         [mech.intro, m.note].filter(Boolean).map(function (text) { return '<p class="release-about">' + escapeHtml(text) + '</p>'; }).join("") +
-        '<p class="release-sources">Sources: ' + ((m.origin || {}).links || []).map(function (l) { return link(l.url, l.label); }).join(", ") +
+        '<p class="release-sources">Sources: ' + ((m.origin || {}).links || []).map(function (l) { return sourceLink(l.url, l.label); }).join(", ") +
           (contents ? '. Set contents: ' + contents : '') + '.</p></div>' +
       (rows.length ? '<table><thead><tr><th scope="col">Known weapons</th><th scope="col">In the set</th></tr></thead><tbody>' +
         rows.map(function (r) {

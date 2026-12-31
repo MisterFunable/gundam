@@ -64,9 +64,22 @@ for (const m of MANUALS) {
   }
   if ([m.pdf, m.manualPhotos, m.guide].filter(Boolean).length > 1) report(m.name, "choose one type of manual or guide");
   if (m.manualPhotos) {
-    const { inside, outside, source, credit } = m.manualPhotos;
-    if (!credit || inside === outside) report(m.name, "manual photos need two distinct sides and a credit");
-    for (const url of [inside, outside, source]) checkLink(m.name, url);
+    const { pages, source, credit, cover } = m.manualPhotos;
+    if (!credit || (cover && !cover.credit)) report(m.name, "missing manual photo credit");
+    checkLink(m.name, source);
+    if (cover) {
+      checkLink(m.name, cover.source);
+      checkLink(m.name, cover.url);
+    }
+    if (!Array.isArray(pages) || pages.length < 2) report(m.name, "manual photos need at least two instruction images");
+    const labels = new Set(), images = new Set();
+    for (const { label, url } of Array.isArray(pages) ? pages : []) {
+      checkLink(m.name, url);
+      if (!label?.trim() || labels.has(label)) report(m.name, "missing or duplicate manual page label");
+      if (images.has(url) || url === cover?.url) report(m.name, "duplicate manual photo");
+      labels.add(label);
+      images.add(url);
+    }
   }
   if (m.guide) {
     const { note, manuals, url, source } = m.guide;

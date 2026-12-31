@@ -351,18 +351,30 @@ window.MANUALS = [
     design: "shingetter" },
   { name: "00 Gundam Seven Sword", mfc: 52817, series: "00", type: "Mech",
     image: "assets/images/metal-build/00 Gundam Seven Sword.jpg",
-    pdf: "", guide: {
-      source: "Schizophonic9", url: "https://schizophonic9.com/metalbuild_00seven.html",
-      note: "See how the knees and weapons swap for Seven Sword mode."
+    pdf: "", manualPhotos: {
+      credit: "Gundam Guy", source: "https://gundamguy.blogspot.com/2011/04/metal-build-1100-00-gundam-seven-sword_18.html",
+      pages: [
+        { label: "Parts list", url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiENl7v65gcaALCx5fCaNx9V5H7MpDALEQMhWACVZHW44x9azDCWFU4ncwLPESi-sLEBNOHcSz13GamPmC8KWkioA0SfRtYhUKHUFAd7g69FVVZrYs8f07rddztnJJAkZFlhmRTyabQaSQ/s1600/113.jpg" },
+        { label: "Mounting weapons", url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggEq8rp6_Stu5yn0mSiirYt7QU2IWyOgAHMVZtzPrnLXF71UB4bVZTZy3RE_yooTrwgKd-w50GLM1yUOIK8qrwqWvwRHRkGm6zyudMjoyvM49u8pAEzu9fNRzhuyAbsIyJbggR3VO1YMw/s1600/117.jpg" },
+        { label: "Katars & GN Swords", url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEieL-SMtQgOZWiMJ8GueFLP-8FlatnuTHkZh7YGpFQeYfnnc2fH31i8jnS2OJ7K4ngBJJgzpzT22okWfm7-cWgrAPjNyL-yUT8kDmNQ21CDvUTKCczWVIbVeJi2HLP18usLr-kkiR6Ky4Y/s1600/116.jpg" },
+        { label: "Buster Sword & knee swap", url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqU3bUAZ5tOdMd5UqxoQOCavibU0vEEcEH6wFPXuzSy3KUY-feWW6jS7gsAh2iereVrvitToKltfEcuRJFGcEaA30AUrHpC-_UtwOSxlOOxPpyYnXxay64Gc0CzFhBx9aakUBG5QktzYI/s1600/115.jpg" },
+        { label: "00 Gundam & display stand", url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhwFFjomBgGH9jPPXM3OPj90tM6xLGow6n9YJ7sVZMCncME8x7_G8EglFxcvsASyA4gPtoYmqUhe6T_wEcPclOOnSnFhnSHndFK7FHnmXPqgdjQj3_c5EGCm5JzA9DQcr46SaaidNxk3fI/s1600/114.jpg" }
+      ],
+      cover: {
+        url: "https://farm8.staticflickr.com/7283/9299297765_7823d2055a_b.jpg",
+        credit: "Gundam Philippines", source: "https://gundamph.com/2013/07/18/metal-build-00-gundam-seven-sword-and-mb-0-raiser-review/"
+      }
     },
     release: "2011-03-26", product: "https://tamashiiweb.com/item/1461/", msrp: 15180,
-    design: "seven" },
+    design: "seven", note: "To display the standard 00 Gundam, swap the knee parts and use the two matching GN Sword IIs included in the box." },
   { name: "0 Raiser + GN Sword III", mfc: 66439, series: "00", type: "Option Set",
     image: "assets/images/metal-build/0 Raiser + GN Sword III.jpg",
     pdf: "", manualPhotos: {
       credit: "Gundam Philippines", source: "https://gundamph.com/2013/07/18/metal-build-00-gundam-seven-sword-and-mb-0-raiser-review/",
-      inside: "https://farm4.staticflickr.com/3818/9299421521_567882b2b9_b.jpg",
-      outside: "https://farm8.staticflickr.com/7450/9299420097_378ce81c45_b.jpg"
+      pages: [
+        { label: "Inside", url: "https://farm4.staticflickr.com/3818/9299421521_567882b2b9_b.jpg" },
+        { label: "Outside", url: "https://farm8.staticflickr.com/7450/9299420097_378ce81c45_b.jpg" }
+      ]
     },
     release: "2011-07", product: "https://tumacher.blogspot.com/2011/05/metal-build-0-raiser-gn-sword-iii.html", productLabel: "2011 release details", msrp: 5040,
     design: "raiser", forFigure: "00 Gundam Seven Sword",
@@ -379,8 +391,10 @@ window.MANUALS = [
     image: "assets/images/metal-build/Freedom Gundam (Prism Coat Ver.).jpg",
     pdf: "", manualPhotos: {
       credit: "Gundam Philippines", source: "https://gundamph.com/2013/07/29/metal-build-freedom-gundam-prism-coating-ver-review-tamashii-nation-2012/",
-      inside: "https://farm4.staticflickr.com/3686/9385560706_0286dec875_b.jpg",
-      outside: "https://farm3.staticflickr.com/2860/9385555500_ee7eedd0d6_b.jpg"
+      pages: [
+        { label: "Inside", url: "https://farm4.staticflickr.com/3686/9385560706_0286dec875_b.jpg" },
+        { label: "Outside", url: "https://farm3.staticflickr.com/2860/9385555500_ee7eedd0d6_b.jpg" }
+      ]
     },
     release: "2012-11", product: "https://tamashiiweb.com/item/10195/", msrp: 18857,
     design: "freedom" },
@@ -906,6 +920,11 @@ window.MANUAL_SOURCES = [
     note: "Bandai’s support archive covers many releases before April 2022. The support portal can be unavailable outside Japan."
   },
   {
+    label: "Gundam Guy",
+    url: "https://gundamguy.blogspot.com/2011/04/metal-build-1100-00-gundam-seven-sword_18.html",
+    note: "Five scans of the 2011 00 Gundam Seven Sword instructions."
+  },
+  {
     label: "Gundam Philippines",
     url: "https://gundamph.com/",
     note: "Photos of the 0 Raiser + GN Sword III and Freedom Gundam Prism Coat instruction sheets."
@@ -1267,6 +1286,7 @@ window.MANUAL_DESIGNS = {
   seven: { kind: "Novel", from: "Gundam 00V (magazine side story)", inAnime: false,
     about: "The 00 Gundam with a set of close-combat blades, designed before Setsuna came back to Celestial Being. The anime shows the 00 without it.",
     links: [
+      { label: "Schizophonic9 photo review", url: "https://schizophonic9.com/metalbuild_00seven.html" },
       { label: "Gundam Wiki: GN-0000/7S 00 Gundam Seven Sword", url: "https://gundam.fandom.com/wiki/GN-0000/7S_00_Gundam_Seven_Sword" },
       { label: "Gundam Wiki: Mobile Suit Gundam 00V", url: "https://gundam.fandom.com/wiki/Mobile_Suit_Gundam_00V" }
     ] },
