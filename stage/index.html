@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'self'; frame-src https://www.youtube-nocookie.com/embed/; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>HUNTER×HUNTER The Stage 3 · Mechenable Stage</title>
+  <meta name="description" content="Watch the Japanese cast interviews, rehearsal footage and highlights of HUNTER×HUNTER The Stage 3. Find each clip on YouTube or Bilibili and follow along with your own subtitle file.">
+  <link rel="canonical" href="https://mechenable.com/stage/">
+  <link rel="icon" href="curtain.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stage.css">
+  <script type="module" src="stage.mjs"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img width="35" height="35" alt="" src="curtain.svg">Mechenable <i>Stage</i></a>
+    <a href="../">Mechenable ↗</a>
+  </header>
+  <main>
+    <div class="masthead">
+      <div>
+        <p class="eyebrow">Japanese theatre &amp; musicals</p>
+        <h1>HUNTER<span>×</span>HUNTER <small>The Stage 3</small></h1>
+        <p class="meta">Greed Island &nbsp; / &nbsp; Tokyo &amp; Osaka &nbsp; / &nbsp; 2025</p>
+      </div>
+      <div class="production">
+        <a href="https://hunter-stage.jp/2025/" target="_blank" rel="noopener">Official site ↗</a>
+        <a href="https://www.bilibili.com/video/BV15WAZeWEDs/" target="_blank" rel="noopener">Bilibili collection ↗</a>
+      </div>
+    </div>
+    <aside id="performance" hidden>
+      <a href="https://www.youtube.com/watch?v=w27iJgCou_Y" target="_blank" rel="noopener">Full performance on Jump’s YouTube channel ↗</a>
+      <a href="https://hunter-stage.jp/news/1218a/" target="_blank" rel="noopener">Available until <time datetime="2027-01-01T12:00:00+09:00">Jan 1, 2027 at noon JST</time></a>
+    </aside>
+    <noscript><p>Enable JavaScript to filter clips and use subtitles. You can also <a href="https://www.youtube.com/@hunter_stage">browse the official YouTube channel</a>.</p></noscript>
+    <div class="layout" id="guide" hidden>
+      <section class="viewer" aria-labelledby="current-title">
+        <div id="screen">
+          <div id="mount"></div>
+          <div id="poster">
+            <span class="ticket" id="ticket"></span>
+            <div class="spotlight" aria-hidden="true"><i>Greed</i> <span>Island</span></div>
+            <button id="load"><span aria-hidden="true">▶</span> Load YouTube</button>
+            <span class="runtime"></span>
+          </div>
+        </div>
+        <div id="current-line" hidden></div>
+        <div class="description">
+          <div>
+            <p class="eyebrow" id="type"></p>
+            <h2 id="current-title"></h2>
+            <p id="ja" lang="ja"></p>
+          </div>
+          <nav aria-label="Selected clip">
+            <a id="previous" aria-label="Previous clip">←</a>
+            <a id="next" aria-label="Next clip">→</a>
+          </nav>
+        </div>
+        <div class="links">
+          <a id="youtube" rel="noopener" target="_blank">YouTube ↗</a>
+          <a id="bilibili" rel="noopener" target="_blank">Bilibili ↗</a>
+          <button id="share">Copy clip link</button>
+        </div>
+        <p class="credit"></p>
+        <p id="notice" role="status"></p>
+        <details class="subtitle">
+          <summary>Subtitles <span id="cc"></span></summary>
+          <p id="advice"></p>
+          <label for="file">Use your own SRT or WebVTT file</label>
+          <input type="file" id="file" accept=".srt,.vtt">
+          <p>Subtitles stay in this tab. Load YouTube to follow the video. Switching clips clears the file.</p>
+          <p id="feedback" role="status"></p>
+          <div id="tools" hidden>
+            <button id="translate">Translate Japanese to English</button>
+            <button id="save" hidden>Save English VTT</button>
+            <button id="clear">Remove file</button>
+            <p id="translation-info"></p>
+            <ol id="transcript" aria-label="Subtitle lines"></ol>
+          </div>
+        </details>
+      </section>
+      <section class="library" aria-labelledby="clips">
+        <div class="filters">
+          <div><h2 id="clips">Clips</h2><span id="count" role="status"></span></div>
+          <div>
+            <input id="search" type="search" placeholder="Find a clip or actor" aria-label="Find a clip or actor">
+            <select id="category" aria-label="Filter by category or YouTube captions">
+              <option value="">All clips</option>
+              <optgroup id="categories" label="Category"></optgroup>
+              <optgroup label="YouTube captions">
+                <option value="en">English CC</option>
+                <option value="ja">Japanese CC</option>
+                <option value="none">No listed CC</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <ol id="playlist" aria-label="Clip list"></ol>
+        <p id="empty" hidden>No matches. <button id="reset">Clear filters</button></p>
+      </section>
+    </div>
+  </main>
+  <footer>Independent viewing guide <span>·</span> Videos play from their original hosts. <a href="https://www.youtube.com/@hunter_stage" target="_blank" rel="noopener">Production channel ↗</a></footer>
+</body>
+</html>

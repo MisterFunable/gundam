@@ -32,6 +32,7 @@ metal-build/<name>/         # GENERATED: one page per release, with its manual, 
 mb-alternatives/index.html  # GENERATED: third-party expansion sets and replacement parts
 history/index.html          # GENERATED: Metal Build history and Japanese launch dates by edition
 revealed-chronicle/index.html # GENERATED: the three Gundam 00 shorts, subtitles and related releases
+stage/                      # Standalone Japanese theatre guide, served directly without a build
 insights/index.html         # GENERATED: resale scenarios, series comparisons and import examples
 sitemap.xml                 # GENERATED: every page search engines should list, with the day its content last changed
 tools/build-pages.mjs       # The generator (make pages). Lifts nav, footer and dialogs from index.html

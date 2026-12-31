@@ -1,0 +1,42 @@
+// A small plain-text SRT/WebVTT reader. Treat imported text as data, never HTML.
+function milliseconds(stamp) {
+  const match = /^(?:(\d+):)?([0-5]\d):([0-5]\d)[.,](\d{3})$/.exec(stamp);
+  if (!match) throw new Error("Invalid subtitle timestamp");
+  const [, h = 0, m, s, ms] = match;
+  return ((Number(h) * 60 + Number(m)) * 60 + Number(s)) * 1000 + Number(ms);
+}
+
+export function parse(text) {
+  const rows = [];
+  for (const block of text.trim().replace(/\r\n?/g, "\n").split(/\n[ \t]*\n+/)) {
+    if (/^(WEBVTT|NOTE|STYLE|REGION)(\s|$)/.test(block)) continue;
+    const lines = block.split("\n");
+    if (!lines[0].includes("-->")) lines.shift();
+    const timing = /^(\S+)\s+-->\s+(\S+)/.exec(lines.shift() || "");
+    if (!timing) throw new Error("Missing cue timing");
+    const start = milliseconds(timing[1]), end = milliseconds(timing[2]);
+    const line = lines.join("\n").replace(/<[^>]*>/g, "").trim()
+      .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+    if (!line || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= end) throw new Error("Invalid cue");
+    rows.push({ start, end, line });
+  }
+  if (!rows.length) throw new Error("Empty subtitles");
+  return rows.sort((a, b) => a.start - b.start);
+}
+
+export function stamp(ms) {
+  const pad = n => String(Math.floor(n)).padStart(2, "0");
+  return pad(ms / 3600000) + ":" + pad(ms / 60000 % 60) + ":" + pad(ms / 1000 % 60) + "." + String(ms % 1000).padStart(3, "0");
+}
+
+export function toVtt(rows) {
+  return "WEBVTT\n\n" + rows.map(({start, end, line}) =>
+    stamp(start) + " --> " + stamp(end) + "\n" +
+    line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+  ).join("\n\n") + "\n";
+}
+
+export function activeLines(rows, seconds) {
+  const time = seconds * 1000;
+  return rows.filter(row => row.start <= time && time < row.end);
+}
