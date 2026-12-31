@@ -436,6 +436,7 @@
   // The figure an option set names, as a key: the longest one wins, so a
   // "Strike Freedom Gundam" set is not taken for a "Freedom Gundam" one.
   function namedFigure(m, manuals) {
+    if (m.forFigure) return figureKey(m.forFigure);
     var text = " " + normalize(m.name).replace(/[()]/g, " ").replace(/\s+/g, " ") + " ";
     return manuals.reduce(function (best, other) {
       if (isOptionSet(other) || other.series !== m.series) return best;
@@ -511,7 +512,7 @@
     }
     // The manual comes before the facts: on a phone it has to be on the first screen.
     return '<div class="release-actions">' + action +
-        (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>Tamashii Web</span></a>' : '') +
+        (m.product ? '<a class="link-btn" href="' + escapeHtml(m.product) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>' + escapeHtml(m.productLabel || "Tamashii Web") + '</span></a>' : '') +
         (m.mfc ? '<a class="link-btn" href="https://myfigurecollection.net/item/' + escapeHtml(m.mfc) + '" target="_blank" rel="noopener noreferrer">' + ICON_OPEN + '<span>MyFigureCollection</span></a>' : '') +
       '</div>' + help + '<dl class="release-facts">' +
         rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") +
@@ -545,7 +546,7 @@
     }
     var contents = !rows.length ? ""
       : set.from === "manual" ? link(asset(ctx.root, m.pdf), "Bandai's manual")
-      : set.from === "page" ? link(m.product, "Bandai's product page")
+      : set.from === "page" ? link(set.url || m.product, m.productLabel || (set.url ? "Bandai's announcement" : "Bandai's product page"))
       : link(m.product, "Bandai's photos") + ", as I found no full list";
     return '<section id="overview" class="release-section mech-about"><div class="section-head"><div><h2>About the ' + escapeHtml(mech.what || "mech") + '</h2></div></div>' +
       '<div class="mech-body' + (rows.length ? '' : ' is-text') + '"><div>' +

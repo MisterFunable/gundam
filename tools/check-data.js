@@ -45,7 +45,7 @@ const mfcItems = new Set();
 const sharedMfcItems = new Map([
   [978198, ["Aile Striker", "Aile Striker (Metal Build 10th Ver.)", "Aile Striker (Store Limited Edition)"]],
   [856898, ["Launcher Striker", "Launcher Striker (Metal Build 10th Ver.)", "Launcher Striker (Store Limited Edition)"]],
-  [856897, ["Sword Striker", "Sword Striker (Metal Build 10th Ver.)"]],
+  [856897, ["Sword Striker", "Sword Striker (Metal Build 10th Ver.)", "Sword Striker (Store Limited Edition)"]],
   [1703433, ["Kämpfer", "Kämpfer (Metal Build Expo)"]]
 ]);
 const partNames = checkUnique(ALTERNATIVES);
@@ -58,6 +58,7 @@ for (const m of MANUALS) {
   if (m.image) checkImage(m.name, m.image, /\.png$/i.test(m.image) ? ["thumbs", "large"] : ["thumbs"]);
   if (m.pdf) checkLink(m.name, m.pdf, true);
   if (m.product) checkLink(m.name, m.product);
+  if (m.forFigure && !MANUALS.some(f => f.name === m.forFigure && f.type === "Mech" && f.series === m.series)) report(m.name, "unknown base figure");
   if (m.mfc !== undefined) {
     const shared = sharedMfcItems.get(m.mfc);
     if (!Number.isSafeInteger(m.mfc) || m.mfc < 1 || (shared ? !shared.includes(m.name) : mfcItems.has(m.mfc))) {
@@ -85,6 +86,7 @@ for (const name of Object.keys(SET_CONTENTS)) if (!manualNames.has(name)) report
 for (const m of MANUALS) {
   const set = SET_CONTENTS[m.name], mech = MECHS[m.design];
   if (!set) { report(m.name, "no entry in SET_CONTENTS"); continue; }
+  if (set.url) checkLink(m.name, set.url);
   if (!mech || set.table === false) continue;
   const weapons = typeof mech.weapons === "string" ? (MECHS[mech.weapons] || {}).weapons || [] : mech.weapons;
   if (!["page", "manual", "photos"].includes(set.from)) report(m.name, `unknown contents source ${set.from}`);

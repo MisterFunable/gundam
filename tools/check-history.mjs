@@ -140,6 +140,36 @@ assert.equal(timeline.items[0].name, "00 Gundam Seven Sword");
 assert.equal(records.get(timeline.items[0].name).launch.yen, 14490);
 assert.equal(records.get("00 Gundam (Trans-Am Raiser)").launch.date, "2011-11-25");
 assert.equal(records.get("Destiny Gundam (Heine Custom)").launch.date, "2015-10-30");
+// Store, event and web runs often share a name. A follow-up shipment
+// should stay in the price history without moving the first release.
+for (const [name, first, later] of [
+  ["Caletvwlch Option Set", "2019-12", "2022-09"],
+  ["Flight Unit Option Set (Alternative Strike Ver.)", "2020-01", "2022-09"],
+  ["Sword Striker (Metal Build 10th Ver.)", "2022-08", "2023-02"],
+  ["Freedom Gundam Concept 2 (Snow Sparkle Ver.)", "2023-11-14", "2024-05"],
+  ["00 Qan[T] Full Saber", "2024-11-13", "2025-06"],
+  ["God Gundam & God Gundam II (Second)", "2025-08", "2025-10"],
+  ["Evangelion Unit-02 30th with the Spear of Cassius", "2026-05", "2026-06"],
+  ["3 Spears Set for Evangelion 30th (Another Color)", "2026-05", "2026-06"],
+  ["Evangelion Unit-00 & Unit-00 Kai 30th with the Spear of Longinus", "2026-06", "2026-07"],
+  ["Gundam Barbatos (4th Form) + Boomerang Mace", "2026-06", "2026-07"]
+]) {
+  const { m: item, launch } = records.get(name);
+  assert.equal(item.release, first, name);
+  assert.equal(launch.date, first, name);
+  const shipment = launch.reissues.find(r => r.date === later);
+  assert.ok(shipment && history.release(item).includes(shipment.url), name);
+}
+for (const [name, date, yen, id] of [
+  ["0 Raiser + GN Sword III", "2011-07", 5040, 66439],
+  ["Gundam Avalanche Exia (Weapon Plus Pack)", "2014-12-24", 21600, 234945],
+  ["Sword Striker (Store Limited Edition)", "2026-03-27", 11000, 856897]
+]) {
+  const { m: item, launch } = records.get(name);
+  assert.deepEqual([launch.date, launch.yen, item.mfc], [date, yen, id], name);
+}
+assert.ok(R.relatedReleases(records.get("00 Gundam Seven Sword").m, globalThis.MANUALS)
+  .sets.some(set => set.name === "0 Raiser + GN Sword III"));
 const section2016 = timeline.body.split('id="year-2016"')[1].split("</section>")[0];
 assert.match(section2016, /laevatein\/\?year=2016#history/);
 assert.match(section2016, /strike-freedom-gundam\/\?year=2016#history/);

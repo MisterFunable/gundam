@@ -3,7 +3,7 @@
 const guide = "https://tamashiiweb.com/store/tokyo/img/event/202407/J_E_TNS_MBfes_2024.pdf";
 const highlights = {
   2011: ["00 Gundam Seven Sword", "Seven Sword starts the line",
-    "Bandai opened with a variation from Gundam 00’s side stories. Mechanical designer Kanetake Ebikawa supervised the figure from start to finish. That November, a Trans-Am Raiser followed at Tamashii Nation.",
+    "Mechanical designer Kanetake Ebikawa supervised the first figure from start to finish. In July, collectors could add the 0 Raiser and GN Sword III to Seven Sword. The Trans-Am Raiser followed at Tamashii Nation in November.",
     guide + "#page=5", "Festival guide, p. 5"],
   2012: ["Freedom Gundam", "Gundam SEED joins the lineup",
     "Freedom brought Kira Yamato’s blue wings to Metal Build in March. At Tamashii Nation in October, Bandai applied a light-catching prism coating to the white armor for an event edition.",

@@ -289,6 +289,153 @@
           "url": "https://tamashiiweb.com/item/12698/"
         }
       ]
+    },
+    "Caletvwlch Option Set": {
+      "date": "2019-12",
+      "yen": 4950,
+      "url": "https://tamashiiweb.com/item/13006/",
+      "reissues": [
+        {
+          "date": "2020-04",
+          "yen": 4950,
+          "url": "https://tamashiiweb.com/item/13010/",
+          "label": "Second shipment"
+        },
+        {
+          "date": "2022-09",
+          "yen": 4950,
+          "url": "https://tamashiiweb.com/item/13931/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "Flight Unit Option Set (Alternative Strike Ver.)": {
+      "date": "2020-01",
+      "yen": 7150,
+      "url": "https://tamashiiweb.com/item/13007/",
+      "reissues": [
+        {
+          "date": "2022-09",
+          "yen": 7150,
+          "url": "https://tamashiiweb.com/item/13932/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "Sword Striker (Metal Build 10th Ver.)": {
+      "date": "2022-08",
+      "yen": 9900,
+      "url": "https://tamashiiweb.com/item/14065/",
+      "reissues": [
+        {
+          "date": "2023-02",
+          "yen": 9900,
+          "url": "https://tamashiiweb.com/item/14117/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "God Gundam & God Gundam II (Second)": {
+      "date": "2025-08",
+      "yen": 44000,
+      "url": "https://tamashiiweb.com/item/15365/",
+      "reissues": [
+        {
+          "date": "2025-10",
+          "yen": 44000,
+          "url": "https://tamashiiweb.com/item/15371/",
+          "label": "Later shipment"
+        },
+        {
+          "date": "2026-01",
+          "yen": 44000,
+          "url": "https://tamashiiweb.com/item/15374/",
+          "label": "Third shipment"
+        }
+      ]
+    },
+    "Evangelion Unit-00 & Unit-00 Kai 30th with the Spear of Longinus": {
+      "date": "2026-06",
+      "yen": 35200,
+      "url": "https://tamashiiweb.com/item/15485/",
+      "reissues": [
+        {
+          "date": "2026-07",
+          "yen": 35200,
+          "url": "https://tamashiiweb.com/item/15656/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "3 Spears Set for Evangelion 30th (Another Color)": {
+      "date": "2026-05",
+      "yen": 11000,
+      "url": "https://tamashiiweb.com/item/15486/",
+      "reissues": [
+        {
+          "date": "2026-06",
+          "yen": 11000,
+          "url": "https://tamashiiweb.com/item/15657/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "Evangelion Unit-02 30th with the Spear of Cassius": {
+      "date": "2026-05",
+      "yen": 35200,
+      "url": "https://tamashiiweb.com/item/15487/",
+      "reissues": [
+        {
+          "date": "2026-06",
+          "yen": 35200,
+          "url": "https://tamashiiweb.com/item/15658/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "Gundam Barbatos (4th Form) + Boomerang Mace": {
+      "date": "2026-06",
+      "yen": 35200,
+      "url": "https://tamashiiweb.com/item/15679/",
+      "reissues": [
+        {
+          "date": "2026-07",
+          "yen": 35200,
+          "url": "https://tamashiiweb.com/item/15700/",
+          "label": "Later shipment"
+        }
+      ]
+    },
+    "Freedom Gundam Concept 2 (Snow Sparkle Ver.)": {
+      "date": "2023-11-14",
+      "yen": 30800,
+      "url": "https://tamashii-nation.tamashiiweb.com/2023/items/06.html",
+      "reissues": [
+        {
+          "date": "2024-05",
+          "yen": 30800,
+          "url": "https://tamashiiweb.com/item/14584/",
+          "label": "Post-event shipment"
+        }
+      ]
+    },
+    "00 Qan[T] Full Saber": {
+      "date": "2024-11-13",
+      "yen": 36300,
+      "url": "https://hobby.watch.impress.co.jp/docs/news/1615073.html",
+      "reissues": [
+        {
+          "date": "2025-06",
+          "yen": 36300,
+          "url": "https://tamashiiweb.com/item/15111/",
+          "label": "Post-event shipment"
+        }
+      ]
+    },
+    "Gundam Avalanche Exia (Weapon Plus Pack)": {
+      "date": "2014-12-24",
+      "yen": 21600,
+      "url": "https://p-bandai.jp/press/2014/07/1000000849/"
     }
   },
   "offers": [
