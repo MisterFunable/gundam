@@ -20,22 +20,55 @@ export function indexProductVideos(releases, entries) {
       if (!ok) throw new Error(`sources/videos.json entry ${i + 1}: ${message}`);
     }
     check(entry && typeof entry === "object" && !Array.isArray(entry), "expected a video object");
-    const { release, youtube, kind, channel, duration, at } = entry;
+    const { release, youtube, bilibili, kind, channel, duration, at } = entry;
     for (const key of Object.keys(entry)) {
-      check(["release", "youtube", "kind", "channel", "duration", "at"].includes(key), "unknown field " + key);
+      check(["release", "youtube", "bilibili", "kind", "channel", "duration", "at"].includes(key), "unknown field " + key);
     }
     check(releases.has(release), "unknown release " + release);
-    check(typeof youtube === "string" && /^[\w-]{11}$/.test(youtube), "expected a YouTube video ID");
+    check(Object.hasOwn(entry, "youtube") !== Object.hasOwn(entry, "bilibili"), "provide exactly one video ID");
+    const isBili = Object.hasOwn(entry, "bilibili");
+    if (isBili) check(typeof bilibili === "string" && /^BV[a-zA-Z0-9]{10}$/.test(bilibili), "expected a Bilibili BV ID");
+    else check(typeof youtube === "string" && /^[\w-]{11}$/.test(youtube), "expected a YouTube video ID");
     check(typeof kind === "string" && Object.hasOwn(labels, kind), "unknown kind " + kind);
     check(typeof channel === "string" && channel.trim() && channel.trim() === channel && !/[\x00-\x1f]/.test(channel), "invalid channel");
     check(seconds(duration) > 0, "use m:ss for duration");
     if (at !== undefined) check(seconds(at) > 0 && seconds(at) < seconds(duration), "start must be inside the video");
-    const url = "https://www.youtube.com/watch?v=" + youtube + (at ? "&t=" + seconds(at) + "s" : "");
+    const url = isBili
+      ? "https://www.bilibili.com/video/" + bilibili + "/" + (at ? "?t=" + seconds(at) : "")
+      : "https://www.youtube.com/watch?v=" + youtube + (at ? "&t=" + seconds(at) + "s" : "");
     if (!index.has(release)) index.set(release, []);
     const videos = index.get(release);
-    check(!videos.some(video => video.youtube === youtube), "duplicate video for " + release);
+    check(!videos.some(video => video.youtube === youtube && video.bilibili === bilibili), "duplicate video for " + release);
     const [label, cardLabel] = labels[kind];
-    videos.push({ youtube, url, label, cardLabel, channel, duration, at });
+    videos.push({ youtube, bilibili, url, label, cardLabel, channel, duration, at });
+  }
+  return index;
+}
+
+// Launch articles stay out of the video filter, even when a publisher embeds a clip.
+const publications = new Map([
+  ["tw.gundam-official.com", ["Gundam Official", "Traditional Chinese"]],
+  ["gundam-official.com", ["Gundam Official", "Japanese"]],
+  ["hobby.dengeki.com", ["Dengeki Hobby", "Japanese"]],
+  ["figsoku.net", ["fig速", "Japanese"]]
+]);
+
+export function indexAnnouncements(releases, entries) {
+  if (!Array.isArray(entries)) throw new Error("sources/announcements.json must be a list");
+  const index = new Map();
+  for (const [i, entry] of entries.entries()) {
+    const error = message => { throw new Error(`sources/announcements.json entry ${i + 1}: ${message}`); };
+    const { release, url } = entry || {};
+    if (!releases.has(release)) error("unknown release " + release);
+    if (index.has(release)) error("duplicate announcement for " + release);
+    if (Object.keys(entry).length !== 2 || typeof url !== "string" || !URL.canParse(url)) error("expected release and url");
+    const link = new URL(url);
+    const publication = publications.get(link.host);
+    if (!publication || link.protocol !== "https:" || link.username || link.password || link.pathname === "/") {
+      error("expected an HTTPS article from a known publisher");
+    }
+    const [publisher, language] = publication;
+    index.set(release, { url: link.href, publisher, language });
   }
   return index;
 }

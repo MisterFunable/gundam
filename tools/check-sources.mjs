@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { indexSources } from "./manual-sources.mjs";
-import { indexProductVideos } from "./product-videos.mjs";
+import { indexProductVideos, indexAnnouncements } from "./product-videos.mjs";
 import "../js/render.js";
 
 const R = globalThis.MechRender;
@@ -75,13 +75,37 @@ const productCard = R.manualCardHtml(complete, { ...cards, productVideo: { url: 
 assert.ok(productCard.includes(videos[0].url));
 assert.match(productCard, /<span>Trailer<\/span>/);
 assert.doesNotMatch(productCard, /#manual-excerpts|Manual PDF/);
+const bili = { release, bilibili: "BV15s4y1F7ES", kind: "preview", channel: "松明之火", duration: "2:30" };
+const segment = { ...bili, bilibili: "BV1Ns4y1B7tK", at: "1:05" };
+const mixed = indexProductVideos(releases, [bili, segment, product]).get(release);
+assert.equal(mixed[0].url, "https://www.bilibili.com/video/BV15s4y1F7ES/");
+assert.equal(mixed[1].url, "https://www.bilibili.com/video/BV1Ns4y1B7tK/?t=65");
+const biliCard = R.manualCardHtml(complete, { ...cards, productVideo: { url: mixed[0].url, label: "Preview", platform: "Bilibili" } });
+assert.match(biliCard, /on Bilibili"/);
+assert.doesNotMatch(biliCard, /YouTube/);
 for (const invalid of [
   { release: "unknown-edition" }, { youtube: "x&list=1234" }, { kind: "review" }, { channel: " " },
-  { at: "1:29" }, { at: "1:28" }, { duration: "0:00" }, { duration: "0:60" }, { url: clip.url }
+  { at: "1:29" }, { at: "1:28" }, { duration: "0:00" }, { duration: "0:60" }, { url: clip.url },
+  { bilibili: bili.bilibili }, { youtube: null }
 ]) {
   assert.throws(() => indexProductVideos(releases, [{ ...product, ...invalid }]), /entry 1/);
 }
 assert.throws(() => indexProductVideos(releases, [product, product]), /duplicate/);
+assert.throws(() => indexProductVideos(releases, [bili, { ...bili, at: "0:10" }]), /duplicate/);
+assert.throws(() => indexProductVideos(releases, [{ ...bili, bilibili: "BV15s4y1F7E/" }]), /BV ID/);
+assert.throws(() => indexProductVideos(releases, [{ release }]), /exactly one/);
 const entries = JSON.parse(readFileSync(new URL("../sources/videos.json", import.meta.url), "utf8"));
 const productIndex = indexProductVideos(releases, entries);
 console.log("Checked " + entries.length + " product video links for " + productIndex.size + " releases.");
+
+const notice = { release, url: "https://hobby.dengeki.com/news/411875/" };
+assert.equal(indexAnnouncements(releases, [notice]).get(release).language, "Japanese");
+assert.throws(() => indexAnnouncements(releases, [notice, notice]), /duplicate/);
+for (const url of ["https://example.org/news/", "http://figsoku.net/story", "https://hobby.dengeki.com/", "javascript:void(0)"]) {
+  assert.throws(() => indexAnnouncements(releases, [{ release, url }]), /entry 1/);
+}
+const notices = indexAnnouncements(releases, JSON.parse(readFileSync(new URL("../sources/announcements.json", import.meta.url), "utf8")));
+for (const slug of notices.keys()) {
+  assert.ok(!productIndex.has(slug), "Remove the superseded announcement for " + slug);
+}
+console.log("Checked " + notices.size + " written announcements.");

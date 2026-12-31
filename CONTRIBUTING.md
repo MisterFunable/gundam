@@ -2,7 +2,7 @@
 
 ## Product trailers and announcements
 
-Add a row to [sources/videos.json](sources/videos.json) for the exact edition shown in the video. Prefer the manufacturer's YouTube channel and credit the actual uploader. Check that the video plays publicly. Use the last part of the release page URL for `release` and the 11 characters after `watch?v=` for `youtube`. The first video for each release opens directly from the [Product videos filter](https://mechenable.com/metal-build/?manual=product-video).
+Add a row to [sources/videos.json](sources/videos.json) for the exact edition shown in the video. Prefer the manufacturer's channel and credit the actual uploader. Check that the video plays publicly. Use the last part of the release page URL for `release`. Provide either `youtube` with the 11 characters after `watch?v=` or `bilibili` with the BV identifier after `/video/` (e.g. `"bilibili": "BV15s4y1F7ES"`). The first video for each release opens directly from the [Product videos filter](https://mechenable.com/metal-build/?manual=product-video).
 
 ```json
 {
@@ -15,6 +15,8 @@ Add a row to [sources/videos.json](sources/videos.json) for the exact edition sh
 ```
 
 Choose `trailer` for a promotional film, `announcement` for a reveal, `demo` for a demonstration or `preview` for independent coverage of the release. Give the full runtime in minutes and seconds. For longer programs add an optional `at` such as `"12:35"` to start at the product segment. A video featuring several releases can have one row per edition. In the pull request, mention where the edition is identified.
+
+If the release has a written announcement in [sources/announcements.json](sources/announcements.json), remove that row when adding its first video. For editions without a video, link a contemporary launch or preorder article using `release` and `url`. The publisher and language come from the domain list in [tools/product-videos.mjs](tools/product-videos.mjs). These articles appear only on the release page.
 
 ## Manuals and assembly footage
 

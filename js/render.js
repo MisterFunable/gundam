@@ -309,7 +309,7 @@
       price: (price ? '<span class="msrp-value" title="List price in Japan">' + escapeHtml(price.original) + '</span>' +
           (price.converted ? ' <span class="msrp-conv">' + escapeHtml(price.text) + '</span>' : '') : '') +
         (after ? ' <span class="card-after">' + AFTER_TAG + ' ' + after.gap + '</span>' : ''),
-      out: ctx.productVideo ? '<a class="link-btn primary" href="' + escapeHtml(ctx.productVideo.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(ctx.productVideo.label + ' for ' + m.name) + ' on YouTube"><span>' + escapeHtml(ctx.productVideo.label) + '</span>' + ICON_OPEN + '</a>'
+      out: ctx.productVideo ? '<a class="link-btn primary" href="' + escapeHtml(ctx.productVideo.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(ctx.productVideo.label + ' for ' + m.name + ' on ' + (ctx.productVideo.platform || 'YouTube')) + '"><span>' + escapeHtml(ctx.productVideo.label) + '</span>' + ICON_OPEN + '</a>'
         : video && (ctx.preferVideo || !hasManual(m)) ? '<a class="link-btn primary" href="' + escapeHtml(manualUrl(m.name, ctx)) + '#manual-excerpts" aria-label="Manual clips for ' + escapeHtml(m.name) + '">Manual clips</a>'
         : m.pdf ? '<a class="link-btn primary" href="' + escapeHtml(asset(ctx.root, m.pdf)) + '" target="_blank" rel="noopener noreferrer" aria-label="Manual (PDF, ' + (external ? "opens another site" : "opens in a new tab") + '): ' + escapeHtml(m.name) + '"><span>Manual PDF</span>' + ICON_OPEN + '</a>'
         : m.manualPhotos ? '<a class="link-btn primary" href="' + escapeHtml(manualUrl(m.name, ctx)) + '#manual" aria-label="Manual photos for ' + escapeHtml(m.name) + '">Manual photos</a>'

@@ -24,7 +24,7 @@ import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
 import { indexSources } from "./manual-sources.mjs";
-import { indexProductVideos } from "./product-videos.mjs";
+import { indexProductVideos, indexAnnouncements } from "./product-videos.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://mechenable.com/";
@@ -46,6 +46,7 @@ const esc = R.escapeHtml;
 const releaseSlugs = new Set(manuals.map(m => R.slug(m.name)));
 const collectorSources = indexSources(releaseSlugs);
 const productVideos = indexProductVideos(releaseSlugs, JSON.parse(read("sources/videos.json")));
+const announcements = indexAnnouncements(releaseSlugs, JSON.parse(read("sources/announcements.json")));
 const videoReleases = new Set([...collectorSources].filter(([, links]) => links.some(s => s.at)).map(([slug]) => slug));
 const history = marketHistory(manuals, seriesNames, R);
 
@@ -259,7 +260,7 @@ function metalBuild() {
   // today: null keeps "Upcoming" out of the file, so it does not change by the day.
   const ctx = { root: "../", today: null, altLinks, seriesNames, money: null, videoReleases };
   const featuredVideos = Object.fromEntries([...productVideos].map(([slug, [first]]) =>
-    [slug, { url: first.url, label: first.cardLabel }]));
+    [slug, { url: first.url, label: first.cardLabel, platform: videoPlatform(first) }]));
   const sorted = R.sortManuals(manuals, "newest");
   const available = manuals.filter(R.hasManual).length;
   const allHave = available === manuals.length;
@@ -362,20 +363,33 @@ function webpSize(file) {
   throw new Error(`cannot read the size of ${file}: run "make thumbs" again`);
 }
 
+function videoPlatform(video) {
+  return video.bilibili ? "Bilibili" : "YouTube";
+}
+
 function productVideoLink(video) {
   const time = video.at ? "From " + video.at : video.duration;
   return `<a class="product-video" href="${esc(video.url)}" target="_blank" rel="noopener noreferrer">
-            <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="6" fill="#e31824"/><path d="M12 6l9 5-9 5z" fill="#fff"/></svg>
-            <span>${esc(video.label)}<small>YouTube · ${esc(video.channel)}</small></span>
+            <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="6" fill="${video.bilibili ? "#007da8" : "#e31824"}"/><path d="M12 6l9 5-9 5z" fill="#fff"/></svg>
+            <span>${esc(video.label)}<small>${videoPlatform(video)} · ${esc(video.channel)}</small></span>
             <span class="video-time">${esc(time)}</span>${R.ICON_OPEN}
+          </a>`;
+}
+
+function announcementLink(article) {
+  return `<a class="release-announcement" href="${esc(article.url)}" target="_blank" rel="noopener noreferrer">
+            <svg width="30" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>
+            <span>Read announcement<small>${esc(article.publisher)} · ${esc(article.language)}</small></span>${R.ICON_OPEN}
           </a>`;
 }
 
 function releasePage(m) {
   const root = "../../";
-  const videos = productVideos.get(R.slug(m.name)) || [];
+  const slug = R.slug(m.name);
+  const videos = productVideos.get(slug);
+  const media = videos || [announcements.get(slug)].filter(Boolean);
   // today: null for the same reason as in the list.
-  const references = collectorSources.get(R.slug(m.name));
+  const references = collectorSources.get(slug);
   const sourceAttr = references ? ` data-manual-sources="${esc(JSON.stringify(references))}"` : "";
   const ctx = { root, today: null, altLinks, seriesNames, money: null, manuals, alternatives, references };
   const url = releaseUrl(m);
@@ -431,7 +445,7 @@ function releasePage(m) {
 
       <div class="section container">
         <div class="release">
-          ${videos.length ? `<div class="release-media">${photo}${videos.map(productVideoLink).join("")}</div>` : photo}
+          ${media.length ? `<div class="release-media">${photo}${media.map(videos ? productVideoLink : announcementLink).join("")}</div>` : photo}
           <div class="release-side">
             <div id="release-info"${launchAttrs}${sourceAttr}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
             <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
@@ -485,7 +499,7 @@ function releasePage(m) {
     path, noindex,
     // What the sitemap date follows: this release's own facts, not the shared
     // nav or a neighbour's card.
-    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || []), ...videos]),
+    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || []), ...media]),
     html: page({
       path, key: "release", section: "metal-build", attrs: ` data-release="${R.slug(m.name)}"`,
       title, description, body, data, noindex,
