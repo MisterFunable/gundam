@@ -486,7 +486,7 @@
   function collectorLinksHtml(references) {
     if (!references || !references.length) return "";
     var clips = references.filter(function (entry) { return entry.at; });
-    var heading = clips.length === references.length ? "Manual excerpts on video" : "Collector sources";
+    var heading = clips.length === references.length ? "Manual excerpts on video" : "Reference material";
     var sameCredit = references.every(function (entry) { return entry.credit === references[0].credit; });
     return '<section id="manual-excerpts" class="manual-excerpts"><header><strong>' + heading + '</strong>' +
       (sameCredit ? '<small>' + escapeHtml(references[0].credit) + '</small>' : '') + '</header>' +
