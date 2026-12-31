@@ -142,6 +142,12 @@ const defaultImage = { url: SITE + "assets/icons/og-image.png", alt: "Mechenable
 function page({ path, key = path, section = path, attrs = "", title, description, body, data, image = defaultImage, noindex = false }) {
   const url = SITE + path + "/";
   const root = "../".repeat(path.split("/").length);
+  let head = rebase(shared("head"), root);
+  // The subtitle reader is the only page with a click-to-load video frame.
+  if (key === "revealed-chronicle") {
+    head = head.replace("default-src 'none';", "default-src 'none'; frame-src https://v.qq.com/txp/iframe/player.html;")
+      .replace("and the exchange rates may load.", "and the exchange rates load by default. Tencent Video loads on request.");
+  }
   const size = image.width ? `
   <meta property="og:image:width" content="${image.width}">
   <meta property="og:image:height" content="${image.height}">` : "";
@@ -159,7 +165,7 @@ function page({ path, key = path, section = path, attrs = "", title, description
   <link rel="canonical" href="${url}">
   <script src="${root}js/boot.js"></script>
 
-${rebase(shared("head"), root)}
+${head}
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mechenable">
@@ -387,10 +393,11 @@ function announcementLink(article) {
           </a>`;
 }
 
+const chronicle = revealedChronicle(manuals, R);
 function chroniclePage() {
   const title = "Mobile Suit Gundam 00 Revealed Chronicle | Mechenable";
-  const description = "Watch Devise, GN Arms and Astraea II in order, check subtitle options and explore the Metal Build figures from Gundam 00 Revealed Chronicle.";
-  const { body, items } = revealedChronicle(manuals, R);
+  const description = "Watch all three Gundam 00 Revealed Chronicle chapters. Read GN Arms and Astraea II in English and Japanese with optional furigana, or download the subtitles.";
+  const { body, items } = chronicle;
   return page({
     path: "revealed-chronicle", section: "metal-build", title, description, body,
     data: structuredData({
@@ -911,6 +918,7 @@ const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
   ["history/index.html", historyPage()],
   ["revealed-chronicle/index.html", chroniclePage()],
+  ...chronicle.files,
   ["mb-alternatives/index.html", mbAlternatives()],
   ["insights/index.html", insights()]
 ]);

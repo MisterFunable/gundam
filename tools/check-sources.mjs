@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { indexSources } from "./manual-sources.mjs";
 import { indexProductVideos, indexAnnouncements, releaseMedia } from "./product-videos.mjs";
+import { parseCues, subtitlesFor } from "./chronicle-subtitles.mjs";
 import "../js/render.js";
 
 const R = globalThis.MechRender;
@@ -128,3 +129,25 @@ for (const url of ["https://example.org/news/", "http://figsoku.net/story", "htt
 }
 const notices = indexAnnouncements(releases, JSON.parse(readFileSync(new URL("../sources/announcements.json", import.meta.url), "utf8")));
 console.log("Checked " + [...notices.values()].flat().length + " written announcements for " + notices.size + " releases.");
+
+const sample = [0.5, 2, "A & B", "[任務:にんむ]を始める。"];
+const [cue] = parseCues([sample], 2);
+assert.equal(cue.en, "A &amp; B");
+assert.equal(cue.ja, "任務を始める。");
+assert.equal(cue["ja-ruby"], "<ruby>任務<rt>にんむ</rt></ruby>を始める。");
+for (const invalid of [[], [sample, sample], [[-1, 1, "A", "あ"]], [[1, 1, "A", "あ"]],
+  [[1, 3, "A", "あ"]], [[0, 1, "", "あ"]], [[0, 1, "A", "[任務:ニンム]"]], [[0, 1, "A", "[任務:にんむ"]]]) {
+  assert.throws(() => parseCues(invalid, 2), /subtitle cue/);
+}
+for (const id of ["gn-arms", "astraea-ii"]) {
+  const { files } = subtitlesFor({ id, duration: "10:00", name: id });
+  assert.equal(files.size, 3);
+  const [english, japanese, ruby] = [...files.values()];
+  const times = text => text.split("\n").filter(line => line.includes(" --> "));
+  assert.ok(times(english).length > 0);
+  assert.deepEqual(times(japanese), times(english));
+  assert.deepEqual(times(ruby), times(english));
+  assert.ok(ruby.includes("<rt>"));
+  assert.equal(ruby.replace(/<rt>[^<]+<\/rt>|<\/?ruby>/g, ""), japanese);
+  console.log("Checked " + times(english).length + " subtitle cues in three tracks for " + id + ".");
+}

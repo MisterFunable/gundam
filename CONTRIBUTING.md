@@ -33,6 +33,14 @@ Keep contemporary launch and preorder articles in [sources/announcements.json](s
 
 If the only videos are collector reviews or unboxings, use `"featured": true` on one official announcement to show it above the videos. Other articles follow the videos. The Product videos filter always opens the first video. When linking a shared promo, check the title and closing cards for each product name and credit the channel that uploaded the copy.
 
+## Revealed Chronicle subtitles
+
+For a translation or timing correction, edit [GN Arms](sources/revealed-chronicle/gn-arms.json) or [Astraea II](sources/revealed-chronicle/astraea-ii.json). Each row contains the start and end in seconds, an English line, and a Japanese line. Mark selected readings with hiragana, as in `[戦闘:せんとう]`. Keep the dialogue in order and leave gaps where the characters fall silent.
+
+Use the Chinese captions in AE Media’s [chapter 2](https://www.aemedia.org/2022/11/gundam-00-revealed-chronicle-ep2-gn-arms.html) and [chapter 3](https://www.aemedia.org/2023/06/gundam-00-revealed-chronicle-ep3-astraea2.html) players as timing references. Other uploads may cut the introductions or include different promotional footage. Include the timestamp in your pull request and mention if you verified the Japanese against the audio.
+
+Run `make pages` and `make check`. Commit the updated source, reader and WebVTT files together.
+
 ## Manuals and assembly footage
 
 Start with the [missing manuals](https://mechenable.com/metal-build/?manual=missing). Open the release and expand **Have a manual or video to share?** The GitHub issue link fills in the figure and edition. Add the public link, creator, page or timestamp, and how you recognized the edition.

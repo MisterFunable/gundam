@@ -1,3 +1,5 @@
+import { subtitlesFor } from "./chronicle-subtitles.mjs";
+
 // Story chapters are separate from product videos. Times are for the linked
 // uploads, which may include a Metal Build film after the story.
 const chapters = [
@@ -5,7 +7,7 @@ const chapters = [
     id: "devise", name: "Devise", date: "April 2022", duration: "8:28",
     summary: "After Setsuna’s mission in Azadistan, Celestial Being tests the Double Drive system on Exia and Dynames.",
     watch: ["YouTube", "https://www.youtube.com/watch?v=nVLtUO5vR0w"],
-    captions: "English and Chinese fan subtitles · Turn on CC",
+    captions: "English and Chinese captions · KY\\\\JustKY",
     extra: ["Nico Nico", "https://www.nicovideo.jp/watch/sm40274185"],
     releases: ["gundam-devise-exia", "gundam-dynames-devise-dynames"]
   },
@@ -52,6 +54,7 @@ export function revealedChronicle(manuals, R) {
     if (bySlug.get(slug)?.series !== "00") throw new Error("Unknown Gundam 00 release in Revealed Chronicle: " + slug);
   }
   const thumb = slug => "../" + esc(R.thumbUrl(bySlug.get(slug).image));
+  const readers = new Map(chapters.map(c => [c.id, subtitlesFor(c)]).filter(([, reader]) => reader));
   const external = 'target="_blank" rel="noopener noreferrer"';
   const cards = chapters.map(({id, name, date, summary, duration, captions, releases, watch, extra}, i) => `
         <li id="${id}" class="chapter">
@@ -69,6 +72,9 @@ export function revealedChronicle(manuals, R) {
               </a>
               <a href="${esc(extra[1])}" ${external} aria-label="${esc(name)} on ${extra[0]}">${extra[0]} ${R.ICON_OPEN}</a>
             </div>
+            ${readers.has(id)
+              ? `<a class="read-subs" href="#${id}-subtitles" aria-label="Open English and Japanese subtitles for ${name}">Subtitles · English / <span lang="ja">日本語</span> ↓</a>`
+              : '<span class="read-subs">English available on YouTube CC</span>'}
           </div>
         </li>`).join("");
   const body = `    <section class="tab-panel is-active" data-panel="revealed-chronicle">
@@ -89,7 +95,9 @@ export function revealedChronicle(manuals, R) {
       <div class="container chronicle-guide">
         <ol class="chapters" aria-label="Chapters in release order">${cards}
         </ol>
-        <p class="chapter-note">All three chapters have Japanese audio. English captions are available on <a href="#devise">Devise</a> through KY\\\\JustKY’s fan upload.</p>
+        <p class="chapter-note">All three chapters have Japanese audio. Chapters 2 and 3 include a bilingual reader with optional furigana.</p>
+${Array.from(readers.values(), r => r.html).join("")}
+        <script defer src="../js/chronicle-subtitles.js"></script>
         <div class="section-head">
           <h2>Related Metal Build releases</h2>
           <a class="text-btn" href="../metal-build/?series=00">All Gundam 00 releases →</a>
@@ -99,5 +107,5 @@ export function revealedChronicle(manuals, R) {
         </div>
       </div>
     </section>`;
-  return { body, items: chapters.map(({ name, id }) => ({ name, id })) };
+  return { body, items: chapters.map(({ name, id }) => ({ name, id })), files: Array.from(readers.values()).flatMap(r => [...r.files]) };
 }
