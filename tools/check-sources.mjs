@@ -83,6 +83,17 @@ assert.equal(mixed[1].url, "https://www.bilibili.com/video/BV1Ns4y1B7tK/?t=65");
 const biliCard = R.manualCardHtml(complete, { ...cards, productVideo: { url: mixed[0].url, label: "Preview", platform: "Bilibili" } });
 assert.match(biliCard, /on Bilibili"/);
 assert.doesNotMatch(biliCard, /YouTube/);
+for (const [kind, label, cardLabel] of [
+  ["event", "Watch event footage", "Event"],
+  ["unboxing", "Watch unboxing", "Unboxing"],
+  ["hands-on", "Watch hands-on video", "Hands-on"],
+  ["photo-preview", "Watch photo preview", "Preview"]
+]) {
+  const [source] = indexProductVideos(releases, [{ ...timed, kind }]).get(release);
+  assert.equal(source.label, label);
+  assert.equal(source.cardLabel, cardLabel);
+  assert.equal(source.url, videos[1].url);
+}
 for (const invalid of [
   { release: "unknown-edition" }, { youtube: "x&list=1234" }, { kind: "review" }, { channel: " " },
   { at: "1:29" }, { at: "1:28" }, { duration: "0:00" }, { duration: "0:60" }, { url: clip.url },
@@ -105,7 +116,4 @@ for (const url of ["https://example.org/news/", "http://figsoku.net/story", "htt
   assert.throws(() => indexAnnouncements(releases, [{ release, url }]), /entry 1/);
 }
 const notices = indexAnnouncements(releases, JSON.parse(readFileSync(new URL("../sources/announcements.json", import.meta.url), "utf8")));
-for (const slug of notices.keys()) {
-  assert.ok(!productIndex.has(slug), "Remove the superseded announcement for " + slug);
-}
 console.log("Checked " + notices.size + " written announcements.");

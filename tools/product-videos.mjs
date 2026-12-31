@@ -3,6 +3,10 @@ const labels = {
   trailer: ["Watch trailer", "Trailer"],
   announcement: ["Watch announcement", "Reveal"],
   demo: ["Watch product demo", "Demo"],
+  event: ["Watch event footage", "Event"],
+  unboxing: ["Watch unboxing", "Unboxing"],
+  "hands-on": ["Watch hands-on video", "Hands-on"],
+  "photo-preview": ["Watch photo preview", "Preview"],
   preview: ["Watch release preview", "Preview"]
 };
 

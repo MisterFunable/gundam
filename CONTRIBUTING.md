@@ -14,9 +14,22 @@ Add a row to [sources/videos.json](sources/videos.json) for the exact edition sh
 }
 ```
 
-Choose `trailer` for a promotional film, `announcement` for a reveal, `demo` for a demonstration or `preview` for independent coverage of the release. Give the full runtime in minutes and seconds. For longer programs add an optional `at` such as `"12:35"` to start at the product segment. A video featuring several releases can have one row per edition. In the pull request, mention where the edition is identified.
+Choose the video kind that best describes what viewers will see.
 
-If the release has a written announcement in [sources/announcements.json](sources/announcements.json), remove that row when adding its first video. For editions without a video, link a contemporary launch or preorder article using `release` and `url`. The publisher and language come from the domain list in [tools/product-videos.mjs](tools/product-videos.mjs). These articles appear only on the release page.
+| Kind | Content |
+| --- | --- |
+| `trailer` | Promotional film |
+| `announcement` | Product reveal |
+| `demo` | Product demonstration |
+| `event` | Footage filmed at a show or exhibition |
+| `preview` | Independent release preview |
+| `photo-preview` | Preview assembled from product photos |
+| `unboxing` | Opening the packaging and showing what comes in the box |
+| `hands-on` | A collector handling or reviewing the actual release |
+
+Give the full runtime in minutes and seconds. For longer programs add an optional `at` such as `"12:35"` to start at the product segment. A video featuring several releases can have one row per edition. In the pull request, mention where the edition is identified. For option sets, look for the separate package or a demonstration of the included parts.
+
+Keep contemporary launch and preorder articles in [sources/announcements.json](sources/announcements.json) alongside videos. Use `release` and `url`. The publisher and language come from the domain list in [tools/product-videos.mjs](tools/product-videos.mjs). These articles appear only on the release page.
 
 ## Manuals and assembly footage
 

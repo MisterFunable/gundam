@@ -289,7 +289,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
     info: `
                 <h2>Manuals and videos</h2>
                 <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. Manual clips show individual pages. Releases with only excerpts still appear under “Missing manual”.</p>
-                <p>Product videos include trailers, announcements, demos and independent release previews. Open a release for channel credits and additional videos. <a href="https://github.com/MisterFunable/gundam/blob/main/CONTRIBUTING.md">Contribute a source</a></p>
+                <p>Product videos include trailers, reveals, demos, previews, event footage and hands-on videos. Open a release for credits and additional sources. <a href="https://github.com/MisterFunable/gundam/blob/main/CONTRIBUTING.md">Contribute a source</a></p>
                 <p data-rate-note="msrp">Japanese list prices include tax. Aftermarket prices are shop listings from ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>${sourcesHtml}`
   });
   const body = `    <section class="tab-panel is-active catalog" data-panel="metal-build">
@@ -386,8 +386,10 @@ function announcementLink(article) {
 function releasePage(m) {
   const root = "../../";
   const slug = R.slug(m.name);
-  const videos = productVideos.get(slug);
-  const media = videos || [announcements.get(slug)].filter(Boolean);
+  const videos = productVideos.get(slug) || [];
+  const article = announcements.get(slug);
+  const media = article ? [...videos, article] : videos;
+  const mediaLinks = videos.map(productVideoLink).join("") + (article ? announcementLink(article) : "");
   // today: null for the same reason as in the list.
   const references = collectorSources.get(slug);
   const sourceAttr = references ? ` data-manual-sources="${esc(JSON.stringify(references))}"` : "";
@@ -445,7 +447,7 @@ function releasePage(m) {
 
       <div class="section container">
         <div class="release">
-          ${media.length ? `<div class="release-media">${photo}${media.map(videos ? productVideoLink : announcementLink).join("")}</div>` : photo}
+          ${mediaLinks ? `<div class="release-media">${photo}${mediaLinks}</div>` : photo}
           <div class="release-side">
             <div id="release-info"${launchAttrs}${sourceAttr}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
             <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
