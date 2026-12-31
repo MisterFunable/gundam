@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { indexSources } from "./manual-sources.mjs";
+import { indexProductVideos } from "./product-videos.mjs";
 import "../js/render.js";
 
 const R = globalThis.MechRender;
@@ -63,3 +65,23 @@ const complete = { ...figure, pdf: "https://example.org/manual.pdf" };
 assert.match(R.manualCardHtml(complete, cards), /Manual PDF/);
 assert.match(R.manualCardHtml(complete, { ...cards, preferVideo: true }), /#manual-excerpts/);
 console.log("Checked " + count + " collector links for " + index.size + " releases.");
+
+const product = { release, youtube: "OavFswcyMqU", kind: "trailer", channel: "Gundam Channel Intl", duration: "1:28" };
+const timed = { ...product, youtube: "2d5GwnIpIF4", kind: "announcement", duration: "94:55", at: "62:00" };
+const videos = indexProductVideos(releases, [product, timed]).get(release);
+assert.equal(videos[0].url, "https://www.youtube.com/watch?v=OavFswcyMqU");
+assert.equal(videos[1].url, "https://www.youtube.com/watch?v=2d5GwnIpIF4&t=3720s");
+const productCard = R.manualCardHtml(complete, { ...cards, productVideo: { url: videos[0].url, label: videos[0].cardLabel } });
+assert.ok(productCard.includes(videos[0].url));
+assert.match(productCard, /<span>Trailer<\/span>/);
+assert.doesNotMatch(productCard, /#manual-excerpts|Manual PDF/);
+for (const invalid of [
+  { release: "unknown-edition" }, { youtube: "x&list=1234" }, { kind: "review" }, { channel: " " },
+  { at: "1:29" }, { at: "1:28" }, { duration: "0:00" }, { duration: "0:60" }, { url: clip.url }
+]) {
+  assert.throws(() => indexProductVideos(releases, [{ ...product, ...invalid }]), /entry 1/);
+}
+assert.throws(() => indexProductVideos(releases, [product, product]), /duplicate/);
+const entries = JSON.parse(readFileSync(new URL("../sources/videos.json", import.meta.url), "utf8"));
+const productIndex = indexProductVideos(releases, entries);
+console.log("Checked " + entries.length + " product video links for " + productIndex.size + " releases.");

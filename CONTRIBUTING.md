@@ -1,8 +1,26 @@
 # Share a Metal Build manual or video
 
+## Product trailers and announcements
+
+Add a row to [sources/videos.json](sources/videos.json) for the exact edition shown in the video. Prefer the manufacturer's YouTube channel and credit the actual uploader. Check that the video plays publicly. Use the last part of the release page URL for `release` and the 11 characters after `watch?v=` for `youtube`. The first video for each release opens directly from the [Product videos filter](https://mechenable.com/metal-build/?manual=product-video).
+
+```json
+{
+  "release": "gundam-kyrios",
+  "youtube": "DzICFCgUDTs",
+  "kind": "trailer",
+  "channel": "Bandai Spirits",
+  "duration": "1:12"
+}
+```
+
+Choose `trailer` for a promotional film, `announcement` for a reveal, `demo` for a demonstration or `preview` for independent coverage of the release. Give the full runtime in minutes and seconds. For longer programs add an optional `at` such as `"12:35"` to start at the product segment. A video featuring several releases can have one row per edition. In the pull request, mention where the edition is identified.
+
+## Manuals and assembly footage
+
 Start with the [missing manuals](https://mechenable.com/metal-build/?manual=missing). Open the release and expand **Have a manual or video to share?** The GitHub issue link fills in the figure and edition. Add the public link, creator, page or timestamp, and how you recognized the edition.
 
-For video, look for a moment when the open sheet is steady enough to pause. A cover can help identify the booklet. The [Videos filter](https://mechenable.com/metal-build/?manual=video) is for visible instructions. A brief shot of one diagram is useful even if the rest of the booklet stays off camera.
+For video, look for a moment when the open sheet is steady enough to pause. A cover can help identify the booklet. The [Manual clips filter](https://mechenable.com/metal-build/?manual=video) is for visible instructions. A brief shot of one diagram is useful even if the rest of the booklet stays off camera.
 
 ## Open a pull request
 

@@ -473,6 +473,7 @@
   // ---------- MANUALS ----------
   var manualsGrid = document.getElementById("manuals-grid");
   var videoReleases = new Set(((manualsGrid && manualsGrid.dataset.videoReleases) || "").split(" ").filter(Boolean));
+  var productVideos = JSON.parse((manualsGrid && manualsGrid.dataset.productVideos) || "{}");
   var manualsCount = document.getElementById("manuals-count");
   var manualsSearch = document.getElementById("manuals-search");
   var manualsFilters = document.getElementById("manuals-filters");
@@ -486,12 +487,14 @@
 
   function matchesManual(m, filter) {
     if (filter === "video") return videoReleases.has(R.slug(m.name));
+    if (filter === "product-video") return !!productVideos[R.slug(m.name)];
     return filter === "any" || manualStatus(m, TODAY) === filter;
   }
 
   function manualCard(m) {
     return R.manualCardHtml(m, { root: ROOT, today: TODAY, seriesNames: seriesNames, money: money(),
-      videoReleases: videoReleases, preferVideo: manualsState.manual === "video" });
+      videoReleases: videoReleases, preferVideo: manualsState.manual === "video",
+      productVideo: manualsState.manual === "product-video" && productVideos[R.slug(m.name)] });
   }
 
   // "not-anime", or one of the kinds in MANUAL_DESIGNS.
@@ -569,7 +572,8 @@
     quickFilters(manualsFilters, [
       { key: "any", label: "All releases" },
       { key: "has", label: "With manual" },
-      { key: "video", label: "Videos" },
+      { key: "video", label: "Manual clips" },
+      { key: "product-video", label: "Product videos" },
       { key: "upcoming", label: "Upcoming" },
       { key: "missing", label: "Missing manual" }
     ].filter(function (c) {

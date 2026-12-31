@@ -683,6 +683,7 @@ html:not(.js) .needs-js { display: none !important; }
   .chip-short { display: inline; }
   .chip-long { display: none; }
   .results-bar .chip { flex: auto; font-size: 12px; padding-inline: 5px; }
+  #manuals-filters .chip { flex: 1 1 30%; }
 }
 @media (max-width: 349px) {
   .results-bar .chip { font-size: 11px; padding-inline: 4px; }
@@ -1406,6 +1407,28 @@ footer .brand-mark { height: 40px; }
   color: var(--ink-soft);
 }
 .release-photo img { width: 100%; height: auto; max-height: 640px; object-fit: contain; }
+.release-media { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.product-video {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.product-video:hover, .product-video:focus-visible { border-color: var(--link); background: var(--bg-soft); text-decoration: none; }
+.product-video small { display: block; color: var(--ink-soft); font-size: 13px; font-weight: 400; overflow-wrap: anywhere; }
+.video-time { color: var(--ink-soft); font: 500 12px var(--font-mono); }
+.product-video .icon { color: var(--ink-soft); width: 15px; height: 15px; }
+@media (max-width: 420px) {
+  .product-video { gap: 8px; padding: 10px; }
+}
 .release-photo.no-image { aspect-ratio: 4 / 3; }
 /* Capitals would turn the "ν" in "Hi-ν" into an N. */
 .hero .release-title { text-transform: none; overflow-wrap: anywhere; }

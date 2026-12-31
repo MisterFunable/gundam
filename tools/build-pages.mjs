@@ -24,6 +24,7 @@ import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
 import { indexSources } from "./manual-sources.mjs";
+import { indexProductVideos } from "./product-videos.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://mechenable.com/";
@@ -42,7 +43,9 @@ for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js
 const { MANUALS: manuals = [], ALTERNATIVES: alternatives = [], MANUAL_ALT_LINKS: altLinks = {},
   MANUAL_SOURCES: sources = [], MANUAL_SERIES_NAMES: seriesNames = {}, BRANDS: brands = [], MechRender: R } = sandbox.window;
 const esc = R.escapeHtml;
-const collectorSources = indexSources(new Set(manuals.map(m => R.slug(m.name))));
+const releaseSlugs = new Set(manuals.map(m => R.slug(m.name)));
+const collectorSources = indexSources(releaseSlugs);
+const productVideos = indexProductVideos(releaseSlugs, JSON.parse(read("sources/videos.json")));
 const videoReleases = new Set([...collectorSources].filter(([, links]) => links.some(s => s.at)).map(([slug]) => slug));
 const history = marketHistory(manuals, seriesNames, R);
 
@@ -255,6 +258,8 @@ function catalogTools({ id, count, info, filters, sort, primary, quickLabel }) {
 function metalBuild() {
   // today: null keeps "Upcoming" out of the file, so it does not change by the day.
   const ctx = { root: "../", today: null, altLinks, seriesNames, money: null, videoReleases };
+  const featuredVideos = Object.fromEntries([...productVideos].map(([slug, [first]]) =>
+    [slug, { url: first.url, label: first.cardLabel }]));
   const sorted = R.sortManuals(manuals, "newest");
   const available = manuals.filter(R.hasManual).length;
   const allHave = available === manuals.length;
@@ -274,15 +279,16 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
 ` : "";
 
   const tools = catalogTools({
-    id: "manuals", count, quickLabel: "Manual availability",
+    id: "manuals", count, quickLabel: "Releases, manuals and videos",
     primary: '<select class="select primary-filter" id="manuals-series" aria-label="Filter by series"></select>',
     filters: `<select class="select" id="manuals-type" aria-label="Filter by type"></select>
               <select class="select" id="manuals-origin" aria-label="Filter by design origin"></select>`,
     sort: `<option value="newest">Newest first</option>
                 <option value="oldest">Oldest first</option>`,
     info: `
-                <h2>Manuals and sources</h2>
-                <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. Videos show individual pages. Releases with only excerpts still appear under “Missing manual”. <a href="https://github.com/MisterFunable/gundam/blob/main/CONTRIBUTING.md">Contribute a source</a></p>
+                <h2>Manuals and videos</h2>
+                <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. Manual clips show individual pages. Releases with only excerpts still appear under “Missing manual”.</p>
+                <p>Product videos include trailers, announcements, demos and independent release previews. Open a release for channel credits and additional videos. <a href="https://github.com/MisterFunable/gundam/blob/main/CONTRIBUTING.md">Contribute a source</a></p>
                 <p data-rate-note="msrp">Japanese list prices include tax. Aftermarket prices are shop listings from ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>${sourcesHtml}`
   });
   const body = `    <section class="tab-panel is-active catalog" data-panel="metal-build">
@@ -298,7 +304,8 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
       <div class="section container">
 ${tools}
 
-        <div class="grid" id="manuals-grid" data-video-releases="${[...videoReleases].join(" ")}">
+        <div class="grid" id="manuals-grid" data-video-releases="${[...videoReleases].join(" ")}"
+          data-product-videos="${esc(JSON.stringify(featuredVideos))}">
 ${sorted.map((m) => "          " + R.manualCardHtml(m, ctx)).join("\n")}
         </div>
         <section class="also" id="also" hidden></section>
@@ -355,8 +362,18 @@ function webpSize(file) {
   throw new Error(`cannot read the size of ${file}: run "make thumbs" again`);
 }
 
+function productVideoLink(video) {
+  const time = video.at ? "From " + video.at : video.duration;
+  return `<a class="product-video" href="${esc(video.url)}" target="_blank" rel="noopener noreferrer">
+            <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="6" fill="#e31824"/><path d="M12 6l9 5-9 5z" fill="#fff"/></svg>
+            <span>${esc(video.label)}<small>YouTube · ${esc(video.channel)}</small></span>
+            <span class="video-time">${esc(time)}</span>${R.ICON_OPEN}
+          </a>`;
+}
+
 function releasePage(m) {
   const root = "../../";
+  const videos = productVideos.get(R.slug(m.name)) || [];
   // today: null for the same reason as in the list.
   const references = collectorSources.get(R.slug(m.name));
   const sourceAttr = references ? ` data-manual-sources="${esc(JSON.stringify(references))}"` : "";
@@ -414,7 +431,7 @@ function releasePage(m) {
 
       <div class="section container">
         <div class="release">
-          ${photo}
+          ${videos.length ? `<div class="release-media">${photo}${videos.map(productVideoLink).join("")}</div>` : photo}
           <div class="release-side">
             <div id="release-info"${launchAttrs}${sourceAttr}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
             <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
@@ -468,7 +485,7 @@ function releasePage(m) {
     path, noindex,
     // What the sitemap date follows: this release's own facts, not the shared
     // nav or a neighbour's card.
-    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || [])]),
+    facts: JSON.stringify([title, description, m, parts, history.records.get(m.name), ...(references || []), ...videos]),
     html: page({
       path, key: "release", section: "metal-build", attrs: ` data-release="${R.slug(m.name)}"`,
       title, description, body, data, noindex,
