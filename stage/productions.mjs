@@ -14,6 +14,7 @@ export const productions = [
     id: "stage-1", label: "Stage 1", year: "2023", title: "Hunter Exam", japanese: "ハンター試験・ゾルディック家編",
     dates: "Tokyo · May 12–28, 2023", site: site + "2023/", clips: hunterExam,
     bundled: true, seconds: 10385, captionSource: hunterExamSource, captionCredit: "uploaded by 桑榆miu",
+    castRemarks: 10138200,
     full: [
       ["Blu-ray & DVD", site + "2023/news/0512a/"],
       ["Bilibili · Chinese subs", hunterExamSource]
@@ -25,6 +26,7 @@ export const productions = [
     bundled: true, seconds: 12475, captionSource: yorknewSource, captionCredit: "translated by 鹿露雨",
     // Exact cut in the two-part caption source, in milliseconds.
     splitAt: 5403200,
+    castRemarks: 12076900,
     full: [
       ["U-NEXT", "https://www.video.unext.jp/title/SID0185086"],
       ["d Anime Store", "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=28206"],
@@ -79,6 +81,15 @@ export const productions = [
     ]
   }
 ];
+
+// The cast speeches were checked against the audio. Store their first cue
+// on the full show's clock in milliseconds, just like the split point.
+export function castRemarksTime(show, part) {
+  const { castRemarks, splitAt } = show;
+  if (castRemarks == null || (part === 1 && castRemarks >= splitAt)) return null;
+  if (part === 2) return castRemarks >= splitAt ? castRemarks - splitAt : null;
+  return castRemarks;
+}
 
 // Bilibili seeks in whole seconds on the clock of the individual video.
 export function captionLink(show, startMs, part) {

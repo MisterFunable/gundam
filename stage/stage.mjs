@@ -1,4 +1,4 @@
-import { captionLink, productions, resolve, route } from "./productions.mjs";
+import { captionLink, castRemarksTime, productions, resolve, route } from "./productions.mjs";
 import { setupReader } from "./reader.mjs";
 
 const $ = id => document.getElementById(id);
@@ -158,9 +158,13 @@ function select() {
   $("import").hidden = bundled;
   $("show-note").hidden = !bundled || !!show.captionCredit;
   $("draft-note").hidden = !bundled || !show.captionCredit;
+  const remarks = bundled ? castRemarksTime(show, part) : null;
+  $("cast-remarks").hidden = remarks === null;
+  $("cast-remarks").onclick = remarks === null ? null : () => seek(remarks / 1000);
   if (bundled && show.captionCredit) {
-    $("draft-note").textContent = "Machine-assisted drafts based on the Chinese captions " + show.captionCredit +
-      " on Bilibili. We checked some dialogue against Japanese clip captions. Wording and readings may differ from the performance.";
+    $("draft-note").textContent = "Machine-assisted drafts from Chinese captions " + show.captionCredit +
+      " on Bilibili. We checked selected dialogue against Japanese captions" +
+      (remarks === null ? "." : " and the cast remarks against the Japanese audio.");
   }
   $("listing-note").hidden = !full || !!show.captionCredit;
   $("bilibili").hidden = !clip?.bilibili;

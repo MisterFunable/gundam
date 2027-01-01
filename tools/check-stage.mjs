@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { captionLink, featured, productions, resolve, route } from "../stage/productions.mjs";
+import { captionLink, castRemarksTime, featured, productions, resolve, route } from "../stage/productions.mjs";
 import { activeLines, pairTracks, parse, stamp, toSrt, toVtt, parseReference, unclearPassages, overlappingLines } from "../stage/subtitles.mjs";
 
 const clips = productions.flatMap(show => show.clips || []);
@@ -42,6 +42,10 @@ assert.equal(captionLink(yorknew, yorknew.splitAt - 1).page, 1);
 assert.equal(captionLink(yorknew, yorknew.splitAt).href, "https://www.bilibili.com/video/BV1JpBjY2Eey/?p=2&t=0");
 assert.deepEqual(captionLink(yorknew, yorknew.splitAt + 1374305), captionLink(yorknew, 1374305, 2));
 assert.equal(captionLink(yorknew, 1374305, 1).page, 1);
+assert.equal(castRemarksTime(featured), null);
+assert.equal(castRemarksTime(yorknew, 1), null);
+assert.deepEqual(captionLink(yorknew, castRemarksTime(yorknew)),
+  captionLink(yorknew, castRemarksTime(yorknew, 2), 2));
 
 const srt = "1\r\n00:00:01,300 --> 00:00:03,000\r\nテスト\r\nA & B\r\n\r\n2\r\n00:00:03,000 --> 00:00:04,200\r\n次";
 const rows = parse(srt);
@@ -103,6 +107,11 @@ function checkDraft(stem, duration) {
 for (const production of productions.filter(item => item.captionCredit)) {
   const { id, seconds, splitAt } = production;
   const combined = checkDraft(id, seconds * 1000);
+  const remarks = castRemarksTime(production);
+  if (remarks !== null) {
+    const opening = combined.find(row => row.start === remarks);
+    assert.ok(opening?.line.includes("Thank you") && opening.japanese.includes("ありがとうございます"), id);
+  }
   if (!splitAt) continue;
   const joined = [];
   for (const part of [1, 2]) {

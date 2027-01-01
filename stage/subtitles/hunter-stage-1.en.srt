@@ -10689,71 +10689,102 @@ than what you want.
 Right there.
 
 2521
-02:48:57,442 --> 02:49:00,912
-Thank you all so much
-for being there today!
-
-2522
-02:49:01,176 --> 02:49:02,246
-That.
-
-2523
-02:49:02,509 --> 02:49:06,246
-Sorry for the audience
-watching the distribution.
-
-2524
-02:49:06,509 --> 02:49:08,646
-Please sit down, sorry, thank you.
-
-2525
-02:49:08,909 --> 02:49:10,779
-Everyone who came to watch.
-
-2526
-02:49:11,309 --> 02:49:14,779
-And those who are watching the
-distribution are really grateful.
-
-2527
-02:49:16,642 --> 02:49:24,379
-This is my first stage role. Even
-giving this speech makes me nervous.
-
-2528
-02:49:24,642 --> 02:49:27,312
-To be standing here as the lead…
-
-2529
-02:49:27,576 --> 02:49:29,712
-I'm so grateful to everyone in the cast,
-
-2530
-02:49:30,776 --> 02:49:37,179
-to the crew who supported us backstage,
-
-2531
-02:49:37,709 --> 02:49:42,512
-and to everyone in the audience.
-Thank you for coming!
-
-2532
-02:49:47,576 --> 02:49:49,979
-My goal is to meet Ging.
-
-2533
-02:49:50,509 --> 02:49:55,312
-I hope to see you all
-at the theater again!
-
-2534
-02:49:55,576 --> 02:50:01,446
+02:48:58,200 --> 02:49:01,050
 Thank you so much for coming today!
 
+2522
+02:49:01,220 --> 02:49:02,140
+Um…
+
+2523
+02:49:02,140 --> 02:49:03,300
+– Excuse me.
+– Yes?
+
+2524
+02:49:03,300 --> 02:49:06,490
+We have people watching
+on the livestream, too.
+
+2525
+02:49:06,490 --> 02:49:09,220
+Please take a seat.
+Sorry to interrupt.
+
+2526
+02:49:09,220 --> 02:49:10,250
+Thank you.
+
+2527
+02:49:10,250 --> 02:49:12,900
+To everyone who came to the theater,
+
+2528
+02:49:12,940 --> 02:49:15,050
+and everyone watching the livestream,
+
+2529
+02:49:15,050 --> 02:49:16,640
+thank you so much!
+
+2530
+02:49:18,820 --> 02:49:20,160
+So, um…
+
+2531
+02:49:20,160 --> 02:49:22,480
+This is my first lead role,
+
+2532
+02:49:22,480 --> 02:49:24,620
+and I'm so nervous giving this speech.
+
+2533
+02:49:24,820 --> 02:49:26,160
+Well, you know…
+
+2534
+02:49:26,160 --> 02:49:28,620
+I got to play the lead
+
 2535
-02:50:01,709 --> 02:50:03,579
-Thank you!
+02:49:28,620 --> 02:49:31,260
+thanks to the cast here with me
 
 2536
+02:49:31,340 --> 02:49:35,430
+and everyone helping us backstage…
+
+2537
+02:49:35,460 --> 02:49:39,380
+To everyone who's supported us,
+I owe it all to you.
+
+2538
+02:49:39,420 --> 02:49:42,890
+And to everyone in the audience,
+thank you so much for coming!
+
+2539
+02:49:48,000 --> 02:49:50,810
+My goal is to meet Ging!
+
+2540
+02:49:50,900 --> 02:49:53,250
+And I look forward to seeing you all
+
+2541
+02:49:53,250 --> 02:49:56,030
+here at the theater again!
+
+2542
+02:49:59,000 --> 02:50:02,180
+Thank you all so much for coming today!
+
+2543
+02:50:02,450 --> 02:50:03,579
+Thank you!
+
+2544
 02:51:53,709 --> 02:51:56,646
 Thank you so much!
