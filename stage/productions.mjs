@@ -3,6 +3,8 @@ import { hunterExam, yorknew, greedIsland, chimeraAnt, collection } from "./clip
 const site = "https://hunter-stage.jp/";
 const discs = "https://www.marv.jp/titles/st/";
 const bilibili = "https://www.bilibili.com/video/";
+const hunterExamSource = bilibili + "BV1pu411g7ej/";
+const yorknewSource = bilibili + "BV1JpBjY2Eey/";
 const originalCast = bilibili + "BV1rW411K7fT/";
 
 // Bilibili entries link out to fan uploads. Their labels describe what the
@@ -11,23 +13,23 @@ export const productions = [
   {
     id: "stage-1", label: "Stage 1", year: "2023", title: "Hunter Exam", japanese: "ハンター試験・ゾルディック家編",
     dates: "Tokyo · May 12–28, 2023", site: site + "2023/", clips: hunterExam,
-    bundled: true, seconds: 10385, captionCredit: "uploaded by 桑榆miu",
+    bundled: true, seconds: 10385, captionSource: hunterExamSource, captionCredit: "uploaded by 桑榆miu",
     full: [
       ["Blu-ray & DVD", site + "2023/news/0512a/"],
-      ["Bilibili · Chinese subs", bilibili + "BV1pu411g7ej/"]
+      ["Bilibili · Chinese subs", hunterExamSource]
     ]
   },
   {
     id: "stage-2", label: "Stage 2", year: "2024", title: "Yorknew City", japanese: "ヨークシンシティ編",
     dates: "Tokyo & Osaka · Mar 16 – Apr 14, 2024", site: site + "2024/", clips: yorknew,
-    bundled: true, seconds: 12475, captionCredit: "translated by 鹿露雨",
+    bundled: true, seconds: 12475, captionSource: yorknewSource, captionCredit: "translated by 鹿露雨",
     // Exact cut in the two-part caption source, in milliseconds.
     splitAt: 5403200,
     full: [
       ["U-NEXT", "https://www.video.unext.jp/title/SID0185086"],
       ["d Anime Store", "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=28206"],
       ["Blu-ray & DVD", site + "2024/blu-ray/"],
-      ["Bilibili · Chinese subs, 2 parts", bilibili + "BV1JpBjY2Eey/"]
+      ["Bilibili · Chinese subs, 2 parts", yorknewSource]
     ]
   },
   {
@@ -77,6 +79,18 @@ export const productions = [
     ]
   }
 ];
+
+// Bilibili seeks in whole seconds on the clock of the individual video.
+export function captionLink(show, startMs, part) {
+  if (!show.captionSource) return null;
+  const url = new URL(show.captionSource);
+  const page = show.splitAt ? part || (startMs >= show.splitAt ? 2 : 1) : undefined;
+  if (page) url.searchParams.set("p", page);
+  const offset = !part && page === 2 ? show.splitAt : 0;
+  const seconds = Math.floor((startMs - offset) / 1000);
+  url.searchParams.set("t", seconds);
+  return { href: url.href, page, seconds };
+}
 
 export const featured = productions.find(show => show.id === "stage-3");
 

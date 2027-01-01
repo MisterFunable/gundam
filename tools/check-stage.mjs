@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { featured, productions, resolve, route } from "../stage/productions.mjs";
+import { captionLink, featured, productions, resolve, route } from "../stage/productions.mjs";
 import { activeLines, pairTracks, parse, stamp, toSrt, toVtt, parseReference, unclearPassages, overlappingLines } from "../stage/subtitles.mjs";
 
 const clips = productions.flatMap(show => show.clips || []);
@@ -33,6 +33,15 @@ for (let part = 1; part <= 31; part++) {
 assert.equal(resolve("#full-performance").show, featured);
 assert.equal(resolve("#full-performance").clip, undefined);
 assert.equal(resolve("").clip, featured.clips[0]);
+
+const exam = resolve("#stage-1-full").show;
+const yorknew = resolve("#stage-2-full").show;
+assert.equal(captionLink(featured, 1300), null);
+assert.equal(captionLink(exam, 1504000).href, "https://www.bilibili.com/video/BV1pu411g7ej/?t=1504");
+assert.equal(captionLink(yorknew, yorknew.splitAt - 1).page, 1);
+assert.equal(captionLink(yorknew, yorknew.splitAt).href, "https://www.bilibili.com/video/BV1JpBjY2Eey/?p=2&t=0");
+assert.deepEqual(captionLink(yorknew, yorknew.splitAt + 1374305), captionLink(yorknew, 1374305, 2));
+assert.equal(captionLink(yorknew, 1374305, 1).page, 1);
 
 const srt = "1\r\n00:00:01,300 --> 00:00:03,000\r\nテスト\r\nA & B\r\n\r\n2\r\n00:00:03,000 --> 00:00:04,200\r\n次";
 const rows = parse(srt);
@@ -69,7 +78,14 @@ function checkDraft(stem, duration) {
   assert.equal(toSrt(plain), read("ja.srt"));
   assert.equal(toSrt(english), read("en.srt"));
   assert.ok(paired.length > 1000 && paired[0].start < 120000 && paired.at(-1).end > duration - 240000);
+  const annotated = read("ja-ruby.vtt");
   assert.ok(readings.filter(row => row.line.includes("<rt>")).length > paired.length / 2);
+  assert.ok(!annotated.includes("金<rt>きむ"), "Check the reading of money in " + stem);
+  if (stem === "stage-1" || stem === "stage-2") {
+    assert.ok(annotated.includes("九月<rt>くがつ</rt></ruby><ruby>一日<rt>ついたち"), stem);
+    assert.ok(annotated.includes("一日<rt>いちにち"), stem);
+    assert.ok(annotated.includes("三点<rt>さんてん"), stem);
+  }
   let end = 0;
   for (const [index, cue] of paired.entries()) {
     const at = stem + " " + stamp(cue.start);

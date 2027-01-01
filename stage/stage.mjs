@@ -1,4 +1,4 @@
-import { productions, resolve, route } from "./productions.mjs";
+import { captionLink, productions, resolve, route } from "./productions.mjs";
 import { setupReader } from "./reader.mjs";
 
 const $ = id => document.getElementById(id);
@@ -70,7 +70,7 @@ function configureTiming() {
   }
   $("sources").replaceChildren(...(show.full || show.schedule).map(([name, url]) => {
     const a = document.createElement("a");
-    if (part && name.startsWith("Bilibili")) {
+    if (part && url === show.captionSource) {
       name = "Bilibili · Part " + part;
       url += "?p=" + part;
     }
@@ -159,8 +159,8 @@ function select() {
   $("show-note").hidden = !bundled || !!show.captionCredit;
   $("draft-note").hidden = !bundled || !show.captionCredit;
   if (bundled && show.captionCredit) {
-    $("draft-note").textContent = "English and Japanese study drafts translated from the Chinese captions " +
-      show.captionCredit + " on Bilibili. Japanese wording may differ from the actors’ lines. Automatic text recognition, translation and furigana can contain errors.";
+    $("draft-note").textContent = "Machine-assisted drafts based on the Chinese captions " + show.captionCredit +
+      " on Bilibili. We checked some dialogue against Japanese clip captions. Wording and readings may differ from the performance.";
   }
   $("listing-note").hidden = !full || !!show.captionCredit;
   $("bilibili").hidden = !clip?.bilibili;
@@ -169,6 +169,7 @@ function select() {
   $("guide").classList.toggle("full", full);
   (full ? $("guide") : document.querySelector(".viewer")).append(subtitles);
   subtitles.open = full;
+  resetLineLink();
   $("notice").textContent = "";
   $("downloads").open = false;
   $("clips-link").removeAttribute("aria-current");
@@ -182,9 +183,10 @@ function select() {
     $("cc").textContent = show.captionCredit ? "Study draft" : bundled ? "Fan translation" : "SRT / WebVTT";
     $("advice").textContent = bundled ? "Choose a line to read it, or open a local video to follow along." :
       "Bring your own subtitles for this production. Open a local video to sync them as you watch.";
+    if (show.captionSource) $("advice").textContent = "Select a line to check it on Bilibili, or open a local video to sync.";
     if (show.splitAt) $("advice").textContent = part ?
-      "Open Part " + part + " locally to sync, or select a line to read." :
-      "Using separate videos? Choose Part 1 or Part 2 under Timing before opening a file.";
+      "Select a line to check it on Bilibili, or open Part " + part + " locally." :
+      "Select a line to check it on Bilibili. For separate files, choose a part under Timing.";
     if (bundled) reader.loadPerformance();
   } else {
     $("clips-link").href = route(show, clip);
@@ -300,7 +302,23 @@ function load() {
   connect();
 }
 
+function resetLineLink() {
+  $("advice").hidden = false;
+  $("check-line").hidden = true;
+  $("check-line").removeAttribute("href");
+}
+
+// Keep the reference on the selected line, even as a local video plays on.
 function seek(seconds) {
+  const source = !clip && captionLink(show, Math.round(seconds * 1000), part);
+  if (source) {
+    const link = $("check-line");
+    link.href = source.href;
+    link.textContent = "Check on Bilibili · " + (source.page ? "Part " + source.page + " · " : "") +
+      runtime(source.seconds) + " ↗";
+    link.hidden = false;
+    $("advice").hidden = true;
+  }
   // Show a selected passage immediately, even while the player is loading.
   reader.follow(seconds);
   if (local || !clip) {
@@ -321,6 +339,7 @@ $("video-file").onchange = () => {
   if (!file || clip) return;
   $("video-file").value = "";
   unload();
+  resetLineLink();
   const video = document.createElement("video");
   local = video;
   video.controls = video.playsInline = true;
