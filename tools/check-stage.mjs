@@ -1,18 +1,37 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { clips } from "../stage/clips.mjs";
-import { activeLines, pairTracks, parse, stamp, toSrt, toVtt } from "../stage/subtitles.mjs";
+import { featured, productions, resolve, route } from "../stage/productions.mjs";
+import { activeLines, pairTracks, parse, stamp, toSrt, toVtt, parseReference, unclearPassages, overlappingLines } from "../stage/subtitles.mjs";
 
-assert.ok(clips.length);
+const clips = productions.flatMap(show => show.clips || []);
+assert.equal(new Set(productions.map(show => show.id)).size, productions.length);
 assert.equal(new Set(clips.map(c => c.youtube)).size, clips.length);
-for (const [index, clip] of clips.entries()) {
-  assert.equal(clip.part, index + 1);
-  assert.ok(clip.title && clip.japanese && clip.category);
-  assert.ok(Number.isInteger(clip.seconds) && clip.seconds > 0);
-  assert.match(clip.youtube, /^[a-zA-Z0-9_-]{11}$/);
-  assert.equal(new URL(clip.bilibili).searchParams.get("p"), String(clip.part));
-  assert.ok(["", "ja", "en", "ja,en"].includes(clip.captions));
+assert.equal(productions.filter(show => show.bundled).length, 1);
+for (const show of productions) {
+  assert.ok(show.title && show.dates && show.japanese);
+  assert.equal(resolve("#" + show.id).show, show);
+  assert.ok(show.full?.length || show.schedule?.length);
+  for (const [, url] of show.full || show.schedule) assert.equal(new URL(url).protocol, "https:");
+  if (show.full) assert.deepEqual(resolve(route(show)), { show });
+  for (const [index, clip] of (show.clips || []).entries()) {
+    assert.equal(clip.part, index + 1);
+    assert.deepEqual(resolve(route(show, clip)), { show, clip });
+    assert.ok(clip.title && clip.japanese && clip.category);
+    assert.ok(Number.isInteger(clip.seconds) && clip.seconds > 0);
+    assert.match(clip.youtube, /^[a-zA-Z0-9_-]{11}$/);
+    if (clip.bilibili) assert.equal(new URL(clip.bilibili).hostname, "www.bilibili.com");
+    assert.ok(["", "ja", "en", "ja,en", "hi", "hy"].includes(clip.captions));
+  }
 }
+for (let part = 1; part <= 31; part++) {
+  const { show, clip } = resolve("#clip-" + part);
+  assert.equal(show, featured);
+  assert.equal(clip.part, part);
+  assert.equal(clip.bilibili, "https://www.bilibili.com/video/BV15WAZeWEDs/?p=" + part);
+}
+assert.equal(resolve("#full-performance").show, featured);
+assert.equal(resolve("#full-performance").clip, undefined);
+assert.equal(resolve("").clip, featured.clips[0]);
 
 const srt = "1\r\n00:00:01,300 --> 00:00:03,000\r\nテスト\r\nA & B\r\n\r\n2\r\n00:00:03,000 --> 00:00:04,200\r\n次";
 const rows = parse(srt);
@@ -42,6 +61,21 @@ const show = parse(file);
 assert.equal(toVtt(show), file);
 assert.deepEqual(parse(toSrt(show)), show);
 assert.ok(show[0].start < 5000 && show.at(-1).end >= 11878000);
+const markers = unclearPassages(show);
+assert.deepEqual(markers.map(row => row.start), [
+  3774808, 3783119, 7132377, 7144119, 8505272, 11013951, 11110893, 11118098
+]);
+for (const cue of markers) assert.deepEqual(activeLines(show, cue.start / 1000), [cue]);
+assert.deepEqual(parseReference(srt), rows);
+const reference = parseReference(JSON.stringify({ body: [
+  { from: 1.7, to: 2.8, content: "A" }, { from: 0, to: 1.3, content: "B" },
+  { from: 3, to: 5, content: "C" }, { from: 1.3, to: 1.4, content: "中文字幕" }
+]}));
+assert.deepEqual(overlappingLines(rows[0], reference), ["中文字幕", "A"]);
+assert.deepEqual(overlappingLines(rows[1], reference), ["C"]);
+for (const invalid of ["{}", '{"body":[]}', '{"body":[{"from":1,"to":0,"content":"X"}]}']) {
+  assert.throws(() => parseReference(invalid));
+}
 let end = 0;
 for (const cue of show) {
   const lines = cue.line.split("\n");

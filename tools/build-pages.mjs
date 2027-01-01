@@ -942,7 +942,7 @@ const pages = [
   { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
   { loc: "history/", content: outputs.get("history/index.html"), priority: "0.8" },
   { loc: "revealed-chronicle/", content: outputs.get("revealed-chronicle/index.html"), priority: "0.7" },
-  { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs") + stageSubtitles + stageReadings, priority: "0.6" },
+  { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs") + read("stage/productions.mjs") + stageSubtitles + stageReadings, priority: "0.6" },
   ...releases.filter((r) => !r.noindex).map((r) => ({ loc: r.path + "/", content: r.facts, priority: "0.7" }))
 ];
 

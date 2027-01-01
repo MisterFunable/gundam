@@ -62,3 +62,28 @@ export function activeLines(rows, seconds) {
   const time = seconds * 1000;
   return rows.filter(row => row.start <= time && time < row.end);
 }
+
+
+// Public subtitle labels do not include any dialogue. Compare only a track
+// supplied by the reader, keeping its text separate from the published cues.
+export function parseReference(text) {
+  if (!text.trimStart().startsWith("{")) return parse(text);
+  const { body } = JSON.parse(text.trim());
+  if (!Array.isArray(body) || !body.length) throw new Error("Empty Bilibili track");
+  return body.map(({ from, to, content }) => {
+    const start = Math.round(from * 1000), end = Math.round(to * 1000);
+    if (!Number.isFinite(from) || !Number.isFinite(to) || !Number.isSafeInteger(start) ||
+        !Number.isSafeInteger(end) || start < 0 || end <= start || typeof content !== "string" || !content.trim()) {
+      throw new Error("Invalid Bilibili cue");
+    }
+    return { start, end, line: content.trim() };
+  }).sort((a, b) => a.start - b.start);
+}
+
+export function unclearPassages(rows) {
+  return rows.filter(row => /^\[(Singing|Singing trails off|Words unclear)\]$/.test(row.line));
+}
+
+export function overlappingLines(cue, reference) {
+  return reference.filter(row => row.start < cue.end && cue.start < row.end).map(row => row.line);
+}

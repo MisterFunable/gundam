@@ -1,4 +1,4 @@
-import { parse, stamp, toVtt, activeLines, pairTracks, rubyPattern } from "./subtitles.mjs";
+import { parse, stamp, toVtt, activeLines, pairTracks, rubyPattern, parseReference, unclearPassages, overlappingLines } from "./subtitles.mjs";
 
 function japaneseLine(line) {
   const span = document.createElement("span");
@@ -50,10 +50,63 @@ export function setupReader(seek, connect) {
     songs.hidden = songs.length === 1;
   }
 
+  const markers = $("markers");
+  const compare = $("compare");
+  const toggle = $("gap-toggle");
+  toggle.onclick = () => {
+    markers.hidden = !markers.hidden;
+    toggle.setAttribute("aria-expanded", String(!markers.hidden));
+  };
+
+  function listPassages() {
+    const gaps = unclearPassages(rows);
+    $("gaps").hidden = !gaps.length;
+    toggle.textContent = "Review " + gaps.length + " unclear passages";
+    const items = gaps.map(row => {
+      const li = document.createElement("li");
+      const button = document.createElement("button");
+      button.textContent = stamp(row.start).slice(0, 8);
+      button.onclick = () => seek(row.start / 1000);
+      li.append(button, document.createElement("output"));
+      return li;
+    });
+    markers.querySelector("ol").replaceChildren(...items);
+    compare.onchange = async () => {
+      const file = compare.files[0];
+      if (!file) return;
+      const token = revision;
+      const status = $("compare-status");
+      for (const item of items) item.lastChild.textContent = "";
+      if (file.size > 2000000) {
+        status.textContent = "Choose a subtitle file under 2 MB.";
+        return;
+      }
+      try {
+        const text = await file.text();
+        if (token !== revision || file !== compare.files[0]) return;
+        const reference = parseReference(text);
+        let count = 0;
+        gaps.forEach((row, i) => {
+          const lines = overlappingLines(row, reference);
+          if (lines.length) count++;
+          items[i].lastChild.textContent = lines.join(" ") || "No overlap";
+        });
+        status.textContent = count + " of " + gaps.length + " overlap in time. Check the edition and wording before relying on a match.";
+      } catch {
+        if (token === revision) status.textContent = "Couldn’t read this track. Choose a timed SRT, WebVTT or Bilibili subtitle file.";
+      }
+    };
+  }
+
   function clear() {
     revision++;
     controller?.abort();
-    input.value = "";
+    input.value = compare.value = "";
+    $("gaps").hidden = markers.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    markers.querySelector("ol").replaceChildren();
+    $("compare-status").textContent = "";
+    compare.onchange = null;
     output.hidden = $("tools").hidden = $("save").hidden = true;
     languages.hidden = songs.hidden = true;
     songs.length = 1;
@@ -136,13 +189,14 @@ export function setupReader(seek, connect) {
     $("tools").hidden = false;
     $("clear").hidden = bundled;
     if (bundled) {
+      listPassages();
       languages.hidden = !rows[0].japanese;
       if (languages.hidden) {
         $("guide").dataset.language = "en";
         listSongs();
       } else setLanguage(language);
     }
-    feedback.textContent = bundled ? "" : rows.length + " cues loaded. Select a time to jump to that line on YouTube.";
+    feedback.textContent = bundled ? "" : rows.length + " cues loaded. Select a time to jump to that line.";
     connect();
   }
 
@@ -243,7 +297,7 @@ export function setupReader(seek, connect) {
     const url = URL.createObjectURL(new Blob([toVtt(rows)], {type:"text/vtt"}));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "hunter-stage-3-" + (location.hash.slice(1) || "clip-1") + ".en.vtt";
+    a.download = "hunter-" + (location.hash.slice(1) || "clip-1") + ".en.vtt";
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };

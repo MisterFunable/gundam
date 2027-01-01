@@ -76,6 +76,7 @@ check: check-sources ## Verify SEO/deploy files are present and the generated pa
 	@missing=0; \
 	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html insights/index.html history/index.html revealed-chronicle/index.html \
 		stage/index.html stage/stage.css stage/curtain.svg stage/stage.mjs stage/reader.mjs \
+		stage/clips.mjs stage/productions.mjs stage/subtitles.mjs \
 		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \
 		googleedcbbf006d565b85.html \
 		js/boot.js js/render.js js/rates-fallback.js js/chronicle-subtitles.js assets/images/home/proud-defender.jpg \
