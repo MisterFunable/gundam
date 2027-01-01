@@ -16,6 +16,7 @@ export function setupReader(seek, connect) {
     controller?.abort();
     input.value = "";
     output.hidden = $("tools").hidden = $("save").hidden = true;
+    $("clear").hidden = false;
     translate.hidden = true;
     translate.disabled = false;
     translate.textContent = "Translate Japanese to English";
@@ -32,7 +33,7 @@ export function setupReader(seek, connect) {
     active.forEach(row => row.button.removeAttribute("aria-current"));
     active = now;
     output.textContent = now.map(row => row.line).join("\n");
-    output.hidden = !now.length;
+    output.hidden = !now.length && !$("import").hidden;
     now.forEach(row => row.button.setAttribute("aria-current", "true"));
     const li = now[0]?.button.parentNode;
     if (li && (li.offsetTop < transcript.scrollTop || li.offsetTop + li.offsetHeight > transcript.scrollTop + transcript.clientHeight)) {
@@ -40,11 +41,11 @@ export function setupReader(seek, connect) {
     }
   }
 
-  function show(cues) {
+  function show(cues, bundled = false) {
     rows = cues;
     active = [];
     output.hidden = false;
-    output.textContent = "—";
+    output.textContent = "";
     transcript.replaceChildren(...rows.map(row => {
       const li = document.createElement("li");
       const button = document.createElement("button");
@@ -57,8 +58,22 @@ export function setupReader(seek, connect) {
       return li;
     }));
     $("tools").hidden = false;
-    feedback.textContent = rows.length + " cues loaded. Select a time to jump to that line on YouTube.";
+    $("clear").hidden = bundled;
+    feedback.textContent = bundled ? "" : rows.length + " cues loaded. Select a time to jump to that line on YouTube.";
     connect();
+  }
+
+  async function loadEnglish() {
+    const token = revision;
+    feedback.textContent = "Loading English subtitles…";
+    try {
+      const response = await fetch($("english").href);
+      if (!response.ok) throw new Error("Subtitle file unavailable");
+      const text = await response.text();
+      if (token === revision) show(parse(text), true);
+    } catch {
+      if (token === revision) feedback.textContent = "Couldn’t load the transcript. Try the subtitle downloads above.";
+    }
   }
 
   $("clear").onclick = clear;
@@ -137,5 +152,5 @@ export function setupReader(seek, connect) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  return { clear, follow, hasFile: () => !!rows.length };
+  return { clear, follow, loadEnglish, hasFile: () => !!rows.length };
 }

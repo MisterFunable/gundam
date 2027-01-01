@@ -36,6 +36,13 @@ export function toVtt(rows) {
   ).join("\n\n") + "\n";
 }
 
+export function toSrt(rows) {
+  const time = ms => stamp(ms).replace(".", ",");
+  return rows.map(({start, end, line}, index) =>
+    `${index + 1}\n${time(start)} --> ${time(end)}\n${line}\n`
+  ).join("\n");
+}
+
 export function activeLines(rows, seconds) {
   const time = seconds * 1000;
   return rows.filter(row => row.start <= time && time < row.end);

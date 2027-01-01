@@ -4,20 +4,40 @@ import { setupReader } from "./reader.mjs";
 const $ = id => document.getElementById(id);
 const playlist = $("playlist");
 const screen = $("screen");
+const theatre = $("theatre");
+const subtitles = document.querySelector(".subtitle");
 const reader = setupReader(seek, connect);
-let clip, frame, player, ticker, pendingSeek;
+let clip, frame, player, ticker, pendingSeek, local;
 const pad = n => String(n).padStart(2, "0");
-const hash = entry => "#clip-" + entry.part;
-const runtime = seconds => Math.floor(seconds / 60) + ":" + pad(seconds % 60);
+const hash = entry => entry === performanceVideo ? "#full-performance" : "#clip-" + entry.part;
+const runtime = seconds => (seconds >= 3600 ? Math.floor(seconds / 3600) + ":" + pad(Math.floor(seconds / 60) % 60) :
+  Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
 const title = entry => entry.category === "Cast" ? "Meet the cast · " + entry.title : entry.title;
 const normalize = s => s.normalize("NFKC").toLowerCase().replaceAll(" ", "");
 
-// The performance is a temporary Jump broadcast, separate from the clip collection.
-const broadcast = $("performance");
+// The YouTube screening expires. Keep the transcript and both downloads available.
+const performanceVideo = {
+  title: "Greed Island", category: "Full performance", japanese: "グリードアイランド編",
+  credit: "Jump Channel", youtube: "w27iJgCou_Y", seconds: 11896, captions: "ja",
+  url: "https://www.youtube.com/watch?v=w27iJgCou_Y"
+};
+const cutoff = Date.parse($("performance").querySelector("time").dateTime);
+const expired = () => clip === performanceVideo && Date.now() >= cutoff;
+function updateAvailability() {
+  const ended = expired();
+  $("youtube").hidden = $("load").hidden = ended;
+  if (ended) $("youtube").removeAttribute("href");
+  $("ended").hidden = !ended;
+  if (clip === performanceVideo) $("advice").textContent = ended ?
+    "Select a line to read it. Open your own video to follow along." :
+    "Select a time to jump to that line. English follows the video as you pause or skip.";
+}
 function checkBroadcast() {
-  const remaining = Date.parse(broadcast.querySelector("time").dateTime) - Date.now();
-  broadcast.hidden = !(remaining > 0);
-  if (remaining > 0) setTimeout(checkBroadcast, Math.min(remaining, 3600000));
+  const remaining = cutoff - Date.now();
+  if (remaining > 0) return setTimeout(checkBroadcast, Math.min(remaining, 3600000));
+  $("window").textContent = "YouTube screening ended";
+  if (frame && clip === performanceVideo) unload();
+  updateAvailability();
 }
 checkBroadcast();
 
@@ -60,13 +80,14 @@ $("reset").onclick = () => {
 };
 
 function select() {
-  const entry = clips.find(item => hash(item) === location.hash) || clips[0];
+  const full = location.hash === hash(performanceVideo);
+  const entry = full ? performanceVideo : clips.find(item => hash(item) === location.hash) || clips[0];
   const changed = !!clip;
   if (entry === clip) return;
   unload();
   reader.clear();
   clip = entry;
-  $("ticket").textContent = "CLIP " + pad(clip.part);
+  $("ticket").textContent = full ? "FULL SHOW" : "CLIP " + pad(clip.part);
   const short = clip.category === "Shorts";
   screen.querySelector(".spotlight i").textContent = short ? "Stage" : "Greed";
   screen.querySelector(".spotlight span").textContent = short ? "Shorts" : "Island";
@@ -75,17 +96,29 @@ function select() {
   $("current-title").textContent = title(clip);
   $("ja").textContent = clip.japanese;
   $("youtube").href = clip.url;
-  $("bilibili").href = clip.bilibili;
+  $("library").hidden = $("import").hidden = $("bilibili").hidden = $("clip-nav").hidden = $("show-link").hidden = full;
+  $("clips-link").hidden = $("choose-video").hidden = $("show-note").hidden = !full;
+  $("share").textContent = full ? "Copy show link" : "Copy clip link";
+  $("guide").classList.toggle("full", full);
+  (full ? $("guide") : document.querySelector(".viewer")).append(subtitles);
+  subtitles.open = full;
   $("notice").textContent = "";
   document.querySelector(".credit").textContent = "YouTube · " + clip.credit;
-  const index = clips.indexOf(clip);
-  $("previous").href = hash(clips.at(index - 1));
-  $("next").href = hash(clips[(index + 1) % clips.length]);
-  const languages = {ja: "Japanese", en: "English", "ja,en": "Japanese + English"};
-  $("cc").textContent = clip.captions ? languages[clip.captions] + " · Auto CC" : "No listed CC";
-  $("advice").textContent = !clip.captions ? "YouTube lists no captions for this clip." :
-    clip.captions.includes("en") ? "Use YouTube’s CC menu to select English. Automatic captions can mishear names." :
-    "For English on YouTube, open Settings → Subtitles/CC → Auto-translate → English, where available.";
+  if (full) {
+    $("cc").textContent = "English · Fan translation";
+    reader.loadEnglish();
+  } else {
+    $("bilibili").href = clip.bilibili;
+    const index = clips.indexOf(clip);
+    $("previous").href = hash(clips.at(index - 1));
+    $("next").href = hash(clips[(index + 1) % clips.length]);
+    const languages = {ja: "Japanese", en: "English", "ja,en": "Japanese + English"};
+    $("cc").textContent = clip.captions ? languages[clip.captions] + " · Auto CC" : "No listed CC";
+    $("advice").textContent = !clip.captions ? "YouTube lists no captions for this clip." :
+      clip.captions.includes("en") ? "Use YouTube’s CC menu to select English. Automatic captions can mishear names." :
+      "For English on YouTube, open Settings → Subtitles/CC → Auto-translate → English, where available.";
+  }
+  updateAvailability();
   const old = playlist.querySelector("[aria-current]");
   old?.removeAttribute("aria-current");
   const current = playlist.querySelector('a[href="' + hash(clip) + '"]');
@@ -96,7 +129,7 @@ function select() {
       playlist.scrollTop = row.offsetTop - playlist.clientHeight / 3;
     }
   }
-  if (changed) screen.scrollIntoView({block:"nearest"});
+  if (changed) $("performance").scrollIntoView({block:"nearest"});
 }
 
 $("share").onclick = async () => {
@@ -112,12 +145,18 @@ $("share").onclick = async () => {
 function unload() {
   clearInterval(ticker);
   player?.destroy();
+  if (local) {
+    local.pause();
+    URL.revokeObjectURL(local.src);
+    local = null;
+  }
   $("mount").replaceChildren();
+  $("fullscreen").hidden = true;
   $("poster").hidden = false;
   player = frame = pendingSeek = null;
 }
 
-// Only attach the IFrame API if the visitor uses a local subtitle file.
+// Only attach the IFrame API when we have subtitles to sync.
 // YouTube handles its own CC, playback and seeking for all other visits.
 let api;
 function connect() {
@@ -140,7 +179,7 @@ function connect() {
         if (pendingSeek !== null) seek(pendingSeek);
         ticker = window.setInterval(() => reader.follow(target.getCurrentTime()), 120);
       },
-      onError() { $("notice").textContent = "Player unavailable. Try the YouTube or Bilibili link."; }
+      onError() { $("notice").textContent = "Player unavailable. Try opening the video on YouTube."; }
     }});
   }).catch(() => {
     api = null;
@@ -149,28 +188,70 @@ function connect() {
 }
 
 function load() {
-  if (frame) return;
+  if (frame || local || expired()) return;
   const url = new URL("https://www.youtube-nocookie.com/embed/" + clip.youtube);
-  url.search = new URLSearchParams({ playsinline: 1, enablejsapi: 1, origin: location.origin,
-    cc_lang_pref: clip.captions.includes("en") ? "en" : "ja", cc_load_policy: 1 });
+  url.search = new URLSearchParams({ playsinline: 1, enablejsapi: 1, origin: location.origin });
+  if (clip !== performanceVideo) {
+    url.searchParams.set("cc_lang_pref", clip.captions.includes("en") ? "en" : "ja");
+    url.searchParams.set("cc_load_policy", "1");
+  }
   frame = document.createElement("iframe");
   frame.src = url;
   frame.title = title(clip) + " on YouTube";
   frame.allowFullscreen = true;
   $("mount").append(frame);
   $("poster").hidden = true;
+  $("fullscreen").hidden = clip !== performanceVideo || !document.fullscreenEnabled;
   frame.focus({preventScroll:true});
   connect();
 }
 
 function seek(seconds) {
+  if (local || expired()) {
+    if (local) local.currentTime = seconds;
+    reader.follow(seconds);
+    theatre.scrollIntoView({block:"nearest"});
+    return;
+  }
   load();
   if (player?.seekTo) {
     player.seekTo(seconds, true);
     pendingSeek = null;
   } else pendingSeek = seconds;
-  screen.scrollIntoView({block:"nearest"});
+  theatre.scrollIntoView({block:"nearest"});
 }
+$("choose-video").onclick = () => $("video-file").click();
+$("video-file").onchange = () => {
+  const file = $("video-file").files[0];
+  if (!file || clip !== performanceVideo) return;
+  $("video-file").value = "";
+  unload();
+  const video = document.createElement("video");
+  local = video;
+  video.controls = video.playsInline = true;
+  video.src = URL.createObjectURL(file);
+  for (const event of ["timeupdate", "seeked", "pause", "loadedmetadata"]) {
+    video.addEventListener(event, () => {
+      if (local === video) reader.follow(video.currentTime);
+    });
+  }
+  video.onerror = () => {
+    if (local !== video) return;
+    unload();
+    $("notice").textContent = "Couldn’t play this file. Try a video format supported by your browser.";
+  };
+  $("notice").textContent = "";
+  $("mount").append(video);
+  $("poster").hidden = true;
+  $("fullscreen").hidden = !document.fullscreenEnabled;
+};
+$("fullscreen").onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else theatre.requestFullscreen().catch(() => { $("fullscreen").hidden = true; });
+};
+theatre.onfullscreenchange = () => {
+  $("fullscreen").textContent = document.fullscreenElement === theatre ? "Exit full screen" : "Full screen with subtitles";
+};
 $("load").onclick = load;
 window.addEventListener("hashchange", select);
 window.addEventListener("pagehide", unload);

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { clips } from "../stage/clips.mjs";
-import { activeLines, parse, stamp, toVtt } from "../stage/subtitles.mjs";
+import { activeLines, parse, stamp, toSrt, toVtt } from "../stage/subtitles.mjs";
 
 assert.ok(clips.length);
 assert.equal(new Set(clips.map(c => c.youtube)).size, clips.length);
@@ -28,3 +29,18 @@ for (const invalid of ["", "WEBVTT\n", "00:02.100 --> 00:01.200\nBackwards", "01
   assert.throws(() => parse(invalid));
 }
 console.log("Checked " + clips.length + " stage clips, SRT and WebVTT import, export and seeking.");
+
+const file = readFileSync(new URL("../stage/subtitles/hunter-stage-3.en.vtt", import.meta.url), "utf8");
+const show = parse(file);
+assert.equal(toVtt(show), file);
+assert.deepEqual(parse(toSrt(show)), show);
+assert.ok(show[0].start < 5000 && show.at(-1).end >= 11878000);
+let end = 0;
+for (const cue of show) {
+  const lines = cue.line.split("\n");
+  assert.ok(cue.start >= end && cue.end <= 11896000, "Check stage timing at " + stamp(cue.start));
+  assert.ok(lines.length <= 2 && lines.every(line => line.length <= 42), "Check line length at " + stamp(cue.start));
+  assert.ok(cue.end - cue.start >= 1000 && cue.end - cue.start <= 7000, "Check duration at " + stamp(cue.start));
+  end = cue.end;
+}
+console.log("Checked " + show.length + " English cues for the full Stage 3 performance.");

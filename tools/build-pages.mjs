@@ -25,6 +25,7 @@ import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
 import { chronicleLink, revealedChronicle } from "./revealed-chronicle.mjs";
+import { parse as parseStageCues, toSrt } from "../stage/subtitles.mjs";
 import { indexSources } from "./manual-sources.mjs";
 import { indexProductVideos, indexAnnouncements, releaseMedia } from "./product-videos.mjs";
 
@@ -914,11 +915,13 @@ ${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="
 // The lock file remembers a hash of each page and the day that hash first
 // appeared. A page whose content is unchanged keeps its date, which is what
 // makes a rebuild on another day produce the same files.
+const stageSubtitles = read("stage/subtitles/hunter-stage-3.en.vtt");
 const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
   ["history/index.html", historyPage()],
   ["revealed-chronicle/index.html", chroniclePage()],
   ...chronicle.files,
+  ["stage/subtitles/hunter-stage-3.en.srt", toSrt(parseStageCues(stageSubtitles))],
   ["mb-alternatives/index.html", mbAlternatives()],
   ["insights/index.html", insights()]
 ]);
@@ -935,7 +938,7 @@ const pages = [
   { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
   { loc: "history/", content: outputs.get("history/index.html"), priority: "0.8" },
   { loc: "revealed-chronicle/", content: outputs.get("revealed-chronicle/index.html"), priority: "0.7" },
-  { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs"), priority: "0.6" },
+  { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs") + stageSubtitles, priority: "0.6" },
   ...releases.filter((r) => !r.noindex).map((r) => ({ loc: r.path + "/", content: r.facts, priority: "0.7" }))
 ];
 
