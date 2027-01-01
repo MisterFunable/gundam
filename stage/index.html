@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'self'; frame-src https://www.youtube-nocookie.com/embed/; img-src 'self'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
   <title>HUNTER×HUNTER · Mechenable Stage</title>
-  <meta name="description" content="Explore HUNTER×HUNTER stages, the early musicals and the Chimera Ant production. Follow Greed Island with English, Japanese and optional furigana.">
+  <meta name="description" content="Explore HUNTER×HUNTER stages, the early musicals and the Chimera Ant production. Read Stages 1–3 in English or Japanese with optional furigana.">
   <link rel="canonical" href="https://mechenable.com/stage/">
   <link rel="icon" href="curtain.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stage.css">
@@ -39,17 +39,24 @@
         <a id="show-link" href="#full-performance">Full show</a>
       </div>
       <div id="sources"></div>
+      <label id="timeline" hidden>Timing
+        <select id="part">
+          <option value="">Both parts combined</option>
+          <option value="1">Bilibili · Part 1</option>
+          <option value="2">Bilibili · Part 2</option>
+        </select>
+      </label>
       <details id="downloads">
         <summary>Download subtitles</summary>
         <div class="downloads">
           <span>English
-            <a download id="english" href="subtitles/hunter-stage-3.en.vtt" aria-label="Download English WebVTT">VTT ↓</a>
-            <a download href="subtitles/hunter-stage-3.en.srt" aria-label="Download English SRT">SRT ↓</a>
+            <a download id="english" data-format="en.vtt" href="subtitles/hunter-stage-3.en.vtt" aria-label="Download English WebVTT">VTT ↓</a>
+            <a download data-format="en.srt" href="subtitles/hunter-stage-3.en.srt" aria-label="Download English SRT">SRT ↓</a>
           </span>
           <span>Japanese
-            <a download href="subtitles/hunter-stage-3.ja.vtt" aria-label="Download Japanese WebVTT">VTT ↓</a>
-            <a download href="subtitles/hunter-stage-3.ja.srt" aria-label="Download Japanese SRT">SRT ↓</a>
-            <a download id="japanese" href="subtitles/hunter-stage-3.ja-ruby.vtt" aria-label="Download Japanese WebVTT with furigana">Furigana VTT ↓</a>
+            <a download data-format="ja.vtt" href="subtitles/hunter-stage-3.ja.vtt" aria-label="Download Japanese WebVTT">VTT ↓</a>
+            <a download data-format="ja.srt" href="subtitles/hunter-stage-3.ja.srt" aria-label="Download Japanese SRT">SRT ↓</a>
+            <a download id="japanese" data-format="ja-ruby.vtt" href="subtitles/hunter-stage-3.ja-ruby.vtt" aria-label="Download Japanese WebVTT with furigana">Furigana VTT ↓</a>
           </span>
         </div>
       </details>
@@ -91,6 +98,7 @@
         </div>
         <p class="credit"></p>
         <p id="listing-note" hidden>Bilibili links open fan uploads. Subtitle labels come from uploaders. Playback and availability vary by region.</p>
+        <p id="draft-note" hidden></p>
         <p id="show-note" hidden>Fan translation from Jump’s Japanese auto-captions. Some lyrics and readings are uncertain. Timing follows the 3:18:16 Jump edition.</p>
         <p id="notice" role="status"></p>
         <details class="subtitle">

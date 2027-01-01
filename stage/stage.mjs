@@ -6,8 +6,9 @@ const playlist = $("playlist");
 const screen = $("screen");
 const theatre = $("theatre");
 const subtitles = document.querySelector(".subtitle");
+const downloadLinks = $("downloads").querySelectorAll("a[download]");
 const reader = setupReader(seek, connect);
-let show, clip, frame, player, ticker, pendingSeek, local;
+let show, clip, part, frame, player, ticker, pendingSeek, local;
 let clips = [];
 const pad = n => String(n).padStart(2, "0");
 const runtime = seconds => (seconds >= 3600 ? Math.floor(seconds / 3600) + ":" + pad(Math.floor(seconds / 60) % 60) :
@@ -47,24 +48,42 @@ function configure() {
   $("collection").hidden = !show.collection;
   if (show.collection) $("collection").href = show.collection;
   $("downloads").hidden = !show.bundled;
+  $("downloads").querySelector("summary").textContent = show.captionCredit ? "Download drafts" : "Download subtitles";
   document.querySelector(".modes").hidden = !show.full || !clips.length;
-  if (show.full) $("show-link").href = route(show);
+
   if (clips.length) $("clips-link").href = route(show, clips[0]);
   $("show-link").textContent = show.bundled ? "Full show · EN / 日本語" : "Full show";
   $("clips-link").textContent = "Clips (" + clips.length + ")";
+  $("search").value = $("category").value = "";
+  $("categories").replaceChildren(...Array.from(new Set(clips.map(item => item.category)), name => new Option(name, name)));
+  playlist.scrollTop = 0;
+  list();
+}
+
+function configureTiming() {
+  $("timeline").hidden = !!clip || !show.splitAt;
+  $("part").value = part || "";
+  if (show.full) $("show-link").href = route(show, undefined, part);
+  if (show.bundled) {
+    const stem = "subtitles/hunter-" + show.id + (part ? "-part-" + part : "");
+    for (const link of downloadLinks) link.href = stem + "." + link.dataset.format;
+  }
   $("sources").replaceChildren(...(show.full || show.schedule).map(([name, url]) => {
     const a = document.createElement("a");
+    if (part && name.startsWith("Bilibili")) {
+      name = "Bilibili · Part " + part;
+      url += "?p=" + part;
+    }
     a.textContent = name + " ↗";
     a.href = url;
     a.rel = "noopener";
     a.target = "_blank";
     return a;
   }));
-  $("search").value = $("category").value = "";
-  $("categories").replaceChildren(...Array.from(new Set(clips.map(item => item.category)), name => new Option(name, name)));
-  playlist.scrollTop = 0;
-  list();
 }
+$("part").onchange = () => {
+  location.hash = route(show, undefined, Number($("part").value));
+};
 
 function list() {
   const filter = $("category").value;
@@ -103,14 +122,16 @@ $("reset").onclick = () => {
 
 function select() {
   const next = resolve(location.hash);
-  if (next.show === show && next.clip === clip) return;
+  if (next.show === show && next.clip === clip && next.part === part) return;
   const changed = !!show;
   const newShow = show !== next.show;
   unload();
   reader.clear();
   show = next.show;
   clip = next.clip;
+  part = next.part;
   if (newShow) configure();
+  configureTiming();
 
   for (const link of $("productions").querySelectorAll("a")) {
     const item = productions.find(item => item.id === link.dataset.production);
@@ -125,17 +146,23 @@ function select() {
   screen.querySelector(".spotlight i").textContent = words.shift();
   screen.querySelector(".spotlight span").textContent = words.join(" ");
   screen.querySelector(".spotlight").classList.toggle("long", show.title.length > 16);
-  $("ticket").textContent = full ? "FULL SHOW" : "CLIP " + pad(clip.part);
-  const seconds = full ? show.seconds : clip.seconds;
+  $("ticket").textContent = part ? "PART " + part : full ? "FULL SHOW" : "CLIP " + pad(clip.part);
+  const cut = part && Math.round(show.splitAt / 1000);
+  const seconds = clip ? clip.seconds : part === 1 ? cut : part === 2 ? show.seconds - cut : show.seconds;
   screen.querySelector(".runtime").textContent = seconds ? runtime(seconds) : show.year;
-  $("type").textContent = full ? "Full performance" : show.schedule ? "Part 1 · " + clip.category : clip.category;
+  $("type").textContent = part ? "Performance · Part " + part : full ? "Full performance" : show.schedule ? "Part 1 · " + clip.category : clip.category;
   $("current-title").textContent = full ? show.title : title(clip);
   $("ja").textContent = full ? show.japanese : clip.japanese;
   $("youtube").hidden = $("load").hidden = $("library").hidden = $("clip-nav").hidden = full;
   $("open-local").hidden = !full;
   $("import").hidden = bundled;
-  $("show-note").hidden = !bundled;
-  $("listing-note").hidden = !full;
+  $("show-note").hidden = !bundled || !!show.captionCredit;
+  $("draft-note").hidden = !bundled || !show.captionCredit;
+  if (bundled && show.captionCredit) {
+    $("draft-note").textContent = "English and Japanese study drafts translated from the Chinese captions " +
+      show.captionCredit + " on Bilibili. Japanese wording may differ from the actors’ lines. Automatic text recognition, translation and furigana can contain errors.";
+  }
+  $("listing-note").hidden = !full || !!show.captionCredit;
   $("bilibili").hidden = !clip?.bilibili;
   if (!clip?.bilibili) $("bilibili").removeAttribute("href");
   $("share").textContent = full ? "Copy show link" : "Copy clip link";
@@ -152,9 +179,12 @@ function select() {
     "Load YouTube to follow along. Switching clips clears the file.";
   if (full) {
     $("youtube").removeAttribute("href");
-    $("cc").textContent = bundled ? "Fan translation" : "SRT / WebVTT";
+    $("cc").textContent = show.captionCredit ? "Study draft" : bundled ? "Fan translation" : "SRT / WebVTT";
     $("advice").textContent = bundled ? "Choose a line to read it, or open a local video to follow along." :
       "Bring your own subtitles for this production. Open a local video to sync them as you watch.";
+    if (show.splitAt) $("advice").textContent = part ?
+      "Open Part " + part + " locally to sync, or select a line to read." :
+      "Using separate videos? Choose Part 1 or Part 2 under Timing before opening a file.";
     if (bundled) reader.loadPerformance();
   } else {
     $("clips-link").href = route(show, clip);
@@ -191,7 +221,7 @@ $("downloads").onkeydown = event => {
 };
 
 $("share").onclick = async () => {
-  const link = new URL(route(show, clip), location.href).href;
+  const link = new URL(route(show, clip, part), location.href).href;
   try {
     await navigator.clipboard.writeText(link);
     $("notice").textContent = "Link copied.";

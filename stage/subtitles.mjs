@@ -44,10 +44,10 @@ export function stamp(ms) {
   return pad(ms / 3600000) + ":" + pad(ms / 60000 % 60) + ":" + pad(ms / 1000 % 60) + "." + String(ms % 1000).padStart(3, "0");
 }
 
-export function toVtt(rows) {
+export function toVtt(rows, { readings = false } = {}) {
   return "WEBVTT\n\n" + rows.map(({start, end, line}) =>
     stamp(start) + " --> " + stamp(end) + "\n" +
-    line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    (readings ? line : line.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;"))
   ).join("\n\n") + "\n";
 }
 

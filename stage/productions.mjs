@@ -11,6 +11,7 @@ export const productions = [
   {
     id: "stage-1", label: "Stage 1", year: "2023", title: "Hunter Exam", japanese: "ハンター試験・ゾルディック家編",
     dates: "Tokyo · May 12–28, 2023", site: site + "2023/", clips: hunterExam,
+    bundled: true, seconds: 10385, captionCredit: "uploaded by 桑榆miu",
     full: [
       ["Blu-ray & DVD", site + "2023/news/0512a/"],
       ["Bilibili · Chinese subs", bilibili + "BV1pu411g7ej/"]
@@ -19,6 +20,9 @@ export const productions = [
   {
     id: "stage-2", label: "Stage 2", year: "2024", title: "Yorknew City", japanese: "ヨークシンシティ編",
     dates: "Tokyo & Osaka · Mar 16 – Apr 14, 2024", site: site + "2024/", clips: yorknew,
+    bundled: true, seconds: 12475, captionCredit: "translated by 鹿露雨",
+    // Exact cut in the two-part caption source, in milliseconds.
+    splitAt: 5403200,
     full: [
       ["U-NEXT", "https://www.video.unext.jp/title/SID0185086"],
       ["d Anime Store", "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=28206"],
@@ -74,19 +78,24 @@ export const productions = [
   }
 ];
 
-export const featured = productions.find(show => show.bundled);
+export const featured = productions.find(show => show.id === "stage-3");
 
 // The Stage 3 routes predate the series guide and are already shared.
-export function route(show, clip) {
+export function route(show, clip, part) {
   if (show === featured) return clip ? "#clip-" + clip.part : "#full-performance";
   if (!show.clips) return "#" + show.id;
-  if (!clip) return "#" + show.id + "-full";
+  if (!clip) return "#" + show.id + "-full" + (part ? "-part-" + part : "");
   return "#" + show.id + (clip.part === 1 ? "" : "-clip-" + clip.part);
 }
 
 export function resolve(hash) {
   for (const show of productions) {
     if (show.full && route(show) === hash) return { show };
+    if (show.splitAt) {
+      for (const part of [1, 2]) {
+        if (route(show, undefined, part) === hash) return { show, part };
+      }
+    }
     if (hash === "#" + show.id) return { show, clip: show.clips?.[0] };
     const clip = show.clips?.find(item => route(show, item) === hash);
     if (clip) return { show, clip };

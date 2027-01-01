@@ -6,7 +6,8 @@ import { activeLines, pairTracks, parse, stamp, toSrt, toVtt, parseReference, un
 const clips = productions.flatMap(show => show.clips || []);
 assert.equal(new Set(productions.map(show => show.id)).size, productions.length);
 assert.equal(new Set(clips.map(c => c.youtube)).size, clips.length);
-assert.equal(productions.filter(show => show.bundled).length, 1);
+assert.deepEqual(productions.filter(show => show.bundled).map(show => show.id), ["stage-1", "stage-2", "stage-3"]);
+assert.equal(featured.id, "stage-3");
 for (const show of productions) {
   assert.ok(show.title && show.dates && show.japanese);
   assert.equal(resolve("#" + show.id).show, show);
@@ -55,6 +56,48 @@ for (const invalid of ["", "WEBVTT\n", "00:02.100 --> 00:01.200\nBackwards", "01
   assert.throws(() => parse(invalid));
 }
 console.log("Checked " + clips.length + " stage clips, SRT and WebVTT import, export and seeking.");
+
+function checkDraft(stem, duration) {
+  const read = ext => readFileSync(new URL("../stage/subtitles/hunter-" + stem + "." + ext, import.meta.url), "utf8");
+  const english = parse(read("en.vtt"));
+  const readings = parse(read("ja-ruby.vtt"), { readings: true });
+  const plain = parse(read("ja-ruby.vtt"));
+  const paired = pairTracks(english, readings);
+  assert.equal(toVtt(english), read("en.vtt"));
+  assert.equal(toVtt(readings, { readings: true }), read("ja-ruby.vtt"));
+  assert.equal(toVtt(plain), read("ja.vtt"));
+  assert.equal(toSrt(plain), read("ja.srt"));
+  assert.equal(toSrt(english), read("en.srt"));
+  assert.ok(paired.length > 1000 && paired[0].start < 120000 && paired.at(-1).end > duration - 240000);
+  assert.ok(readings.filter(row => row.line.includes("<rt>")).length > paired.length / 2);
+  let end = 0;
+  for (const [index, cue] of paired.entries()) {
+    const at = stem + " " + stamp(cue.start);
+    assert.ok(cue.start >= end && cue.end <= duration, at);
+    for (const [text, width] of [[cue.line, 42], [plain[index].line, 28]]) {
+      const lines = text.split("\n");
+      assert.ok(lines.length <= 2 && lines.every(line => line.length <= width), at);
+    }
+    end = cue.end;
+  }
+  console.log("Checked " + paired.length + " English and Japanese study cues and all downloads for " + stem + ".");
+  return paired;
+}
+
+for (const production of productions.filter(item => item.captionCredit)) {
+  const { id, seconds, splitAt } = production;
+  const combined = checkDraft(id, seconds * 1000);
+  if (!splitAt) continue;
+  const joined = [];
+  for (const part of [1, 2]) {
+    const hash = route(production, undefined, part);
+    assert.deepEqual(resolve(hash), { show: production, part });
+    const offset = part === 1 ? 0 : splitAt;
+    const cues = checkDraft(id + "-part-" + part, part === 1 ? splitAt : seconds * 1000 - splitAt);
+    for (const row of cues) joined.push({ ...row, start: row.start + offset, end: row.end + offset });
+  }
+  assert.deepEqual(joined, combined);
+}
 
 const file = readFileSync(new URL("../stage/subtitles/hunter-stage-3.en.vtt", import.meta.url), "utf8");
 const show = parse(file);

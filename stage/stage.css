@@ -49,6 +49,8 @@ aside { padding-block: 11px; border-block: 1px solid var(--line); font-size: 13p
 .modes a[aria-current] { box-shadow: 0 1px 4px #57361a25; background: #fffcf7; }
 #sources { gap: 6px 15px; }
 #sources a, #downloads, .downloads a { color: var(--wine); font-weight: 600; }
+#timeline { display: flex; align-items: center; gap: 6px; color: var(--faint); }
+#part { padding: 6px; background: #fffcf7; color: var(--ink); border: 1px solid var(--line); border-radius: 6px; }
 #downloads { position: relative; }
 #downloads summary { cursor: pointer; padding: 5px 0; }
 .downloads { position: absolute; top: 100%; right: 0; z-index: 2; width: min(280px, 88vw); border: 1px solid var(--line); padding: 10px 16px; border-radius: 8px; background: #fffaf4; color: var(--ink); box-shadow: 0 3px 15px #4b342424; }
@@ -129,7 +131,7 @@ h2 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.2; letter-spacing: -.03
 [data-language="both"] .cue [lang="ja"] { margin-top: .42em; }
 [data-language="both"] #transcript .cue [lang="ja"] { color: #6e4146; }
 [data-language="both"] #current-line .cue [lang="ja"] { color: #ffdfc8; }
-#show-note, #listing-note { margin-top: 12px; font-size: 13px; color: var(--faint); }
+#draft-note, #show-note, #listing-note { margin-top: 12px; font-size: 13px; color: var(--faint); }
 .full .subtitle { margin: 0; }
 #listing-note { font-size: 12px; }
 .spotlight.long { text-align: center; font-size: clamp(21px,3.5vw,54px); }
@@ -175,7 +177,7 @@ footer a { margin-left: auto; }
   .full .description { margin: 0; }
   .full { row-gap: 12px; }
   .full .credit:empty, .full #notice:empty { display: none; }
-  .full #listing-note, .full #show-note { margin: 0; }
+  .full #draft-note, .full #listing-note, .full #show-note { margin: 0; }
   #stages a { padding: 9px 10px; }
   #classics { gap: 0 12px; }
   .spotlight.long { font-size: 6.8vw; }

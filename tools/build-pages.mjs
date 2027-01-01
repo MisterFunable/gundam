@@ -25,7 +25,8 @@ import vm from "node:vm";
 import { marketHistory, median, peerStats } from "./market-history.mjs";
 import { lineHistory } from "./line-history.mjs";
 import { chronicleLink, revealedChronicle } from "./revealed-chronicle.mjs";
-import { parse as parseStageCues, toSrt, toVtt } from "../stage/subtitles.mjs";
+import { productions } from "../stage/productions.mjs";
+import { parse as parseStageCues, pairTracks, toSrt, toVtt } from "../stage/subtitles.mjs";
 import { indexSources } from "./manual-sources.mjs";
 import { indexProductVideos, indexAnnouncements, releaseMedia } from "./product-videos.mjs";
 
@@ -912,20 +913,46 @@ ${landed.map((c) => `              <tr><th scope="row">${c.name}</th><td class="
 }
 
 // ---------- sitemap, with the day each page last changed ----------
+// Edit the English and furigana VTTs on the continuous timeline. Derive
+// every other download from those two sources, including both split clocks.
+const stageFiles = new Map();
+let stageContent = "";
+function stageDownloads(stem, english, readings, split = false) {
+  const japanese = parseStageCues(toVtt(readings, { readings: true }));
+  if (split) {
+    stageFiles.set(stem + ".en.vtt", toVtt(english));
+    stageFiles.set(stem + ".ja-ruby.vtt", toVtt(readings, { readings: true }));
+  }
+  stageFiles.set(stem + ".en.srt", toSrt(english));
+  stageFiles.set(stem + ".ja.srt", toSrt(japanese));
+  stageFiles.set(stem + ".ja.vtt", toVtt(japanese));
+}
+for (const { id, bundled, splitAt } of productions) {
+  if (!bundled) continue;
+  const stem = "stage/subtitles/hunter-" + id;
+  const en = read(stem + ".en.vtt"), ja = read(stem + ".ja-ruby.vtt");
+  stageContent += en + ja;
+  const english = parseStageCues(en), readings = parseStageCues(ja, { readings: true });
+  pairTracks(english, readings);
+  stageDownloads(stem, english, readings);
+  if (!splitAt) continue;
+  if (english.some(row => row.start < splitAt && row.end > splitAt)) throw new Error("Cue crosses the " + id + " cut");
+  const first = rows => rows.filter(row => row.end <= splitAt);
+  const second = rows => rows.filter(row => row.start >= splitAt).map(({start, end, line}) =>
+    ({ start: start - splitAt, end: end - splitAt, line }));
+  stageDownloads(stem + "-part-1", first(english), first(readings), true);
+  stageDownloads(stem + "-part-2", second(english), second(readings), true);
+}
+
 // The lock file remembers a hash of each page and the day that hash first
 // appeared. A page whose content is unchanged keeps its date, which is what
 // makes a rebuild on another day produce the same files.
-const stageSubtitles = read("stage/subtitles/hunter-stage-3.en.vtt");
-const stageReadings = read("stage/subtitles/hunter-stage-3.ja-ruby.vtt");
-const stageJapanese = parseStageCues(stageReadings);
 const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
   ["history/index.html", historyPage()],
   ["revealed-chronicle/index.html", chroniclePage()],
   ...chronicle.files,
-  ["stage/subtitles/hunter-stage-3.en.srt", toSrt(parseStageCues(stageSubtitles))],
-  ["stage/subtitles/hunter-stage-3.ja.srt", toSrt(stageJapanese)],
-  ["stage/subtitles/hunter-stage-3.ja.vtt", toVtt(stageJapanese)],
+  ...stageFiles,
   ["mb-alternatives/index.html", mbAlternatives()],
   ["insights/index.html", insights()]
 ]);
@@ -942,7 +969,7 @@ const pages = [
   { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
   { loc: "history/", content: outputs.get("history/index.html"), priority: "0.8" },
   { loc: "revealed-chronicle/", content: outputs.get("revealed-chronicle/index.html"), priority: "0.7" },
-  { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs") + read("stage/productions.mjs") + stageSubtitles + stageReadings, priority: "0.6" },
+  { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs") + read("stage/productions.mjs") + stageContent, priority: "0.6" },
   ...releases.filter((r) => !r.noindex).map((r) => ({ loc: r.path + "/", content: r.facts, priority: "0.7" }))
 ];
 
