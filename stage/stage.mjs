@@ -15,7 +15,7 @@ const runtime = seconds => (seconds >= 3600 ? Math.floor(seconds / 3600) + ":" +
 const title = entry => entry.category === "Cast" ? "Meet the cast · " + entry.title : entry.title;
 const normalize = s => s.normalize("NFKC").toLowerCase().replaceAll(" ", "");
 
-// The YouTube screening expires. Keep the transcript and both downloads available.
+// The YouTube screening expires. Keep the transcript and downloads available.
 const performanceVideo = {
   title: "Greed Island", category: "Full performance", japanese: "グリードアイランド編",
   credit: "Jump Channel", youtube: "w27iJgCou_Y", seconds: 11896, captions: "ja",
@@ -30,7 +30,7 @@ function updateAvailability() {
   $("ended").hidden = !ended;
   if (clip === performanceVideo) $("advice").textContent = ended ?
     "Select a line to read it. Open your own video to follow along." :
-    "Select a time to jump to that line. English follows the video as you pause or skip.";
+    "Select a time to jump to that line. Subtitles follow the video as you pause or skip.";
 }
 function checkBroadcast() {
   const remaining = cutoff - Date.now();
@@ -105,8 +105,8 @@ function select() {
   $("notice").textContent = "";
   document.querySelector(".credit").textContent = "YouTube · " + clip.credit;
   if (full) {
-    $("cc").textContent = "English · Fan translation";
-    reader.loadEnglish();
+    $("cc").textContent = "Fan translation";
+    reader.loadPerformance();
   } else {
     $("bilibili").href = clip.bilibili;
     const index = clips.indexOf(clip);
@@ -207,9 +207,10 @@ function load() {
 }
 
 function seek(seconds) {
+  // Show a selected passage immediately, even while the player is loading.
+  reader.follow(seconds);
   if (local || expired()) {
     if (local) local.currentTime = seconds;
-    reader.follow(seconds);
     theatre.scrollIntoView({block:"nearest"});
     return;
   }

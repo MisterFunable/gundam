@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { clips } from "../stage/clips.mjs";
-import { activeLines, parse, stamp, toSrt, toVtt } from "../stage/subtitles.mjs";
+import { activeLines, pairTracks, parse, stamp, toSrt, toVtt } from "../stage/subtitles.mjs";
 
 assert.ok(clips.length);
 assert.equal(new Set(clips.map(c => c.youtube)).size, clips.length);
@@ -25,6 +25,13 @@ assert.deepEqual(activeLines(rows, 4.2), []);
 assert.equal(stamp(7210200), "02:00:10.200");
 const vtt = "WEBVTT\n\nNOTE sample\n\n00:01.500 --> 00:02.000 align:center\n<i>Test</i>";
 assert.deepEqual(parse(vtt), [{start: 1500, end: 2000, line: "Test"}]);
+assert.throws(() => parse(vtt, { readings: true }));
+const ruby = "<ruby>道<rt>みち</rt></ruby>";
+const annotated = vtt.replace("<i>Test</i>", ruby);
+assert.equal(parse(annotated)[0].line, "道");
+assert.equal(parse(annotated, { readings: true })[0].line, ruby);
+assert.throws(() => pairTracks(rows, rows.slice(1)));
+assert.throws(() => pairTracks(rows, [{ ...rows[0], end: 2999 }, rows[1]]));
 for (const invalid of ["", "WEBVTT\n", "00:02.100 --> 00:01.200\nBackwards", "01:60.000 --> 02:03.000\nBad time"]) {
   assert.throws(() => parse(invalid));
 }
@@ -43,4 +50,15 @@ for (const cue of show) {
   assert.ok(cue.end - cue.start >= 1000 && cue.end - cue.start <= 7000, "Check duration at " + stamp(cue.start));
   end = cue.end;
 }
-console.log("Checked " + show.length + " English cues for the full Stage 3 performance.");
+const jpFile = readFileSync(new URL("../stage/subtitles/hunter-stage-3.ja-ruby.vtt", import.meta.url), "utf8");
+const japanese = parse(jpFile);
+const paired = pairTracks(show, parse(jpFile, { readings: true }));
+assert.deepEqual(parse(toSrt(japanese)), japanese);
+assert.deepEqual(parse(toVtt(japanese)), japanese);
+assert.ok(paired.some(cue => cue.line.includes("♪") && cue.japanese.includes("<rt>")));
+for (const [index, cue] of japanese.entries()) {
+  const lines = cue.line.split("\n");
+  assert.ok(lines.length <= 2 && lines.every(line => line.length <= 28), "Check Japanese line length at " + stamp(cue.start));
+  assert.equal(cue.line.includes("♪"), show[index].line.includes("♪"), "Check song at " + stamp(cue.start));
+}
+console.log("Checked " + paired.length + " matching English and Japanese cues, lyrics and furigana for Stage 3.");

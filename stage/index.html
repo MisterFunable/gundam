@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.youtube.com/iframe_api https://www.youtube.com/s/player/; style-src 'self'; frame-src https://www.youtube-nocookie.com/embed/; img-src 'self'; connect-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
   <title>HUNTER×HUNTER The Stage 3 · Mechenable Stage</title>
-  <meta name="description" content="English fan subtitles for HUNTER×HUNTER The Stage 3, timed to Jump’s full performance. Read the transcript, download SRT or WebVTT and browse 31 cast interviews and clips.">
+  <meta name="description" content="Follow HUNTER×HUNTER The Stage 3 in English and Japanese with optional furigana. Read the dialogue and song translations or download SRT and WebVTT subtitles.">
   <link rel="canonical" href="https://mechenable.com/stage/">
   <link rel="icon" href="curtain.svg" type="image/svg+xml">
   <link rel="stylesheet" href="stage.css">
@@ -30,12 +30,19 @@
       </div>
     </div>
     <aside id="performance">
-      <a id="show-link" href="#full-performance">Full performance · English subtitles →</a>
+      <a id="show-link" href="#full-performance">Full show · English &amp; Japanese →</a>
       <a id="clips-link" href="#clip-1" hidden>← Back to clips</a>
       <a href="https://hunter-stage.jp/news/1218a/" target="_blank" rel="noopener"><span id="window">YouTube screening ends</span> <time datetime="2027-01-01T12:00:00+09:00">Jan 1, 2027 at noon JST</time></a>
-      <div class="downloads">English
-        <a download id="english" href="subtitles/hunter-stage-3.en.vtt">WebVTT ↓</a>
-        <a download href="subtitles/hunter-stage-3.en.srt">SRT ↓</a>
+      <div class="downloads">
+        <span>English
+          <a download id="english" href="subtitles/hunter-stage-3.en.vtt" aria-label="Download English WebVTT">VTT ↓</a>
+          <a download href="subtitles/hunter-stage-3.en.srt" aria-label="Download English SRT">SRT ↓</a>
+        </span>
+        <span>Japanese
+          <a download href="subtitles/hunter-stage-3.ja.vtt" aria-label="Download Japanese WebVTT">VTT ↓</a>
+          <a download href="subtitles/hunter-stage-3.ja.srt" aria-label="Download Japanese SRT">SRT ↓</a>
+          <a download id="japanese" href="subtitles/hunter-stage-3.ja-ruby.vtt" aria-label="Download Japanese WebVTT with furigana">Furigana VTT ↓</a>
+        </span>
       </div>
     </aside>
     <noscript><p>Enable JavaScript to filter clips and use subtitles. You can also <a href="https://www.youtube.com/@hunter_stage">browse the official YouTube channel</a>.</p></noscript>
@@ -74,10 +81,21 @@
           <input id="video-file" type="file" accept="video/*" hidden>
         </div>
         <p class="credit"></p>
-        <p id="show-note" hidden>Fan translation of Jump’s Japanese auto-captions. Some names and timings are approximate. Songs are described. Local video stays on your device.</p>
+        <p id="show-note" hidden>Fan subtitles adapted from Jump’s Japanese auto-captions. Some lyrics are incomplete. Furigana and timing are approximate. Local video stays on your device.</p>
         <p id="notice" role="status"></p>
         <details class="subtitle">
           <summary>Subtitles <span id="cc"></span></summary>
+          <div id="languages" hidden>
+            <div role="group" aria-label="Subtitle language">
+              <button data-lang="en" aria-pressed="true">English</button>
+              <button data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+              <button data-lang="both" aria-pressed="false">Both</button>
+            </div>
+            <label><input id="furigana" type="checkbox" checked> Furigana</label>
+          </div>
+          <select id="songs" aria-label="Jump to song lyrics" hidden>
+            <option value="">♪ Jump to lyrics</option>
+          </select>
           <p id="advice"></p>
           <div id="import">
             <label for="file">Use your own SRT or WebVTT file</label>

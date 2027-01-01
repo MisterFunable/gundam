@@ -6,7 +6,11 @@ function milliseconds(stamp) {
   return ((Number(h) * 60 + Number(m)) * 60 + Number(s)) * 1000 + Number(ms);
 }
 
-export function parse(text) {
+// The bundled Japanese track only accepts kanji with a hiragana reading.
+// Never interpret arbitrary markup from imported subtitle files.
+export const rubyPattern = /<ruby>([一-龯々]+)<rt>([ぁ-ゖー]+)<\/rt><\/ruby>/gu;
+
+export function parse(text, { readings = false } = {}) {
   const rows = [];
   for (const block of text.trim().replace(/\r\n?/g, "\n").split(/\n[ \t]*\n+/)) {
     if (/^(WEBVTT|NOTE|STYLE|REGION)(\s|$)/.test(block)) continue;
@@ -15,13 +19,24 @@ export function parse(text) {
     const timing = /^(\S+)\s+-->\s+(\S+)/.exec(lines.shift() || "");
     if (!timing) throw new Error("Missing cue timing");
     const start = milliseconds(timing[1]), end = milliseconds(timing[2]);
-    const line = lines.join("\n").replace(/<[^>]*>/g, "").trim()
+    const raw = lines.join("\n").trim();
+    if (readings && /[<>]/.test(raw.replace(rubyPattern, ""))) throw new Error("Invalid ruby markup");
+    const line = readings ? raw : raw.replace(/<rt>[^<]*<\/rt>/gi, "").replace(/<[^>]*>/g, "").trim()
       .replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
     if (!line || !Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start >= end) throw new Error("Invalid cue");
     rows.push({ start, end, line });
   }
   if (!rows.length) throw new Error("Empty subtitles");
   return rows.sort((a, b) => a.start - b.start);
+}
+
+export function pairTracks(english, japanese) {
+  if (english.length !== japanese.length) throw new Error("Unequal subtitle counts");
+  return english.map((cue, i) => {
+    const other = japanese[i];
+    if (cue.start !== other.start || cue.end !== other.end) throw new Error("Unequal cue timing");
+    return { ...cue, japanese: other.line };
+  });
 }
 
 export function stamp(ms) {

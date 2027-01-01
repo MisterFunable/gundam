@@ -949,10251 +949,10438 @@ a little closer to him.
 [Music]
 
 219
-00:16:26,199 --> 00:16:29,223
-[Song about discovering the unknown]
+00:16:26,199 --> 00:16:30,925
+♪ I want to learn what I don't know
 
 220
-00:16:34,560 --> 00:16:36,360
-[Singing]
+00:16:30,925 --> 00:16:34,560
+♪ See what I've never seen
 
 221
-00:16:42,560 --> 00:16:45,584
-[They sing of longing to meet again]
+00:16:34,560 --> 00:16:40,400
+♪ I'll keep walking a road no one's walked
 
 222
-00:16:51,986 --> 00:16:53,786
-[Singing]
+00:16:42,560 --> 00:16:47,597
+♪ I want to see you when I miss you
 
 223
-00:17:09,671 --> 00:17:13,199
-[Song about one dream leading to the next]
+00:16:47,597 --> 00:16:51,600
+♪ And talk with you forever
 
 224
-00:17:16,876 --> 00:17:18,676
-[Singing]
+00:16:51,986 --> 00:16:56,520
+♪ What I want most is something
 
 225
-00:17:33,252 --> 00:17:36,444
-[They sing about enjoying the journey]
+00:16:56,520 --> 00:17:00,666
+♪ I can't see in front of me
 
 226
-00:17:38,360 --> 00:17:40,160
-[Singing]
+00:17:02,466 --> 00:17:08,186
+♪ Don't tell me what's beyond the horizon
 
 227
+00:17:09,671 --> 00:17:15,031
+♪ The moment a dream comes true, look…
+
+228
+00:17:16,876 --> 00:17:20,796
+♪ Another dream is waiting
+
+229
+00:17:24,736 --> 00:17:26,536
+[Music]
+
+230
+00:17:26,959 --> 00:17:28,959
+♪ Let's go
+
+231
+00:17:33,252 --> 00:17:37,052
+♪ Let's enjoy the journey
+
+232
+00:17:38,360 --> 00:17:44,320
+♪ Something more
+precious than what we seek
+
+233
+00:17:45,240 --> 00:17:49,640
+♪ I'm sure we'll find it there
+
+234
+00:17:54,880 --> 00:17:57,120
+♪ It's there
+
+235
+00:17:57,487 --> 00:17:59,287
+[Music]
+
+236
 00:18:31,547 --> 00:18:33,347
 [Applause]
 
-228
+237
 00:18:42,919 --> 00:18:48,922
 Welcome to Greed Island. Could you be Gon?
 
-229
+238
 00:18:48,922 --> 00:18:50,879
 Yeah, I am.
 
-230
+239
 00:18:50,960 --> 00:18:55,580
 We've been expecting you.
 Here is a message from Ging.
 
-231
+240
 00:18:57,400 --> 00:19:02,897
 Glad you made it, Gon.
 My friends and I made this game. Have fun!
 
-232
+241
 00:19:02,897 --> 00:19:08,394
 If you came here hoping to find
 a clue to where I am, tough luck.
 
-233
+242
 00:19:08,394 --> 00:19:11,500
 I just wanted to show off our game.
 
-234
+243
 00:19:20,400 --> 00:19:26,097
 Whatever brought you here,
 you'll need a certain item to leave.
 
-235
+244
 00:19:26,097 --> 00:19:28,903
 Play to your heart's content.
 
-236
+245
 00:19:28,903 --> 00:19:31,879
 That concludes your saved data.
 
-237
+246
 00:19:31,880 --> 00:19:32,919
 That's it?
 
-238
+247
 00:19:32,919 --> 00:19:33,919
 Yes.
 
-239
+248
 00:19:33,919 --> 00:19:35,772
 Enjoy the game, huh?
 
-240
+249
 00:19:35,772 --> 00:19:41,949
 Now for the rules. With that ring,
 anyone can use two spells, Book and Gain.
 
-241
+250
 00:19:41,949 --> 00:19:46,119
 Hold out the hand wearing
 the ring and say “Book.”
 
-242
+251
 00:19:48,960 --> 00:19:49,960
 Book!
 
-243
+252
 00:19:49,960 --> 00:19:55,164
 This binder holds cards made
 from items you acquire in the game.
 
-244
+253
 00:19:55,164 --> 00:19:57,460
 Open it to the first page.
 
-245
+254
 00:20:00,240 --> 00:20:03,337
 It's empty. There are
 numbers on the pockets!
 
-246
+255
 00:20:03,337 --> 00:20:08,520
 Those are restricted slots. Each takes
 only the card with the matching number.
 
-247
+256
 00:20:08,520 --> 00:20:11,169
 What about the ones without numbers?
 
-248
+257
 00:20:11,169 --> 00:20:14,480
 Those are free slots.
 Any card can go in them.
 
-249
+258
 00:20:14,480 --> 00:20:18,995
 There are 100 restricted
 slots, numbered 0 through 99.
 
-250
+259
 00:20:18,995 --> 00:20:21,720
 Fill them all to beat the game.
 
-251
+260
 00:20:21,720 --> 00:20:23,799
 So I just collect 100 cards?
 
-252
+261
 00:20:23,799 --> 00:20:29,128
 To be precise, turn 100 items
 into cards and put them in your book.
 
-253
+262
 00:20:29,128 --> 00:20:31,005
 Turn them into cards?
 
-254
+263
 00:20:31,005 --> 00:20:35,509
 It happens as soon as you
 acquire an item. Take a sword.
 
-255
+264
 00:20:35,509 --> 00:20:39,187
 The moment you pick
 it up, it becomes a card.
 
-256
+265
 00:20:39,187 --> 00:20:43,240
 You can file it away,
 but you can't fight with it.
 
-257
+266
 00:20:43,240 --> 00:20:46,675
 To use the weapon, cast Gain.
 
-258
+267
 00:20:46,675 --> 00:20:47,675
 Gain!
 
-259
+268
 00:20:47,675 --> 00:20:52,360
 That changes the card back into a weapon.
 
-260
+269
 00:20:52,640 --> 00:20:53,640
 Got it.
 
-261
+270
 00:20:53,640 --> 00:20:58,810
 One catch. Once you use Gain,
 the item can never become a card again.
 
-262
+271
 00:20:58,810 --> 00:21:01,360
 So I'd have to find another one?
 
-263
+272
 00:21:01,360 --> 00:21:06,226
 Correct. There are two other cases
 where an item can't become a card.
 
-264
+273
 00:21:06,226 --> 00:21:09,159
 First, if the card limit's been reached.
 
-265
+274
 00:21:09,159 --> 00:21:10,159
 Card limit?
 
-266
+275
 00:21:10,159 --> 00:21:14,595
 Each item has a limit on how
 many copies can exist as cards.
 
-267
+276
 00:21:14,595 --> 00:21:20,279
 Once players hold that many copies,
 nobody else can turn the item into a card.
 
-268
+277
 00:21:20,279 --> 00:21:21,320
 Huh.
 
-269
+278
 00:21:21,320 --> 00:21:26,574
 Second, leave a card out of your binder
 for a minute and it reverts to an item.
 
-270
+279
 00:21:26,574 --> 00:21:29,360
 It too will never turn back into a card.
 
-271
+280
 00:21:29,360 --> 00:21:30,360
 I see.
 
-272
+281
 00:21:30,360 --> 00:21:31,360
 And finally…
 
-273
+282
 00:21:31,360 --> 00:21:33,735
 I'm running out of room in my head!
 
-274
+283
 00:21:33,735 --> 00:21:38,120
 If a player dies, all the cards
 in their book disappear. Be careful.
 
-275
+284
 00:21:38,120 --> 00:21:41,919
 Now you're ready to begin.
 
-276
+285
 00:21:41,919 --> 00:21:46,079
 This way, please. Good luck!
 
-277
+286
 00:22:01,559 --> 00:22:05,941
 Grassland as far as I can see…
 
-278
+287
 00:22:05,941 --> 00:22:10,839
 Someone's watching me. From where?
 
-279
+288
 00:22:30,760 --> 00:22:32,560
 [Exclamation]
 
-280
+289
 00:22:58,240 --> 00:23:00,628
 Sorry to keep you waiting.
 
-281
+290
 00:23:00,628 --> 00:23:05,086
 We're being watched.
 More than one person, probably.
 
-282
+291
 00:23:05,086 --> 00:23:10,500
 If we can sense them from here,
 they're not much to worry about.
 
-283
+292
 00:23:15,039 --> 00:23:16,039
 Killua!
 
-284
+293
 00:23:16,039 --> 00:23:20,419
 So, what was on that save?
 Any cards or clues?
 
-285
+294
 00:23:20,419 --> 00:23:22,960
 Just a message from Ging.
 
-286
+295
 00:23:22,960 --> 00:23:25,750
 Seriously? We're starting from scratch?
 
-287
+296
 00:23:25,750 --> 00:23:27,826
 Ging said to enjoy the game.
 
-288
+297
 00:23:27,826 --> 00:23:29,772
 First we need information.
 
-289
+298
 00:23:29,772 --> 00:23:31,199
 Let's find a town!
 
-290
+299
 00:23:31,200 --> 00:23:34,159
 I don't see a town anywhere.
 
-291
+300
 00:23:34,159 --> 00:23:37,719
 Most people went
 in roughly the same direction.
 
-292
+301
 00:23:37,719 --> 00:23:39,953
 That way or this way, right?
 
-293
+302
 00:23:39,953 --> 00:23:41,279
 How'd you know?
 
-294
+303
 00:23:41,279 --> 00:23:44,048
 That's where I feel the most eyes on us.
 
-295
+304
 00:23:44,048 --> 00:23:45,873
 The others said that too.
 
-296
+305
 00:23:45,873 --> 00:23:50,719
 Surveillance takes stamina and
 concentration. They'd stick close to town.
 
-297
+306
 00:23:50,720 --> 00:23:54,729
 So either way should work.
 
-298
+307
 00:23:54,729 --> 00:23:56,600
 Which one?
 
-299
+308
 00:23:56,600 --> 00:24:00,150
 Rock, paper, scissors!
 
-300
+309
 00:24:00,150 --> 00:24:01,788
 Damn it!
 
-301
+310
 00:24:01,788 --> 00:24:02,880
 Yes!
 
-302
+311
 00:24:04,320 --> 00:24:07,320
 Hey! A sound up above!
 
-303
+312
 00:24:10,841 --> 00:24:12,641
 [Music]
 
-304
+313
 00:24:13,520 --> 00:24:18,436
 The plains near the start.
 You two new here?
 
-305
+314
 00:24:18,436 --> 00:24:20,279
 What was that?
 
-306
+315
 00:24:20,279 --> 00:24:21,437
 He flew here!
 
-307
+316
 00:24:21,437 --> 00:24:22,799
 What's he doing?
 
-308
+317
 00:24:22,799 --> 00:24:24,679
 Killua and Gon, huh?
 
-309
+318
 00:24:24,679 --> 00:24:27,029
 How do you know our names?
 
-310
+319
 00:24:27,029 --> 00:24:30,005
 I wonder. Trace on! Target Killua!
 
-311
+320
 00:24:30,005 --> 00:24:33,060
 You fool! You can't outrun a spell!
 
-312
+321
 00:24:33,060 --> 00:24:34,060
 Killua!
 
-313
+322
 00:24:35,076 --> 00:24:36,876
 [Laughter]
 
-314
+323
 00:24:39,007 --> 00:24:40,807
 [Shouting]
 
-315
+324
 00:24:41,279 --> 00:24:45,582
 A direct hit. Now I'll
 always know where they are.
 
-316
+325
 00:24:45,582 --> 00:24:51,399
 Information on other players is one
 of the keys to winning this game.
 
-317
+326
 00:24:52,240 --> 00:24:55,240
 These two are complete beginners.
 
-318
+327
 00:24:56,880 --> 00:24:59,018
 What did you do to me?!
 
-319
+328
 00:24:59,018 --> 00:25:00,840
 [Spell incantation]
 
-320
+329
 00:25:03,897 --> 00:25:05,697
 [Shouting]
 
-321
+330
 00:25:09,360 --> 00:25:11,565
 Are you okay, Killua?
 
-322
+331
 00:25:11,565 --> 00:25:12,565
 Yeah.
 
-323
+332
 00:25:12,565 --> 00:25:14,064
 Was that Nen?
 
-324
+333
 00:25:14,064 --> 00:25:17,239
 Probably an ability in the game.
 
-325
+334
 00:25:17,240 --> 00:25:18,346
 An ability?
 
-326
+335
 00:25:18,346 --> 00:25:22,548
 He took a card out of his
 binder and said “Trace on.”
 
-327
+336
 00:25:22,548 --> 00:25:23,875
 A magic spell?
 
-328
+337
 00:25:23,875 --> 00:25:26,159
 Right. I feel fine, though.
 
-329
+338
 00:25:26,159 --> 00:25:27,959
 We'll find out eventually.
 
-330
+339
 00:25:27,959 --> 00:25:29,759
 We'll get to use spells too!
 
-331
+340
 00:25:29,759 --> 00:25:32,215
 There's a lot we don't
 know about this game.
 
-332
+341
 00:25:32,215 --> 00:25:33,640
 Exciting, isn't it?
 
-333
+342
 00:25:33,640 --> 00:25:36,720
 Let's get to town.
 
-334
+343
 00:25:36,720 --> 00:25:38,120
 Right.
 
-335
+344
 00:25:51,960 --> 00:25:54,563
 Which of us goes first?
 
-336
+345
 00:25:54,563 --> 00:25:55,720
 I'll go.
 
-337
+346
 00:25:55,720 --> 00:26:00,900
 Whoa, she really disappeared!
 Want to play to kill some time?
 
-338
+347
 00:26:14,520 --> 00:26:18,608
 There's room to save two more players.
 
-339
+348
 00:26:18,608 --> 00:26:21,041
 Pass. Not interested.
 
-340
+349
 00:26:21,041 --> 00:26:23,279
 Okay, I'm going in.
 
-341
+350
 00:26:35,440 --> 00:26:38,879
 Another one gone.
 Ridiculous. We're not kids.
 
-342
+351
 00:26:38,879 --> 00:26:40,984
 What kind of game is that?
 
-343
+352
 00:26:40,984 --> 00:26:43,440
 One where you can actually die.
 
-344
+353
 00:26:43,440 --> 00:26:45,901
 Hey, Shizuku. Come with me?
 
-345
+354
 00:26:45,901 --> 00:26:47,330
 Into the game?
 
-346
+355
 00:26:47,330 --> 00:26:51,060
 This week, you and I
 might be safer inside.
 
-347
+356
 00:26:51,840 --> 00:26:56,654
 Oh, the boss's fortune! Okay, I'll go.
 
-348
+357
 00:26:56,654 --> 00:26:58,488
 Let's do it.
 
-349
+358
 00:26:58,488 --> 00:26:59,520
 Yeah!
 
-350
+359
 00:26:59,520 --> 00:27:02,039
 Maybe I'll come too. Looks like fun.
 
-351
+360
 00:27:02,039 --> 00:27:03,614
 Didn't your fortune…?
 
-352
+361
 00:27:03,614 --> 00:27:04,904
 I didn't get one.
 
-353
+362
 00:27:04,904 --> 00:27:06,629
 Right. Your blood type.
 
-354
+363
 00:27:06,629 --> 00:27:07,919
 Come on, Kortopi.
 
-355
+364
 00:27:07,919 --> 00:27:10,559
 But there are only two save slots left.
 
-356
+365
 00:27:10,559 --> 00:27:14,546
 We're not actually here to beat the game.
 
-357
+366
 00:27:14,546 --> 00:27:16,318
 Troupe business?
 
-358
+367
 00:27:16,318 --> 00:27:17,381
 Sort of.
 
-359
+368
 00:27:17,381 --> 00:27:18,799
 Then I'm in.
 
-360
+369
 00:27:31,799 --> 00:27:33,702
 Where'd everyone go?
 
-361
+370
 00:27:33,702 --> 00:27:35,129
 Into the game.
 
-362
+371
 00:27:35,129 --> 00:27:38,379
 Oh, into the game. Wait, what? Machi?
 
-363
+372
 00:27:52,080 --> 00:27:54,974
 Antokiba, the City of Prizes!
 
-364
+373
 00:27:54,974 --> 00:27:57,254
 Wow, so many contests!
 
-365
+374
 00:27:57,254 --> 00:28:01,200
 There are prizes for all kinds of things.
 
-366
+375
 00:28:01,200 --> 00:28:04,080
 Gon, here's the monthly event schedule.
 
-367
+376
 00:28:04,080 --> 00:28:06,802
 September's
 a rock-paper-scissors tournament.
 
-368
+377
 00:28:06,802 --> 00:28:08,913
 It might not be September in here.
 
-369
+378
 00:28:08,913 --> 00:28:09,913
 Oh, right.
 
-370
+379
 00:28:09,913 --> 00:28:12,080
 It's September 11. Same as outside.
 
-371
+380
 00:28:12,080 --> 00:28:13,118
 Thanks!
 
-372
+381
 00:28:13,118 --> 00:28:17,271
 September's prize is the Sword of Truth.
 
-373
+382
 00:28:17,271 --> 00:28:19,159
 Is it important?
 
-374
+383
 00:28:19,159 --> 00:28:20,547
 Probably. Look.
 
-375
+384
 00:28:20,547 --> 00:28:23,397
 Everyone's thinking the same thing.
 
-376
+385
 00:28:23,397 --> 00:28:25,005
 Tough competition.
 
-377
+386
 00:28:25,005 --> 00:28:26,320
 Want to enter?
 
-378
+387
 00:28:26,320 --> 00:28:30,536
 Of course! Anyone can
 win at rock-paper-scissors.
 
-379
+388
 00:28:30,536 --> 00:28:34,036
 Let's try the other contests until then!
 
-380
+389
 00:28:34,036 --> 00:28:36,660
 Yeah, and gather information.
 
-381
+390
 00:28:37,440 --> 00:28:40,440
 What's that? Let's go see!
 
-382
+391
 00:28:51,399 --> 00:28:55,139
 He entered the game
 with us! What happened?
 
-383
+392
 00:28:57,080 --> 00:28:59,774
 His body just exploded.
 
-384
+393
 00:28:59,774 --> 00:29:01,670
 He disappeared!
 
-385
+394
 00:29:01,670 --> 00:29:05,960
 He must've gone back to the real world.
 
-386
+395
 00:29:05,960 --> 00:29:10,780
 Game over. Did someone cast
 a spell on him like they did on Killua?
 
-387
+396
 00:29:10,780 --> 00:29:14,039
 That wasn't a card.
 Another player used Nen.
 
-388
+397
 00:29:14,039 --> 00:29:18,661
 Players are killing each
 other outside the rules? Why?
 
-389
+398
 00:29:18,661 --> 00:29:24,559
 We play the numbers. No bloodshed.
 Join us. We know a sure way to win.
 
-390
+399
 00:29:25,880 --> 00:29:26,880
 A sure way?
 
-391
+400
 00:29:26,880 --> 00:29:30,440
 Follow me if you're interested.
 My friends are up ahead.
 
-392
+401
 00:29:30,440 --> 00:29:32,188
 What do you think?
 
-393
+402
 00:29:32,188 --> 00:29:33,539
 Sounds shady.
 
-394
+403
 00:29:33,539 --> 00:29:39,100
 Someone hit you with a spell
 right after you arrived, didn't they?
 
-395
+404
 00:29:39,440 --> 00:29:40,645
 You saw that?
 
-396
+405
 00:29:40,645 --> 00:29:43,694
 My job is surveillance and recruitment.
 
-397
+406
 00:29:43,694 --> 00:29:47,026
 Come along and I'll
 explain the spell, too.
 
-398
+407
 00:29:47,026 --> 00:29:49,720
 Pretty generous. What's the catch?
 
-399
+408
 00:29:49,720 --> 00:29:53,991
 We'll give you some information
 to show you how we operate.
 
-400
+409
 00:29:53,991 --> 00:29:56,567
 Should be useful for first-timers.
 
-401
+410
 00:29:56,567 --> 00:29:59,279
 How do you know it's our first time?
 
-402
+411
 00:29:59,279 --> 00:30:03,255
 Yeah, we could be
 coming back for another try.
 
-403
+412
 00:30:03,255 --> 00:30:05,879
 Book! See? That's how I know.
 
-404
+413
 00:30:09,880 --> 00:30:11,532
 What do you mean?
 
-405
+414
 00:30:11,532 --> 00:30:16,724
 If someone calls up their book,
 you immediately call up yours.
 
-406
+415
 00:30:16,724 --> 00:30:20,343
 Only a spell card can block another spell.
 
-407
+416
 00:30:20,343 --> 00:30:24,119
 You didn't.
 Beginners don't know to do that.
 
-408
+417
 00:30:24,120 --> 00:30:26,347
 Even if we have no cards?
 
-409
+418
 00:30:26,347 --> 00:30:28,420
 A bluff's a weapon too.
 
-410
+419
 00:30:28,420 --> 00:30:29,420
 I see.
 
-411
+420
 00:30:29,420 --> 00:30:31,800
 So, willing to hear us out?
 
-412
+421
 00:30:32,760 --> 00:30:36,796
 Let's go, Killua.
 The more we know, the better.
 
-413
+422
 00:30:36,796 --> 00:30:37,796
 Okay.
 
-414
+423
 00:30:37,796 --> 00:30:41,120
 Come on. My friends are in the square.
 
-415
+424
 00:30:46,466 --> 00:30:48,266
 [Music]
 
-416
+425
 00:30:51,720 --> 00:30:52,986
 Hey, old man!
 
-417
+426
 00:30:52,986 --> 00:30:53,986
 Hi.
 
-418
+427
 00:30:53,986 --> 00:30:56,519
 They invited other people too.
 
-419
+428
 00:30:56,519 --> 00:31:03,119
 Let's get started. A player was
 killed just over there. These two saw it.
 
-420
+429
 00:31:05,240 --> 00:31:07,396
 His stomach blew up!
 
-421
+430
 00:31:07,396 --> 00:31:08,396
 What?!
 
-422
+431
 00:31:08,396 --> 00:31:10,732
 Definitely the Bomber.
 
-423
+432
 00:31:10,732 --> 00:31:12,080
 The Bomber?
 
-424
+433
 00:31:12,080 --> 00:31:18,680
 First, let's put your minds
 at ease. A spell didn't kill him.
 
-425
+434
 00:31:18,680 --> 00:31:24,200
 There isn't a single
 lethal spell in the game.
 
-426
+435
 00:31:24,200 --> 00:31:25,791
 That's a relief!
 
-427
+436
 00:31:25,791 --> 00:31:30,485
 There are 40 spells.
 Attack, defense, travel and so on.
 
-428
+437
 00:31:30,485 --> 00:31:35,100
 The one cast on you was
 probably an information spell.
 
-429
+438
 00:31:35,679 --> 00:31:39,365
 They let people steal
 information about you.
 
-430
+439
 00:31:39,365 --> 00:31:45,200
 That's a huge disadvantage here.
 You're already carrying a heavy burden.
 
-431
+440
 00:31:45,200 --> 00:31:49,334
 That's why they watch
 the starting point. To cast spells.
 
-432
+441
 00:31:49,334 --> 00:31:50,334
 Exactly.
 
-433
+442
 00:31:50,334 --> 00:31:53,519
 If spells can't kill,
 what killed that guy?
 
-434
+443
 00:31:53,519 --> 00:31:55,663
 Another kind of player…
 
-435
+444
 00:31:55,663 --> 00:31:57,172
 Player killers?
 
-436
+445
 00:31:57,172 --> 00:31:59,633
 Yes, the most extreme kind.
 
-437
+446
 00:31:59,633 --> 00:32:04,079
 They set out to kill
 simply to thin the competition.
 
-438
+447
 00:32:05,840 --> 00:32:09,896
 You could tell at a glance
 it was a pro's work.
 
-439
+448
 00:32:09,896 --> 00:32:12,600
 We call the killer the Bomber.
 
-440
+449
 00:32:14,080 --> 00:32:19,649
 All we know is the Bomber
 is probably an Emitter or a Manipulator.
 
-441
+450
 00:32:19,649 --> 00:32:21,956
 Meaning you know nothing.
 
-442
+451
 00:32:21,956 --> 00:32:24,820
 Killing just for the sake of it…
 
-443
+452
 00:32:25,159 --> 00:32:29,159
 We're supposed to be
 collecting cards to fill our books.
 
-444
+453
 00:32:29,159 --> 00:32:34,821
 The game's been out over a decade,
 and things keep getting worse.
 
-445
+454
 00:32:34,821 --> 00:32:38,760
 Now, there are three
 ways to get item cards.
 
-446
+455
 00:32:38,760 --> 00:32:43,700
 Find them, trade for them
 or take them from other players.
 
-447
+456
 00:32:44,440 --> 00:32:48,480
 Right. There are variations,
 but those are the main three.
 
-448
+457
 00:32:48,480 --> 00:32:52,003
 So more people are
 choosing the third option?
 
-449
+458
 00:32:52,003 --> 00:32:54,448
 Yes. Remember the card limits?
 
-450
+459
 00:32:54,448 --> 00:32:59,050
 Even if you can't steal a card,
 killing its owner erases it.
 
-451
+460
 00:32:59,050 --> 00:33:01,279
 That frees up another copy.
 
-452
+461
 00:33:01,279 --> 00:33:03,647
 This game is on its last legs.
 
-453
+462
 00:33:03,647 --> 00:33:08,314
 We're going to put an end
 to this by joining forces to beat it.
 
-454
+463
 00:33:08,314 --> 00:33:09,847
 We need your help.
 
-455
+464
 00:33:09,847 --> 00:33:13,887
 How? Don't tell me we're
 just going to hunt and trade.
 
-456
+465
 00:33:13,887 --> 00:33:17,440
 Technically, our method
 counts as taking cards.
 
-457
+466
 00:33:17,440 --> 00:33:19,120
 So you do take them by force!
 
-458
+467
 00:33:19,120 --> 00:33:21,234
 No. No violence.
 
-459
+468
 00:33:21,234 --> 00:33:25,568
 How else do you take someone's cards?
 
-460
+469
 00:33:25,568 --> 00:33:27,999
 With spells, right?
 
-461
+470
 00:33:28,000 --> 00:33:31,417
 Exactly.
 We'll monopolize the attack spells
 
-462
+471
 00:33:31,417 --> 00:33:35,780
 that steal cards and the defense
 spells that block them.
 
-463
+472
 00:33:35,780 --> 00:33:40,434
 So you take all the defenses,
 leave your opponents helpless,
 
-464
+473
 00:33:40,434 --> 00:33:44,360
 then cast attack spells
 to get the cards you need.
 
-465
+474
 00:33:44,360 --> 00:33:47,684
 Right. Are you really a beginner?
 
-466
+475
 00:33:47,684 --> 00:33:50,559
 Just takes a little thought.
 
-467
+476
 00:33:50,559 --> 00:33:51,559
 [Snap]
 
-468
+477
 00:33:51,559 --> 00:33:56,971
 Out of about 1,900 spell cards,
 we already have around 800.
 
-469
+478
 00:33:56,971 --> 00:34:02,039
 Pooling our restricted cards,
 we've got 70% of the set.
 
-470
+479
 00:34:02,039 --> 00:34:06,414
 That way we can take
 cards without risking our own.
 
-471
+480
 00:34:06,414 --> 00:34:08,800
 Help us end the slaughter.
 
-472
+481
 00:34:08,800 --> 00:34:13,573
 I'm telling you, there's
 no other way to win. Yes or no?
 
-473
+482
 00:34:13,573 --> 00:34:16,039
 How do we split the reward?
 
-474
+483
 00:34:17,599 --> 00:34:20,200
 Mr. Battera hired us too.
 
-475
+484
 00:34:20,200 --> 00:34:25,812
 We'll split it equally. Your share
 should be around 200 million each.
 
-476
+485
 00:34:25,812 --> 00:34:28,119
 How long until you finish?
 
-477
+486
 00:34:28,119 --> 00:34:29,919
 You're the last recruits.
 
-478
+487
 00:34:29,919 --> 00:34:33,728
 Even the scouts and recruiters
 will start collecting cards.
 
-479
+488
 00:34:33,728 --> 00:34:37,839
 That'll speed things up considerably.
 I'd say three more months.
 
-480
+489
 00:34:37,839 --> 00:34:41,185
 Three months to clear it, huh?
 
-481
+490
 00:34:41,185 --> 00:34:42,760
 Count me in.
 
-482
+491
 00:34:42,760 --> 00:34:48,956
 Dropping from 50 billion to 200 million
 hurts, but three months sounds good.
 
-483
+492
 00:34:48,956 --> 00:34:49,956
 And you?
 
-484
+493
 00:34:49,956 --> 00:34:50,956
 I'm in.
 
-485
+494
 00:34:50,956 --> 00:34:52,040
 Thank you.
 
-486
+495
 00:34:52,879 --> 00:34:53,879
 What now?
 
-487
+496
 00:34:53,879 --> 00:34:56,049
 We meet the other recruits.
 
-488
+497
 00:34:56,049 --> 00:35:00,599
 Those under spells will leave
 the game briefly to break them.
 
-489
+498
 00:35:00,599 --> 00:35:03,785
 You have to leave to remove a spell.
 
-490
+499
 00:35:03,785 --> 00:35:08,644
 If we leave our cards
 with teammates, we won't lose them.
 
-491
+500
 00:35:08,644 --> 00:35:13,503
 Exactly. To get out on your own,
 you need a certain spell
 
-492
+501
 00:35:13,503 --> 00:35:18,679
 or you have to meet certain
 conditions at a particular place.
 
-493
+502
 00:35:18,839 --> 00:35:25,208
 Once the spells are gone, we'll
 head to our base. What about you two?
 
-494
+503
 00:35:25,208 --> 00:35:26,429
 Well, Gon?
 
-495
+504
 00:35:26,429 --> 00:35:27,999
 Sorry, Killua.
 
-496
+505
 00:35:29,119 --> 00:35:32,346
 I'll pass. I want to play my own way.
 
-497
+506
 00:35:32,346 --> 00:35:35,179
 You heard the boss. I'm out too.
 
-498
+507
 00:35:35,179 --> 00:35:36,179
 And you?
 
-499
+508
 00:35:59,520 --> 00:36:02,699
 Hey, Gon! Explain yourself!
 
-500
+509
 00:36:02,699 --> 00:36:07,520
 Sorry, Killua.
 I couldn't stand it anymore.
 
-501
+510
 00:36:07,960 --> 00:36:10,189
 Why are you apologizing?
 
-502
+511
 00:36:10,189 --> 00:36:13,293
 You're still stuck with that spell.
 
-503
+512
 00:36:13,293 --> 00:36:17,193
 That's all? No big deal.
 Why were you so mad?
 
-504
+513
 00:36:17,193 --> 00:36:23,720
 They kept talking about the game Ging
 made like it's all killing and stealing.
 
-505
+514
 00:36:27,400 --> 00:36:31,222
 I want to do what Ging said.
 Enjoy the game.
 
-506
+515
 00:36:31,222 --> 00:36:37,034
 It's how people think that's scary.
 Hurting others just to get cards…
 
-507
+516
 00:36:37,034 --> 00:36:39,820
 Really? I think it can be fair.
 
-508
+517
 00:36:41,839 --> 00:36:44,760
 – Seriously?
 – Why else make a game for Hunters?
 
-509
+518
 00:36:44,760 --> 00:36:45,760
 But…
 
-510
+519
 00:36:45,760 --> 00:36:47,865
 No killing. We agree on that.
 
-511
+520
 00:36:47,865 --> 00:36:53,160
 What if we settle on rules, fight, and
 the winner gets the other person's card?
 
-512
+521
 00:36:53,160 --> 00:36:54,434
 That's fine!
 
-513
+522
 00:36:54,434 --> 00:37:00,006
 That's still taking a card.
 It's nothing like brute force, though.
 
-514
+523
 00:37:00,006 --> 00:37:05,816
 That group's tactics are sneaky
 and lame, but it was bound to happen.
 
-515
+524
 00:37:05,816 --> 00:37:08,840
 Forget them. Let's enjoy our game!
 
-516
+525
 00:37:09,359 --> 00:37:10,619
 Yeah.
 
-517
+526
 00:37:10,619 --> 00:37:13,839
 What's up? Come on!
 
-518
+527
 00:37:19,880 --> 00:37:23,913
 Thanks, Killua. For coming here with me.
 
-519
+528
 00:37:23,913 --> 00:37:26,663
 I'm really glad I met you.
 
-520
+529
 00:37:26,663 --> 00:37:30,880
 Cut it out, idiot! You're embarrassing me!
 
-521
+530
 00:37:38,880 --> 00:37:40,384
 Why? I mean it!
 
-522
+531
 00:37:40,384 --> 00:37:42,760
 All right, come on. Focus!
 
-523
+532
 00:37:56,760 --> 00:37:59,066
 So that's why he got mad.
 
-524
+533
 00:37:59,066 --> 00:38:03,598
 How sweet, the innocent
 friendship of two young boys.
 
-525
+534
 00:38:03,598 --> 00:38:06,380
 Makes me want to tear it apart.
 
-526
+535
 00:38:09,906 --> 00:38:11,706
 [Laughter]
 
-527
+536
 00:38:15,560 --> 00:38:18,560
 Accompany on! To Kozftro!
 
-528
+537
 00:38:28,960 --> 00:38:31,784
 You're sure that spell's gone?
 
-529
+538
 00:38:31,784 --> 00:38:34,359
 Relax. That's how it works.
 
-530
+539
 00:38:34,359 --> 00:38:40,249
 Accompany takes everyone within
 20 meters to a town or another player.
 
-531
+540
 00:38:40,249 --> 00:38:42,159
 Handy way to travel.
 
-532
+541
 00:38:45,119 --> 00:38:49,499
 Only to towns you've
 visited or players you've met.
 
-533
+542
 00:38:49,499 --> 00:38:53,959
 What's your base like?
 What kind of town is Kozftro?
 
-534
+543
 00:38:55,960 --> 00:39:00,658
 Welcome, new recruits!
 I'm Kozftro. Remember that name!
 
-535
+544
 00:39:00,658 --> 00:39:04,560
 You'll need it every
 time you return to base.
 
-536
+545
 00:39:07,079 --> 00:39:13,055
 Using a person as the destination
 conceals the location. Cautious, huh?
 
-537
+546
 00:39:13,055 --> 00:39:18,393
 After your briefing, you'll
 fly to Masadora, the City of Magic.
 
-538
+547
 00:39:18,393 --> 00:39:21,819
 It's the only place to get spell cards.
 
-539
+548
 00:39:22,920 --> 00:39:26,478
 Follow me to the base.
 
-540
+549
 00:39:26,478 --> 00:39:28,120
 Come on!
 
-541
+550
 00:39:29,817 --> 00:39:31,617
 [Crying]
 
-542
+551
 00:39:35,760 --> 00:39:42,360
 Spells come in packs of three. You won't
 know what you got till you open one.
 
-543
+552
 00:39:42,360 --> 00:39:44,800
 Just like trading cards.
 
-544
+553
 00:39:44,800 --> 00:39:48,784
 Exactly! Collect every
 spell and you can trade
 
-545
+554
 00:39:48,784 --> 00:39:53,884
 the set for an SS-rank
 restricted card, Breath of Archangel.
 
-546
+555
 00:39:53,884 --> 00:39:59,860
 Nobody has it. Most people use
 their spells before they finish the set.
 
-547
+556
 00:40:00,440 --> 00:40:04,880
 But we have the complete set.
 
-548
+557
 00:40:04,880 --> 00:40:11,480
 We'd trade it in right away, except
 we need one extra copy of a certain spell.
 
-549
+558
 00:40:11,480 --> 00:40:17,901
 Your job is to get
 that defense spell, Prison.
 
-550
+559
 00:40:17,901 --> 00:40:21,240
 There it is! Our base.
 
-551
+560
 00:40:22,400 --> 00:40:25,597
 Welcome to our new members!
 
-552
+561
 00:40:25,597 --> 00:40:27,969
 Look at this crowd!
 
-553
+562
 00:40:27,969 --> 00:40:29,000
 Right?
 
-554
+563
 00:40:29,000 --> 00:40:32,090
 Together, let's end this slaughter!
 
-555
+564
 00:40:32,090 --> 00:40:33,120
 On three!
 
-556
+565
 00:40:33,560 --> 00:40:37,805
 We can't move on unless
 everybody shouts “Yeah!”
 
-557
+566
 00:40:37,805 --> 00:40:40,091
 Shall we try that again?
 
-558
+567
 00:40:40,091 --> 00:40:41,560
 One more time!
 
-559
+568
 00:40:41,560 --> 00:40:44,780
 You watching on a screen,
 too! Say “Yeah!” Got it?
 
-560
+569
 00:40:44,780 --> 00:40:46,280
 Ready? All together!
 
-561
+570
 00:40:46,280 --> 00:40:49,656
 That's more like it! We're family now.
 
-562
+571
 00:40:49,656 --> 00:40:54,880
 Time to learn about spells.
 Open the handouts you were given.
 
-563
+572
 00:40:56,480 --> 00:41:00,906
 You got one, right?
 Open it slowly. Easy now.
 
-564
+573
 00:41:00,906 --> 00:41:07,319
 Follow along. Spells come in two
 kinds, short-range and long-range.
 
-565
+574
 00:41:10,000 --> 00:41:12,854
 Long-range spells work
 anywhere on the island.
 
-566
+575
 00:41:12,854 --> 00:41:15,708
 Short-range spells
 only work within 20 meters.
 
-567
+576
 00:41:15,708 --> 00:41:18,960
 That boundary is critical.
 Practice judging it by eye
 
-568
+577
 00:41:18,960 --> 00:41:21,920
 until you're accurate
 to within five centimeters.
 
-569
+578
 00:41:21,920 --> 00:41:24,392
 Got it? Five centimeters! Five!
 
-570
+579
 00:41:24,392 --> 00:41:28,560
 If you can't manage that,
 you can't join the operation.
 
-571
+580
 00:41:28,560 --> 00:41:33,186
 Know what's five
 centimeters? A matchstick.
 
-572
+581
 00:41:33,186 --> 00:41:38,599
 If you use one to check,
 be very careful with fire.
 
-573
+582
 00:41:39,760 --> 00:41:41,933
 Something might explode!
 
-574
+583
 00:41:41,933 --> 00:41:43,485
 Dangerous stuff.
 
-575
+584
 00:41:43,485 --> 00:41:44,960
 Very dangerous.
 
-576
+585
 00:41:44,960 --> 00:41:48,690
 That distance also determines
 whether players have met.
 
-577
+586
 00:41:48,690 --> 00:41:53,558
 Pass within 20 meters of one another
 and the game registers an encounter.
 
-578
+587
 00:41:53,558 --> 00:41:55,960
 You can cast spells on each other.
 
-579
+588
 00:41:55,960 --> 00:42:02,560
 If I used Accompany here, everyone
 within 20 meters would travel with me.
 
-580
+589
 00:42:02,560 --> 00:42:07,160
 Today, I want us all to be one.
 
-581
+590
 00:42:07,160 --> 00:42:11,698
 When I give the word,
 shout “Accompany!” Easy, right?
 
-582
+591
 00:42:11,698 --> 00:42:16,156
 Don't forget the pose.
 Watch out for your neighbors!
 
-583
+592
 00:42:16,156 --> 00:42:20,136
 And everyone watching
 from home… Which camera?
 
-584
+593
 00:42:20,136 --> 00:42:23,480
 That one? You're part of the team too!
 
-585
+594
 00:42:27,119 --> 00:42:30,750
 You're outside the 20 meters,
 so we can't fly together.
 
-586
+595
 00:42:30,750 --> 00:42:32,781
 But our hearts are connected!
 
-587
+596
 00:42:32,781 --> 00:42:34,012
 Ready, everyone?
 
-588
+597
 00:42:34,012 --> 00:42:35,119
 He's fired up.
 
-589
+598
 00:42:35,119 --> 00:42:36,640
 No need to clap!
 
-590
+599
 00:42:36,640 --> 00:42:40,992
 Use your voices! Here we go!
 
-591
+600
 00:42:40,992 --> 00:42:42,896
 Accompany!
 
-592
+601
 00:42:42,896 --> 00:42:44,800
 Thank you!
 
-593
+602
 00:42:45,009 --> 00:42:46,680
 [Music]
 
-594
+603
 00:42:46,680 --> 00:42:53,280
 So stay alert or someone will catch you
 off guard with a spell. Now, the handout.
 
-595
+604
 00:42:53,280 --> 00:42:56,760
 All 40 spell cards, huh?
 
-596
+605
 00:42:56,760 --> 00:43:03,360
 It lists their numbers, names, effects,
 types, difficulty and card limits.
 
-597
+606
 00:43:03,360 --> 00:43:05,160
 There's Prison!
 
-598
+607
 00:43:05,160 --> 00:43:09,863
 Number 1035. Cards in the selected
 page's slots are permanently protected
 
-599
+608
 00:43:09,863 --> 00:43:14,200
 against theft or destruction
 by spells, as long as they stay there.
 
-600
+609
 00:43:14,200 --> 00:43:17,103
 Incredible! What's the difficulty?
 
-601
+610
 00:43:17,103 --> 00:43:19,777
 And a limit of just ten copies.
 
-602
+611
 00:43:19,777 --> 00:43:20,999
 That's rare.
 
-603
+612
 00:43:21,000 --> 00:43:24,340
 Now memorize everything on that sheet.
 
-604
+613
 00:43:24,920 --> 00:43:25,920
 Everything?!
 
-605
+614
 00:43:25,920 --> 00:43:27,270
 You have one hour.
 
-606
+615
 00:43:27,270 --> 00:43:28,270
 One hour?!
 
-607
+616
 00:43:28,270 --> 00:43:31,240
 Anyone who can't memorize
 it gets put on chores.
 
-608
+617
 00:43:31,240 --> 00:43:35,089
 Hey! Study! We'll really
 give you a whole hour here.
 
-609
+618
 00:43:35,089 --> 00:43:37,839
 You think we're bluffing, don't you?
 
-610
+619
 00:43:37,839 --> 00:43:41,760
 We're seriously going to wait an hour.
 This isn't an intermission!
 
-611
+620
 00:43:41,760 --> 00:43:43,044
 And… begin!
 
-612
+621
 00:43:43,044 --> 00:43:44,842
 Start memorizing!
 
-613
+622
 00:43:44,842 --> 00:43:46,040
 Good luck!
 
-614
+623
 00:43:46,040 --> 00:43:47,520
 [Groan]
 
-615
+624
 00:43:47,520 --> 00:43:51,960
 Rock, paper, scissors, shoot!
 
-616
+625
 00:44:00,040 --> 00:44:01,040
 Yes!
 
-617
+626
 00:44:01,040 --> 00:44:05,040
 Our tournament champion
 is Killua! Congratulations!
 
-618
+627
 00:44:05,575 --> 00:44:07,319
 [Shouting]
 
-619
+628
 00:44:07,319 --> 00:44:13,040
 Ta-da! The prize is the Sword
 of Truth, card number 83!
 
-620
+629
 00:44:13,040 --> 00:44:18,720
 Our very first restricted card!
 A moment to remember.
 
-621
+630
 00:44:23,160 --> 00:44:25,522
 Now how do we keep it safe?
 
-622
+631
 00:44:25,522 --> 00:44:27,351
 We're sitting ducks.
 
-623
+632
 00:44:27,351 --> 00:44:32,000
 We can't let our guard down.
 We can't block a spell card.
 
-624
+633
 00:44:32,000 --> 00:44:33,160
 Maybe we can.
 
-625
+634
 00:44:33,160 --> 00:44:36,079
 – Huh?
 – We may not need a defense card.
 
-626
+635
 00:44:36,079 --> 00:44:37,079
 How?
 
-627
+636
 00:44:37,079 --> 00:44:38,829
 Well, for example…
 
-628
+637
 00:44:38,829 --> 00:44:44,876
 Can I really steal a card from such
 happy kids? But I've got to eat too!
 
-629
+638
 00:44:44,876 --> 00:44:48,059
 A restricted item sells for at least
 
-630
+639
 00:44:54,880 --> 00:44:59,576
 ten million Jenny!
 I'd be set for life in Greed Island.
 
-631
+640
 00:44:59,576 --> 00:45:02,760
 Throw away your pity! Throw it away!
 
-632
+641
 00:45:10,421 --> 00:45:12,221
 [Shouting]
 
-633
+642
 00:45:13,440 --> 00:45:15,264
 Hey, you two! Stop!
 
-634
+643
 00:45:15,264 --> 00:45:17,880
 Oh no! Someone beat me to it!
 
-635
+644
 00:45:18,119 --> 00:45:22,119
 Leave the Sword of Truth here.
 If you cooperate…
 
-636
+645
 00:45:22,119 --> 00:45:23,679
 No way, idiot!
 
-637
+646
 00:45:23,679 --> 00:45:26,279
 So much for asking nicely!
 
-638
+647
 00:45:26,279 --> 00:45:30,960
 Thief on! Target Killua!
 Steal the Sword of Truth!
 
-639
+648
 00:45:32,691 --> 00:45:34,000
 [Shouting]
 
-640
+649
 00:45:34,000 --> 00:45:40,600
 Killua has no cards in his restricted
 slots. Thief will disappear.
 
-641
+650
 00:45:40,600 --> 00:45:42,000
 What?!
 
-642
+651
 00:45:42,000 --> 00:45:45,559
 I never said I put
 it in a restricted slot.
 
-643
+652
 00:45:45,559 --> 00:45:47,468
 It's in a free slot!
 
-644
+653
 00:45:47,468 --> 00:45:53,354
 Good thing I waited. Pickpocket
 steals a random card from a free slot.
 
-645
+654
 00:45:53,354 --> 00:45:55,979
 Pickpocket on! Target Killua!
 
-646
+655
 00:45:58,480 --> 00:46:00,801
 Why isn't anything happening?
 
-647
+656
 00:46:00,801 --> 00:46:04,599
 Winning the card doesn't
 mean I put it in my book.
 
-648
+657
 00:46:04,599 --> 00:46:11,199
 Then it's the other kid!
 I'll take my chances! Rob on! Gon…
 
-649
+658
 00:46:11,199 --> 00:46:16,759
 Maybe you need more practice.
 
-650
+659
 00:46:18,119 --> 00:46:21,621
 Next time I'll really
 take it! Let's go, Killua!
 
-651
+660
 00:46:21,621 --> 00:46:23,910
 That trick won't work forever!
 
-652
+661
 00:46:23,910 --> 00:46:24,920
 He's right!
 
-653
+662
 00:46:24,920 --> 00:46:28,822
 Plenty of players here
 are stronger than you!
 
-654
+663
 00:46:28,822 --> 00:46:33,360
 Only a game fanatic could've
 thought of that, Killua!
 
-655
+664
 00:46:34,040 --> 00:46:39,160
 I'm no fanatic! But he's right. That
 trick only works if you're much faster.
 
-656
+665
 00:46:39,160 --> 00:46:42,017
 Yeah. If a pro came after us…
 
-657
+666
 00:46:42,017 --> 00:46:43,229
 Smart kid.
 
-658
+667
 00:46:43,229 --> 00:46:45,221
 Running won't help.
 
-659
+668
 00:46:45,221 --> 00:46:47,559
 Who gets to cast first?
 
-660
+669
 00:46:48,160 --> 00:46:49,451
 This stinks!
 
-661
+670
 00:46:49,451 --> 00:46:54,939
 Let it go. At least they're
 using spells instead of brute force.
 
-662
+671
 00:46:54,939 --> 00:46:57,280
 We need defensive spells.
 
-663
+672
 00:46:57,280 --> 00:47:00,890
 Next stop, Masadora, the City of Magic!
 
-664
+673
 00:47:00,890 --> 00:47:01,890
 Agreed!
 
-665
+674
 00:47:01,890 --> 00:47:03,737
 Another cheap map.
 
-666
+675
 00:47:03,737 --> 00:47:05,537
 [Music]
 
-667
+676
 00:47:20,559 --> 00:47:23,317
 But he had lots of spell cards.
 
-668
+677
 00:47:23,317 --> 00:47:25,760
 Let's split up for a while.
 
-669
+678
 00:47:25,760 --> 00:47:31,852
 Meet in Masadora in a week.
 See who can kill more players?
 
-670
+679
 00:47:31,852 --> 00:47:35,880
 Fine. Take their cards first, though.
 
-671
+680
 00:47:37,797 --> 00:47:39,597
 [Music]
 
-672
+681
 00:47:45,119 --> 00:47:47,366
 We really need the expensive map.
 
-673
+682
 00:47:47,366 --> 00:47:49,613
 But it's fun filling this one in!
 
-674
+683
 00:47:49,613 --> 00:47:51,920
 What did the shopkeeper say again?
 
-675
+684
 00:47:51,920 --> 00:47:56,217
 Eighty kilometers north.
 Masadora's on the north shore of the lake.
 
-676
+685
 00:47:56,217 --> 00:47:58,880
 We could make that in a day if we hurry.
 
-677
+686
 00:47:58,880 --> 00:48:02,759
 There's a bandit hideout
 in the mountains on the way.
 
-678
+687
 00:48:02,759 --> 00:48:05,277
 Beyond that, monsters everywhere!
 
-679
+688
 00:48:05,277 --> 00:48:07,319
 Now it sounds like an RPG!
 
-680
+689
 00:48:07,319 --> 00:48:09,160
 Let's go see the monsters!
 
-681
+690
 00:48:09,160 --> 00:48:11,520
 Wait, please!
 
-682
+691
 00:48:13,839 --> 00:48:16,781
 Oh, you're that girl from…
 
-683
+692
 00:48:16,781 --> 00:48:19,920
 Yes! Please let me join you.
 
-684
+693
 00:48:20,800 --> 00:48:21,977
 Sorry, no.
 
-685
+694
 00:48:21,977 --> 00:48:22,977
 Why?
 
-686
+695
 00:48:22,977 --> 00:48:25,079
 You'd get in the way.
 
-687
+696
 00:48:25,079 --> 00:48:30,054
 You little brat!
 Who do you think you're talking to?!
 
-688
+697
 00:48:30,054 --> 00:48:31,800
 That settles it!
 
-689
+698
 00:48:31,800 --> 00:48:35,179
 I'm going to wreck
 that friendship of yours!
 
-690
+699
 00:48:35,179 --> 00:48:37,079
 Wait! Hey, wait for me!
 
-691
+700
 00:48:37,079 --> 00:48:40,680
 I said wait! Do you know how
 hard it is to keep this voice up?!
 
-692
+701
 00:48:40,680 --> 00:48:42,962
 Please, wait!
 
-693
+702
 00:48:42,962 --> 00:48:46,720
 What do we do about her?
 
-694
+703
 00:48:48,920 --> 00:48:52,813
 Ignore her.
 Lose her when the bandits attack.
 
-695
+704
 00:48:52,813 --> 00:48:54,879
 Isn't that a bit mean?
 
-696
+705
 00:48:54,879 --> 00:48:58,931
 She uses Nen. She can
 run if it gets dangerous.
 
-697
+706
 00:48:58,931 --> 00:49:00,440
 Bandits! Ready?
 
-698
+707
 00:49:05,520 --> 00:49:07,550
 Help us, please!
 
-699
+708
 00:49:07,550 --> 00:49:09,072
 An illness?
 
-700
+709
 00:49:09,072 --> 00:49:12,319
 It's endemic to this island.
 
-701
+710
 00:49:12,319 --> 00:49:15,834
 All we can do is use
 medicine to keep the fever down.
 
-702
+711
 00:49:15,834 --> 00:49:19,040
 It's terribly expensive.
 We haven't a coin left.
 
-703
+712
 00:49:19,040 --> 00:49:21,319
 – Contagious?
 – It's just part of the game.
 
-704
+713
 00:49:21,319 --> 00:49:22,397
 [Coughing]
 
-705
+714
 00:49:22,397 --> 00:49:25,168
 The child will die without help!
 
-706
+715
 00:49:25,168 --> 00:49:30,480
 In game terms, give them money
 and we get a useful item or a tip.
 
-707
+716
 00:49:30,480 --> 00:49:32,079
 How much do you need?
 
-708
+717
 00:49:32,079 --> 00:49:33,504
 About 80,000 Jenny.
 
-709
+718
 00:49:33,504 --> 00:49:35,004
 Almost all our cash!
 
-710
+719
 00:49:35,004 --> 00:49:36,960
 They know how much we've got.
 
-711
+720
 00:49:36,960 --> 00:49:38,970
 I could probably spare 80,000…
 
-712
+721
 00:49:38,970 --> 00:49:41,040
 Could you shut up for a second?
 
-713
+722
 00:49:41,040 --> 00:49:42,626
 I'll kill him!
 
-714
+723
 00:49:42,626 --> 00:49:45,357
 Okay, we'll give it to you.
 
-715
+724
 00:49:45,357 --> 00:49:48,000
 Really? Our child's saved!
 
-716
+725
 00:49:48,000 --> 00:49:51,020
 So, got any items or information…?
 
-717
+726
 00:49:51,079 --> 00:49:53,010
 What's wrong, son?
 
-718
+727
 00:49:53,010 --> 00:49:54,854
 I'm cold, Mother.
 
-719
+728
 00:49:54,854 --> 00:49:57,839
 Oh no! At this rate he'll die!
 
-720
+729
 00:50:00,319 --> 00:50:05,542
 If only we had some children's clothes!
 
-721
+730
 00:50:05,542 --> 00:50:07,000
 If only…
 
-722
+731
 00:50:07,000 --> 00:50:08,000
 Um…
 
-723
+732
 00:50:08,000 --> 00:50:13,307
 If only we had some children's clothes!
 
-724
+733
 00:50:13,307 --> 00:50:16,640
 Right. We're in a game.
 
-725
+734
 00:50:16,640 --> 00:50:19,228
 Fine, you can have our clothes.
 
-726
+735
 00:50:19,228 --> 00:50:20,559
 Oh, thank you!
 
-727
+736
 00:50:20,559 --> 00:50:21,799
 This way, please.
 
-728
+737
 00:50:21,799 --> 00:50:22,799
 Thanks!
 
-729
+738
 00:50:22,799 --> 00:50:24,400
 Oh, thank you!
 
-730
+739
 00:50:24,400 --> 00:50:27,060
 So, any items or information…?
 
-731
+740
 00:50:27,060 --> 00:50:28,155
 Thank you!
 
-732
+741
 00:50:28,155 --> 00:50:31,519
 What about those items…? My socks too?!
 
-733
+742
 00:50:31,520 --> 00:50:33,208
 Thank you!
 
-734
+743
 00:50:33,208 --> 00:50:36,826
 What's with these people?!
 
-735
+744
 00:50:36,826 --> 00:50:39,479
 Just as I thought.
 
-736
+745
 00:50:39,480 --> 00:50:41,150
 What do you mean?
 
-737
+746
 00:50:41,150 --> 00:50:43,616
 This isn't a virtual world.
 
-738
+747
 00:50:43,616 --> 00:50:48,070
 The game's taking place
 somewhere in the real world.
 
-739
+748
 00:50:48,070 --> 00:50:52,444
 The townspeople are
 controlled or conjured puppets.
 
-740
+749
 00:50:52,444 --> 00:50:56,580
 The items are conjured too.
 Nen explains it all.
 
-741
+750
 00:50:57,240 --> 00:51:00,368
 I could copy the cards,
 but not their powers.
 
-742
+751
 00:51:00,368 --> 00:51:03,240
 Gain wouldn't turn the copies into items.
 
-743
+752
 00:51:03,240 --> 00:51:04,240
 Right.
 
-744
+753
 00:51:04,240 --> 00:51:08,462
 Blinky couldn't suck up
 items with powers either.
 
-745
+754
 00:51:08,462 --> 00:51:11,330
 Proof they're conjured with Nen.
 
-746
+755
 00:51:11,330 --> 00:51:17,544
 When Feitan and the others entered
 the game, their bodies disappeared too.
 
-747
+756
 00:51:17,544 --> 00:51:23,519
 The software must transport players
 to this island when they use Hatsu.
 
-748
+757
 00:51:24,280 --> 00:51:26,920
 So we're in the real world?
 
-749
+758
 00:51:26,920 --> 00:51:29,927
 Remember the prize for winning?
 
-750
+759
 00:51:29,927 --> 00:51:31,817
 What was it again?
 
-751
+760
 00:51:31,817 --> 00:51:34,480
 Seriously? You forgot that?
 
-752
+761
 00:51:34,480 --> 00:51:38,615
 Pick three of the restricted
 cards you've collected.
 
-753
+762
 00:51:38,615 --> 00:51:42,307
 Take them home and use
 them in the real world.
 
-754
+763
 00:51:42,307 --> 00:51:45,999
 Right. So the items
 still work off the island.
 
-755
+764
 00:51:46,000 --> 00:51:49,184
 Which means if this is a real place,
 
-756
+765
 00:51:49,184 --> 00:51:54,120
 maybe we can just take them
 home without beating the game.
 
-757
+766
 00:51:55,440 --> 00:51:59,773
 Why stop at three? Let's take
 all the treasure! Worth a shot.
 
-758
+767
 00:51:59,773 --> 00:52:02,839
 We've only seen a handful of items so far.
 
-759
+768
 00:52:02,839 --> 00:52:08,414
 We need the full list. First,
 get the spell God's Eye or Analysis.
 
-760
+769
 00:52:08,414 --> 00:52:11,919
 Then meet up with Phinks and the others.
 
-761
+770
 00:52:14,359 --> 00:52:16,901
 You're really enjoying this.
 
-762
+771
 00:52:16,901 --> 00:52:19,284
 I like this sort of thing.
 
-763
+772
 00:52:19,284 --> 00:52:22,699
 So, no items, no information, nothing?!
 
-764
+773
 00:52:27,160 --> 00:52:30,472
 Just stripped us of everything we had.
 
-765
+774
 00:52:30,472 --> 00:52:31,472
 Damn it!
 
-766
+775
 00:52:31,472 --> 00:52:35,100
 Look, Killua! We're through the mountains.
 
-767
+776
 00:52:37,160 --> 00:52:41,497
 Rocky terrain. Let's go, Gon!
 
-768
+777
 00:52:41,497 --> 00:52:42,680
 Yeah!
 
-769
+778
 00:52:42,760 --> 00:52:48,579
 Whoa! This is the first enemy we meet?!
 Even Gon's punch did nothing.
 
-770
+779
 00:52:48,579 --> 00:52:53,680
 To stop something like
 that in one hit, go for the eye, Gon!
 
-771
+780
 00:53:07,266 --> 00:53:08,920
 [Shouting]
 
-772
+781
 00:53:08,920 --> 00:53:13,641
 Bingo! The eye's its weak spot!
 
-773
+782
 00:53:13,641 --> 00:53:14,720
 Yes!
 
-774
+783
 00:53:17,079 --> 00:53:18,240
 A One-Eyed Giant!
 
-775
+784
 00:53:18,240 --> 00:53:21,753
 Difficulty G. Got it! Book!
 
-776
+785
 00:53:21,753 --> 00:53:27,079
 Hmm. A lot of wasted
 movement, but not bad.
 
-777
+786
 00:53:28,520 --> 00:53:33,236
 We can do this, Gon. Stay calm,
 use our heads, and there's a solution.
 
-778
+787
 00:53:33,236 --> 00:53:36,040
 Of course there is. Ging made this game!
 
-779
+788
 00:53:36,040 --> 00:53:39,672
 Right, right.
 Let's keep going to Masadora!
 
-780
+789
 00:53:39,672 --> 00:53:40,672
 Yeah!
 
-781
+790
 00:53:40,672 --> 00:53:42,472
 [Shouting]
 
-782
+791
 00:53:48,000 --> 00:53:49,670
 Huge! Is it gone?
 
-783
+792
 00:53:49,670 --> 00:53:55,315
 Probably an A-rank. Fight what
 we can, run from anything dangerous.
 
-784
+793
 00:53:55,315 --> 00:53:57,700
 Keep heading for Masadora.
 
-785
+794
 00:53:58,760 --> 00:54:02,099
 Wrong! That Melanin Lizard was rank E.
 
-786
+795
 00:54:02,099 --> 00:54:05,120
 You've got a long way to go, boys.
 
-787
+796
 00:54:10,520 --> 00:54:13,600
 Whoa! Soap bubbles!
 
-788
+797
 00:54:21,480 --> 00:54:25,064
 The red ones don't pop when we touch them.
 
-789
+798
 00:54:25,064 --> 00:54:28,960
 Lots of noise and wind,
 but hardly any damage.
 
-790
+799
 00:54:28,960 --> 00:54:32,150
 White ones burst on contact with aura.
 
-791
+800
 00:54:32,150 --> 00:54:37,240
 Red ones do the opposite.
 Touch them in Zetsu and they explode.
 
-792
+801
 00:54:37,240 --> 00:54:41,546
 A two-stage trap to slow
 you down while it escapes.
 
-793
+802
 00:54:41,546 --> 00:54:42,799
 It got away!
 
-794
+803
 00:54:42,799 --> 00:54:47,183
 To catch it, they'd have
 to track all the bubbles,
 
-795
+804
 00:54:47,183 --> 00:54:51,323
 dodge and switch rapidly
 between Zetsu and Ten.
 
-796
+805
 00:54:51,323 --> 00:54:53,839
 That's beyond them for now.
 
-797
+806
 00:54:54,319 --> 00:54:55,799
 This one again!
 
-798
+807
 00:54:55,799 --> 00:54:56,799
 Gon!
 
-799
+808
 00:54:56,799 --> 00:55:01,559
 But these two really are… really…
 
-800
+809
 00:55:03,160 --> 00:55:06,720
 What a waste of talent!
 
-801
+810
 00:55:07,720 --> 00:55:09,719
 This one's tougher.
 
-802
+811
 00:55:09,719 --> 00:55:16,319
 Gyo! Use Gyo! Focus aura in your eyes
 to see hidden aura. Don't you know how?
 
-803
+812
 00:55:16,958 --> 00:55:18,758
 [Shouting]
 
-804
+813
 00:55:25,720 --> 00:55:27,348
 Sure we do.
 
-805
+814
 00:55:27,348 --> 00:55:28,348
 Whoa!
 
-806
+815
 00:55:28,348 --> 00:55:32,799
 See? That knight in armor's a puppet.
 
-807
+816
 00:55:33,880 --> 00:55:39,260
 Hitting it won't do you any good.
 
-808
+817
 00:55:39,260 --> 00:55:44,640
 Got the Remote-Control Rat! Book!
 
-809
+818
 00:55:44,640 --> 00:55:51,240
 So you can use Gyo! I've watched
 you all day. You haven't used it once.
 
-810
+819
 00:55:51,240 --> 00:55:52,240
 Well…
 
-811
+820
 00:55:52,240 --> 00:55:54,363
 You forgot, didn't you?
 
-812
+821
 00:55:54,363 --> 00:55:56,880
 Quit standing there, Killua!
 
-813
+822
 00:56:01,039 --> 00:56:03,292
 What's her deal?
 
-814
+823
 00:56:03,292 --> 00:56:05,658
 What did you see?
 
-815
+824
 00:56:05,658 --> 00:56:07,799
 The number one!
 
-816
+825
 00:56:07,799 --> 00:56:11,944
 Good! Whatever happens,
 use Gyo immediately. Got it?
 
-817
+826
 00:56:11,944 --> 00:56:17,495
 Basic combat technique, but it takes
 experience to make it instinctive.
 
-818
+827
 00:56:17,495 --> 00:56:23,119
 I'll coach you myself, free of charge.
 Get ready for some hard training!
 
-819
+828
 00:56:23,119 --> 00:56:26,119
 Dream on! What are you…?
 
-820
+829
 00:56:26,119 --> 00:56:27,119
 Five?
 
-821
+830
 00:56:27,119 --> 00:56:31,012
 Correct. You were slow.
 Two hundred push-ups.
 
-822
+831
 00:56:31,012 --> 00:56:32,204
 A penalty?!
 
-823
+832
 00:56:32,204 --> 00:56:35,699
 Are you kidding? Who'd take orders from…
 
-824
+833
 00:56:36,440 --> 00:56:40,087
 I'm Biscuit Krueger,
 a professional Hunter.
 
-825
+834
 00:56:40,087 --> 00:56:44,433
 I hate formalities.
 Call me Bisky. Nice to meet you.
 
-826
+835
 00:56:44,433 --> 00:56:46,839
 But you're younger than us.
 
-827
+836
 00:56:46,839 --> 00:56:49,520
 What are you talking about? I'm 57.
 
-828
+837
 00:56:49,520 --> 00:56:52,383
 Fifty-seven?! You're an old hag!
 
-829
+838
 00:56:52,383 --> 00:56:56,440
 I'm offering to coach you.
 Show some gratitude!
 
-830
+839
 00:56:57,400 --> 00:57:02,254
 We're not so desperate we'd
 take lessons from a stranger.
 
-831
+840
 00:57:02,254 --> 00:57:04,960
 Right. Mr. Wing's our teacher.
 
-832
+841
 00:57:05,039 --> 00:57:06,941
 Wing was my student.
 
-833
+842
 00:57:06,941 --> 00:57:07,941
 Really?!
 
-834
+843
 00:57:07,941 --> 00:57:13,963
 Now there's a name I haven't heard
 in a while! Imagine him teaching you.
 
-835
+844
 00:57:13,963 --> 00:57:18,479
 I'm your teacher's teacher.
 What more could you want?
 
-836
+845
 00:57:18,680 --> 00:57:22,453
 I guess you're qualified. If that's true.
 
-837
+846
 00:57:22,453 --> 00:57:25,640
 Stubborn, aren't you? I like that.
 
-838
+847
 00:57:28,799 --> 00:57:34,364
 Sit down. Pretend we're chatting.
 There's an enemy behind me.
 
-839
+848
 00:57:34,364 --> 00:57:37,960
 I didn't sense a thing! What do we do?
 
-840
+849
 00:57:38,240 --> 00:57:40,160
 We'll split up on purpose.
 
-841
+850
 00:57:40,160 --> 00:57:42,761
 Once we separate,
 he'll follow me for sure.
 
-842
+851
 00:57:42,761 --> 00:57:46,358
 Keep your presence as it is until
 you reach those tall rocks.
 
-843
+852
 00:57:46,358 --> 00:57:48,240
 Then use Zetsu and hurry back.
 
-844
+853
 00:57:48,240 --> 00:57:51,200
 Oh, a double tail!
 
-845
+854
 00:57:52,119 --> 00:57:56,164
 Fine, then! I give up. Bye-bye!
 
-846
+855
 00:57:56,164 --> 00:57:59,400
 Yeah, get lost! See you!
 
-847
+856
 00:58:00,079 --> 00:58:04,621
 Shut up, you old hag!
 Old hag! Old hag! Come on, Gon!
 
-848
+857
 00:58:04,621 --> 00:58:10,359
 Oh, so it was an act? I'll cut
 her to ribbons with my Scissor Hands.
 
-849
+858
 00:58:15,775 --> 00:58:17,575
 [Gasp]
 
-850
+859
 00:58:26,079 --> 00:58:29,758
 She's incredible!
 I was on guard and didn't
 
-851
+860
 00:58:29,758 --> 00:58:34,925
 even realize she'd slapped
 me until my cheek started stinging.
 
-852
+861
 00:58:34,925 --> 00:58:37,039
 I didn't see it either.
 
-853
+862
 00:58:37,039 --> 00:58:39,618
 Come on, we'd better hurry.
 
-854
+863
 00:58:39,618 --> 00:58:42,280
 Got it. A lock of your hair!
 
-855
+864
 00:58:43,285 --> 00:58:45,085
 [Laughter]
 
-856
+865
 00:58:54,480 --> 00:58:59,580
 By eating the hair I cut,
 I can learn about a person's body.
 
-857
+866
 00:59:10,119 --> 00:59:12,668
 Actual age, 57. What a body!
 
-858
+867
 00:59:12,668 --> 00:59:18,960
 Years of training beyond the limits,
 all concealed beneath that appearance.
 
-859
+868
 00:59:18,960 --> 00:59:23,419
 As one martial artist
 to another, I request a match.
 
-860
+869
 00:59:29,119 --> 00:59:32,619
 So you're not just a lowlife. All right.
 
-861
+870
 00:59:37,651 --> 00:59:39,451
 [Shouting]
 
-862
+871
 00:59:40,880 --> 00:59:45,340
 Lucky for you. In a Nen
 battle, I'd have killed you.
 
-863
+872
 00:59:45,340 --> 00:59:49,880
 Now then, you two are there,
 aren't you? Come on out.
 
-864
+873
 00:59:51,799 --> 00:59:56,339
 That guy's no weakling.
 She's just leagues above him.
 
-865
+874
 00:59:56,960 --> 00:59:58,253
 Miss Bisky…
 
-866
+875
 00:59:58,253 --> 01:00:04,113
 Just Bisky! If you absolutely
 need a suffix, call me Bisky-chan.
 
-867
+876
 01:00:04,113 --> 01:00:06,440
 “Old hag” works for me.
 
-868
+877
 01:00:09,000 --> 01:00:10,500
 Please teach us Nen!
 
-869
+878
 01:00:10,500 --> 01:00:14,160
 That's what I've been offering!
 Are you ready for this?
 
-870
+879
 01:00:14,160 --> 01:00:15,160
 Yes!
 
-871
+880
 01:00:15,160 --> 01:00:16,983
 How about you? Good.
 
-872
+881
 01:00:16,983 --> 01:00:23,060
 Let's start right away. Wake up! You're
 Binolt, the Blacklist Hunter, right?
 
-873
+882
 01:00:25,559 --> 01:00:26,559
 Yeah.
 
-874
+883
 01:00:26,559 --> 01:00:28,617
 I'll give you a chance.
 
-875
+884
 01:00:28,617 --> 01:00:33,419
 Dodge these two for two weeks.
 Succeed and I'll let you go.
 
-876
+885
 01:00:34,119 --> 01:00:35,255
 We attack him?
 
-877
+886
 01:00:35,255 --> 01:00:40,240
 All I have to do is avoid getting hit?
 Doesn't matter what happens to them?
 
-878
+887
 01:00:40,240 --> 01:00:44,799
 Right. Just one rule.
 Stay inside this ring of rocks.
 
-879
+888
 01:00:44,799 --> 01:00:45,799
 Begin!
 
-880
+889
 01:00:50,000 --> 01:00:51,587
 What's he doing?
 
-881
+890
 01:00:51,587 --> 01:00:54,523
 Giving his injuries time to heal.
 
-882
+891
 01:00:54,523 --> 01:00:56,348
 Are we letting him?
 
-883
+892
 01:00:56,348 --> 01:00:59,600
 Damn! I can't get close. No openings!
 
-884
+893
 01:01:00,960 --> 01:01:02,799
 If he hadn't been hurt…
 
-885
+894
 01:01:02,799 --> 01:01:07,606
 If his movements hadn't
 slowed, we'd be dead.
 
-886
+895
 01:01:07,606 --> 01:01:09,960
 Do we wear him down?
 
-887
+896
 01:01:09,960 --> 01:01:11,720
 Or… Gon!
 
-888
+897
 01:01:13,480 --> 01:01:16,500
 Perfect! Thought I could use this!
 
-889
+898
 01:01:26,640 --> 01:01:28,232
 A rock for a shield?
 
-890
+899
 01:01:28,232 --> 01:01:32,280
 Looks like those scissors
 can't cut through one this big!
 
-891
+900
 01:01:32,280 --> 01:01:37,850
 They realized this was life or death.
 That brought out their best.
 
-892
+901
 01:01:37,850 --> 01:01:39,600
 Just as I thought.
 
-893
-01:01:44,520 --> 01:01:51,120
-These two… The way they read an opponent's
-moves, the way they use their muscles…
+902
+01:01:44,520 --> 01:01:50,276
+♪ The way these two read an enemy's moves
 
-894
-01:01:56,400 --> 01:02:03,000
-Their control over their strength
-is still clumsy. But these two…
+903
+01:01:50,276 --> 01:01:54,880
+♪ The way they use their muscles
 
-895
-01:02:07,647 --> 01:02:10,923
-[Bisky sings about the boys' potential]
+904
+01:01:56,400 --> 01:02:02,023
+♪ How much force to use, when to ease up
 
-896
-01:02:20,000 --> 01:02:21,800
-[Singing]
+905
+01:02:02,023 --> 01:02:06,880
+♪ They're still so green, and yet…
 
-897
-01:02:28,400 --> 01:02:31,340
-[She compares one boy to a diamond]
+906
+01:02:07,647 --> 01:02:11,447
+♪ I see it in their eyes…
 
-898
-01:02:36,799 --> 01:02:38,599
-[Singing]
+907
+01:02:20,000 --> 01:02:24,160
+♪ It shows a different face…
 
-899
-01:02:49,960 --> 01:02:53,152
-[She compares the other to a sapphire]
+908
+01:02:28,400 --> 01:02:32,200
+♪ You're a diamond, cold…
 
-900
+909
+01:02:36,799 --> 01:02:38,559
+♪ Quiet…
+
+910
+01:02:42,880 --> 01:02:48,120
+♪ A gem so rare they call it a legend
+
+911
+01:02:49,960 --> 01:02:52,960
+♪ You're a sapphire
+
+912
 01:02:54,808 --> 01:02:56,608
 [Singing]
 
-901
+913
+01:02:57,039 --> 01:03:00,839
+♪ Why decide what shines…
+
+914
+01:03:03,119 --> 01:03:04,919
+[Words unclear]
+
+915
+01:03:07,253 --> 01:03:08,720
+♪ Fighting…
+
+916
 01:03:08,720 --> 01:03:13,599
-Fighting isn't all
-there is to being a Hunter.
+♪ …isn't all there is to being a Hunter
 
-902
-01:03:13,599 --> 01:03:16,623
-[Singing about polishing rough gems]
+917
+01:03:13,599 --> 01:03:19,075
+♪ A rough gem shines when it's polished
 
-903
+918
+01:03:19,075 --> 01:03:24,679
+♪ Will you stay a stone and never shine?
+
+919
 01:03:29,279 --> 01:03:30,480
 Clever!
 
-904
+920
 01:03:30,480 --> 01:03:37,080
 The rocks block his movements
 and hide them from view.
 
-905
+921
 01:03:37,080 --> 01:03:39,461
 Behind me?!
 
-906
+922
 01:03:39,461 --> 01:03:42,319
 That's enough.
 
-907
+923
 01:03:44,588 --> 01:03:46,388
 [Music]
 
-908
+924
 01:03:59,200 --> 01:04:01,189
 I can't win. Kill me.
 
-909
+925
 01:04:01,189 --> 01:04:06,280
 Thank you, Mr. Binolt.
 We've improved so much thanks to you!
 
-910
+926
 01:04:11,039 --> 01:04:17,639
 I'll turn myself in when
 I get out. Will you let me go?
 
-911
+927
 01:04:17,639 --> 01:04:18,880
 Go.
 
-912
+928
 01:04:20,279 --> 01:04:22,347
 Thank you, Mr. Binolt!
 
-913
+929
 01:04:22,347 --> 01:04:28,710
 We want to get to Masadora, the City
 of Magic. We beat him. Can't we go now?
 
-914
+930
 01:04:28,710 --> 01:04:30,699
 Bisky, take us there!
 
-915
+931
 01:04:35,760 --> 01:04:37,390
 Sure! Let's go.
 
-916
+932
 01:04:37,390 --> 01:04:41,507
 Yes! We can finally
 buy spell cards, Killua!
 
-917
+933
 01:04:41,507 --> 01:04:44,680
 First we need to find some money.
 
-918
+934
 01:04:44,680 --> 01:04:46,486
 You two!
 
-919
+935
 01:04:46,486 --> 01:04:47,840
 Nine!
 
-920
+936
 01:04:49,279 --> 01:04:54,079
 Correct! Too slow, though.
 Two hundred push-ups.
 
-921
+937
 01:04:54,079 --> 01:04:55,079
 What?!
 
-922
+938
 01:04:59,914 --> 01:05:01,714
 [Music]
 
-923
+939
 01:05:07,599 --> 01:05:14,132
 Everyone, in this room we now have 133
 restricted cards of 90 different kinds.
 
-924
+940
 01:05:14,132 --> 01:05:17,239
 That's the fruit of your hard work.
 
-925
+941
 01:05:19,640 --> 01:05:22,500
 Victory is finally within reach!
 
-926
+942
 01:05:22,530 --> 01:05:24,330
 [Shouting]
 
-927
+943
 01:05:28,080 --> 01:05:31,622
 Can I say something too?
 
-928
+944
 01:05:31,622 --> 01:05:33,520
 What is it?
 
-929
+945
 01:05:33,520 --> 01:05:39,734
 Five years. In some ways it feels
 like forever. In others, no time at all.
 
-930
+946
 01:05:39,734 --> 01:05:43,000
 There's something I need to tell you.
 
-931
+947
 01:05:47,400 --> 01:05:50,000
 I'm the Bomber.
 
-932
+948
 01:05:51,359 --> 01:05:52,359
 What?!
 
-933
+949
 01:05:52,359 --> 01:05:56,271
 Listen. Even the founding
 members didn't know.
 
-934
+950
 01:05:56,271 --> 01:06:00,105
 They're not accomplices,
 so leave them alone.
 
-935
+951
 01:06:00,105 --> 01:06:04,878
 Now, to business.
 I've planted bombs on every one of you.
 
-936
+952
 01:06:08,760 --> 01:06:11,193
 What?! Don't screw with us!
 
-937
+953
 01:06:11,193 --> 01:06:12,998
 Just listen calmly.
 
-938
+954
 01:06:12,998 --> 01:06:15,039
 How can we stay calm?!
 
-939
+955
 01:06:15,039 --> 01:06:17,399
 What's this?!
 
-940
+956
 01:06:17,860 --> 01:06:19,660
 [Shouting]
 
-941
+957
 01:06:22,240 --> 01:06:27,180
 Well, there goes the order
 I planned to explain things in.
 
-942
+958
 01:06:27,685 --> 01:06:28,839
 [Laughter]
 
-943
+959
 01:06:28,839 --> 01:06:32,823
 As you can see, I can
 blow up whatever I grab.
 
-944
+960
 01:06:32,823 --> 01:06:38,719
 That's Little Flower. A different
 ability from the bombs I've planted.
 
-945
+961
 01:06:39,920 --> 01:06:46,220
 That one's fairly weak. The bombs
 on you, though, will absolutely kill you.
 
-946
+962
 01:06:46,220 --> 01:06:52,600
 I'll tell you how to disarm them.
 First, how did I plant them on all of you?
 
-947
+963
 01:07:04,960 --> 01:07:07,031
 My ability, Countdown,
 
-948
+964
 01:07:07,031 --> 01:07:13,631
 lets me plant a bomb by touching the spot
 I want to blow up as I say a keyword.
 
-949
+965
 01:07:13,631 --> 01:07:16,977
 The keyword is “Bomber.” To disarm it,
 
-950
+966
 01:07:16,977 --> 01:07:20,800
 touch my body and say
 “I caught the Bomber.”
 
-951
+967
 01:07:27,119 --> 01:07:32,625
 Naturally, I'll use
 Little Flower to stop you.
 
-952
+968
 01:07:32,625 --> 01:07:36,039
 Do be careful when you try.
 
-953
+969
 01:07:38,520 --> 01:07:42,104
 What's that sound?! It's on my chest too!
 
-954
+970
 01:07:42,104 --> 01:07:46,405
 Wondering why I told
 you so much about my ability?
 
-955
+971
 01:07:46,405 --> 01:07:51,820
 Explaining it in full is the
 condition for activating the bombs.
 
-956
+972
 01:07:55,119 --> 01:07:58,240
 You waited for the day we'd
 all be here with the cards.
 
-957
+973
 01:07:58,240 --> 01:07:59,240
 That's right.
 
-958
+974
 01:07:59,240 --> 01:08:05,840
 So here's my offer. Your lives in exchange
 for all 90 types of restricted card.
 
-959
+975
 01:08:09,079 --> 01:08:12,740
 Actually, I have nine already. Make it 81.
 
-960
+976
 01:08:12,740 --> 01:08:18,391
 In return, I'll use another method
 to disarm all the bombs at once.
 
-961
+977
 01:08:18,391 --> 01:08:19,744
 Talk it over.
 
-962
+978
 01:08:19,744 --> 01:08:24,439
 We'll meet in Battera's
 castle, where the consoles are.
 
-963
+979
 01:08:26,120 --> 01:08:29,546
 Send whoever you like, but send just one.
 
-964
+980
 01:08:29,546 --> 01:08:35,560
 Are you crazy? We can just grab you now
 and say the words! There's no deal!
 
-965
+981
 01:08:35,560 --> 01:08:38,177
 You won't get away with this!
 
-966
+982
 01:08:38,177 --> 01:08:41,349
 Book! Leave on! Until we meet again!
 
-967
+983
 01:08:41,349 --> 01:08:42,380
 I'm back.
 
-968
+984
 01:08:42,617 --> 01:08:44,417
 [Music]
 
-969
+985
 01:08:55,359 --> 01:08:59,714
 Hey! We finally got to Masadora.
 Why turn right back around?
 
-970
+986
 01:08:59,714 --> 01:09:01,960
 We didn't buy a single spell!
 
-971
+987
 01:09:01,960 --> 01:09:08,560
 You don't need spells
 for training. Book! Gain!
 
-972
+988
 01:09:08,560 --> 01:09:10,693
 What's this?
 
-973
+989
 01:09:10,693 --> 01:09:12,426
 A shovel?
 
-974
+990
 01:09:12,426 --> 01:09:16,559
 We're heading for Masadora!
 
-975
+991
 01:09:17,040 --> 01:09:20,597
 We just went there!
 Losing your marbles, granny?
 
-976
+992
 01:09:20,597 --> 01:09:24,839
 Only this time, we're going
 in a straight line. Literally.
 
-977
+993
 01:09:24,839 --> 01:09:27,939
 Straight? What about this mountain?
 
-978
+994
 01:09:28,560 --> 01:09:30,341
 You can't mean…
 
-979
+995
 01:09:30,341 --> 01:09:31,560
 Oh, I do.
 
-980
-01:09:32,000 --> 01:09:36,704
-[They sing about digging
-through rock to reach Masadora]
+996
+01:09:32,000 --> 01:09:37,480
+♪ Dig through the rock, on to Masadora!
 
-981
-01:09:39,080 --> 01:09:41,516
-[Singing about their shovels]
+997
+01:09:39,080 --> 01:09:44,440
+♪ What do we use? A shovel, of course!
 
-982
+998
 01:09:47,000 --> 01:09:50,494
 This isn't working. The ground's too hard.
 
-983
+999
 01:09:50,494 --> 01:09:54,520
 We can't get through
 that rock face with shovels!
 
-984
+1000
 01:09:54,520 --> 01:09:55,699
 A Nen punch…
 
-985
+1001
 01:09:55,699 --> 01:09:57,320
 That's it, Killua!
 
-986
+1002
 01:09:57,320 --> 01:10:00,560
 Think of the shovel as part of your body!
 
-987
+1003
 01:10:00,560 --> 01:10:04,520
 Right! Wrap the shovel
 in aura to make it stronger.
 
-988
-01:10:04,520 --> 01:10:08,485
-They figured it out. That's Shu.
+1004
+01:10:04,520 --> 01:10:07,927
+You've figured it out. This is Shu.
 
-989
-01:10:08,485 --> 01:10:12,120
-[Bisky explains the training]
+1005
+01:10:07,927 --> 01:10:12,120
+♪ Strength in every
+muscle, strength of mind
 
-990
-01:10:12,120 --> 01:10:14,808
-[Singing about controlling aura]
+1006
+01:10:12,120 --> 01:10:17,240
+♪ And the skill to control your aura
 
-991
-01:10:18,280 --> 01:10:21,136
-[The first stage of training ends]
+1007
+01:10:18,280 --> 01:10:22,853
+♪ This training builds them all
 
-992
+1008
+01:10:22,853 --> 01:10:26,120
+♪ Stage one complete!
+
+1009
 01:10:29,320 --> 01:10:32,705
 Yes! Masadora at last!
 
-993
+1010
 01:10:32,705 --> 01:10:36,480
 Back to where we started!
 
-994
+1011
 01:10:36,480 --> 01:10:41,173
 Now collect monster cards.
 You'll need fighting skills.
 
-995
+1012
 01:10:41,173 --> 01:10:44,673
 Figure out how to catch them yourselves.
 
-996
+1013
 01:10:44,673 --> 01:10:46,900
 I won't help you at all.
 
-997
+1014
 01:10:51,654 --> 01:10:53,454
 [Music]
 
-998
+1015
 01:10:59,400 --> 01:11:02,976
 Think on your feet and act on your ideas.
 
-999
+1016
 01:11:02,976 --> 01:11:06,632
 The toughest one will be the Bubble Horse.
 
-1000
+1017
 01:11:06,632 --> 01:11:08,380
 Once you catch it…
 
-1001
+1018
 01:11:09,994 --> 01:11:11,794
 [Music]
 
-1002
+1019
 01:11:16,840 --> 01:11:19,800
 Stage two is over!
 
-1003
+1020
 01:11:27,360 --> 01:11:29,208
 Caught it!
 
-1004
+1021
 01:11:29,208 --> 01:11:32,640
 Bubble Horse acquired!
 
-1005
+1022
 01:11:33,400 --> 01:11:37,632
 What a perfect pair!
 That's enough for today.
 
-1006
+1023
 01:11:37,632 --> 01:11:41,000
 Tomorrow we start defense training.
 
-1007
+1024
 01:11:41,000 --> 01:11:42,000
 Right!
 
-1008
+1025
 01:11:42,000 --> 01:11:43,648
 [Unclear answer]
 
-1009
+1026
 01:11:43,648 --> 01:11:44,719
 Too slow!
 
-1010
+1027
 01:11:44,719 --> 01:11:47,119
 As a penalty, catch more Bubble Horses!
 
-1011
+1028
 01:11:47,119 --> 01:11:48,119
 What?!
 
-1012
+1029
 01:11:48,149 --> 01:11:49,949
 [Shouting]
 
-1013
+1030
 01:12:10,860 --> 01:12:14,960
 So, they sent you to represent them?
 
-1014
+1031
 01:12:14,960 --> 01:12:19,400
 I figured you'd have people waiting.
 
-1015
+1032
 01:12:19,400 --> 01:12:26,000
 Right you are. Sub and Bara.
 No wonder you didn't notice them.
 
-1016
+1033
 01:12:26,239 --> 01:12:31,176
 They're both top-class Nen users.
 Now, hand over the ring.
 
-1017
+1034
 01:12:31,176 --> 01:12:34,919
 I can't yet.
 We haven't reached a decision.
 
-1018
+1035
 01:12:37,280 --> 01:12:41,617
 Don't play games with me!
 Want me to go finish them off myself?
 
-1019
+1036
 01:12:41,617 --> 01:12:44,400
 Get back there and bring me every card!
 
-1020
+1037
 01:12:44,400 --> 01:12:48,621
 That would defeat the purpose.
 They're panicking.
 
-1021
+1038
 01:12:48,621 --> 01:12:54,754
 If they all blow up before they decide,
 the data on the rings disappears.
 
-1022
+1039
 01:12:54,754 --> 01:12:59,692
 But you could mediate?
 Maybe even join us if you're lucky?
 
-1023
+1040
 01:12:59,692 --> 01:13:02,639
 Let me show you real negotiation.
 
-1024
+1041
 01:13:09,800 --> 01:13:15,380
 The trick is to make them see
 just how calm and how crazy you are.
 
-1025
+1042
 01:13:16,120 --> 01:13:19,543
 Wait! Kill me and the cards on my ring…
 
-1026
+1043
 01:13:19,543 --> 01:13:25,274
 Relax. Kill a player outside
 the game and the cards don't disappear.
 
-1027
+1044
 01:13:25,274 --> 01:13:27,901
 That's why I chose this spot.
 
-1028
+1045
 01:13:27,901 --> 01:13:32,120
 Take his head back
 into the game. Tell them this.
 
-1029
+1046
 01:13:37,760 --> 01:13:43,100
 If they don't bring the cards
 next time, negotiations are over.
 
-1030
+1047
 01:13:51,781 --> 01:13:53,581
 [Music]
 
-1031
+1048
 01:13:54,400 --> 01:13:57,840
 Got all the monster cards!
 
-1032
+1049
 01:13:57,840 --> 01:14:01,280
 Time for defense training.
 
-1033
+1050
 01:14:02,159 --> 01:14:05,760
 Gon, this is the technique
 you've been using.
 
-1034
+1051
 01:14:05,760 --> 01:14:11,912
 Ko combines the four basic
 principles and their applications.
 
-1035
+1052
 01:14:11,912 --> 01:14:18,159
 You're going to block every
 punch I throw with Ko. No dodging.
 
-1036
-01:14:18,159 --> 01:14:24,040
-All your aura focused
-on one part of your body…
+1053
+01:14:18,159 --> 01:14:23,039
+♪ Focus all your aura in one place
 
-1037
-01:14:24,040 --> 01:14:29,280
-How do you block an attack like that?
+1054
+01:14:24,040 --> 01:14:29,160
+♪ How do you block a blow like that?
 
-1038
-01:14:29,771 --> 01:14:31,891
-Use Ko too?
+1055
+01:14:29,771 --> 01:14:32,151
+♪ Use Ko too?
 
-1039
-01:14:31,891 --> 01:14:34,011
+1056
+01:14:32,151 --> 01:14:34,251
 Half right.
 
-1040
-01:14:36,080 --> 01:14:40,920
-Use Ko all over your body!
+1057
+01:14:36,080 --> 01:14:40,197
+♪ Use Ko all over your body!
 
-1041
-01:14:40,920 --> 01:14:47,520
-Exactly. Maintain your aura
-to protect your entire body.
+1058
+01:14:40,197 --> 01:14:45,600
+♪ That's it! Hold your aura and guard!
 
-1042
-01:14:48,520 --> 01:14:52,800
-That's Ken. Show me your Ren.
+1059
+01:14:48,520 --> 01:14:51,487
+♪ Its name is Ken!
 
-1043
+1060
+01:14:51,487 --> 01:14:54,320
+Show me your Ren.
+
+1061
 01:14:56,400 --> 01:15:01,520
 Now try to block my punch like that.
 
-1044
+1062
 01:15:04,159 --> 01:15:06,911
 That was just the power of Ko.
 
-1045
+1063
 01:15:06,911 --> 01:15:11,120
 First, learn to withstand
 my Ko punch using Ken.
 
-1046
+1064
 01:15:11,120 --> 01:15:15,820
 Once you can do that,
 we'll move on to combat practice.
 
-1047
-01:15:15,840 --> 01:15:19,116
-[Bisky explains how to distribute aura]
+1065
+01:15:15,840 --> 01:15:19,880
+♪ What matters is the mind…
 
-1048
-01:15:23,639 --> 01:15:28,279
-Think of your total aura as 100.
+1066
+01:15:23,639 --> 01:15:28,639
+♪ Take all your aura as one hundred
 
-1049
+1067
 01:15:31,997 --> 01:15:33,199
 [Music]
 
-1050
-01:15:33,199 --> 01:15:35,559
-Divide it up.
+1068
+01:15:33,199 --> 01:15:35,679
+♪ Divide it up
 
-1051
+1069
 01:15:39,560 --> 01:15:45,160
 Let's try it in combat. Your right fist…
 
-1052
+1070
 01:15:47,062 --> 01:15:50,142
 Eighty! Left elbow…
 
-1053
+1071
 01:15:53,360 --> 01:15:56,427
 Eighty! Right foot…
 
-1054
+1072
 01:15:56,427 --> 01:15:59,760
 [Calling out numbers]
 
-1055
+1073
 01:16:03,159 --> 01:16:05,999
 Left hand, sixty!
 
-1056
+1074
 01:16:07,367 --> 01:16:09,167
 [Music]
 
-1057
-01:16:09,800 --> 01:16:15,400
-Change the distribution. Take your time.
+1075
+01:16:09,800 --> 01:16:15,040
+♪ Shift your strength, take your time
 
-1058
-01:16:15,800 --> 01:16:22,400
-Keep exchanging blows while
-controlling the flow of aura.
+1076
+01:16:15,800 --> 01:16:21,880
+♪ Trade blow for blow.
+Once you can do that…
 
-1059
+1077
 01:16:23,560 --> 01:16:26,967
 Then you're ready for the final stage!
 
-1060
+1078
 01:16:26,967 --> 01:16:32,320
 Right now it probably looks
 like we're playing in slow motion.
 
-1061
+1079
 01:16:32,320 --> 01:16:36,060
 But do this every
 day and eventually you'll
 
-1062
+1080
 01:16:36,060 --> 01:16:39,640
 be able to fight like that at full speed.
 
-1063
+1081
 01:16:41,427 --> 01:16:43,227
 [Music]
 
-1064
+1082
 01:17:03,880 --> 01:17:06,104
 That's enough for today.
 
-1065
+1083
 01:17:06,104 --> 01:17:07,216
 Thank you!
 
-1066
+1084
 01:17:07,216 --> 01:17:12,220
 Amazing progress. I think
 you're ready for the final stage.
 
-1067
+1085
 01:17:14,840 --> 01:17:16,186
 Correct! A tie!
 
-1068
+1086
 01:17:16,186 --> 01:17:18,737
 Last comes training by Nen type.
 
-1069
+1087
 01:17:18,737 --> 01:17:24,760
 Starting tomorrow, we'll work on your own
 type and the ones on either side of it.
 
-1070
+1088
 01:17:24,760 --> 01:17:28,540
 I'm still full of energy.
 Why wait? Teach us now!
 
-1071
+1089
 01:17:28,540 --> 01:17:30,679
 No. Rest is important too.
 
-1072
+1090
 01:17:30,679 --> 01:17:31,679
 Aww!
 
-1073
+1091
 01:17:31,679 --> 01:17:34,284
 It's almost New Year outside.
 
-1074
+1092
 01:17:34,284 --> 01:17:35,284
 Really?
 
-1075
+1093
 01:17:35,284 --> 01:17:38,600
 Oh! Time to apply for the Hunter Exam!
 
-1076
+1094
 01:17:40,000 --> 01:17:43,050
 Already? Training's just getting fun!
 
-1077
+1095
 01:17:43,050 --> 01:17:45,133
 How do we get out again?
 
-1078
+1096
 01:17:45,133 --> 01:17:49,075
 The alliance guy said
 use a certain spell or meet
 
-1079
+1097
 01:17:49,075 --> 01:17:52,199
 some conditions at a particular place.
 
-1080
+1098
 01:17:52,199 --> 01:17:55,440
 If we need a spell, why
 don't we go to Masadora now?
 
-1081
+1099
 01:17:55,440 --> 01:18:01,400
 Good idea. We might find
 a clue about that other way too.
 
-1082
+1100
 01:18:01,400 --> 01:18:02,400
 Right!
 
-1083
+1101
 01:18:18,320 --> 01:18:21,088
 So Greed Island really exists!
 
-1084
+1102
 01:18:21,088 --> 01:18:22,309
 I'm soaked.
 
-1085
+1103
 01:18:22,309 --> 01:18:25,077
 Have Blinky suck the water up.
 
-1086
+1104
 01:18:25,077 --> 01:18:27,600
 Where on the island are we?
 
-1087
+1105
 01:18:27,880 --> 01:18:31,303
 Shall we use Accompany to jump somewhere?
 
-1088
+1106
 01:18:31,303 --> 01:18:32,520
 Before that…
 
-1089
+1107
 01:18:32,520 --> 01:18:34,586
 A welcoming committee.
 
-1090
+1108
 01:18:34,586 --> 01:18:39,672
 How many years since our last
 uninvited guests? I'm nervous.
 
-1091
+1109
 01:18:39,672 --> 01:18:41,420
 This guy's strong.
 
-1092
+1110
 01:18:49,639 --> 01:18:56,239
 You're no castaways.
 No current could ever carry you here.
 
-1093
+1111
 01:18:56,239 --> 01:18:58,159
 Who are you?
 
-1094
+1112
 01:18:58,159 --> 01:19:02,719
 Razor. One of the game's creators.
 
-1095
+1113
 01:19:02,719 --> 01:19:05,959
 Care to show us around?
 
-1096
+1114
 01:19:05,960 --> 01:19:12,172
 Had you entered properly, I'd welcome you.
 As it is, you'll have to leave.
 
-1097
+1115
 01:19:12,172 --> 01:19:16,393
 This is Eliminate,
 a spell for Game Masters only.
 
-1098
+1116
 01:19:16,393 --> 01:19:19,420
 It sends intruders off the island.
 
-1099
+1117
 01:19:20,719 --> 01:19:24,618
 An illegal move gets
 a special response, huh?
 
-1100
+1118
 01:19:24,618 --> 01:19:27,562
 Do we win an item if we beat you?
 
-1101
+1119
 01:19:27,562 --> 01:19:32,018
 Play properly and you'll
 get to fight me eventually.
 
-1102
+1120
 01:19:32,018 --> 01:19:36,076
 Got it. We'll come back
 through the front door.
 
-1103
+1121
 01:19:36,076 --> 01:19:39,498
 Eliminate on! Send them off the island!
 
-1104
+1122
 01:19:55,360 --> 01:19:59,040
 What a formidable bunch.
 
-1105
+1123
 01:19:59,895 --> 01:20:01,695
 [Heavy breathing]
 
-1106
+1124
 01:20:01,725 --> 01:20:03,525
 [Music]
 
-1107
+1125
 01:20:14,960 --> 01:20:19,641
 All right, I'm off! I'll use
 that travel ticket card we got.
 
-1108
+1126
 01:20:19,641 --> 01:20:25,639
 Remember to keep rotating your training
 between Transmutation and Enhancement.
 
-1109
+1127
 01:20:25,639 --> 01:20:27,674
 Make sure you pass!
 
-1110
+1128
 01:20:27,674 --> 01:20:31,478
 I'll ace it and be right back. See you!
 
-1111
+1129
 01:20:31,478 --> 01:20:33,159
 Bye! Good luck!
 
-1112
+1130
 01:20:33,159 --> 01:20:37,429
 Shall we get back to training too?
 
-1113
+1131
 01:20:37,429 --> 01:20:38,440
 Yeah!
 
-1114
+1132
 01:20:38,440 --> 01:20:42,136
 How long till my special move's ready?
 
-1115
+1133
 01:20:42,136 --> 01:20:46,360
 I want it done
 by the time Killua gets back.
 
-1116
+1134
 01:20:46,360 --> 01:20:48,560
 To perfect it? Years.
 
-1117
+1135
 01:20:49,480 --> 01:20:50,480
 Oh…
 
-1118
+1136
 01:20:50,480 --> 01:20:56,470
 But if you just mean getting the basic
 form down, you can probably make it.
 
-1119
+1137
 01:20:56,470 --> 01:20:59,199
 Really? I'm gonna blow him away!
 
-1120
+1138
 01:20:59,320 --> 01:21:02,195
 What's that sound?
 
-1121
+1139
 01:21:02,195 --> 01:21:07,160
 You were at Antokiba, weren't you?
 
-1122
+1140
 01:21:12,000 --> 01:21:13,824
 What's that device?
 
-1123
+1141
 01:21:13,824 --> 01:21:15,568
 The Bomber got us.
 
-1124
+1142
 01:21:15,568 --> 01:21:16,757
 The Bomber?
 
-1125
+1143
 01:21:16,757 --> 01:21:20,880
 Remember the man
 with glasses in the first town?
 
-1126
+1144
 01:21:22,280 --> 01:21:23,280
 Him?!
 
-1127
+1145
 01:21:23,280 --> 01:21:29,529
 This is the bomb he put on us. Listen
 carefully. I'll tell you about his Nen.
 
-1128
+1146
 01:21:29,529 --> 01:21:32,460
 I'll go. We'll give him the cards.
 
-1129
+1147
 01:21:42,320 --> 01:21:43,320
 Stay safe.
 
-1130
+1148
 01:21:43,320 --> 01:21:45,149
 If we lose you too…
 
-1131
+1149
 01:21:45,149 --> 01:21:49,443
 Trust me. It hurts,
 but we can collect them again.
 
-1132
+1150
 01:21:49,443 --> 01:21:53,180
 That's everything I
 know about his ability.
 
-1133
+1151
 01:21:53,760 --> 01:21:55,433
 So that bomb's about to…
 
-1134
+1152
 01:21:55,433 --> 01:21:56,987
 Only a matter of time.
 
-1135
+1153
 01:21:56,987 --> 01:21:58,600
 Can't you do something?
 
-1136
+1154
 01:21:58,600 --> 01:22:01,684
 What if you all rushed
 him, even if some got hurt?
 
-1137
+1155
 01:22:01,684 --> 01:22:05,624
 Impossible. We've seen his other
 ability blow things up by touch.
 
-1138
+1156
 01:22:05,624 --> 01:22:07,199
 Who'd take that risk?
 
-1139
+1157
 01:22:07,199 --> 01:22:08,255
 Good point.
 
-1140
+1158
 01:22:08,255 --> 01:22:13,889
 But knowing how it works in advance,
 you can prepare. That's why I told you.
 
-1141
+1159
 01:22:13,889 --> 01:22:18,678
 Of all the people I've met,
 I trust you the most to handle this.
 
-1142
+1160
 01:22:18,679 --> 01:22:25,279
 It's probably too late for us.
 Please, at least stop them from winning.
 
-1143
+1161
 01:22:25,279 --> 01:22:26,668
 We will.
 
-1144
+1162
 01:22:26,668 --> 01:22:30,719
 Thank you. I'm counting on you.
 
-1145
+1163
 01:22:30,719 --> 01:22:33,439
 Book! Return on!
 
-1146
+1164
 01:22:39,280 --> 01:22:40,315
 What now?
 
-1147
+1165
 01:22:40,315 --> 01:22:45,650
 Same plan. Finish my special move.
 Either way we need strength.
 
-1148
+1166
 01:22:45,650 --> 01:22:52,020
 Right. We'll also need spells. Let's
 sell the monster cards and go buy some.
 
-1149
+1167
 01:23:12,120 --> 01:23:14,703
 You guys… Don't tell me…
 
-1150
+1168
 01:23:14,703 --> 01:23:20,238
 Thank goodness! What happened?
 Aren't the bombs off yet?
 
-1151
+1169
 01:23:20,238 --> 01:23:22,360
 Hurry! Disarm them!
 
-1152
+1170
 01:23:22,360 --> 01:23:27,444
 Easy. First they check the cards
 are all there. I got their word.
 
-1153
+1171
 01:23:27,444 --> 01:23:30,760
 Once they confirm it, they'll release us.
 
-1154
+1172
 01:23:30,760 --> 01:23:31,760
 Really?
 
-1155
+1173
 01:23:31,760 --> 01:23:35,760
 Yeah, we'll release you.
 Relax. I keep my promises.
 
-1156
+1174
 01:23:35,760 --> 01:23:36,760
 Sub!
 
-1157
+1175
 01:23:43,800 --> 01:23:46,661
 It's no good. I can't get Emission right.
 
-1158
+1176
 01:23:46,661 --> 01:23:49,459
 It's right next to my type on the chart!
 
-1159
+1177
 01:23:49,459 --> 01:23:52,320
 Slow and steady. That's the quickest way.
 
-1160
+1178
 01:23:52,320 --> 01:23:58,920
 Right. But if I don't pick up the pace,
 I won't stand a chance against the Bomber.
 
-1161
+1179
 01:24:01,760 --> 01:24:05,528
 All 81 restricted cards accounted for.
 
-1162
+1180
 01:24:05,528 --> 01:24:09,834
 We've done what you asked.
 Disarm the bombs!
 
-1163
+1181
 01:24:09,834 --> 01:24:11,000
 Hurry up!
 
-1164
+1182
 01:24:11,000 --> 01:24:13,944
 Relax. Sub and I are Bombers too.
 
-1165
+1183
 01:24:13,944 --> 01:24:18,320
 If Genthru's the main unit,
 we're like accessories.
 
-1166
+1184
 01:24:18,920 --> 01:24:23,359
 When the three of us touch our right
 thumbs together and say the word,
 
-1167
+1185
 01:24:23,359 --> 01:24:25,159
 all the bombs disappear.
 
-1168
+1186
 01:24:25,159 --> 01:24:28,278
 That's the other way to remove them.
 
-1169
+1187
 01:24:28,278 --> 01:24:29,278
 First…
 
-1170
+1188
 01:24:29,278 --> 01:24:30,916
 More conditions?!
 
-1171
+1189
 01:24:30,916 --> 01:24:35,439
 Just one. Give us Leave
 so we can get out of the game.
 
-1172
+1190
 01:24:35,439 --> 01:24:37,779
 Deal. Sub, Bara. Let's go.
 
-1173
+1191
 01:24:55,239 --> 01:24:59,119
 Thank goodness! We're saved!
 
-1174
+1192
 01:24:59,888 --> 01:25:01,688
 [Shouting]
 
-1175
+1193
 01:25:28,560 --> 01:25:32,677
 We released you, all right.
 
-1176
+1194
 01:25:32,677 --> 01:25:35,200
 From your fear.
 
-1177
+1195
 01:25:37,239 --> 01:25:43,516
 Like we'd ever keep
 a promise to scum like you!
 
-1178
+1196
 01:25:43,516 --> 01:25:45,239
 “Release”…
 
-1179
+1197
 01:25:45,239 --> 01:25:50,719
 …is the signal to detonate, not disarm.
 
-1180
+1198
 01:25:53,599 --> 01:25:55,399
 [Laughter]
 
-1181
+1199
 01:26:26,719 --> 01:26:27,879
 Ah!
 
-1182
+1200
 01:26:44,320 --> 01:26:48,906
 I'll show you! Let me spin it!
 
-1183
+1201
 01:26:48,906 --> 01:26:50,120
 Whoa!
 
-1184
+1202
 01:26:53,520 --> 01:26:56,520
 Hey! How was that? Whoa!
 
-1185
+1203
 01:26:57,790 --> 01:26:59,590
 [Cheering]
 
-1186
+1204
 01:27:01,239 --> 01:27:04,341
 That's pretty good!
 
-1187
+1205
 01:27:04,341 --> 01:27:07,039
 Hey, who's that?
 
-1188
+1206
 01:27:13,760 --> 01:27:16,840
 I like it! Amazing!
 
-1189
+1207
 01:27:24,239 --> 01:27:27,199
 These stairs bring back memories.
 
-1190
+1208
 01:27:27,199 --> 01:27:29,799
 That was rough.
 
-1191
+1209
 01:27:43,119 --> 01:27:45,856
 How do you get through here?
 
-1192
+1210
 01:27:45,856 --> 01:27:48,679
 Juice? Like I'd give you any!
 
-1193
+1211
 01:27:52,159 --> 01:27:55,503
 Hey, what's everyone so excited about?
 
-1194
+1212
 01:27:55,503 --> 01:27:59,404
 What's all that cheering for?
 Do you know me?
 
-1195
+1213
 01:27:59,404 --> 01:28:04,818
 Wait, there's a camera?
 What are you filming? Whatever. Zoom in!
 
-1196
+1214
 01:28:04,818 --> 01:28:08,639
 I'm Zepile, the appraiser.
 Nice to meet you!
 
-1197
+1215
 01:28:15,081 --> 01:28:16,881
 [Applause]
 
-1198
+1216
 01:28:17,360 --> 01:28:22,480
 You're all applauding,
 but remember, we're rivals!
 
-1199
+1217
 01:28:22,480 --> 01:28:27,944
 Hey, miss, how many times have you taken
 it? First time? Here with a friend?
 
-1200
+1218
 01:28:27,944 --> 01:28:32,520
 Awkward if only one of you passes.
 Let's all three do our best!
 
-1201
+1219
 01:28:32,520 --> 01:28:35,172
 Paper! I win! Just kidding.
 
-1202
+1220
 01:28:35,172 --> 01:28:41,760
 If my eyes are any good, nobody here
 looks too tough. Maybe this is easy…
 
-1203
+1221
 01:28:47,679 --> 01:28:51,159
 …this Hunter Exam thing!
 
-1204
+1222
 01:28:51,159 --> 01:28:53,239
 Here. A welcome gift!
 
-1205
+1223
 01:28:53,239 --> 01:28:56,079
 Thanks!
 
-1206
+1224
 01:28:56,079 --> 01:29:02,679
 Hey, you put something in this!
 I can tell you resealed it. Sloppy work.
 
-1207
+1225
 01:29:02,760 --> 01:29:04,981
 Uh… Damn it!
 
-1208
+1226
 01:29:04,981 --> 01:29:07,480
 Hey, kid! Huh?
 
-1209
+1227
 01:29:10,600 --> 01:29:11,809
 That guy!
 
-1210
+1228
 01:29:11,809 --> 01:29:17,480
 Thanks for everything you did
 for us at last year's exam.
 
-1211
+1229
 01:29:17,480 --> 01:29:23,320
 This year will be different! We've
 been through grueling training since then.
 
-1212
+1230
 01:29:23,320 --> 01:29:29,920
 Brace yourselves! Thanks
 to our training, we're immune to poison!
 
-1213
+1231
 01:29:35,320 --> 01:29:38,480
 We'll prove it. Tonpa! Laxative juice!
 
-1214
+1232
 01:29:38,480 --> 01:29:42,363
 We'll all drink it, okay?
 
-1215
+1233
 01:29:42,363 --> 01:29:44,640
 Go on, drink!
 
-1216
+1234
 01:29:45,159 --> 01:29:46,860
 All right…
 
-1217
+1235
 01:29:46,860 --> 01:29:48,440
 You okay?
 
-1218
+1236
 01:29:48,440 --> 01:29:50,432
 Yeah, yeah!
 
-1219
+1237
 01:29:50,432 --> 01:29:55,080
 Hey, did you even drink yours?!
 
-1220
+1238
 01:29:55,560 --> 01:29:57,857
 All good? Well, whatever.
 
-1221
+1239
 01:29:57,857 --> 01:29:59,916
 See? No effect at all!
 
-1222
+1240
 01:29:59,916 --> 01:30:01,579
 Wait, wait, wait!
 
-1223
+1241
 01:30:01,847 --> 01:30:03,647
 [Laughter]
 
-1224
+1242
 01:30:03,679 --> 01:30:07,179
 Diarrhea! Only you! You're the only one!
 
-1225
+1243
 01:30:09,679 --> 01:30:10,679
 [Heavy breathing]
 
-1226
+1244
 01:30:10,679 --> 01:30:14,920
 Wonder if there's anyone here I know.
 
-1227
+1245
 01:30:14,920 --> 01:30:16,200
 Hey!
 
-1228
+1246
 01:30:18,877 --> 01:30:20,677
 [Music]
 
-1229
+1247
 01:30:21,719 --> 01:30:28,319
 Welcome, everyone.
 Let's get started with the first phase.
 
-1230
+1248
 01:30:28,719 --> 01:30:30,719
 Let's see…
 
-1231
+1249
 01:30:33,199 --> 01:30:35,184
 Two hours till lunch.
 
-1232
+1250
 01:30:35,184 --> 01:30:40,027
 Knock out five people,
 take their badges and come see me.
 
-1233
+1251
 01:30:40,027 --> 01:30:41,139
 Ready, go!
 
-1234
+1252
 01:30:47,239 --> 01:30:50,659
 Maybe that was a bit slapdash. Oh well.
 
-1235
+1253
 01:30:50,659 --> 01:30:53,999
 Only the strong can do the job anyway.
 
-1236
+1254
 01:30:55,800 --> 01:31:00,680
 Thanks for coming today, everyone!
 
-1237
+1255
 01:31:05,000 --> 01:31:11,600
 And thank you to everyone watching
 at home! Enjoy the rest of the show!
 
-1238
+1256
 01:31:11,600 --> 01:31:13,960
 Oops. I fell asleep.
 
-1239
+1257
 01:31:13,960 --> 01:31:20,560
 Hey, it's been an hour and a half!
 What's everyone doing?
 
-1240
+1258
 01:31:21,040 --> 01:31:26,016
 They're all asleep. They'll
 be out for half a day, I think.
 
-1241
+1259
 01:31:26,016 --> 01:31:29,096
 Collecting the badges took forever.
 
-1242
+1260
 01:31:29,096 --> 01:31:33,440
 Well, then. As for the next
 phase… Applicant number
 
-1243
+1261
 01:31:33,440 --> 01:31:35,861
 1219, Killua!
 
-1244
+1262
 01:31:35,861 --> 01:31:37,000
 Yes!
 
-1245
+1263
 01:31:37,000 --> 01:31:40,944
 You pass the Hunter Exam!
 
-1246
+1264
 01:31:40,944 --> 01:31:42,440
 Thanks.
 
-1247
+1265
 01:31:44,028 --> 01:31:45,828
 [Music]
 
-1248
+1266
 01:31:50,159 --> 01:31:52,081
 Killua, how was the exam?
 
-1249
+1267
 01:31:52,081 --> 01:31:54,268
 Passed in no time, of course!
 
-1250
+1268
 01:31:54,268 --> 01:31:55,268
 Yeah!
 
-1251
+1269
 01:31:55,268 --> 01:31:57,520
 Getting back here took longer.
 
-1252
+1270
 01:31:57,520 --> 01:32:00,620
 Gon, show Killua your special move.
 
-1253
+1271
 01:32:03,678 --> 01:32:05,478
 [Applause]
 
-1254
+1272
 01:32:06,199 --> 01:32:09,199
 First, my own type. Enhancement.
 
-1255
+1273
 01:32:10,520 --> 01:32:14,159
 First comes rock! Rock, paper… Rock!
 
-1256
+1274
 01:32:14,159 --> 01:32:15,159
 Whoa!
 
-1257
+1275
 01:32:15,159 --> 01:32:18,590
 Next, the neighboring type, Emission.
 
-1258
+1276
 01:32:18,590 --> 01:32:22,021
 First comes rock! Rock, paper… Paper!
 
-1259
+1277
 01:32:22,021 --> 01:32:23,360
 What's that?
 
-1260
+1278
 01:32:23,360 --> 01:32:27,333
 Finally, the other one, Transmutation.
 
-1261
+1279
 01:32:27,333 --> 01:32:31,496
 First comes rock! Rock, paper… Scissors!
 
-1262
+1280
 01:32:31,496 --> 01:32:33,199
 Yes! I did it!
 
-1263
+1281
 01:32:33,199 --> 01:32:36,439
 – Wait, was that the first time it worked?
 – No, the fifth!
 
-1264
+1282
 01:32:36,439 --> 01:32:39,165
 Are you gonna say all
 that every time you use it?
 
-1265
+1283
 01:32:39,165 --> 01:32:42,199
 Of course! Otherwise it won't
 feel like a special move!
 
-1266
+1284
 01:32:42,199 --> 01:32:44,310
 You've gotta be kidding.
 
-1267
+1285
 01:32:44,310 --> 01:32:46,270
 How about you, Killua?
 
-1268
+1286
 01:32:46,270 --> 01:32:48,079
 Yeah, show us yours!
 
-1269
+1287
 01:32:48,079 --> 01:32:49,079
 Sure.
 
-1270
+1288
 01:32:54,769 --> 01:32:56,569
 [Music]
 
-1271
+1289
 01:33:07,280 --> 01:33:09,080
 Wow, like an electric eel!
 
-1272
+1290
 01:33:09,080 --> 01:33:10,355
 Lousy comparison.
 
-1273
+1291
 01:33:10,355 --> 01:33:11,630
 Electricity, huh?
 
-1274
+1292
 01:33:11,630 --> 01:33:14,228
 I can increase the voltage by charging up.
 
-1275
+1293
 01:33:14,228 --> 01:33:18,239
 I also found something I can use
 as a weapon. I'll combine the two.
 
-1276
+1294
 01:33:18,239 --> 01:33:19,432
 What is it?
 
-1277
+1295
 01:33:19,432 --> 01:33:23,090
 Secret! I'm working on all kinds of moves.
 
-1278
+1296
 01:33:23,090 --> 01:33:24,760
 Come on, tell me!
 
-1279
+1297
 01:33:24,760 --> 01:33:29,293
 Turning aura into electricity
 at his age… Terrifying.
 
-1280
+1298
 01:33:29,293 --> 01:33:33,190
 And so sad. His daily
 life must've been hell.
 
-1281
+1299
 01:33:33,190 --> 01:33:38,836
 It's a miracle he can smile like that.
 They really are a good pair.
 
-1282
+1300
 01:33:38,836 --> 01:33:41,778
 Sorry to interrupt your playtime…
 
-1283
+1301
 01:33:42,880 --> 01:33:44,630
 We're not playing!
 
-1284
+1302
 01:33:44,630 --> 01:33:50,040
 Take a look at the spell cards
 we collected while you were away.
 
-1285
+1303
 01:33:53,239 --> 01:33:54,660
 Wow, that's a lot!
 
-1286
+1304
 01:33:54,660 --> 01:33:58,859
 With this many defenses,
 we hardly have to worry about theft.
 
-1287
+1305
 01:33:58,859 --> 01:34:00,280
 Tried any of them?
 
-1288
+1306
 01:34:00,280 --> 01:34:03,146
 Just Blackout Curtain.
 
-1289
+1307
 01:34:03,146 --> 01:34:08,437
 We've got them,
 so let's use them! First up…
 
-1290
+1308
 01:34:08,437 --> 01:34:09,760
 Contact!
 
-1291
+1309
 01:34:12,440 --> 01:34:14,343
 So many names!
 
-1292
+1310
 01:34:14,343 --> 01:34:20,159
 Who should we talk to?
 Wait, when did you meet him?
 
-1293
+1311
 01:34:20,159 --> 01:34:21,159
 Who?
 
-1294
+1312
 01:34:21,159 --> 01:34:22,771
 Him! Chrollo!
 
-1295
+1313
 01:34:22,771 --> 01:34:26,374
 I haven't met Chrollo in the game!
 
-1296
+1314
 01:34:26,374 --> 01:34:28,080
 Who's Chrollo?
 
-1297
+1315
 01:34:28,080 --> 01:34:30,800
 Besides, Kurapika sealed his Nen.
 
-1298
+1316
 01:34:30,800 --> 01:34:32,400
 Who's Kurapika?!
 
-1299
+1317
 01:34:32,400 --> 01:34:34,639
 Right. No Nen, no entry.
 
-1300
+1318
 01:34:34,639 --> 01:34:36,859
 So the only possibility…
 
-1301
+1319
 01:34:36,859 --> 01:34:38,999
 Hey! Let me in on this!
 
-1302
+1320
 01:34:39,029 --> 01:34:40,679
 [Shouting]
 
-1303
+1321
 01:34:40,679 --> 01:34:41,855
 Ow, ow, ow!
 
-1304
+1322
 01:34:41,855 --> 01:34:46,639
 Even if his Nen's sealed,
 a Nen exorcist could remove it.
 
-1305
+1323
 01:34:46,639 --> 01:34:47,639
 Exorcism?
 
-1306
+1324
 01:34:47,639 --> 01:34:50,920
 An ability that removes other
 people's abilities from you.
 
-1307
+1325
 01:34:50,920 --> 01:34:55,000
 You mean Chrollo got rid
 of Kurapika's Nen and came in here?
 
-1308
+1326
 01:34:55,000 --> 01:34:56,000
 What for?
 
-1309
+1327
 01:34:56,000 --> 01:35:00,038
 No idea, but we should warn
 Kurapika. I'll go back out again.
 
-1310
+1328
 01:35:00,038 --> 01:35:01,840
 You can use a spell card.
 
-1311
+1329
 01:35:01,840 --> 01:35:06,411
 Save it. I'll be back in four hours.
 
-1312
+1330
 01:35:06,411 --> 01:35:07,440
 Okay.
 
-1313
+1331
 01:35:16,906 --> 01:35:18,706
 [Laughter]
 
-1314
+1332
 01:35:20,800 --> 01:35:22,466
 Oh, now I get it!
 
-1315
+1333
 01:35:22,466 --> 01:35:25,720
 Hey, Shal, stop laughing and explain!
 
-1316
+1334
 01:35:26,080 --> 01:35:30,241
 Sorry, sorry. Look at this!
 
-1317
+1335
 01:35:30,241 --> 01:35:32,120
 The boss?!
 
-1318
+1336
 01:35:33,960 --> 01:35:35,992
 How did I miss it?
 
-1319
+1337
 01:35:35,992 --> 01:35:39,133
 Still keeping us in suspense?!
 
-1320
+1338
 01:35:39,133 --> 01:35:41,719
 I'm getting annoyed too.
 
-1321
+1339
 01:35:43,920 --> 01:35:50,037
 Listen. This island
 is due east of Yorknew.
 
-1322
+1340
 01:35:50,037 --> 01:35:52,120
 “Head east.”
 
-1323
+1341
 01:35:53,199 --> 01:35:54,983
 The boss's fortune!
 
-1324
+1342
 01:35:54,983 --> 01:35:58,938
 He must've come here
 looking for a Nen exorcist
 
-1325
+1343
 01:35:58,938 --> 01:36:02,040
 without knowing it was Greed Island.
 
-1326
+1344
 01:36:02,040 --> 01:36:07,858
 Razor sent him back, and that's
 how he found out what this place was.
 
-1327
+1345
 01:36:07,858 --> 01:36:12,560
 But without Nen, the boss
 can't enter the game himself.
 
-1328
+1346
 01:36:14,000 --> 01:36:17,260
 So he hired someone to enter for him.
 
-1329
+1347
 01:36:17,260 --> 01:36:20,918
 Using his name was a secret message to us.
 
-1330
+1348
 01:36:20,918 --> 01:36:23,780
 The exorcist is on Greed Island.
 
-1331
+1349
 01:36:28,719 --> 01:36:30,722
 Change of plans again, huh?
 
-1332
+1350
 01:36:30,722 --> 01:36:34,082
 This one's final.
 Let's get the others here too.
 
-1333
+1351
 01:36:34,082 --> 01:36:39,639
 Find the exorcist and quietly hand them
 over to whoever's calling himself Chrollo.
 
-1334
+1352
 01:36:39,639 --> 01:36:42,639
 Hmm, one little correction.
 
-1335
+1353
 01:36:44,239 --> 01:36:46,719
 Don't tell me…
 
-1336
+1354
 01:36:52,536 --> 01:36:54,336
 [Music]
 
-1337
+1355
 01:36:59,239 --> 01:37:01,039
 [Drumroll]
 
-1338
+1356
 01:37:05,199 --> 01:37:06,440
 Hisoka!
 
-1339
+1357
 01:37:06,440 --> 01:37:13,040
 Using Chrollo's name was my idea.
 Players can enter any name they like.
 
-1340
+1358
 01:37:13,679 --> 01:37:17,662
 You just keep your mouth
 shut and do your job.
 
-1341
+1359
 01:37:17,662 --> 01:37:23,318
 I'd love to kill you here and now,
 but I'll leave that to the boss.
 
-1342
+1360
 01:37:23,318 --> 01:37:27,619
 Get in touch through
 Contact if anything comes up.
 
-1343
+1361
 01:37:38,119 --> 01:37:41,774
 I'll let you know if I hear anything. Bye!
 
-1344
+1362
 01:37:41,774 --> 01:37:44,079
 So the boss hired Hisoka.
 
-1345
+1363
 01:37:49,199 --> 01:37:53,815
 Payment must be a one-on-one
 fight after the exorcism.
 
-1346
+1364
 01:37:53,815 --> 01:37:58,590
 Then it's only a matter
 of time before the boss is back.
 
-1347
+1365
 01:37:58,590 --> 01:38:00,659
 No, that's impossible.
 
-1348
+1366
 01:38:06,080 --> 01:38:07,080
 Why?
 
-1349
+1367
 01:38:07,080 --> 01:38:12,604
 If anyone removes my Nen from a Spider,
 him or any other, I'll know.
 
-1350
+1368
 01:38:12,604 --> 01:38:16,900
 You anticipated that when
 you designed your ability?
 
-1351
+1369
 01:38:17,719 --> 01:38:20,584
 If Nen can be placed on someone,
 
-1352
+1370
 01:38:20,584 --> 01:38:25,359
 it's only natural to assume
 there are ways to remove it.
 
-1353
+1371
 01:38:25,359 --> 01:38:30,054
 What a pain. Anyway, I've
 warned you. Do what you want.
 
-1354
+1372
 01:38:30,054 --> 01:38:32,999
 Sorry for the trouble. Thank you.
 
-1355
+1373
 01:38:35,280 --> 01:38:37,452
 Give Gon my regards.
 
-1356
+1374
 01:38:37,452 --> 01:38:38,900
 How'd it go?
 
-1357
+1375
 01:38:38,900 --> 01:38:42,520
 Doesn't sound like the real Chrollo.
 
-1358
+1376
 01:38:42,520 --> 01:38:43,520
 Good!
 
-1359
+1377
 01:38:43,520 --> 01:38:47,390
 Kurapika was surprisingly
 calm when I mentioned Chrollo.
 
-1360
+1378
 01:38:47,390 --> 01:38:49,518
 Thought he'd be more shocked.
 
-1361
+1379
 01:38:49,518 --> 01:38:53,839
 Good thing it was a false alarm.
 Back to your own business now!
 
-1362
+1380
 01:38:53,840 --> 01:38:56,205
 Right! Basic training first?
 
-1363
+1381
 01:38:56,205 --> 01:39:01,453
 No training today. Now we get
 serious about beating the game. Book!
 
-1364
+1382
 01:39:01,453 --> 01:39:03,079
 Beating the game?!
 
-1365
+1383
 01:39:03,080 --> 01:39:08,947
 While you trained, I asked around
 about events with restricted card rewards.
 
-1366
+1384
 01:39:08,947 --> 01:39:11,587
 Time to put your skills to work!
 
-1367
+1385
 01:39:11,587 --> 01:39:16,354
 First, the legendary King
 Great White Beetle in a giant tree.
 
-1368
+1386
 01:39:16,354 --> 01:39:21,560
 When it appears at dusk, hit
 the tree hard enough to knock it down!
 
-1369
+1387
 01:39:21,560 --> 01:39:26,817
 First comes rock! Rock, paper… Rock!
 
-1370
+1388
 01:39:26,817 --> 01:39:28,920
 There it is!
 
-1371
+1389
 01:39:29,480 --> 01:39:35,440
 Number 53, King Great
 White Beetle! Got it!
 
-1372
+1390
 01:39:40,320 --> 01:39:43,855
 Next, a girl held captive in a mansion.
 
-1373
+1391
 01:39:43,855 --> 01:39:45,581
 Release the girl!
 
-1374
+1392
 01:39:45,581 --> 01:39:47,800
 What proof do you have?
 
-1375
+1393
 01:39:49,080 --> 01:39:51,199
 Found her in a hidden room!
 
-1376
+1394
 01:39:51,199 --> 01:39:53,051
 Why, you…!
 
-1377
+1395
 01:39:53,051 --> 01:39:58,079
 Number 46, Gold Dust Girl! Got it!
 
-1378
+1396
 01:39:59,199 --> 01:40:01,544
 Isn't tomorrow the fifteenth?
 
-1379
+1397
 01:40:01,544 --> 01:40:02,544
 Yeah, why?
 
-1380
+1398
 01:40:02,544 --> 01:40:05,102
 The Antokiba monthly tournament!
 
-1381
+1399
 01:40:05,102 --> 01:40:10,360
 Good idea. We've got enough defense
 cards to keep our prize this time.
 
-1382
+1400
 01:40:10,360 --> 01:40:13,460
 And the winners are Killua and Gon!
 
-1383
+1401
 01:40:15,589 --> 01:40:17,389
 [Shouting]
 
-1384
+1402
 01:40:18,480 --> 01:40:22,880
 Number 84, Paladin's Necklace!
 
-1385
+1403
 01:40:25,280 --> 01:40:26,280
 [Music]
 
-1386
+1404
 01:40:26,280 --> 01:40:30,980
 It repels curses and breaks
 curses on cards it touches.
 
-1387
+1405
 01:40:30,980 --> 01:40:35,600
 From what I've heard,
 wearing it gives you Reflection.
 
-1388
+1406
 01:40:35,600 --> 01:40:40,459
 It can even turn disguised
 cards back into the originals.
 
-1389
+1407
 01:40:40,639 --> 01:40:43,599
 Amazing!
 Maybe we should wear it as an item.
 
-1390
+1408
 01:40:43,599 --> 01:40:47,076
 But once we use it,
 it can't turn back into a card.
 
-1391
+1409
 01:40:47,076 --> 01:40:50,679
 Difficulty D. We can use
 Recycle or Corruption on it.
 
-1392
+1410
 01:40:50,679 --> 01:40:53,400
 So under the right
 conditions we can make more!
 
-1393
+1411
 01:40:53,400 --> 01:40:54,590
 Okay. Gain!
 
-1394
+1412
 01:40:54,590 --> 01:40:57,605
 Breaks curses on cards it touches…
 
-1395
+1413
 01:40:57,605 --> 01:40:58,795
 What is it?
 
-1396
+1414
 01:40:58,795 --> 01:41:03,080
 What if that illness
 in the mountains was a curse?
 
-1397
+1415
 01:41:09,159 --> 01:41:11,399
 Worth a try.
 
-1398
+1416
 01:41:13,885 --> 01:41:15,320
 [Laughter]
 
-1399
+1417
 01:41:15,320 --> 01:41:18,187
 Will you trust us with your lives?
 
-1400
+1418
 01:41:18,187 --> 01:41:22,639
 You gave us everything
 and asked for nothing in return.
 
-1401
+1419
 01:41:22,639 --> 01:41:24,087
 We'll trust you.
 
-1402
+1420
 01:41:24,087 --> 01:41:28,360
 Good thing you let them
 take the shirts off your backs!
 
-1403
+1421
 01:41:28,360 --> 01:41:31,600
 It worked! We're cured!
 
-1404
+1422
 01:41:31,600 --> 01:41:33,280
 Thank you!
 
-1405
+1423
 01:41:33,280 --> 01:41:38,480
 Number 263, Healthy Villagers! Got it!
 
-1406
+1424
 01:41:39,000 --> 01:41:40,806
 This is for us?
 
-1407
+1425
 01:41:40,806 --> 01:41:45,560
 Yes! Number 75, Wild
 Luck Alexandrite! Got it!
 
-1408
+1426
 01:41:46,800 --> 01:41:49,800
 Let's keep those cards coming!
 
-1409
+1427
 01:41:50,159 --> 01:41:54,919
 Number 90, Memory Helmet! Got it!
 
-1410
+1428
 01:41:59,735 --> 01:42:01,520
 [Music]
 
-1411
+1429
 01:42:01,520 --> 01:42:06,199
 Number 64, Witch's Love Potion! Got it!
 
-1412
+1430
 01:42:10,080 --> 01:42:14,556
 Number 25, Risky Dice! Got it!
 
-1413
+1431
 01:42:14,556 --> 01:42:17,320
 More, more, more!
 
-1414
+1432
 01:42:19,000 --> 01:42:21,480
 Piece of cake!
 
-1415
+1433
 01:42:23,970 --> 01:42:25,770
 [Music]
 
-1416
+1434
 01:42:35,719 --> 01:42:40,819
 Easy? Hardly. You earned
 this with all that brutal training.
 
-1417
+1435
 01:42:41,320 --> 01:42:43,120
 Dorias, the City of Gambling.
 
-1418
+1436
 01:42:43,120 --> 01:42:45,760
 Bisky, what event gets
 us a restricted card here?
 
-1419
+1437
 01:42:45,760 --> 01:42:47,560
 It's a slot machine prize.
 
-1420
+1438
 01:42:47,560 --> 01:42:51,318
 Fifty Jenny a spin.
 Line up three matching symbols to win.
 
-1421
+1439
 01:42:51,318 --> 01:42:53,440
 Your odds? One in ten thousand!
 
-1422
+1440
 01:42:53,440 --> 01:42:57,091
 That's 500,000 Jenny
 for one card on average.
 
-1423
+1441
 01:42:57,091 --> 01:42:59,028
 A lot depends on luck.
 
-1424
+1442
 01:42:59,028 --> 01:43:00,295
 That's risky.
 
-1425
+1443
 01:43:00,295 --> 01:43:02,679
 Risky… Let's use those dice!
 
-1426
+1444
 01:43:02,679 --> 01:43:05,760
 We did get four of them!
 
-1427
+1445
 01:43:05,760 --> 01:43:08,014
 Gain! Risky Dice. Twenty sides.
 
-1428
+1446
 01:43:08,014 --> 01:43:11,427
 Nineteen give great luck
 and one brings disaster.
 
-1429
+1447
 01:43:11,427 --> 01:43:14,711
 Roll good luck
 and something wonderful happens.
 
-1430
+1448
 01:43:14,711 --> 01:43:18,960
 Roll bad luck and it'll wipe
 out all your good fortune so far.
 
-1431
+1449
 01:43:18,960 --> 01:43:24,078
 Here goes! Come on… Yes! Good luck!
 
-1432
+1450
 01:43:24,078 --> 01:43:26,440
 Now the slots!
 
-1433
+1451
 01:43:35,719 --> 01:43:36,719
 A match!
 
-1434
+1452
 01:43:36,719 --> 01:43:38,544
 Amazing! First try!
 
-1435
+1453
 01:43:38,544 --> 01:43:41,639
 Number 79, Rainbow Diamond! Got it!
 
-1436
+1454
 01:43:42,040 --> 01:43:46,350
 These dice are incredible! One more roll?
 
-1437
+1455
 01:43:46,350 --> 01:43:48,840
 Let's sell the spares.
 
-1438
+1456
 01:43:49,119 --> 01:43:52,566
 We've got about half the restricted cards.
 
-1439
+1457
 01:43:52,566 --> 01:43:55,039
 Most are lower ranks, though.
 
-1440
+1458
 01:43:55,039 --> 01:43:58,560
 Those A-rank cards
 really are tough to get.
 
-1441
+1459
 01:43:58,560 --> 01:44:00,864
 How about those Risky Dice…?
 
-1442
+1460
 01:44:00,864 --> 01:44:01,864
 No!
 
-1443
+1461
 01:44:01,864 --> 01:44:02,864
 Fine.
 
-1444
+1462
 01:44:02,864 --> 01:44:05,960
 Another player has used Contact on you.
 
-1445
+1463
 01:44:10,159 --> 01:44:11,522
 Who's this?
 
-1446
+1464
 01:44:11,522 --> 01:44:16,066
 Remember the guy who
 took your Sword of Truth?
 
-1447
+1465
 01:44:16,066 --> 01:44:18,520
 The guys from Antokiba?
 
-1448
+1466
 01:44:18,520 --> 01:44:19,957
 What do you want?
 
-1449
+1467
 01:44:19,957 --> 01:44:22,489
 I've got a proposal. Can we meet?
 
-1450
+1468
 01:44:22,489 --> 01:44:23,995
 What do you think?
 
-1451
+1469
 01:44:23,995 --> 01:44:28,239
 We're at the point where
 we need to talk to other players.
 
-1452
+1470
 01:44:28,239 --> 01:44:31,079
 Okay. We'll come.
 
-1453
+1471
 01:44:42,040 --> 01:44:48,560
 Thanks for coming. Here's the problem.
 Someone's about to beat the game.
 
-1454
+1472
 01:44:48,560 --> 01:44:49,560
 What?!
 
-1455
+1473
 01:44:49,560 --> 01:44:55,159
 They have 96 different
 restricted cards. Just four to go.
 
-1456
+1474
 01:44:55,159 --> 01:44:56,561
 Who are they?
 
-1457
+1475
 01:44:56,561 --> 01:45:00,520
 A team of three led
 by a guy called Genthru.
 
-1458
+1476
 01:45:01,920 --> 01:45:02,920
 Genthru?!
 
-1459
+1477
 01:45:02,920 --> 01:45:07,678
 How do you know which cards they have?
 They'd have countermeasures.
 
-1460
+1478
 01:45:07,678 --> 01:45:10,760
 They probably have Paladin's Necklace too.
 
-1461
+1479
 01:45:10,760 --> 01:45:13,494
 You don't even know about the rankings?
 
-1462
+1480
 01:45:13,494 --> 01:45:14,494
 Rankings?
 
-1463
+1481
 01:45:14,494 --> 01:45:18,119
 Unbelievable.
 Forget these kids and get to the point.
 
-1464
+1482
 01:45:18,119 --> 01:45:24,141
 Come on. Sharing information's part
 of why we're here. Know the trade shops?
 
-1465
+1483
 01:45:24,141 --> 01:45:27,679
 Sure. They buy cards
 and sell items, right?
 
-1466
+1484
 01:45:27,679 --> 01:45:30,415
 Right. You can ask
 for a ranking of players
 
-1467
+1485
 01:45:30,415 --> 01:45:33,500
 by how many different
 restricted cards they have.
 
-1468
+1486
 01:45:33,500 --> 01:45:36,760
 Pay extra and they'll
 tell you the card numbers too.
 
-1469
+1487
 01:45:36,760 --> 01:45:42,080
 They're missing numbers 0, 2, 9 and 75.
 
-1470
+1488
 01:45:42,400 --> 01:45:47,287
 Most think the event for 0 only
 happens after you've got the other 99.
 
-1471
+1489
 01:45:47,287 --> 01:45:48,938
 So really it's three.
 
-1472
+1490
 01:45:48,938 --> 01:45:53,560
 If we get every copy of just one
 of those first, we can stop them.
 
-1473
+1491
 01:45:53,560 --> 01:45:56,904
 I'd like everyone here to join forces.
 
-1474
+1492
 01:45:56,904 --> 01:46:01,760
 I agree with the plan.
 I have a problem with the members.
 
-1475
+1493
 01:46:01,880 --> 01:46:07,945
 All six teams here meet your requirement.
 At least 50 different cards each.
 
-1476
+1494
 01:46:07,945 --> 01:46:11,707
 I also said it had
 to be mutually beneficial.
 
-1477
+1495
 01:46:11,707 --> 01:46:15,239
 I don't see what these kids have to offer.
 
-1478
+1496
 01:46:15,239 --> 01:46:19,134
 You're the one making
 cooperation difficult.
 
-1479
+1497
 01:46:19,134 --> 01:46:21,000
 Big talk. Prove it.
 
-1480
+1498
 01:46:21,000 --> 01:46:22,000
 Show us…
 
-1481
+1499
 01:46:22,000 --> 01:46:24,320
 – We know Genthru's powers.
 – What?!
 
-1482
+1500
 01:46:24,320 --> 01:46:30,920
 And we have one of the cards
 they're missing. Still got a problem?
 
-1483
+1501
 01:46:30,920 --> 01:46:33,480
 That'll do.
 
-1484
+1502
 01:46:33,480 --> 01:46:36,740
 Your turn. Prove you're useful to us.
 
-1485
+1503
 01:46:37,840 --> 01:46:41,520
 One A-rank card for that information.
 
-1486
+1504
 01:46:41,520 --> 01:46:45,520
 Two S-rank cards or information
 of equal value. Otherwise, no deal.
 
-1487
+1505
 01:46:45,520 --> 01:46:47,346
 Don't push it, kid!
 
-1488
+1506
 01:46:47,346 --> 01:46:51,634
 Come on, Asta.
 Give them two cards. Let's move on.
 
-1489
+1507
 01:46:51,634 --> 01:46:53,619
 I'm not being stingy!
 
-1490
+1508
 01:46:55,320 --> 01:46:58,559
 Here.
 
-1491
+1509
 01:46:58,559 --> 01:47:05,159
 Thanks. One of his abilities is Little
 Flower. He blows up things he touches.
 
-1492
+1510
 01:47:05,520 --> 01:47:07,272
 The other is Countdown.
 
-1493
+1511
 01:47:07,272 --> 01:47:12,074
 If Genthru touches you while saying
 “Bomber,” he plants a bomb on you.
 
-1494
+1512
 01:47:12,074 --> 01:47:14,280
 Seriously?! He did that to me!
 
-1495
+1513
 01:47:14,280 --> 01:47:15,280
 Me too!
 
-1496
+1514
 01:47:15,280 --> 01:47:16,280
 Relax.
 
-1497
+1515
 01:47:16,280 --> 01:47:21,760
 The timer won't start unless Genthru
 himself explains how the ability works.
 
-1498
+1516
 01:47:21,760 --> 01:47:25,958
 To disarm it, touch him
 and say “I caught the Bomber.”
 
-1499
+1517
 01:47:25,958 --> 01:47:29,360
 Idiot! We could've
 got more cards for that!
 
-1500
+1518
 01:47:29,360 --> 01:47:31,856
 But we'd just start arguing again!
 
-1501
+1519
 01:47:31,856 --> 01:47:32,856
 Oh, Gon…
 
-1502
+1520
 01:47:32,856 --> 01:47:34,760
 I'll share something too.
 
-1503
+1521
 01:47:34,760 --> 01:47:37,516
 There are two ways to cast a spell,
 
-1504
+1522
 01:47:37,516 --> 01:47:42,109
 say it aloud or put the card
 in the last page of your binder.
 
-1505
+1523
 01:47:42,109 --> 01:47:43,946
 If you use the binder,
 
-1506
+1524
 01:47:43,946 --> 01:47:48,679
 you can cancel by taking the card
 out before you press Confirm.
 
-1507
+1525
 01:47:48,679 --> 01:47:54,080
 So you can check the names of players
 you've met without using up the spell?
 
-1508
+1526
 01:47:54,080 --> 01:47:55,080
 Exactly.
 
-1509
+1527
 01:47:55,080 --> 01:47:56,182
 Here's one.
 
-1510
+1528
 01:47:56,182 --> 01:48:01,840
 Buy from the same shop 50 times
 and you can buy a B-rank restricted card.
 
-1511
+1529
 01:48:01,840 --> 01:48:02,840
 Really?
 
-1512
+1530
 01:48:02,840 --> 01:48:08,400
 Use X-ray Glasses and it's easy to get
 the emerald and the Mysterious Pond.
 
-1513
+1531
 01:48:08,400 --> 01:48:10,147
 Both S-rank cards!
 
-1514
+1532
 01:48:10,147 --> 01:48:11,814
 Thanks, everyone!
 
-1515
+1533
 01:48:11,814 --> 01:48:16,340
 And here's how to eat
 the pasta before time runs out…
 
-1516
+1534
 01:48:16,440 --> 01:48:18,552
 More tips in return?
 
-1517
+1535
 01:48:18,552 --> 01:48:20,840
 That's plenty. Thanks!
 
-1518
+1536
 01:48:21,320 --> 01:48:27,920
 Let's get down to it. Which
 of those three missing cards do we go for?
 
-1519
+1537
 01:48:28,679 --> 01:48:31,853
 Number 75, Wild Luck
 Alexandrite, the one we have…
 
-1520
+1538
 01:48:31,853 --> 01:48:34,440
 – I don't think we can corner it.
 – Why?
 
-1521
+1539
 01:48:34,440 --> 01:48:40,238
 Each group can only win one. The limit's
 20. That's too many to monopolize.
 
-1522
+1540
 01:48:40,238 --> 01:48:42,440
 Does anyone else have one?
 
-1523
+1541
 01:48:42,440 --> 01:48:46,381
 List on! Number 75.
 Five groups have one each.
 
-1524
+1542
 01:48:46,381 --> 01:48:47,800
 No good, then.
 
-1525
+1543
 01:48:47,800 --> 01:48:52,346
 List on! Number 9. Three groups have it.
 
-1526
+1544
 01:48:52,346 --> 01:48:55,239
 Damn! List on! Number 2!
 
-1527
+1545
 01:48:55,239 --> 01:48:58,920
 Number 2, Patch of Shore. Nobody has one!
 
-1528
+1546
 01:48:59,080 --> 01:49:01,760
 Guidepost on! Number 2!
 
-1529
+1547
 01:49:01,760 --> 01:49:04,639
 Got a location. Soufrabi!
 
-1530
+1548
 01:49:05,719 --> 01:49:07,202
 Anybody have Accompany?
 
-1531
+1549
 01:49:07,202 --> 01:49:08,202
 Yeah!
 
-1532
+1550
 01:49:08,202 --> 01:49:09,202
 Use ours!
 
-1533
+1551
 01:49:09,202 --> 01:49:10,520
 All right, let's go.
 
-1534
+1552
 01:49:10,520 --> 01:49:14,440
 Accompany on! To Soufrabi!
 
-1535
+1553
 01:49:20,555 --> 01:49:22,355
 [Music]
 
-1536
-01:49:40,560 --> 01:49:43,836
-[Song about a treasure beneath the sea]
+1554
+01:49:40,560 --> 01:49:46,880
+♪ Treasure beneath
+the sea, in a nameless hell
 
-1537
-01:49:47,199 --> 01:49:50,895
-[The fourteen devils
-are introduced in song]
+1555
+01:49:47,199 --> 01:49:51,244
+♪ The iron cage swings open
 
-1538
+1556
+01:49:51,244 --> 01:49:55,159
+♪ Fourteen devils set free
+
+1557
 01:50:05,751 --> 01:50:07,551
 [Music]
 
-1539
-01:50:36,599 --> 01:50:39,455
-[Razor introduces himself in song]
+1558
+01:50:10,800 --> 01:50:16,520
+♪ Shadows who cast aside even their faces
 
-1540
-01:50:43,719 --> 01:50:47,667
-[He sings about the test
-Ging entrusted to him]
+1559
+01:50:24,239 --> 01:50:25,759
+♪ One…
 
-1541
+1560
+01:50:26,880 --> 01:50:31,160
+♪ Here stands the last devil…
+
+1561
+01:50:36,599 --> 01:50:41,359
+♪ I never smile. My name is Razor
+
+1562
+01:50:43,719 --> 01:50:48,719
+♪ Ging entrusted me with this trial
+
+1563
 01:50:48,981 --> 01:50:50,781
 [Music]
 
-1542
+1564
 01:50:57,760 --> 01:50:59,586
 Who are these guys?
 
-1543
+1565
 01:50:59,586 --> 01:51:03,000
 Guests. Seems they want to kick us out.
 
-1544
+1566
 01:51:03,840 --> 01:51:07,285
 So that's Razor and the Fourteen Devils!
 
-1545
+1567
 01:51:07,285 --> 01:51:11,983
 Last time I was here,
 nobody said pirates ran this town.
 
-1546
+1568
 01:51:11,983 --> 01:51:13,079
 Same here.
 
-1547
+1569
 01:51:13,079 --> 01:51:17,320
 Maybe the event depends
 on the number of players.
 
-1548
+1570
 01:51:17,320 --> 01:51:19,320
 Of course. Accompany!
 
-1549
+1571
 01:51:19,320 --> 01:51:23,676
 Use Accompany to come
 to Soufrabi with at least 15 people.
 
-1550
+1572
 01:51:23,676 --> 01:51:26,065
 That was probably the trigger.
 
-1551
+1573
 01:51:26,065 --> 01:51:27,400
 Pretty devious.
 
-1552
+1574
 01:51:27,400 --> 01:51:28,599
 Huh?
 
-1553
+1575
 01:51:28,599 --> 01:51:34,679
 Nothing. Let's get to it. Each side
 sends out one representative at a time.
 
-1554
+1576
 01:51:34,679 --> 01:51:38,443
 Each person can score one win.
 First side to eight wins takes it.
 
-1555
+1577
 01:51:38,443 --> 01:51:40,570
 Beat us and we'll leave the island.
 
-1556
+1578
 01:51:40,570 --> 01:51:41,920
 I have a question.
 
-1557
+1579
 01:51:41,920 --> 01:51:42,950
 Go ahead.
 
-1558
+1580
 01:51:42,950 --> 01:51:44,534
 What if we lose?
 
-1559
+1581
 01:51:44,534 --> 01:51:48,020
 Nothing in particular. You just go home.
 
-1560
+1582
 01:51:51,360 --> 01:51:56,639
 The theme is sports. We'll challenge
 you in the sports we're best at.
 
-1561
+1583
 01:51:56,639 --> 01:51:59,199
 I'm first. Boxing!
 
-1562
+1584
 01:51:59,199 --> 01:52:03,963
 One match per person.
 You can't win several on your own.
 
-1563
+1585
 01:52:03,963 --> 01:52:05,472
 Can we use Nen?
 
-1564
+1586
 01:52:05,472 --> 01:52:08,569
 Of course. Tools made with Nen too.
 
-1565
+1587
 01:52:08,569 --> 01:52:09,919
 Then I'll go.
 
-1566
+1588
 01:52:13,079 --> 01:52:15,080
 Three minutes a round.
 
-1567
+1589
 01:52:15,080 --> 01:52:19,699
 No judges. We keep going
 until someone gets knocked out.
 
-1568
+1590
 01:52:19,699 --> 01:52:20,699
 Fight!
 
-1569
+1591
 01:52:24,760 --> 01:52:28,521
 Nice dodge!
 You'd never have reacted so fast
 
-1570
+1592
 01:52:28,521 --> 01:52:32,831
 unless you'd considered
 that I might be an Emitter.
 
-1571
+1593
 01:52:32,831 --> 01:52:34,320
 How about this?
 
-1572
+1594
 01:52:34,320 --> 01:52:38,471
 [Shouts from the sidelines]
 
-1573
+1595
 01:52:38,471 --> 01:52:40,480
 Over there!
 
-1574
+1596
 01:52:41,679 --> 01:52:44,978
 Both fighters down!
 
-1575
+1597
 01:52:44,978 --> 01:52:46,125
 Yes!
 
-1576
+1598
 01:52:46,125 --> 01:52:47,559
 What?!
 
-1577
+1599
 01:52:49,880 --> 01:52:54,654
 Looks like your man's not
 getting up. First win to us!
 
-1578
+1600
 01:52:54,654 --> 01:52:56,547
 Hey, hang in there!
 
-1579
+1601
 01:52:56,547 --> 01:52:58,440
 What just happened?
 
-1580
+1602
 01:52:58,440 --> 01:53:01,224
 Hopeless. It was teleportation.
 
-1581
+1603
 01:53:01,224 --> 01:53:02,656
 Teleportation?
 
-1582
+1604
 01:53:02,656 --> 01:53:09,100
 Only his fist. A short uppercut through
 space, right under an unguarded chin.
 
-1583
+1605
 01:53:09,480 --> 01:53:11,386
 Of course it landed.
 
-1584
+1606
 01:53:11,386 --> 01:53:13,371
 I didn't see a thing.
 
-1585
+1607
 01:53:13,371 --> 01:53:14,562
 Me neither.
 
-1586
+1608
 01:53:14,562 --> 01:53:20,200
 Gon, Bisky… Let's lose on purpose
 this time and gather information.
 
-1587
+1609
 01:53:20,760 --> 01:53:23,360
 That's the smart move.
 
-1588
+1610
 01:53:23,360 --> 01:53:27,659
 I'm next! The sport is soccer juggling.
 
-1589
+1611
 01:53:27,659 --> 01:53:29,159
 I'll do it!
 
-1590
+1612
 01:53:29,159 --> 01:53:33,166
 Anything goes except touching
 the ball with your hands.
 
-1591
+1613
 01:53:33,166 --> 01:53:37,580
 You can even attack each other.
 First to drop the ball loses.
 
-1592
+1614
 01:53:37,580 --> 01:53:38,599
 Understood.
 
-1593
+1615
 01:53:38,599 --> 01:53:39,599
 Ready? Go!
 
-1594
+1616
 01:53:39,599 --> 01:53:45,126
 Oh dear! Harder than I thought. I lose!
 
-1595
+1617
 01:53:45,126 --> 01:53:47,440
 My turn, then!
 
-1596
+1618
 01:53:47,440 --> 01:53:49,583
 You want a go, old man?
 
-1597
+1619
 01:53:49,583 --> 01:53:52,917
 Get ready! We're wrestling sumo-style.
 
-1598
+1620
 01:53:52,917 --> 01:53:55,060
 Cool heads, those kids.
 
-1599
+1621
 01:54:01,119 --> 01:54:05,017
 They knew this party
 couldn't get eight wins.
 
-1600
+1622
 01:54:05,017 --> 01:54:09,551
 So they switched to finding
 out the events and rules.
 
-1601
+1623
 01:54:09,551 --> 01:54:11,539
 That's eight. We win.
 
-1602
+1624
 01:54:16,840 --> 01:54:18,079
 Come back later.
 
-1603
+1625
 01:54:18,079 --> 01:54:20,779
 Damn it! They lost on purpose!
 
-1604
+1626
 01:54:23,169 --> 01:54:24,969
 [Music]
 
-1605
+1627
 01:54:36,040 --> 01:54:37,719
 Everyone left.
 
-1606
+1628
 01:54:37,719 --> 01:54:40,763
 If the Bombers can't
 get 15 people together,
 
-1607
+1629
 01:54:40,763 --> 01:54:44,315
 I suppose we've stopped
 them from clearing the game.
 
-1608
+1630
 01:54:44,315 --> 01:54:45,520
 What'll you do?
 
-1609
+1631
 01:54:45,520 --> 01:54:47,875
 Same as you. Find stronger teammates.
 
-1610
+1632
 01:54:47,875 --> 01:54:50,517
 You're going to keep at this event, right?
 
-1611
+1633
 01:54:50,517 --> 01:54:53,159
 Best to get that card as soon as possible.
 
-1612
+1634
 01:54:53,159 --> 01:54:56,119
 To minimize the risk of infighting?
 
-1613
+1635
 01:54:56,119 --> 01:54:57,119
 Exactly.
 
-1614
+1636
 01:54:57,119 --> 01:55:02,052
 You need at least 15 players,
 but the card limit is just three.
 
-1615
+1637
 01:55:02,052 --> 01:55:06,764
 This event's designed to turn
 teammates against one another.
 
-1616
+1638
 01:55:06,764 --> 01:55:10,519
 I had to think about why
 you called it devious.
 
-1617
+1639
 01:55:10,520 --> 01:55:12,374
 Even if all four of us win,
 
-1618
+1640
 01:55:12,374 --> 01:55:15,963
 we need at least four more
 heavy hitters to reach eight.
 
-1619
+1641
 01:55:15,963 --> 01:55:17,040
 Maybe Chrollo?
 
-1620
+1642
 01:55:17,040 --> 01:55:19,661
 Kurapika said he's definitely a fake.
 
-1621
+1643
 01:55:19,661 --> 01:55:21,579
 What about Mr. Tsezguerra?
 
-1622
+1644
 01:55:21,579 --> 01:55:24,199
 I'd rather avoid teaming up with him.
 
-1623
+1645
 01:55:24,199 --> 01:55:25,199
 Why?
 
-1624
+1646
 01:55:25,199 --> 01:55:28,969
 His group probably has
 as many cards as the Bombers.
 
-1625
+1647
 01:55:28,969 --> 01:55:32,739
 Unless you plan to use
 him and then refuse to share…
 
-1626
+1648
 01:55:32,739 --> 01:55:36,239
 So we use Collision
 to negotiate with strangers?
 
-1627
+1649
 01:55:36,239 --> 01:55:37,239
 Risky.
 
-1628
+1650
 01:55:37,239 --> 01:55:40,535
 Let's find out who Chrollo is first.
 
-1629
+1651
 01:55:40,535 --> 01:55:42,760
 I'll bet it's a Spider.
 
-1630
+1652
 01:55:42,760 --> 01:55:46,589
 If the fake's a Troupe
 member, what's their goal?
 
-1631
+1653
 01:55:46,589 --> 01:55:48,612
 Beating the game, right?
 
-1632
+1654
 01:55:48,612 --> 01:55:54,320
 Whatever's going on, shouldn't we find
 out if that's really what they want?
 
-1633
+1655
 01:55:54,320 --> 01:55:55,320
 How?
 
-1634
+1656
 01:55:55,320 --> 01:56:00,789
 Use Sightvision. Someone trying
 to win should have plenty of cards.
 
-1635
+1657
 01:56:00,789 --> 01:56:04,332
 Good point. Sightvision! Chrollo Lucilfer!
 
-1636
+1658
 01:56:04,332 --> 01:56:06,720
 Nothing but food and water.
 
-1637
+1659
 01:56:08,119 --> 01:56:10,745
 He isn't even trying to play.
 
-1638
+1660
 01:56:10,745 --> 01:56:13,689
 Probably here for something else.
 
-1639
+1661
 01:56:13,689 --> 01:56:15,360
 Good news for us.
 
-1640
+1662
 01:56:15,360 --> 01:56:19,947
 If he doesn't want to win, he might
 help without asking for Patch of Shore.
 
-1641
+1663
 01:56:19,947 --> 01:56:22,560
 Maybe. But I won't team up with a Spider.
 
-1642
+1664
 01:56:22,560 --> 01:56:25,732
 Then why check?
 It's definitely one of them!
 
-1643
+1665
 01:56:25,732 --> 01:56:28,375
 I want to know why they're here too!
 
-1644
+1666
 01:56:28,375 --> 01:56:31,679
 You idiot!
 Think they'll tell you if you ask?!
 
-1645
+1667
 01:56:31,679 --> 01:56:34,191
 I'm an idiot! I still want to know!
 
-1646
+1668
 01:56:34,191 --> 01:56:35,350
 Suit yourself!
 
-1647
+1669
 01:56:35,350 --> 01:56:36,350
 Fine!
 
-1648
+1670
 01:56:36,350 --> 01:56:37,509
 Are they okay?
 
-1649
+1671
 01:56:37,509 --> 01:56:39,119
 Happens all the time.
 
-1650
+1672
 01:56:39,119 --> 01:56:40,119
 Ready?
 
-1651
+1673
 01:56:40,119 --> 01:56:41,880
 Just get on with it!
 
-1652
+1674
 01:56:41,880 --> 01:56:46,159
 Accompany on! To Chrollo Lucilfer!
 
-1653
+1675
 01:56:55,785 --> 01:56:57,585
 [Music]
 
-1654
-01:57:18,719 --> 01:57:21,491
-[Hisoka makes a musical entrance]
+1676
+01:57:18,719 --> 01:57:24,799
+♪ Sorry to keep
+you waiting, my sweet apples
 
-1655
-01:57:29,000 --> 01:57:30,800
-[Singing]
+1677
+01:57:29,000 --> 01:57:33,160
+♪ And now the curtain rises…
 
-1656
+1678
+01:57:39,320 --> 01:57:41,440
+♪ Showtime!
+
+1679
 01:57:50,040 --> 01:57:55,880
 It's the last show! Let's make some noise!
 
-1657
-01:57:58,480 --> 01:58:00,280
-[Hisoka sings]
+1680
+01:57:58,480 --> 01:58:02,760
+♪ It's your sigh that breaks…
 
-1658
-01:58:03,960 --> 01:58:05,760
+1681
+01:58:03,960 --> 01:58:08,000
+♪ Come on, don't look away…
+
+1682
+01:58:11,079 --> 01:58:13,199
+♪ Wet hair…
+
+1683
+01:58:19,239 --> 01:58:24,479
+♪ Almost in sight, yet you can't see…
+
+1684
+01:58:25,521 --> 01:58:27,321
+[Music]
+
+1685
+01:58:28,199 --> 01:58:32,130
+♪ A game of life and death
+
+1686
+01:58:32,130 --> 01:58:35,799
+♪ Doesn't it thrill you?
+
+1687
+01:58:39,277 --> 01:58:41,077
+[Music]
+
+1688
+01:58:41,440 --> 01:58:45,720
+♪ …Showtime, showtime, music!
+
+1689
+01:58:48,400 --> 01:58:51,840
+♪ …Showtime, showtime…
+
+1690
+01:58:52,377 --> 01:58:54,177
 [Singing]
 
-1659
+1691
+01:58:55,639 --> 01:59:00,879
+♪ Bask in it, bask in it, bask in it…
+
+1692
+01:59:04,119 --> 01:59:05,919
+[Singing trails off]
+
+1693
 01:59:11,372 --> 01:59:13,172
 [Cheering]
 
-1660
+1694
 01:59:13,320 --> 01:59:14,320
 [Applause]
 
-1661
+1695
 01:59:14,320 --> 01:59:17,322
 Thanks for waiting.
 
-1662
+1696
 01:59:25,127 --> 01:59:26,927
 [Cheering]
 
-1663
+1697
 01:59:34,360 --> 01:59:39,086
 You did so well,
 you can have a photo break!
 
-1664
+1698
 01:59:39,086 --> 01:59:44,599
 Time's up. Good work,
 everyone. That felt marvelous.
 
-1665
+1699
 01:59:57,960 --> 02:00:04,172
 My, my, unexpected guests! It's
 been a while. You've grown, haven't you?
 
-1666
+1700
 02:00:04,172 --> 02:00:09,239
 Just as I thought.
 You're looking more and more delicious.
 
-1667
+1701
 02:00:23,423 --> 02:00:25,223
 [Shouting]
 
-1668
+1702
 02:00:27,760 --> 02:00:32,620
 Who's this pervert?!
 Don't tell me he's the real Chrollo!
 
-1669
+1703
 02:00:34,679 --> 02:00:35,713
 No, he's…
 
-1670
+1704
 02:00:35,713 --> 02:00:41,599
 Hisoka, I want to ask you something.
 Why did you come to Greed Island?
 
-1671
+1705
 02:00:41,880 --> 02:00:48,480
 I'm looking for Chrollo. You see,
 there's a way to remove Kurapika's Nen.
 
-1672
+1706
 02:00:48,480 --> 02:00:52,480
 Nen exorcism.
 
-1673
+1707
 02:00:52,480 --> 02:00:55,901
 Oh, you know? I wanted to tell Chrollo.
 
-1674
+1708
 02:00:55,901 --> 02:01:01,072
 I thought using his name might
 get the Troupe to approach me.
 
-1675
+1709
 02:01:01,072 --> 02:01:04,254
 I'll do whatever I can to fight him.
 
-1676
+1710
 02:01:04,254 --> 02:01:08,709
 I've been searching,
 but I can't find a single lead.
 
-1677
+1711
 02:01:08,709 --> 02:01:10,300
 Such a nuisance.
 
-1678
+1712
 02:01:16,478 --> 02:01:18,278
 [Laughter]
 
-1679
+1713
 02:01:19,480 --> 02:01:21,707
 Now it's my turn to ask.
 
-1680
+1714
 02:01:21,707 --> 02:01:26,320
 Was it someone's ability
 that brought you flying here?
 
-1681
+1715
 02:01:35,239 --> 02:01:38,584
 No, a spell in the game.
 
-1682
+1716
 02:01:38,584 --> 02:01:42,407
 Oh, so that's how they work.
 
-1683
+1717
 02:01:42,407 --> 02:01:44,199
 Wait! Who…?
 
-1684
+1718
 02:01:44,199 --> 02:01:47,779
 Have I kept you waiting? Look who's here!
 
-1685
+1719
 02:01:58,399 --> 02:02:00,199
 [Cheering]
 
-1686
+1720
 02:02:05,000 --> 02:02:08,000
 Well, aren't you clever?
 
-1687
+1721
 02:02:12,719 --> 02:02:18,495
 Quit showing off and put
 some clothes on! I can't concentrate!
 
-1688
+1722
 02:02:18,495 --> 02:02:22,520
 I can imagine. My wonderful little leaves!
 
-1689
+1723
 02:02:22,520 --> 02:02:24,905
 Why are the leaves moving?
 
-1690
+1724
 02:02:24,905 --> 02:02:28,801
 You see, I've attached
 my Bungee Gum to them…
 
-1691
+1725
 02:02:28,801 --> 02:02:32,140
 Spare us the explanation. Get dressed!
 
-1692
+1726
 02:02:32,170 --> 02:02:34,018
 [Counting to the beat]
 
-1693
+1727
 02:02:34,520 --> 02:02:36,320
 [Counting]
 
-1694
+1728
 02:02:42,284 --> 02:02:43,679
 [Cheering]
 
-1695
+1729
 02:02:43,679 --> 02:02:49,422
 Cover up, cover up! Careful! Danger zone!
 
-1696
+1730
 02:02:49,422 --> 02:02:54,399
 We could see absolutely everything!
 
-1697
+1731
 02:02:55,360 --> 02:02:56,429
 Let's go.
 
-1698
+1732
 02:02:56,429 --> 02:02:58,238
 What is with him?!
 
-1699
+1733
 02:02:58,238 --> 02:03:03,665
 Excuse me, we're looking
 for strong people. Would you join us?
 
-1700
+1734
 02:03:03,665 --> 02:03:07,119
 Don't talk to him while he's changing!
 
-1701
+1735
 02:03:07,119 --> 02:03:10,949
 Sure. I'm bored.
 Why do you need strong people?
 
-1702
+1736
 02:03:10,949 --> 02:03:13,577
 I'm against it. He's dangerous!
 
-1703
+1737
 02:03:13,577 --> 02:03:16,280
 Yeah, Bisky, you don't know him!
 
-1704
+1738
 02:03:16,280 --> 02:03:21,711
 Oh, but I do sense a certain kinship.
 
-1705
+1739
 02:03:21,711 --> 02:03:23,698
 He's lying.
 
-1706
+1740
 02:03:23,698 --> 02:03:26,480
 How can you tell?
 
-1707
+1741
 02:03:26,599 --> 02:03:32,099
 Instinct. You learn a thing
 or two after lying for over 50 years.
 
-1708
+1742
 02:03:33,440 --> 02:03:38,136
 Something's been bothering me…
 
-1709
+1743
 02:03:38,136 --> 02:03:39,655
 Hisoka?
 
-1710
+1744
 02:03:39,655 --> 02:03:40,760
 Yes?
 
-1711
+1745
 02:03:40,960 --> 02:03:44,779
 What have you been
 doing since you got here?
 
-1712
+1746
 02:03:44,779 --> 02:03:49,314
 I was in Aiai, the City
 of Love, looking for romance.
 
-1713
+1747
 02:03:49,314 --> 02:03:51,701
 Lovely place to kill time.
 
-1714
+1748
 02:03:51,701 --> 02:03:55,361
 Then I came here for a shower by the lake.
 
-1715
+1749
 02:03:55,361 --> 02:03:59,100
 That's it!
 That's what's been bothering me!
 
-1716
+1750
 02:04:01,199 --> 02:04:07,615
 If he's bored, he's got nothing
 to do. He's not looking for anyone.
 
-1717
+1751
 02:04:07,615 --> 02:04:08,880
 Or rather…
 
-1718
+1752
 02:04:08,880 --> 02:04:15,480
 …he's finished looking.
 There's an exorcist on Greed Island.
 
-1719
+1753
 02:04:15,760 --> 02:04:18,152
 And Hisoka and the others know it.
 
-1720
+1754
 02:04:18,152 --> 02:04:19,159
 Hey, Killua?
 
-1721
+1755
 02:04:19,159 --> 02:04:20,159
 What?
 
-1722
+1756
 02:04:20,159 --> 02:04:23,118
 I think we should
 ask Tsezguerra after all.
 
-1723
+1757
 02:04:23,119 --> 02:04:28,920
 He has teammates. And knowing what
 he wants makes it easier to negotiate.
 
-1724
+1758
 02:04:28,920 --> 02:04:34,649
 Even getting his name
 into our books would be useful.
 
-1725
+1759
 02:04:34,649 --> 02:04:38,569
 We could track his moves. But how…?
 
-1726
+1760
 02:04:38,569 --> 02:04:40,880
 Thanks for waiting!
 
-1727
+1761
 02:04:40,880 --> 02:04:44,540
 Hisoka, let me see
 the list in your binder.
 
-1728
+1762
 02:04:44,540 --> 02:04:45,540
 List?
 
-1729
+1763
 02:04:45,540 --> 02:04:51,459
 Book! Put this card in the last
 page and you'll see everyone you've met.
 
-1730
+1764
 02:04:51,459 --> 02:04:55,119
 Check if there's
 someone called Tsezguerra.
 
-1731
+1765
 02:04:56,559 --> 02:04:58,950
 Really? I didn't know that.
 
-1732
+1766
 02:04:58,950 --> 02:05:00,570
 This is a gamble.
 
-1733
+1767
 02:05:00,570 --> 02:05:06,199
 If Hisoka refuses to show us
 the screen, it'll confirm my suspicions.
 
-1734
+1768
 02:05:06,199 --> 02:05:08,319
 Book! Sure.
 
-1735
+1769
 02:05:15,400 --> 02:05:18,057
 He showed us?! No way!
 
-1736
+1770
 02:05:18,057 --> 02:05:21,837
 Tsezguerra… Oh, yes, there he is.
 
-1737
+1771
 02:05:21,837 --> 02:05:24,800
 You're right. Let me see!
 
-1738
+1772
 02:05:26,199 --> 02:05:29,351
 No Troupe names. Am I overthinking it?
 
-1739
+1773
 02:05:29,351 --> 02:05:31,227
 Now we can negotiate!
 
-1740
+1774
 02:05:31,227 --> 02:05:35,880
 Hisoka, cast this for us,
 would you? We'll do the talking.
 
-1741
+1775
 02:05:35,880 --> 02:05:42,480
 Sure. First time using it.
 Contact on! Tsezguerra!
 
-1742
+1776
 02:05:42,480 --> 02:05:45,520
 What do you want?
 
-1743
+1777
 02:05:45,679 --> 02:05:50,040
 Mr. Tsezguerra, we have a favor to ask…
 
-1744
+1778
 02:05:50,272 --> 02:05:52,072
 [Laughter]
 
-1745
+1779
 02:05:53,840 --> 02:05:57,343
 My Texture Surprise sure comes in handy.
 
-1746
+1780
 02:05:57,343 --> 02:06:02,040
 A Nen exorcist… Who'd have
 thought it would be so easy?
 
-1747
+1781
 02:06:02,717 --> 02:06:04,517
 [Laughter]
 
-1748
+1782
 02:06:16,360 --> 02:06:21,851
 Found him. Those kids who barged
 in on Hisoka don't seem to be after him.
 
-1749
+1783
 02:06:21,851 --> 02:06:24,276
 I've attached a thread of Nen.
 
-1750
+1784
 02:06:24,276 --> 02:06:28,840
 We can't lose him now.
 Let's go back to Shal and the others.
 
-1751
+1785
 02:06:28,840 --> 02:06:33,780
 Don't try anything funny.
 The boss hired Hisoka, remember?
 
-1752
+1786
 02:06:36,040 --> 02:06:40,500
 It's for the boss.
 I'll behave until the job's done.
 
-1753
+1787
 02:06:42,017 --> 02:06:43,817
 [Music]
 
-1754
+1788
 02:06:53,559 --> 02:06:56,119
 – Knockout! The winner is Barry!
 – Yes!
 
-1755
+1789
 02:06:56,119 --> 02:06:58,875
 Counting our wins, that's three already!
 
-1756
+1790
 02:06:58,875 --> 02:07:01,819
 Great teammates you've
 got, Mr. Tsezguerra!
 
-1757
+1791
 02:07:01,819 --> 02:07:04,638
 Thanks to the information you brought us.
 
-1758
+1792
 02:07:04,639 --> 02:07:07,361
 Gave us time to plan and train.
 
-1759
+1793
 02:07:07,361 --> 02:07:09,928
 Now it's getting interesting.
 
-1760
+1794
 02:07:09,928 --> 02:07:14,440
 Hey, you can throw the rest.
 I'll handle it from here.
 
-1761
+1795
 02:07:14,440 --> 02:07:20,338
 Hold it. I'm not letting them get
 away with that. I'll do this my way.
 
-1762
+1796
 02:07:20,338 --> 02:07:25,120
 Get out here, kid!
 Don't you dare throw the match again.
 
-1763
+1797
 02:07:29,360 --> 02:07:30,631
 Hey, Bopobo!
 
-1764
+1798
 02:07:30,631 --> 02:07:34,284
 You sure? Don't blame me for what happens.
 
-1765
+1799
 02:07:34,284 --> 02:07:37,540
 Why don't I just kill you right here?
 
-1766
+1800
 02:07:37,559 --> 02:07:39,920
 That would be a breach of contract.
 
-1767
+1801
 02:07:39,920 --> 02:07:43,479
 Bopobo!
 
-1768
+1802
 02:07:43,479 --> 02:07:50,079
 Like I care! I'm done playing along
 with this stupid game. If I got serious…
 
-1769
+1803
 02:07:50,079 --> 02:07:56,679
 Breaking a taboo means severe
 punishment. Didn't I tell you that?
 
-1770
+1804
 02:08:00,280 --> 02:08:02,428
 He's strong!
 
-1771
+1805
 02:08:02,428 --> 02:08:06,320
 Definitely a Game Master.
 
-1772
+1806
 02:08:06,840 --> 02:08:10,708
 What about the score?
 We hadn't picked a player.
 
-1773
+1807
 02:08:10,708 --> 02:08:15,320
 Take the win by default.
 Give it to one of your stand-ins.
 
-1774
+1808
 02:08:15,320 --> 02:08:16,953
 Really? That's four wins!
 
-1775
+1809
 02:08:16,953 --> 02:08:18,360
 Going well, isn't it?
 
-1776
+1810
 02:08:18,360 --> 02:08:24,960
 Except everyone we brought to make
 up the numbers ran off after seeing that.
 
-1777
+1811
 02:08:24,960 --> 02:08:29,679
 I'll go next. My sport
 is eight-a-side dodgeball.
 
-1778
+1812
 02:08:34,480 --> 02:08:38,320
 Whoa! What are those things?
 
-1779
+1813
 02:08:38,320 --> 02:08:43,347
 Razor and the Fourteen Devils…
 The devils are his Nen ability!
 
-1780
+1814
 02:08:43,347 --> 02:08:45,480
 Pick your eight players.
 
-1781
+1815
 02:08:45,480 --> 02:08:46,680
 How do we score?
 
-1782
+1816
 02:08:46,680 --> 02:08:50,559
 One win per player. The winning
 team gets eight wins. Simple, right?
 
-1783
+1817
 02:08:50,559 --> 02:08:51,845
 But we're short…
 
-1784
+1818
 02:08:51,845 --> 02:08:55,445
 Let's play with who we've got.
 Six on our side okay?
 
-1785
+1819
 02:08:55,445 --> 02:08:59,880
 No. That would defeat the purpose
 of making you gather teammates.
 
-1786
+1820
 02:08:59,880 --> 02:09:02,583
 That's ridiculous!
 You're just one person too!
 
-1787
+1821
 02:09:02,583 --> 02:09:06,908
 Maybe there's no point asking a game
 character, but wasn't he your teammate?
 
-1788
+1822
 02:09:06,908 --> 02:09:09,719
 What could he have done
 to deserve being killed?
 
-1789
+1823
 02:09:09,719 --> 02:09:16,027
 Robbery and murder. Rape and murder.
 Eleven confirmed cases, I think.
 
-1790
+1824
 02:09:16,027 --> 02:09:18,360
 This is the real world.
 
-1791
+1825
 02:09:18,360 --> 02:09:21,423
 This game's being
 played in the real world.
 
-1792
+1826
 02:09:21,423 --> 02:09:24,681
 That's the secret
 they're forbidden to reveal.
 
-1793
+1827
 02:09:24,681 --> 02:09:27,483
 He broke the taboo, so he was executed.
 
-1794
+1828
 02:09:27,483 --> 02:09:30,480
 Razor's a Game Master. A real human being.
 
-1795
+1829
 02:09:30,480 --> 02:09:32,280
 A Game Master?
 
-1796
+1830
 02:09:32,280 --> 02:09:35,615
 One of the people who made the game.
 
-1797
+1831
 02:09:35,615 --> 02:09:38,199
 Aw, I wanted to explain it!
 
-1798
+1832
 02:09:40,239 --> 02:09:45,659
 Makes no difference. We're still
 cut off from the outside world.
 
-1799
+1833
 02:09:45,659 --> 02:09:51,079
 Wait! If this is real, is Ging
 in here too? Inside Greed Island?
 
-1800
+1834
 02:09:52,360 --> 02:09:53,931
 So you're Gon.
 
-1801
+1835
 02:09:53,931 --> 02:09:54,931
 Yeah.
 
-1802
+1836
 02:09:54,931 --> 02:10:01,040
 I was told not to go easy
 on you if you came here. By your father.
 
-1803
+1837
 02:10:04,320 --> 02:10:10,920
 But without enough players, we can't…
 
-1804
+1838
 02:10:10,920 --> 02:10:17,520
 I'll count as three. You're
 doing the same thing. Any objections?
 
-1805
+1839
 02:10:17,800 --> 02:10:20,578
 No problem. Eight against eight.
 
-1806
+1840
 02:10:20,578 --> 02:10:25,440
 We start with one outfielder
 and seven infielders per side.
 
-1807
+1841
 02:10:25,440 --> 02:10:30,771
 If a throw hits an infielder,
 you're out. Move to the outfield.
 
-1808
+1842
 02:10:30,771 --> 02:10:34,670
 Once per team, you can
 call “Back” to return.
 
-1809
+1843
 02:10:34,670 --> 02:10:40,399
 Hits from the outfield count too,
 but the only player who can return
 
-1810
+1844
 02:10:40,400 --> 02:10:41,920
 is the one who calls it.
 
-1811
+1845
 02:10:41,920 --> 02:10:45,763
 I'm Number Zero,
 your referee. Ricochets count.
 
-1812
+1846
 02:10:45,763 --> 02:10:50,133
 Hit several players
 in succession and they're all out.
 
-1813
+1847
 02:10:50,133 --> 02:10:53,599
 Catch it before it lands and they're safe.
 
-1814
+1848
 02:10:53,599 --> 02:10:58,262
 What if it bounces off
 an opponent and hits a teammate?
 
-1815
+1849
 02:10:58,262 --> 02:11:01,107
 Only the last player hit is out.
 
-1816
+1850
 02:11:01,107 --> 02:11:03,478
 So just dodge or catch it!
 
-1817
+1851
 02:11:03,478 --> 02:11:04,478
 Game on!
 
-1818
+1852
 02:11:07,950 --> 02:11:09,480
 [Music]
 
-1819
+1853
 02:11:09,480 --> 02:11:11,385
 You can throw first.
 
-1820
+1854
 02:11:11,385 --> 02:11:14,560
 Pretty cocky! Here's a little hello!
 
-1821
+1855
 02:11:15,480 --> 02:11:17,928
 Yes! Got him!
 
-1822
+1856
 02:11:17,928 --> 02:11:19,368
 A hit!
 
-1823
+1857
 02:11:19,368 --> 02:11:21,240
 One more!
 
-1824
+1858
 02:11:23,840 --> 02:11:26,680
 Good! That's two!
 
-1825
+1859
 02:11:27,400 --> 02:11:29,379
 Ready? I'll show you!
 
-1826
+1860
 02:11:29,379 --> 02:11:31,912
 He stopped it with one hand!
 
-1827
+1861
 02:11:31,912 --> 02:11:33,020
 Now, then…
 
-1828
+1862
 02:11:33,495 --> 02:11:35,295
 [Shouting]
 
-1829
+1863
 02:11:41,440 --> 02:11:43,104
 Time to hit back!
 
-1830
+1864
 02:11:43,104 --> 02:11:45,480
 Fast! So powerful! No way!
 
-1831
+1865
 02:11:53,360 --> 02:11:57,360
 Catch it? Can't! I'll die!
 
-1832
+1866
 02:11:57,360 --> 02:11:59,760
 White Goreinu!
 
-1833
+1867
 02:12:08,639 --> 02:12:11,660
 His Nen beast got blown to pieces!
 
-1834
+1868
 02:12:11,660 --> 02:12:15,079
 So he can switch places with his beast.
 
-1835
+1869
 02:12:17,800 --> 02:12:20,600
 The one who's
 out is Goreinu's beast, right?
 
-1836
+1870
 02:12:20,600 --> 02:12:25,559
 Yes. But for Goreinu himself to return
 to the infield, he'll need to call “Back.”
 
-1837
+1871
 02:12:25,559 --> 02:12:26,559
 Damn!
 
-1838
+1872
 02:12:26,559 --> 02:12:29,559
 Here comes the next one! Pass!
 
-1839
+1873
 02:12:33,101 --> 02:12:34,840
 [Music]
 
-1840
+1874
 02:12:34,840 --> 02:12:37,143
 What?! A high-speed pass!
 
-1841
+1875
 02:12:37,143 --> 02:12:40,160
 Too fast! I can't follow the ball!
 
-1842
+1876
 02:12:42,880 --> 02:12:45,000
 Keep going!
 
-1843
+1877
 02:12:46,856 --> 02:12:48,656
 [Music]
 
-1844
+1878
 02:12:50,119 --> 02:12:52,265
 Get him some first aid!
 
-1845
+1879
 02:12:52,265 --> 02:12:54,570
 I'm fine. Don't touch me.
 
-1846
+1880
 02:12:54,570 --> 02:12:59,259
 Any player too injured
 to continue must leave the game.
 
-1847
+1881
 02:12:59,559 --> 02:13:03,280
 How can we keep hitting them
 without letting them have the ball?
 
-1848
+1882
 02:13:03,280 --> 02:13:07,293
 Of course! Hisoka, the ball!
 
-1849
+1883
 02:13:07,293 --> 02:13:10,679
 Right! With Bungee Gum…
 
-1850
+1884
 02:13:10,679 --> 02:13:12,559
 Here we go.
 
-1851
+1885
 02:13:16,119 --> 02:13:17,716
 Bungee Gum!
 
-1852
+1886
 02:13:17,716 --> 02:13:23,679
 He can pull the ball back
 into his hand after a hit!
 
-1853
+1887
 02:13:26,000 --> 02:13:27,804
 Number Three is out!
 
-1854
+1888
 02:13:27,804 --> 02:13:28,804
 Yes!
 
-1855
+1889
 02:13:28,804 --> 02:13:33,540
 Keep me entertained.
 You won't go down so easily, will you?
 
-1856
+1890
 02:13:34,320 --> 02:13:40,217
 A question. Can you call “Back”
 the instant your last player gets hit?
 
-1857
+1891
 02:13:40,217 --> 02:13:44,679
 No. Even an instant with no
 infielders means defeat.
 
-1858
+1892
 02:13:44,679 --> 02:13:49,799
 Okay. Then I'll save Razor for last.
 
-1859
+1893
 02:13:51,000 --> 02:13:54,440
 Here goes. Bungee Gum!
 
-1860
+1894
 02:13:56,287 --> 02:13:58,087
 [Music]
 
-1861
+1895
 02:14:01,440 --> 02:14:04,407
 What? They merged!
 
-1862
+1896
 02:14:04,407 --> 02:14:07,240
 Is that allowed?!
 
-1863
+1897
 02:14:08,960 --> 02:14:10,018
 Yes.
 
-1864
+1898
 02:14:10,018 --> 02:14:15,840
 We'll have to get it back. To stop this…
 
-1865
+1899
 02:14:17,400 --> 02:14:20,014
 Here it comes, Gon!
 
-1866
+1900
 02:14:20,014 --> 02:14:21,832
 Bring it on!
 
-1867
+1901
 02:14:21,832 --> 02:14:23,632
 [Shouting]
 
-1868
+1902
 02:14:24,000 --> 02:14:26,720
 Run! You'll die!
 
-1869
+1903
 02:14:26,960 --> 02:14:29,440
 Are you okay?!
 
-1870
+1904
 02:14:39,840 --> 02:14:40,912
 Just fine!
 
-1871
+1905
 02:14:40,912 --> 02:14:42,368
 No, you're not!
 
-1872
+1906
 02:14:42,368 --> 02:14:45,815
 My feet slipped. I'll catch it next time.
 
-1873
+1907
 02:14:45,815 --> 02:14:50,258
 The ball lodged in the ceiling
 above Team Gon's court.
 
-1874
+1908
 02:14:50,258 --> 02:14:52,480
 Team Gon gets possession.
 
-1875
+1909
 02:14:52,480 --> 02:14:54,760
 Walls and ceiling count as floor.
 
-1876
+1910
 02:14:54,760 --> 02:14:56,021
 Which means…
 
-1877
+1911
 02:14:56,021 --> 02:14:57,203
 Gon is out!
 
-1878
+1912
 02:14:57,880 --> 02:14:59,703
 I'm calling “Back.”
 
-1879
+1913
 02:14:59,703 --> 02:15:02,239
 There's no stopping him now.
 
-1880
+1914
 02:15:02,239 --> 02:15:08,800
 Fine. But wait until we're
 down to two infielders, okay?
 
-1881
+1915
 02:15:08,920 --> 02:15:10,256
 Play resumes!
 
-1882
+1916
 02:15:10,256 --> 02:15:15,837
 I don't like taking a beating
 without paying it back. Ready, Razor?
 
-1883
+1917
 02:15:15,837 --> 02:15:16,837
 Try me.
 
-1884
+1918
 02:15:16,837 --> 02:15:18,252
 Black Goreinu!
 
-1885
+1919
 02:15:18,252 --> 02:15:22,340
 The black one switches
 places with other people!
 
-1886
+1920
 02:15:29,298 --> 02:15:31,098
 [Music]
 
-1887
+1921
 02:15:35,199 --> 02:15:37,008
 You got me.
 
-1888
+1922
 02:15:37,008 --> 02:15:39,541
 Serves you right!
 
-1889
+1923
 02:15:39,541 --> 02:15:43,280
 Not yet. I'm still in play.
 
-1890
+1924
 02:15:44,364 --> 02:15:46,000
 [Music]
 
-1891
+1925
 02:15:46,000 --> 02:15:50,880
 What?! Why would he pass it back?!
 
-1892
+1926
 02:15:55,040 --> 02:15:58,622
 No rule says I can't pass to an opponent.
 
-1893
+1927
 02:15:58,622 --> 02:16:00,532
 He can't dodge that!
 
-1894
+1928
 02:16:00,532 --> 02:16:07,059
 The Nen beast disappeared when its user
 lost consciousness. Just as I thought.
 
-1895
+1929
 02:16:07,079 --> 02:16:13,178
 That makes it three
 against three in the infield.
 
-1896
+1930
 02:16:13,178 --> 02:16:15,480
 Now, who's next?
 
-1897
+1931
 02:16:17,599 --> 02:16:20,955
 Me? I'll have to dodge…
 
-1898
+1932
 02:16:20,955 --> 02:16:24,808
 It turned at a right angle!
 
-1899
+1933
 02:16:24,808 --> 02:16:26,175
 Hisoka!
 
-1900
+1934
 02:16:26,175 --> 02:16:28,039
 Bungee Gum!
 
-1901
+1935
 02:16:28,040 --> 02:16:32,510
 Thank goodness. Somehow he managed to…
 
-1902
+1936
 02:16:32,510 --> 02:16:34,319
 Bisky is out!
 
-1903
+1937
 02:16:34,319 --> 02:16:35,823
 What?! I dodged it!
 
-1904
+1938
 02:16:35,823 --> 02:16:37,588
 It grazed your clothes.
 
-1905
+1939
 02:16:37,588 --> 02:16:40,399
 Clothes count as part of the body, huh?
 
-1906
+1940
 02:16:40,399 --> 02:16:42,991
 Yeah. Too bad.
 
-1907
+1941
 02:16:42,991 --> 02:16:44,287
 Back!
 
-1908
+1942
 02:16:44,287 --> 02:16:46,159
 You okay?
 
-1909
+1943
 02:16:48,040 --> 02:16:49,205
 Yeah.
 
-1910
+1944
 02:16:49,205 --> 02:16:51,794
 Don't overdo it.
 
-1911
+1945
 02:16:51,794 --> 02:16:52,959
 Yeah.
 
-1912
+1946
 02:16:52,960 --> 02:16:54,381
 One plus one?
 
-1913
+1947
 02:16:54,381 --> 02:16:55,381
 Yeah.
 
-1914
+1948
 02:16:55,381 --> 02:16:59,978
 Hopeless. Okay!
 Take him down even if it kills you!
 
-1915
+1949
 02:16:59,978 --> 02:17:02,319
 I figured something out.
 
-1916
+1950
 02:17:03,120 --> 02:17:07,563
 Once the ball passes through
 an outfielder, it loses a lot of power.
 
-1917
+1951
 02:17:07,563 --> 02:17:11,760
 So if we dodge Razor's direct
 shots, we'll avoid serious damage.
 
-1918
+1952
 02:17:11,760 --> 02:17:14,303
 That wouldn't be a real win!
 
-1919
+1953
 02:17:14,303 --> 02:17:16,369
 Cool your head, idiot!
 
-1920
+1954
 02:17:16,369 --> 02:17:20,581
 Aren't you mad?
 We could've died trying to dodge.
 
-1921
+1955
 02:17:20,581 --> 02:17:23,839
 Of course. Let's beat him completely!
 
-1922
+1956
 02:17:29,760 --> 02:17:35,600
 Killua, stand there. Get low and hold
 the ball steady. I'll do the rest.
 
-1923
+1957
 02:17:35,600 --> 02:17:36,600
 I see!
 
-1924
+1958
 02:17:45,000 --> 02:17:46,948
 First comes rock…
 
-1925
+1959
 02:17:46,948 --> 02:17:49,359
 His aura just shot up!
 
-1926
+1960
 02:17:49,359 --> 02:17:52,268
 Rock, paper… Rock!
 
-1927
+1961
 02:17:52,268 --> 02:17:55,839
 Number Thirteen is out!
 
-1928
+1962
 02:17:55,839 --> 02:18:02,439
 He sent the biggest one
 flying in a single shot!
 
-1929
+1963
 02:18:05,519 --> 02:18:10,699
 No good. That's not enough
 to beat Razor himself. More power…
 
-1930
+1964
 02:18:11,120 --> 02:18:14,599
 All right, one more!
 Give Razor everything you've got!
 
-1931
+1965
 02:18:14,599 --> 02:18:15,599
 Yeah!
 
-1932
+1966
 02:18:15,599 --> 02:18:18,937
 To beat Razor I need more. A lot more!
 
-1933
+1967
 02:18:18,937 --> 02:18:20,447
 You're kidding!
 
-1934
+1968
 02:18:20,447 --> 02:18:24,898
 All that aura into my fist…
 First comes rock! Razor!
 
-1935
+1969
 02:18:39,240 --> 02:18:40,679
 He received it!
 
-1936
+1970
 02:18:40,679 --> 02:18:45,729
 He drew his arms back
 with his whole body to take the force.
 
-1937
+1971
 02:18:45,729 --> 02:18:48,096
 This man really is strong!
 
-1938
+1972
 02:18:48,096 --> 02:18:49,096
 Amazing!
 
-1939
+1973
 02:18:49,096 --> 02:18:50,279
 Bungee Gum!
 
-1940
+1974
 02:18:53,639 --> 02:18:57,299
 No, no. Got to hold on tight to that ball!
 
-1941
+1975
 02:18:57,559 --> 02:19:00,429
 Razor is out! Move to the outfield.
 
-1942
+1976
 02:19:00,429 --> 02:19:01,429
 Back!
 
-1943
+1977
 02:19:01,429 --> 02:19:06,800
 Both sides have used Back.
 Three against two! We've turned it around!
 
-1944
+1978
 02:19:06,800 --> 02:19:09,383
 No. We're the ones on our last legs.
 
-1945
+1979
 02:19:09,383 --> 02:19:13,000
 Then Killua's the only
 unhurt player in the infield?
 
-1946
+1980
 02:19:13,000 --> 02:19:17,935
 The opposite. He's probably
 taken the worst damage of all.
 
-1947
+1981
 02:19:17,935 --> 02:19:23,506
 Killua isn't protecting his hands
 with Nen when Gon hits the ball.
 
-1948
+1982
 02:19:23,506 --> 02:19:25,575
 It'd reduce the power.
 
-1949
+1983
 02:19:25,575 --> 02:19:28,520
 I'm not so good at throwing, but…
 
-1950
+1984
 02:19:34,639 --> 02:19:36,008
 All right!
 
-1951
+1985
 02:19:36,008 --> 02:19:38,355
 That leaves just me.
 
-1952
+1986
 02:19:38,355 --> 02:19:41,679
 Time! Gon, go to the outfield!
 
-1953
+1987
 02:19:42,880 --> 02:19:45,873
 I'll hold the ball. You hit it from there.
 
-1954
+1988
 02:19:45,873 --> 02:19:47,174
 That won't work.
 
-1955
+1989
 02:19:47,174 --> 02:19:48,800
 He'd be running away.
 
-1956
+1990
 02:19:48,800 --> 02:19:49,800
 What?!
 
-1957
+1991
 02:19:49,800 --> 02:19:52,323
 Old man, I'm fine.
 
-1958
+1992
 02:19:52,323 --> 02:19:54,960
 Listen to yourself!
 
-1959
+1993
 02:19:54,960 --> 02:19:59,018
 I can do it. I've got
 one more shot in me, Gon.
 
-1960
+1994
 02:19:59,018 --> 02:20:02,201
 I knew. I knew about Killua's hands.
 
-1961
+1995
 02:20:02,201 --> 02:20:06,100
 I'm sorry, but I'm
 not going to the outfield.
 
-1962
+1996
 02:20:08,332 --> 02:20:10,132
 [Music]
 
-1963
+1997
 02:20:12,479 --> 02:20:17,815
 Killua has to be the one holding
 the ball. It has to be Killua.
 
-1964
+1998
 02:20:17,815 --> 02:20:21,319
 There you go, old man. Go get some rest.
 
-1965
+1999
 02:20:26,920 --> 02:20:28,829
 I'm counting on you.
 
-1966
+2000
 02:20:28,829 --> 02:20:33,600
 But we can't attack until
 we get the ball back from him.
 
-1967
+2001
 02:20:33,600 --> 02:20:37,760
 Of course. Can I talk
 to you two for a second?
 
-1968
+2002
 02:20:40,427 --> 02:20:42,227
 [Music]
 
-1969
+2003
 02:20:44,357 --> 02:20:46,080
 [Laughter]
 
-1970
+2004
 02:20:46,080 --> 02:20:47,805
 Now that's interesting.
 
-1971
+2005
 02:20:47,805 --> 02:20:50,160
 You always come up
 with the craziest ideas!
 
-1972
+2006
 02:20:50,160 --> 02:20:52,480
 I'm counting on you, Killua!
 
-1973
+2007
 02:20:52,480 --> 02:20:53,480
 Right!
 
-1974
+2008
 02:20:57,720 --> 02:21:00,333
 Razor's Nen beasts are disappearing!
 
-1975
+2009
 02:21:00,333 --> 02:21:05,560
 He's taking back the aura he split
 among them. Now we'll see his full power.
 
-1976
+2010
 02:21:05,560 --> 02:21:06,560
 Here goes!
 
-1977
-02:21:06,560 --> 02:21:10,458
-It's been a long time
-since I felt this good!
+2011
+02:21:06,560 --> 02:21:09,499
+I haven't felt this good in ages!
 
-1978
-02:21:10,458 --> 02:21:13,720
-[Razor sings as he prepares to throw]
+2012
+02:21:09,499 --> 02:21:11,405
+♪ High into the sky…
 
-1979
+2013
+02:21:11,405 --> 02:21:14,820
+♪ Take this ball and face my challenge!
+
+2014
 02:21:20,383 --> 02:21:22,183
 [Music]
 
-1980
-02:21:34,680 --> 02:21:37,788
-[The team sings about joining forces]
+2015
+02:21:34,680 --> 02:21:37,224
+♪ Though I can't do it alone
 
-1981
-02:21:37,818 --> 02:21:39,618
+2016
+02:21:37,224 --> 02:21:40,960
+♪ Together, heart
+and body, we can catch it
+
+2017
+02:21:45,272 --> 02:21:46,399
+[Singing]
+
+2018
+02:21:46,399 --> 02:21:49,239
+♪ Hold me steady…
+
+2019
+02:21:49,857 --> 02:21:51,657
 [Music]
 
-1982
+2020
+02:22:01,319 --> 02:22:04,339
+♪ Whatever the force, we're ready!
+
+2021
 02:22:18,023 --> 02:22:19,823
 [Shouting]
 
-1983
+2022
 02:22:21,298 --> 02:22:23,098
 [Music]
 
-1984
+2023
 02:22:28,280 --> 02:22:32,200
 They caught it!
 
-1985
+2024
 02:22:32,200 --> 02:22:38,800
 I'm impressed. Come on, then. I'll
 catch it and take them out one by one.
 
-1986
+2025
 02:22:39,520 --> 02:22:45,088
 More power… more!
 Killua, I'm going all out!
 
-1987
+2026
 02:22:45,088 --> 02:22:51,120
 You'd better!
 Hold back and I'll knock you flat!
 
-1988
+2027
 02:22:51,120 --> 02:22:57,011
 So that last one wasn't his limit?
 Ging, you should be proud.
 
-1989
+2028
 02:22:57,011 --> 02:22:59,640
 He's your son, all right.
 
-1990
+2029
 02:23:02,160 --> 02:23:05,340
 First comes rock! Rock, paper… Rock!
 
-1991
+2030
 02:23:10,424 --> 02:23:12,224
 [Shouting]
 
-1992
+2031
 02:23:12,920 --> 02:23:13,920
 Dodge!
 
-1993
+2032
 02:23:13,920 --> 02:23:18,223
 No, he won't dodge.
 That's not how he wants to win.
 
-1994
+2033
 02:23:18,223 --> 02:23:22,447
 He's out cold! He used
 every last bit of strength.
 
-1995
+2034
 02:23:22,447 --> 02:23:26,280
 Bungee Gum!
 The recoil of the rubber! Hisoka!
 
-1996
+2035
 02:23:26,319 --> 02:23:28,298
 A perfect win, right?
 
-1997
+2036
 02:23:28,298 --> 02:23:30,119
 Interesting gamble!
 
-1998
+2037
 02:23:32,694 --> 02:23:34,494
 [Shouting]
 
-1999
+2038
 02:23:36,600 --> 02:23:37,600
 It won't come off!
 
-2000
+2039
 02:23:37,600 --> 02:23:42,140
 Bungee Gum has the properties
 of both rubber and gum.
 
-2001
+2040
 02:23:43,829 --> 02:23:45,629
 [Shouting]
 
-2002
+2041
 02:23:47,760 --> 02:23:51,096
 Out of bounds while touching the ball!
 
-2003
+2042
 02:23:51,096 --> 02:23:53,320
 You guys are incredible!
 
-2004
+2043
 02:23:55,800 --> 02:23:57,492
 Are you okay, Gon?
 
-2005
+2044
 02:23:57,492 --> 02:23:58,492
 Huh?
 
-2006
+2045
 02:23:58,492 --> 02:24:00,799
 Hisoka finished it for us.
 
-2007
+2046
 02:24:00,799 --> 02:24:01,799
 I see.
 
-2008
+2047
 02:24:01,799 --> 02:24:04,720
 It took all of us. A team victory.
 
-2009
+2048
 02:24:07,960 --> 02:24:11,460
 Those words sound funny coming from you.
 
-2010
+2049
 02:24:11,490 --> 02:24:13,290
 [Laughter]
 
-2011
+2050
 02:24:18,760 --> 02:24:22,901
 You beat us.
 We'll leave the island as promised.
 
-2012
+2051
 02:24:22,901 --> 02:24:27,360
 Before we go, I'll answer
 your questions about Ging.
 
-2013
+2052
 02:24:31,640 --> 02:24:33,000
 Is Ging here?
 
-2014
+2053
 02:24:33,000 --> 02:24:37,960
 He's not on Greed Island.
 I don't know where he is either.
 
-2015
+2054
 02:24:40,240 --> 02:24:43,200
 I figured as much.
 
-2016
+2055
 02:24:43,800 --> 02:24:50,400
 But if you'd like a story
 from the past… I'm on death row too.
 
-2017
+2056
 02:24:52,040 --> 02:24:58,640
 All it takes is one person
 in the whole world who believes in you.
 
-2018
+2057
 02:24:58,640 --> 02:25:02,279
 Just one person can save you.
 
-2019
+2058
 02:25:02,279 --> 02:25:05,240
 Ging taught me that.
 
-2020
+2059
 02:25:05,240 --> 02:25:10,889
 So I believed in your strength,
 just like Ging does.
 
-2021
+2060
 02:25:10,889 --> 02:25:14,319
 I threw with everything I had.
 
-2022
+2061
 02:25:14,319 --> 02:25:20,520
 I wouldn't have stood
 a chance without everyone else!
 
-2023
+2062
 02:25:21,479 --> 02:25:25,639
 That was some fine teamwork.
 
-2024
+2063
 02:25:25,760 --> 02:25:30,223
 Gon. Make sure you find Ging.
 
-2025
+2064
 02:25:30,223 --> 02:25:31,440
 Yeah!
 
-2026
+2065
 02:25:45,660 --> 02:25:47,460
 [Music]
 
-2027
+2066
 02:25:51,240 --> 02:25:55,929
 Number 2, Patch of Shore! Got it! Book!
 
-2028
+2067
 02:25:55,929 --> 02:26:01,600
 Let's use Clone to make
 three copies right away.
 
-2029
+2068
 02:26:01,600 --> 02:26:04,600
 A copy's fine for us.
 
-2030
+2069
 02:26:08,600 --> 02:26:11,213
 Leaving already, Hisoka?
 
-2031
+2070
 02:26:11,213 --> 02:26:12,800
 That was fun.
 
-2032
+2071
 02:26:12,800 --> 02:26:17,240
 If anything comes up, use Contact.
 
-2033
+2072
 02:26:17,240 --> 02:26:23,840
 I'll fly right over
 with Accompany or Magnetic Force.
 
-2034
+2073
 02:26:23,840 --> 02:26:24,840
 Bye!
 
-2035
+2074
 02:26:25,880 --> 02:26:30,436
 Hey. We never used Magnetic
 Force in front of Hisoka, did we?
 
-2036
+2075
 02:26:30,436 --> 02:26:33,240
 He knew about spell cards all along!
 
-2037
+2076
 02:26:33,240 --> 02:26:36,320
 That lying bastard.
 
-2038
+2077
 02:26:36,520 --> 02:26:41,619
 Another player has used Contact on you.
 
-2039
+2078
 02:26:41,619 --> 02:26:43,279
 Who is it?
 
-2040
+2079
 02:26:44,760 --> 02:26:47,996
 Long time no see. Recognize my voice?
 
-2041
+2080
 02:26:47,996 --> 02:26:48,996
 Genthru.
 
-2042
+2081
 02:26:48,996 --> 02:26:53,180
 How nice. You remembered.
 First, congratulations.
 
-2043
+2082
 02:26:56,600 --> 02:26:57,912
 What for?
 
-2044
+2083
 02:26:57,912 --> 02:27:03,360
 You got Patch of Shore,
 didn't you? Here's a deal.
 
-2045
+2084
 02:27:03,360 --> 02:27:08,000
 Give it to me and I guarantee your safety.
 
-2046
+2085
 02:27:08,000 --> 02:27:09,437
 Go to hell!
 
-2047
+2086
 02:27:09,437 --> 02:27:10,491
 Cancel!
 
-2048
+2087
 02:27:10,491 --> 02:27:12,023
 Who are you?
 
-2049
+2088
 02:27:12,023 --> 02:27:15,279
 Gon Freecss. I'll take you on!
 
-2050
+2089
 02:27:15,439 --> 02:27:20,053
 The three kids?
 I hear you have Wild Luck Alexandrite.
 
-2051
+2090
 02:27:20,053 --> 02:27:22,678
 You're next after Tsezguerra.
 
-2052
+2091
 02:27:22,678 --> 02:27:26,178
 Or would you like to bring it to me now?
 
-2053
+2092
 02:27:29,600 --> 02:27:34,994
 You come here!
 I'll fight you! I've got Patch of…
 
-2054
+2093
 02:27:34,994 --> 02:27:37,640
 It's okay. He hung up.
 
-2055
+2094
 02:27:37,960 --> 02:27:44,560
 But Gon, that was foolish. You let your
 temper endanger your teammates' lives.
 
-2056
+2095
 02:27:44,560 --> 02:27:46,600
 I'm sorry.
 
-2057
+2096
 02:27:46,600 --> 02:27:49,323
 They don't know how strong you are.
 
-2058
+2097
 02:27:49,323 --> 02:27:52,675
 That's why they assume
 we have the original.
 
-2059
+2098
 02:27:52,675 --> 02:27:54,840
 They're after the original?
 
-2060
+2099
 02:27:54,840 --> 02:27:56,120
 Yes.
 
-2061
+2100
 02:27:56,520 --> 02:27:59,888
 Three weeks. We'll buy
 you as much time as we can.
 
-2062
+2101
 02:27:59,888 --> 02:28:04,192
 Heal up in the meantime.
 You're the only ones who stand a chance.
 
-2063
+2102
 02:28:04,192 --> 02:28:09,120
 If we can keep outrunning their Accompany
 spells, we should gain some time.
 
-2064
+2103
 02:28:09,120 --> 02:28:13,039
 Work out exactly what conditions
 would let you beat Genthru.
 
-2065
+2104
 02:28:13,039 --> 02:28:16,040
 Then prepare to lure
 him into that situation.
 
-2066
+2105
 02:28:16,040 --> 02:28:17,040
 Got it.
 
-2067
+2106
 02:28:17,040 --> 02:28:18,205
 See you.
 
-2068
+2107
 02:28:18,205 --> 02:28:19,759
 Three weeks…
 
-2069
+2108
 02:28:19,759 --> 02:28:26,359
 Not long. Killua, focus your Nen
 on healing. Gon, you'll train with me.
 
-2070
+2109
 02:28:29,200 --> 02:28:30,720
 Right!
 
-2071
+2110
 02:28:30,723 --> 02:28:32,523
 [Music]
 
-2072
+2111
 02:28:48,720 --> 02:28:49,720
 Brought him.
 
-2073
+2112
 02:28:49,720 --> 02:28:51,445
 Where are your friends?
 
-2074
+2113
 02:28:51,445 --> 02:28:54,424
 Machi attached a Nen
 thread to the exorcist.
 
-2075
+2114
 02:28:54,424 --> 02:28:56,720
 She's watching him with Nobunaga.
 
-2076
+2115
 02:28:56,720 --> 02:29:02,844
 Negotiations are up to you.
 Just get the exorcist to say yes.
 
-2077
+2116
 02:29:02,844 --> 02:29:03,880
 I know.
 
-2078
+2117
 02:29:03,880 --> 02:29:09,720
 Otherwise I'll never get to fight Chrollo.
 
-2079
+2118
 02:29:10,678 --> 02:29:12,478
 [Laughter]
 
-2080
+2119
 02:29:15,560 --> 02:29:18,889
 How did you find him?
 
-2081
+2120
 02:29:18,889 --> 02:29:23,017
 As if we'd tell you, idiot!
 
-2082
+2121
 02:29:23,017 --> 02:29:25,280
 Let me guess.
 
-2083
+2122
 02:29:29,040 --> 02:29:33,174
 You, hiding in the shadows.
 Was it your ability?
 
-2084
+2123
 02:29:33,174 --> 02:29:35,480
 What are you, a monster?!
 
-2085
+2124
 02:29:36,479 --> 02:29:43,079
 I just finished a delightful fight.
 My senses are unusually sharp.
 
-2086
+2125
 02:29:43,079 --> 02:29:46,960
 Was my Zetsu that bad?
 
-2087
+2126
 02:29:46,960 --> 02:29:49,240
 No. It was perfect.
 
-2088
+2127
 02:29:49,240 --> 02:29:53,024
 This is our new Number Four, Kalluto.
 
-2089
+2128
 02:29:53,024 --> 02:29:56,439
 Yes, I found him with my ability.
 
-2090
+2129
 02:29:56,439 --> 02:30:00,088
 Hmm. You look promising too.
 
-2091
+2130
 02:30:00,088 --> 02:30:04,080
 Watch yourself. He's not picky.
 
-2092
+2131
 02:30:04,080 --> 02:30:07,816
 Hisoka, make sure you pull it off.
 
-2093
+2132
 02:30:07,816 --> 02:30:12,732
 You keep saying that.
 I will. For my own sake.
 
-2094
+2133
 02:30:12,732 --> 02:30:16,960
 Do you really intend to fight the boss?
 
-2095
+2134
 02:30:17,520 --> 02:30:23,880
 Of course. What will
 you do if I kill Chrollo?
 
-2096
+2135
 02:30:23,880 --> 02:30:28,840
 Impossible. But I'll answer anyway.
 
-2097
+2136
 02:30:29,520 --> 02:30:36,120
 I'll hunt you down to the ends
 of the earth and kill you myself.
 
-2098
+2137
 02:30:36,120 --> 02:30:40,000
 I like that! Well, I'm off. Bye!
 
-2099
+2138
 02:30:45,654 --> 02:30:47,454
 [Music]
 
-2100
+2139
 02:30:54,160 --> 02:30:55,728
 How are your hands?
 
-2101
+2140
 02:30:55,728 --> 02:31:00,160
 Moving them even a millimeter
 hurts. No sign of recovery yet.
 
-2102
+2141
 02:31:00,160 --> 02:31:01,160
 I see.
 
-2103
+2142
 02:31:01,160 --> 02:31:04,760
 How's Gon doing?
 Looks like he's struggling.
 
-2104
+2143
 02:31:05,080 --> 02:31:09,560
 If he can't learn it,
 he'll have wasted three weeks.
 
-2105
+2144
 02:31:09,560 --> 02:31:13,000
 But anything less won't do as a weapon.
 
-2106
+2145
 02:31:13,000 --> 02:31:14,000
 Right.
 
-2107
+2146
 02:31:14,000 --> 02:31:15,186
 How about you?
 
-2108
+2147
 02:31:15,186 --> 02:31:19,800
 Got the items we need. Just the
 final preparations left. Oh, yeah!
 
-2109
+2148
 02:31:19,800 --> 02:31:20,800
 What?
 
-2110
+2149
 02:31:20,800 --> 02:31:25,058
 Bisky, what's your ability?
 I could plan better if I knew.
 
-2111
+2150
 02:31:25,058 --> 02:31:28,560
 My ability? Meet Cookie,
 my magical beautician!
 
-2112
+2151
 02:31:28,560 --> 02:31:30,690
 Her massages are pure bliss!
 
-2113
+2152
 02:31:30,690 --> 02:31:35,417
 She melts away excess fat and sends
 your body and mind to paradise.
 
-2114
+2153
 02:31:35,417 --> 02:31:39,279
 Constipation, stiff shoulders,
 all your troubles gone!
 
-2115
+2154
 02:31:39,279 --> 02:31:42,080
 Are you kidding me?!
 That's completely useless!
 
-2116
+2155
 02:31:42,080 --> 02:31:48,520
 What are you talking about? There's
 no handier ability in the world! Right?
 
-2117
+2156
 02:31:48,520 --> 02:31:49,520
 Mm-hmm.
 
-2118
+2157
 02:31:50,040 --> 02:31:53,955
 Another player has used Contact on you.
 
-2119
+2158
 02:31:53,955 --> 02:31:55,503
 It's Goreinu.
 
-2120
+2159
 02:31:55,503 --> 02:31:56,960
 How'd it go?
 
-2121
+2160
 02:31:56,960 --> 02:32:00,212
 First off, Tsezguerra's
 group isn't coming back.
 
-2122
+2161
 02:32:00,212 --> 02:32:01,212
 Why?
 
-2123
+2162
 02:32:01,212 --> 02:32:04,339
 Genthru's team is watching
 the starting point.
 
-2124
+2163
 02:32:04,339 --> 02:32:07,966
 At the end of the chase,
 Tsezguerra's team used Leave.
 
-2125
+2164
 02:32:07,966 --> 02:32:11,279
 They won't come back
 until I send word it's safe.
 
-2126
+2165
 02:32:11,279 --> 02:32:13,275
 Have they figured it out?
 
-2127
+2166
 02:32:13,275 --> 02:32:17,268
 No. I doubt they know
 you're preparing to ambush them.
 
-2128
+2167
 02:32:17,268 --> 02:32:20,159
 They probably think Tsezguerra's quit.
 
-2129
+2168
 02:32:20,159 --> 02:32:21,880
 What about his cards?
 
-2130
+2169
 02:32:21,880 --> 02:32:26,934
 I'm holding the important ones. About
 a third have been swapped out for fakes.
 
-2131
+2170
 02:32:26,934 --> 02:32:29,399
 I'm the one with the real set of 96.
 
-2132
+2171
 02:32:29,399 --> 02:32:30,909
 Thank goodness!
 
-2133
+2172
 02:32:30,909 --> 02:32:33,691
 That's why I want this to work.
 
-2134
+2173
 02:32:33,691 --> 02:32:38,699
 Sorry, but as things stand,
 I can't help you fight Genthru.
 
-2135
+2174
 02:32:39,479 --> 02:32:43,647
 We know. You've already
 given us time to prepare.
 
-2136
+2175
 02:32:43,647 --> 02:32:49,859
 Once they give up waiting for Tsezguerra,
 they'll come after you. Be ready.
 
-2137
+2176
 02:32:49,859 --> 02:32:50,859
 Got it.
 
-2138
+2177
 02:32:51,479 --> 02:32:52,582
 Stay safe.
 
-2139
+2178
 02:32:52,582 --> 02:32:53,582
 You too.
 
-2140
+2179
 02:32:53,582 --> 02:32:55,552
 The showdown's close.
 
-2141
+2180
 02:32:55,552 --> 02:33:00,438
 We still haven't had enough
 time, but we'll have to do it.
 
-2142
+2181
 02:33:04,399 --> 02:33:07,839
 The rest is up to you.
 
-2143
+2182
 02:33:13,686 --> 02:33:15,486
 [Music]
 
-2144
+2183
 02:33:30,960 --> 02:33:34,308
 Accompany on! To Gon!
 
-2145
+2184
 02:33:34,308 --> 02:33:37,120
 What do you want?
 
-2146
+2185
 02:33:41,800 --> 02:33:43,879
 We're here to make a deal.
 
-2147
+2186
 02:33:43,879 --> 02:33:44,879
 A deal?
 
-2148
+2187
 02:33:44,879 --> 02:33:50,076
 We'll beat the game for all of us
 and split the reward. Not bad, right?
 
-2149
+2188
 02:33:50,076 --> 02:33:51,600
 I don't trust you.
 
-2150
+2189
 02:33:51,600 --> 02:33:57,257
 We've had a change of heart.
 Tsezguerra's already outside the game.
 
-2151
+2190
 02:33:57,257 --> 02:34:01,320
 That doesn't prove
 you reached a deal with him.
 
-2152
+2191
 02:34:02,200 --> 02:34:08,677
 True enough. So, what's
 it going to be? Want to die?
 
-2153
+2192
 02:34:08,677 --> 02:34:11,800
 There's your true face.
 
-2154
+2193
 02:34:11,800 --> 02:34:16,525
 Shut up and hand over
 the cards or I'll kill you!
 
-2155
+2194
 02:34:16,525 --> 02:34:19,200
 Accompany on! To Soufrabi!
 
-2156
+2195
 02:34:22,040 --> 02:34:25,360
 Now what's your plan?
 
-2157
+2196
 02:34:25,360 --> 02:34:28,680
 Accompany on! To Gon!
 
-2158
+2197
 02:34:33,960 --> 02:34:37,532
 Return on! To Masadora!
 
-2159
+2198
 02:34:37,532 --> 02:34:40,840
 Accompany on! To Gon!
 
-2160
+2199
 02:34:50,627 --> 02:34:52,427
 [Music]
 
-2161
+2200
 02:34:53,920 --> 02:34:55,720
 Game of tag over already?
 
-2162
+2201
 02:34:55,720 --> 02:34:56,770
 They found us!
 
-2163
+2202
 02:34:56,770 --> 02:34:58,840
 Give up and hand over the cards.
 
-2164
+2203
 02:34:58,840 --> 02:35:02,742
 No way! I'd rather fight!
 
-2165
+2204
 02:35:02,742 --> 02:35:04,760
 Bisky, run!
 
-2166
+2205
 02:35:06,600 --> 02:35:07,743
 But…
 
-2167
+2206
 02:35:07,743 --> 02:35:09,457
 Just go!
 
-2168
+2207
 02:35:09,457 --> 02:35:13,028
 Don't let her escape!
 
-2169
+2208
 02:35:13,028 --> 02:35:14,599
 Killua!
 
-2170
+2209
 02:35:14,800 --> 02:35:16,439
 You're fighting me.
 
-2171
+2210
 02:35:16,439 --> 02:35:22,813
 My hands are fine.
 I'm counting on you, Gon!
 
-2172
+2211
 02:35:22,813 --> 02:35:24,672
 Over here!
 
-2173
+2212
 02:35:24,672 --> 02:35:26,398
 Why, you…
 
-2174
+2213
 02:35:26,479 --> 02:35:29,582
 You know I'm the Bomber, don't you?
 
-2175
+2214
 02:35:29,582 --> 02:35:31,412
 Tsezguerra told me.
 
-2176
+2215
 02:35:31,412 --> 02:35:37,459
 And who told you about my abilities?
 Very few people know them and live.
 
-2177
+2216
 02:35:40,800 --> 02:35:44,638
 I hate taking things by force
 without giving someone a say.
 
-2178
+2217
 02:35:44,638 --> 02:35:49,024
 Promise me this. First to surrender
 gives the other all their cards.
 
-2179
+2218
 02:35:49,024 --> 02:35:51,399
 You're in no position to set terms.
 
-2180
+2219
 02:35:51,399 --> 02:35:56,818
 This is my last offer.
 No promise, no book. Even if you kill me.
 
-2181
+2220
 02:35:56,818 --> 02:36:01,599
 You're crazy too, kid.
 In a different way from me. Fine.
 
-2182
+2221
 02:36:06,200 --> 02:36:10,895
 You have Patch of Shore
 and Wild Luck Alexandrite, right?
 
-2183
+2222
 02:36:10,895 --> 02:36:11,895
 Yeah.
 
-2184
+2223
 02:36:11,895 --> 02:36:13,127
 Good enough.
 
-2185
+2224
 02:36:13,127 --> 02:36:16,360
 He saw through my guard in an instant!
 
-2186
+2225
 02:36:18,080 --> 02:36:21,263
 That's the difference in experience.
 
-2187
+2226
 02:36:21,263 --> 02:36:25,640
 Nice combination.
 Still a work in progress, though.
 
-2188
+2227
 02:36:31,640 --> 02:36:33,440
 [Battle cry]
 
-2189
+2228
 02:36:40,760 --> 02:36:43,940
 What's wrong? All you can do is run?
 
-2190
+2229
 02:36:46,563 --> 02:36:47,880
 [Laughter]
 
-2191
+2230
 02:36:47,880 --> 02:36:51,541
 Why split up? Well, a one-on-one suits me.
 
-2192
+2231
 02:36:51,541 --> 02:36:56,793
 He's strong. I'm better
 physically and in hand-to-hand combat,
 
-2193
+2232
 02:36:56,793 --> 02:36:59,340
 but he's got much more aura.
 
-2194
+2233
 02:37:02,960 --> 02:37:09,203
 That makes him a good test
 subject. No room for mistakes.
 
-2195
+2234
 02:37:09,203 --> 02:37:10,840
 Rhythm Echo!
 
-2196
+2235
 02:37:15,760 --> 02:37:18,000
 Damn! There!
 
-2197
+2236
 02:37:18,359 --> 02:37:22,639
 Wrong! Experiment number one.
 
-2198
+2237
 02:37:27,800 --> 02:37:32,880
 Not enough to knock him out.
 But I can stop him for a few seconds.
 
-2199
+2238
 02:37:32,880 --> 02:37:35,221
 You little brat!
 
-2200
+2239
 02:37:35,221 --> 02:37:39,319
 Next up, experiment number two…
 
-2201
+2240
 02:37:40,273 --> 02:37:42,073
 [Shouting]
 
-2202
+2241
 02:37:42,600 --> 02:37:44,319
 Quicker than I expected!
 
-2203
+2242
 02:37:44,319 --> 02:37:45,385
 Book!
 
-2204
+2243
 02:37:45,385 --> 02:37:47,399
 Accompany on…
 
-2205
+2244
 02:37:47,399 --> 02:37:48,584
 What?!
 
-2206
+2245
 02:37:48,584 --> 02:37:50,479
 To Soufrabi!
 
-2207
+2246
 02:37:58,800 --> 02:38:02,700
 No friends waiting
 in ambush. I don't get it.
 
-2208
+2247
 02:38:04,509 --> 02:38:06,309
 [Laughter]
 
-2209
+2248
 02:38:07,720 --> 02:38:11,985
 Why go to all
 this trouble to get me alone?
 
-2210
+2249
 02:38:11,985 --> 02:38:16,160
 It'd be a nuisance if you called for help.
 
-2211
+2250
 02:38:18,040 --> 02:38:24,640
 Oh, you're slow. Don't you get it?
 I'm stronger than you!
 
-2212
+2251
 02:38:24,640 --> 02:38:27,080
 Huh?!
 
-2213
+2252
 02:38:27,520 --> 02:38:29,320
 [Fighting]
 
-2214
+2253
 02:38:40,439 --> 02:38:45,939
 Your punches are light.
 You can't beat me like that, little girl.
 
-2215
+2254
 02:38:55,640 --> 02:38:59,940
 Sorry, little lady.
 I won't be pulling my punches.
 
-2216
+2255
 02:39:01,495 --> 02:39:03,295
 [Laughter]
 
-2217
+2256
 02:39:04,399 --> 02:39:07,979
 You took the words right out of my mouth.
 
-2218
+2257
 02:39:08,600 --> 02:39:12,663
 I always let them get
 one hit in as a souvenir.
 
-2219
+2258
 02:39:12,663 --> 02:39:17,920
 I can't hold back very well
 in this form. I usually kill them.
 
-2220
+2259
 02:39:30,479 --> 02:39:33,899
 Still alive? My, you really are strong!
 
-2221
+2260
 02:39:34,840 --> 02:39:37,657
 Why hide such strength?
 
-2222
+2261
 02:39:37,657 --> 02:39:42,560
 You keep your trump
 card hidden, don't you?
 
-2223
+2262
 02:39:42,560 --> 02:39:49,100
 Besides, I hate my real appearance.
 Far too bulky to be cute. Don't you think?
 
-2224
+2263
 02:39:52,585 --> 02:39:54,385
 [Music]
 
-2225
+2264
 02:39:57,319 --> 02:40:00,319
 Quit darting around, you little…!
 
-2226
+2265
 02:40:04,375 --> 02:40:06,175
 [Shouting]
 
-2227
+2266
 02:40:08,880 --> 02:40:12,224
 It knocked down a huge tree! A yo-yo?!
 
-2228
+2267
 02:40:12,224 --> 02:40:17,000
 Special alloy, custom-made
 by my brother. Packs a punch!
 
-2229
+2268
 02:40:22,439 --> 02:40:27,373
 The weight and centrifugal
 force give it incredible power.
 
-2230
+2269
 02:40:27,373 --> 02:40:32,625
 If I can just get that yo-yo
 away from him… There's my chance!
 
-2231
+2270
 02:40:32,625 --> 02:40:33,659
 Too easy!
 
-2232
+2271
 02:40:38,436 --> 02:40:40,236
 [Shouting]
 
-2233
+2272
 02:40:50,000 --> 02:40:52,948
 Didn't I mention I have two yo-yos?
 
-2234
+2273
 02:40:52,948 --> 02:40:55,291
 Was that attack calculated?
 
-2235
+2274
 02:40:55,291 --> 02:40:58,239
 Still conscious? Man, you're tough.
 
-2236
+2275
 02:40:58,240 --> 02:40:59,240
 Answer me!
 
-2237
+2276
 02:40:59,240 --> 02:41:03,093
 When you kick, you raise your guard
 on the opposite side of your head.
 
-2238
+2277
 02:41:03,093 --> 02:41:04,818
 Gives you a blind spot.
 
-2239
+2278
 02:41:04,818 --> 02:41:08,359
 You used that blind spot to pull
 out the other yo-yo and attack?
 
-2240
+2279
 02:41:08,359 --> 02:41:09,359
 Yeah.
 
-2241
+2280
 02:41:09,359 --> 02:41:14,971
 Even my defensive habits?
 Separating me from my friends? All traps?!
 
-2242
+2281
 02:41:14,971 --> 02:41:19,180
 So many traps in such
 a short fight… Unbelievable!
 
-2243
+2282
 02:41:19,180 --> 02:41:22,999
 Are you kidding?
 Every move I make is a trap.
 
-2244
+2283
 02:41:28,040 --> 02:41:33,040
 Experiment over. Both methods work!
 
-2245
+2284
 02:41:34,760 --> 02:41:38,120
 Offense is the best
 defense. Keep attacking!
 
-2246
+2285
 02:41:38,120 --> 02:41:42,173
 He's got far more
 experience and aura than you.
 
-2247
+2286
 02:41:42,173 --> 02:41:45,749
 Ordinary attacks probably won't hurt him.
 
-2248
+2287
 02:41:45,749 --> 02:41:47,180
 Attack anyway.
 
-2249
+2288
 02:41:47,240 --> 02:41:51,130
 Because he's going to beat you up.
 
-2250
+2289
 02:41:51,130 --> 02:41:55,840
 Tell me who explained my abilities to you!
 
-2251
+2290
 02:41:57,760 --> 02:42:01,886
 The bigger the difference
 in strength, the better.
 
-2252
+2291
 02:42:01,886 --> 02:42:04,560
 Running away will look natural.
 
-2253
+2292
 02:42:04,560 --> 02:42:05,560
 Fine.
 
-2254
+2293
 02:42:05,560 --> 02:42:10,655
 My point is, I won't waste
 my abilities on the likes of you.
 
-2255
+2294
 02:42:10,655 --> 02:42:15,113
 Once he's made that gap
 in strength painfully clear,
 
-2256
+2295
 02:42:15,113 --> 02:42:17,899
 start luring him into the trap.
 
-2257
+2296
 02:42:18,439 --> 02:42:25,039
 Okay… is what I should say, but I'm sick
 of taking hits without giving any back!
 
-2258
+2297
 02:42:25,039 --> 02:42:30,600
 You want a little pain, huh?
 
-2259
+2298
 02:42:30,800 --> 02:42:35,011
 I'll make you use it.
 Then we'll follow the plan.
 
-2260
+2299
 02:42:35,011 --> 02:42:36,680
 I'm not using it.
 
-2261
+2300
 02:42:42,160 --> 02:42:45,328
 Why not admit it? You can't win.
 
-2262
+2301
 02:42:45,328 --> 02:42:49,640
 I'm nowhere near giving up.
 Come on, Genthru!
 
-2263
+2302
 02:42:57,319 --> 02:43:03,919
 I had this all wrong. It's your spirit
 I have to break, not your body.
 
-2264
+2303
 02:43:07,240 --> 02:43:11,640
 I take it back. You're strong.
 
-2265
+2304
 02:43:14,200 --> 02:43:18,000
 I'll show you my ability.
 
-2266
+2305
 02:43:21,399 --> 02:43:26,973
 You'll see just how little all
 your hard work and confidence mean.
 
-2267
+2306
 02:43:26,973 --> 02:43:32,547
 He's concentrating his aura where
 I grab him to boost his defense.
 
-2268
+2307
 02:43:32,547 --> 02:43:35,015
 He's rehearsed this plenty.
 
-2269
+2308
 02:43:35,015 --> 02:43:38,279
 Think that's all it takes to beat me?
 
-2270
+2309
 02:43:54,000 --> 02:43:56,120
 Wrong spot!
 
-2271
+2310
 02:43:59,000 --> 02:44:01,784
 What's wrong? Just a body blow.
 
-2272
+2311
 02:44:01,784 --> 02:44:07,830
 Focus your aura where I grab you
 and your defenses drop everywhere else.
 
-2273
+2312
 02:44:07,830 --> 02:44:09,660
 Worse than useless…
 
-2274
+2313
 02:44:13,319 --> 02:44:16,319
 …all that hard work of yours.
 
-2275
+2314
 02:44:17,920 --> 02:44:21,020
 I'll wipe that smile off your face!
 
-2276
+2315
 02:44:22,279 --> 02:44:25,440
 One more! Go to hell!
 
-2277
+2316
 02:44:25,440 --> 02:44:32,040
 Impossible! That was harder
 than the last one! How could he hit back?
 
-2278
+2317
 02:44:33,319 --> 02:44:35,240
 Just like Bisky said!
 
-2279
+2318
 02:44:35,240 --> 02:44:38,928
 Genthru protects
 his own hand from the blast
 
-2280
+2319
 02:44:38,928 --> 02:44:44,000
 by covering it with more aura
 than he puts into the explosion.
 
-2281
+2320
 02:44:44,000 --> 02:44:48,640
 Sure enough, when he doesn't intend
 to use Little Flower, he doesn't use Gyo.
 
-2282
+2321
 02:44:48,640 --> 02:44:53,258
 Check whether he's using
 Gyo on the hand touching you.
 
-2283
+2322
 02:44:53,258 --> 02:44:57,160
 That'll help you tell
 which attack is coming.
 
-2284
+2323
 02:44:57,560 --> 02:45:04,160
 Clever little brat. Then I'll
 keep my hands like this all the time.
 
-2285
+2324
 02:45:04,160 --> 02:45:07,000
 Both of them.
 
-2286
+2325
 02:45:08,399 --> 02:45:13,522
 But if he so much as looks ready
 to blow you up with both hands,
 
-2287
+2326
 02:45:13,522 --> 02:45:15,405
 that's your red flag.
 
-2288
+2327
 02:45:15,405 --> 02:45:18,720
 Focus entirely on carrying out the plan.
 
-2289
+2328
 02:45:18,720 --> 02:45:23,656
 You can't block every one
 of my Gyo attacks with your own.
 
-2290
+2329
 02:45:23,656 --> 02:45:26,522
 Something's going to take a hit.
 
-2291
+2330
 02:45:26,522 --> 02:45:31,140
 The kind you don't recover from.
 I'd rather stop here.
 
-2292
+2331
 02:45:32,960 --> 02:45:36,621
 You have talent. A future. Another chance.
 
-2293
+2332
 02:45:36,621 --> 02:45:41,715
 Are you really throwing
 that away out of sheer stubbornness?
 
-2294
+2333
 02:45:41,715 --> 02:45:44,660
 Give up already, you little brat!
 
-2295
+2334
 02:45:49,319 --> 02:45:55,214
 Sorry, Killua. Sorry, Bisky.
 Now I've thought of it, I have to try it.
 
-2296
+2335
 02:45:55,214 --> 02:45:58,879
 If that's how you feel, you can surrender!
 
-2297
+2336
 02:46:01,080 --> 02:46:04,025
 Pity. Let me teach you something.
 
-2298
+2337
 02:46:04,025 --> 02:46:08,960
 There are plenty of things
 in this world worse than death.
 
-2299
+2338
 02:46:13,880 --> 02:46:16,677
 Try it if you can!
 
-2300
+2339
 02:46:16,677 --> 02:46:21,000
 Then take this. Little Flower!
 
-2301
+2340
 02:46:27,560 --> 02:46:31,132
 What?! What happened? My head's spinning…
 
-2302
+2341
 02:46:31,132 --> 02:46:32,640
 Did he hit me?!
 
-2303
+2342
 02:46:41,600 --> 02:46:44,483
 First comes rock…
 
-2304
+2343
 02:46:44,483 --> 02:46:46,680
 Move! Dodge!
 
-2305
+2344
 02:46:54,479 --> 02:46:59,169
 No, I fell. That saved me.
 What the hell just happened?
 
-2306
+2345
 02:46:59,169 --> 02:47:00,679
 Wait! I get it!
 
-2307
+2346
 02:47:04,891 --> 02:47:06,399
 [Laughter]
 
-2308
+2347
 02:47:06,399 --> 02:47:09,097
 The kid sacrificed both hands!
 
-2309
+2348
 02:47:09,097 --> 02:47:11,399
 Made you use it, Genthru!
 
-2310
+2349
 02:47:17,720 --> 02:47:23,140
 He abandoned his left hand completely.
 Barely covered his right.
 
-2311
+2350
 02:47:23,140 --> 02:47:27,922
 Put the rest into his foot
 and kicked me under the chin.
 
-2312
+2351
 02:47:27,922 --> 02:47:33,740
 Hurts like hell, but my right hand
 works. Enough doing things my way.
 
-2313
+2352
 02:47:35,960 --> 02:47:37,390
 Now it begins.
 
-2314
+2353
 02:47:37,390 --> 02:47:39,138
 This kid's insane!
 
-2315
+2354
 02:47:39,138 --> 02:47:43,030
 Ready, Genthru?
 Last chance to give up. Book!
 
-2316
+2355
 02:47:43,030 --> 02:47:47,876
 That card changed!
 Paladin's Necklace? What was the card?
 
-2317
+2356
 02:47:47,876 --> 02:47:50,020
 Wait. Here's my chance!
 
-2318
+2357
 02:47:50,050 --> 02:47:51,850
 [Music]
 
-2319
+2358
 02:48:02,200 --> 02:48:08,800
 His binder stays open
 until he says “Book” again.
 
-2320
+2359
 02:48:09,736 --> 02:48:11,040
 [Music]
 
-2321
+2360
 02:48:11,040 --> 02:48:12,440
 Wait!
 
-2322
+2361
 02:48:13,319 --> 02:48:19,919
 Looks like I'll never make
 you surrender. You can have my cards.
 
-2323
+2362
 02:48:19,919 --> 02:48:22,181
 You win. I give up.
 
-2324
+2363
 02:48:22,181 --> 02:48:23,981
 [Music]
 
-2325
+2364
 02:48:24,640 --> 02:48:30,040
 Idiot! Now he can't say “Book” or “Gain.”
 
-2326
+2365
 02:48:30,040 --> 02:48:34,840
 I'll take the cards from his binder!
 
-2327
+2366
 02:48:35,937 --> 02:48:37,640
 [Music]
 
-2328
+2367
 02:48:37,640 --> 02:48:44,240
 That smell… The card was gasoline! A
 minute went by and the item materialized!
 
-2329
+2368
 02:48:45,720 --> 02:48:50,951
 Fine. I can't use Little Flower
 now, but I still have Countdown.
 
-2330
+2369
 02:48:50,951 --> 02:48:55,720
 I'll put a bomb on you and
 explain the ability right away.
 
-2331
+2370
 02:48:55,720 --> 02:48:59,697
 Run while you can!
 If you've got the strength!
 
-2332
+2371
 02:48:59,697 --> 02:49:00,970
 First comes…
 
-2333
+2372
 02:49:00,970 --> 02:49:06,300
 That's it! That tremendous aura
 from before. Keeping me at bay?
 
-2334
+2373
 02:49:07,240 --> 02:49:09,480
 Rock, paper…
 
-2335
+2374
 02:49:09,997 --> 02:49:11,797
 [Music]
 
-2336
+2375
 02:49:12,720 --> 02:49:15,974
 A pitfall! That's why he led me here!
 
-2337
+2376
 02:49:15,974 --> 02:49:17,800
 But he fell in too.
 
-2338
+2377
 02:49:24,640 --> 02:49:26,399
 Where is he?!
 
-2339
+2378
 02:49:26,399 --> 02:49:27,640
 Genthru!
 
-2340
+2379
 02:49:30,399 --> 02:49:34,288
 A side tunnel?! One minute…
 
-2341
+2380
 02:49:34,288 --> 02:49:35,542
 What?!
 
-2342
+2381
 02:49:35,542 --> 02:49:37,342
 [Shouting]
 
-2343
+2382
 02:49:38,162 --> 02:49:39,962
 [Music]
 
-2344
+2383
 02:49:41,760 --> 02:49:44,600
 First comes rock…
 
-2345
+2384
 02:49:46,677 --> 02:49:48,477
 [Music]
 
-2346
+2385
 02:49:49,297 --> 02:49:51,097
 [Shouting]
 
-2347
+2386
 02:49:56,502 --> 02:49:58,302
 [Music]
 
-2348
+2387
 02:50:25,439 --> 02:50:28,039
 Farewell, then.
 
-2349
+2388
 02:50:42,720 --> 02:50:44,869
 Wow! Completely healed!
 
-2350
+2389
 02:50:44,869 --> 02:50:50,680
 But did you really have to use
 Breath of Archangel on those guys too?
 
-2351
+2390
 02:50:51,439 --> 02:50:53,939
 We decided before the fight.
 
-2352
+2391
 02:50:53,939 --> 02:50:59,641
 If we won and got Breath of Archangel,
 we'd heal anyone who was hurt.
 
-2353
+2392
 02:50:59,641 --> 02:51:03,000
 We even had Clone cards ready for that.
 
-2354
+2393
 02:51:03,000 --> 02:51:08,418
 I haven't forgiven Genthru
 for killing so many players.
 
-2355
+2394
 02:51:08,418 --> 02:51:14,479
 It's hard to explain.
 It just seemed right to all three of us.
 
-2356
+2395
 02:51:14,640 --> 02:51:19,016
 Talking to you makes
 me feel like I'm the kid here.
 
-2357
+2396
 02:51:19,016 --> 02:51:22,039
 I hate these guys, but I like you.
 
-2358
+2397
 02:51:22,039 --> 02:51:25,619
 If that's what you want, I can accept it.
 
-2359
+2398
 02:51:27,600 --> 02:51:30,061
 What kind of logic is that?
 
-2360
+2399
 02:51:30,061 --> 02:51:31,648
 It's how I feel!
 
-2361
+2400
 02:51:31,648 --> 02:51:33,553
 Thanks, Mr. Goreinu.
 
-2362
+2401
 02:51:33,553 --> 02:51:37,760
 Besides, I came to give
 you all our cards anyway.
 
-2363
+2402
 02:51:38,200 --> 02:51:39,628
 All of yours?!
 
-2364
+2403
 02:51:39,628 --> 02:51:43,120
 Yes. We all agreed, Tsezguerra included.
 
-2365
+2404
 02:51:47,279 --> 02:51:52,263
 Battera wanted items from Greed
 Island for the woman he loved.
 
-2366
+2405
 02:51:52,263 --> 02:51:56,492
 She was sick. I heard
 she passed away the other day.
 
-2367
+2406
 02:51:56,492 --> 02:52:00,720
 With no reason to keep
 going, he's canceled the job.
 
-2368
+2407
 02:52:00,720 --> 02:52:02,183
 Mr. Battera…
 
-2369
+2408
 02:52:02,183 --> 02:52:07,120
 We'll get 70% of the reward
 as a cancellation fee.
 
-2370
+2409
 02:52:07,120 --> 02:52:11,973
 We've quit the game too.
 I settled for four billion.
 
-2371
+2410
 02:52:11,973 --> 02:52:14,920
 Four billion?! Share a little!
 
-2372
+2411
 02:52:14,920 --> 02:52:19,040
 Of course I'm sharing.
 One billion each for the four of us.
 
-2373
+2412
 02:52:19,040 --> 02:52:20,040
 What?!
 
-2374
+2413
 02:52:20,040 --> 02:52:24,760
 Why so surprised? I got that reward
 because we teamed up, however briefly.
 
-2375
+2414
 02:52:24,760 --> 02:52:27,110
 What a wonderful man you are!
 
-2376
+2415
 02:52:27,110 --> 02:52:29,247
 No, we didn't do anything…
 
-2377
+2416
 02:52:29,247 --> 02:52:33,520
 Don't be ridiculous!
 If you don't want it, I'll take it!
 
-2378
+2417
 02:52:33,520 --> 02:52:34,800
 Shut up, granny!
 
-2379
+2418
 02:52:34,800 --> 02:52:35,800
 What?!
 
-2380
+2419
 02:52:35,800 --> 02:52:37,389
 I said shut up, granny!
 
-2381
+2420
 02:52:37,389 --> 02:52:38,920
 Hey! Back to business!
 
-2382
+2421
 02:52:38,920 --> 02:52:39,920
 Right!
 
-2383
+2422
 02:52:39,920 --> 02:52:43,229
 One condition for giving you the cards.
 
-2384
+2423
 02:52:43,229 --> 02:52:46,846
 You have to be
 the first to clear the game.
 
-2385
+2424
 02:52:46,846 --> 02:52:48,000
 No problem!
 
-2386
+2425
 02:52:48,000 --> 02:52:52,939
 You know what happens when
 you collect 99 different cards?
 
-2387
+2426
 02:52:52,939 --> 02:52:57,480
 Every player's waiting
 to see what we do now. Here's…
 
-2388
+2427
 02:52:58,359 --> 02:53:02,979
 …number 99. Maid Panda.
 Go on. Let's see what happens!
 
-2389
+2428
 02:53:07,960 --> 02:53:13,540
 Attention, players! At this very
 moment, one player has collected…
 
-2390
+2429
 02:53:16,279 --> 02:53:18,079
 [Music]
 
-2391
+2430
 02:53:24,239 --> 02:53:27,000
 …99 different restricted cards!
 
-2392
+2431
 02:53:27,000 --> 02:53:32,680
 To celebrate, we're holding a quiz
 for every player on Greed Island!
 
-2393
+2432
 02:53:32,680 --> 02:53:33,680
 A quiz?!
 
-2394
+2433
 02:53:33,680 --> 02:53:38,419
 The highest scorer wins
 card number 0, Ruler's Blessing.
 
-2395
+2434
 02:53:38,419 --> 02:53:41,500
 Please wait with your binders open.
 
-2396
+2435
 02:53:43,880 --> 02:53:48,540
 I bet you can't answer the questions
 if you just stole all your cards.
 
-2397
+2436
 02:53:48,540 --> 02:53:50,744
 All right! I'm coming in first!
 
-2398
+2437
 02:53:50,744 --> 02:53:52,319
 Loser gets a penalty!
 
-2399
+2438
 02:53:52,319 --> 02:53:53,319
 You're on!
 
-2400
+2439
 02:53:53,319 --> 02:53:57,731
 Look at them, right
 after that fight. Incredible.
 
-2401
+2440
 02:53:57,731 --> 02:54:02,560
 Those two probably enjoyed
 this game more than anyone.
 
-2402
+2441
 02:54:02,560 --> 02:54:04,359
 Give it your all!
 
-2403
+2442
 02:54:04,359 --> 02:54:09,246
 Let the quiz begin. Question one!
 
-2404
+2443
 02:54:09,246 --> 02:54:11,359
 Bring it on!
 
-2405
+2444
 02:54:17,399 --> 02:54:20,399
 I caught the Bomber!
 
-2406
+2445
 02:54:27,279 --> 02:54:33,879
 Those two boys are so much stronger than
 when I met them at the start of the game.
 
-2407
+2446
 02:54:34,439 --> 02:54:38,839
 Fine. Let them have the prize.
 
-2408
+2447
 02:54:40,600 --> 02:54:47,160
 I'll go back to the real world first
 and make a fortune with Nen exorcism.
 
-2409
+2448
 02:54:47,160 --> 02:54:51,560
 Magnetic Force on! To Chrollo!
 
-2410
+2449
 02:54:55,841 --> 02:54:57,641
 [Music]
 
-2411
+2450
 02:54:57,680 --> 02:55:04,280
 Time's up! Our highest
 scorer is the player Gon!
 
-2412
+2451
 02:55:04,280 --> 02:55:05,479
 Yes!
 
-2413
+2452
 02:55:05,479 --> 02:55:06,706
 All 100!
 
-2414
+2453
 02:55:06,706 --> 02:55:10,693
 That means Killua gets the penalty!
 
-2415
+2454
 02:55:10,693 --> 02:55:11,920
 Damn it!
 
-2416
+2455
 02:55:22,399 --> 02:55:24,520
 An invitation from the ruler!
 
-2417
+2456
 02:55:24,520 --> 02:55:27,027
 Come to the castle town of Limeiro?
 
-2418
+2457
 02:55:27,027 --> 02:55:30,048
 We haven't been there.
 Can't use Accompany.
 
-2419
+2458
 02:55:30,048 --> 02:55:31,398
 What about Drift?
 
-2420
+2459
 02:55:31,399 --> 02:55:34,588
 Right! We've visited
 every other town, haven't we?
 
-2421
+2460
 02:55:34,588 --> 02:55:37,599
 I'll try Drift.
 If it works, I'll come get you.
 
-2422
+2461
 02:55:37,599 --> 02:55:39,399
 Then we can use Accompany!
 
-2423
+2462
 02:55:39,399 --> 02:55:42,399
 Here goes. Drift on!
 
-2424
+2463
 02:55:50,160 --> 02:55:54,200
 The castle town of Limeiro!
 
-2425
+2464
 02:55:58,600 --> 02:56:04,800
 Welcome to Greed Island
 Castle. Right this way.
 
-2426
+2465
 02:56:04,800 --> 02:56:05,950
 Wow!
 
-2427
+2466
 02:56:05,950 --> 02:56:08,680
 Well done, Gon.
 
-2428
+2467
 02:56:11,000 --> 02:56:16,720
 As the top scorer, you'll receive
 card number 0, Ruler's Blessing.
 
-2429
+2468
 02:56:16,720 --> 02:56:21,456
 So I've finally cleared the game!
 
-2430
+2469
 02:56:21,456 --> 02:56:26,960
 Yes. I'm List. And… whoa! This is Dwun.
 
-2431
+2470
 02:56:29,800 --> 02:56:35,531
 Hey! Been waiting for you!
 Come in, come in. You're Ging's kid, huh?
 
-2432
+2471
 02:56:35,531 --> 02:56:37,760
 Hold on, let me find it…
 
-2433
+2472
 02:56:37,790 --> 02:56:39,590
 [Laughter]
 
-2434
+2473
 02:56:41,160 --> 02:56:47,380
 Found it! Here you go. Ruler's Blessing,
 your prize for the highest score.
 
-2435
+2474
 02:56:49,399 --> 02:56:50,399
 Thanks!
 
-2436
+2475
 02:56:50,399 --> 02:56:55,919
 Now that you've got all 100,
 there's one more event. Take this too.
 
-2437
+2476
 02:56:57,160 --> 02:56:58,246
 What's this?
 
-2438
+2477
 02:56:58,246 --> 02:57:03,200
 It holds three restricted cards
 you want to take into the real world.
 
-2439
+2478
 02:57:03,200 --> 02:57:05,439
 No duplicate numbers, though.
 
-2440
+2479
 02:57:05,439 --> 02:57:09,179
 Pick any three
 from the 100 in your binder.
 
-2441
+2480
 02:57:09,179 --> 02:57:11,328
 And now for the ending!
 
-2442
+2481
 02:57:11,328 --> 02:57:16,659
 Do you want the regular ending
 or the special one just for you?
 
-2443
+2482
 02:57:18,880 --> 02:57:20,716
 The regular one.
 
-2444
+2483
 02:57:20,716 --> 02:57:22,461
 Oh? Why's that?
 
-2445
+2484
 02:57:22,461 --> 02:57:25,399
 I didn't clear it by myself.
 
-2446
+2485
 02:57:25,399 --> 02:57:31,316
 I can watch the regular
 ending with my friends, right?
 
-2447
+2486
 02:57:31,316 --> 02:57:32,336
 Right…
 
-2448
+2487
 02:57:32,336 --> 02:57:34,478
 Stop teasing him!
 
-2449
+2488
 02:57:34,479 --> 02:57:37,225
 Hey! Wasn't that a little hard?
 
-2450
+2489
 02:57:37,225 --> 02:57:41,384
 Sorry, Gon. There isn't
 a special ending for you.
 
-2451
+2490
 02:57:41,384 --> 02:57:42,640
 There isn't?
 
-2452
+2491
 02:57:42,640 --> 02:57:48,418
 But there's something we're allowed
 to tell you now you've won. About us.
 
-2453
+2492
 02:57:48,418 --> 02:57:52,920
 As you've probably guessed,
 we're friends of your dad's.
 
-2454
+2493
 02:57:52,920 --> 02:57:57,303
 Eleven people made this game,
 Ging and his friends.
 
-2455
+2494
 02:57:57,303 --> 02:58:03,520
 The name Greed Island comes from the
 first letters of all our first names.
 
-2456
+2495
 02:58:03,760 --> 02:58:09,085
 Your father was in charge,
 so we needed a word starting with G.
 
-2457
+2496
 02:58:09,085 --> 02:58:10,992
 We settled on Greed.
 
-2458
+2497
 02:58:10,992 --> 02:58:12,820
 Did you meet Razor?
 
-2459
+2498
 02:58:13,200 --> 02:58:14,200
 Yes!
 
-2460
+2499
 02:58:14,200 --> 02:58:18,113
 He's the R. I'm the L.
 The woman at the entrance
 
-2461
+2500
 02:58:18,113 --> 02:58:23,305
 and the one at the port where
 you leave are twins, Elena and Eta.
 
-2462
+2501
 02:58:23,305 --> 02:58:24,960
 Both start with E.
 
-2463
+2502
 02:58:24,960 --> 02:58:31,560
 So, my name's Dwun.
 Guess what my first initial was.
 
-2464
+2503
 02:58:31,560 --> 02:58:33,400
 W! W!
 
-2465
+2504
 02:58:34,319 --> 02:58:40,919
 A W! But Ging and everyone
 else thought it was a D. So Ging…
 
-2466
+2505
 02:58:43,040 --> 02:58:47,716
 …said, “Drop the W.” A minute later,
 he'd had the name legally changed.
 
-2467
+2506
 02:58:47,716 --> 02:58:51,520
 Can you believe it?
 Just to make the name of a game work!
 
-2468
+2507
 02:58:51,520 --> 02:58:53,066
 Sounds like Ging!
 
-2469
+2508
 02:58:53,066 --> 02:58:58,000
 Now there'll be a parade
 and a party to celebrate your victory.
 
-2470
+2509
 02:58:58,000 --> 02:59:04,240
 Afterward, choose your three reward
 cards with Elena. That concludes the game.
 
-2471
+2510
 02:59:04,240 --> 02:59:05,240
 Okay!
 
-2472
+2511
 02:59:09,840 --> 02:59:11,796
 What about the three cards?
 
-2473
+2512
 02:59:11,796 --> 02:59:14,194
 This is the one I want, of course!
 
-2474
+2513
 02:59:14,194 --> 02:59:15,519
 Gon, decided yet?
 
-2475
+2514
 02:59:15,519 --> 02:59:16,519
 Yeah.
 
-2476
+2515
 02:59:16,520 --> 02:59:18,101
 I was thinking this one…
 
-2477
+2516
 02:59:18,101 --> 02:59:19,795
 Then you'll need this too.
 
-2478
+2517
 02:59:19,795 --> 02:59:20,795
 Will it work?
 
-2479
+2518
 02:59:20,795 --> 02:59:22,207
 It's our only chance.
 
-2480
+2519
 02:59:22,207 --> 02:59:24,239
 Would somebody mind explaining?!
 
-2481
+2520
 02:59:24,239 --> 02:59:27,760
 It's fine. We'll wait
 for you in the real world.
 
-2482
+2521
 02:59:27,760 --> 02:59:28,760
 Hey!
 
-2483
+2522
 02:59:28,760 --> 02:59:31,760
 We're counting on you, Gon!
 
-2484
+2523
 02:59:38,148 --> 02:59:39,948
 [Music]
 
-2485
+2524
 02:59:40,479 --> 02:59:43,538
 Congratulations on clearing the game!
 
-2486
+2525
 02:59:43,538 --> 02:59:47,120
 Gon, you've chosen
 number 2, Patch of Shore,
 
-2487
+2526
 02:59:47,120 --> 02:59:52,419
 number 81, Blue Planet,
 and number 84, Paladin's Necklace.
 
-2488
+2527
 02:59:52,419 --> 02:59:55,239
 Are these your three choices?
 
-2489
+2528
 02:59:55,239 --> 02:59:56,720
 Thank you.
 
-2490
+2529
 02:59:56,720 --> 02:59:59,109
 Um, Miss Elena…
 
-2491
+2530
 02:59:59,109 --> 03:00:00,760
 [Laughter]
 
-2492
+2531
 03:00:00,760 --> 03:00:02,577
 Thank you. Goodbye!
 
-2493
+2532
 03:00:02,577 --> 03:00:03,920
 Welcome back!
 
-2494
+2533
 03:00:12,239 --> 03:00:15,339
 We're back? It feels just the same.
 
-2495
+2534
 03:00:15,479 --> 03:00:18,579
 The island was part
 of the real world too, after all.
 
-2496
+2535
 03:00:18,579 --> 03:00:21,080
 Hey, hey! Hurry up and show me the binder!
 
-2497
+2536
 03:00:21,080 --> 03:00:22,080
 Sure!
 
-2498
+2537
 03:00:22,080 --> 03:00:25,080
 Oh! The Blue Planet of my dreams!
 
-2499
+2538
 03:00:26,720 --> 03:00:28,120
 Gain!
 
-2500
+2539
 03:00:29,239 --> 03:00:30,760
 [Shouting]
 
-2501
+2540
 03:00:30,760 --> 03:00:34,923
 What should I call you?
 Planet? Blue? Little Planet?
 
-2502
+2541
 03:00:34,923 --> 03:00:39,160
 Oh, she says she likes
 Planet-chan! My little Planet!
 
-2503
+2542
 03:00:39,160 --> 03:00:42,469
 So cute, Planet-chan!
 
-2504
+2543
 03:00:42,469 --> 03:00:49,069
 Are you two really happy
 with those other two cards?
 
-2505
+2544
 03:00:49,069 --> 03:00:51,319
 Let's try it!
 
-2506
+2545
 03:00:51,319 --> 03:00:55,657
 First, Paladin's Necklace. Gain!
 
-2507
+2546
 03:00:55,657 --> 03:01:01,200
 Now I hold Patch of Shore… Yes, it worked!
 
-2508
+2547
 03:01:03,680 --> 03:01:06,883
 You disguised Accompany with Transform!
 
-2509
+2548
 03:01:06,883 --> 03:01:09,267
 I can't believe you actually
 
-2510
+2549
 03:01:09,267 --> 03:01:13,960
 tried taking a spell card
 out instead of a restricted card.
 
-2511
+2550
 03:01:13,960 --> 03:01:19,860
 When I entered the game and waited
 for Killua, nobody else was around.
 
-2512
+2551
 03:01:21,000 --> 03:01:26,855
 So the first person I met
 in the game should've been Mr.
 
-2513
+2552
 03:01:26,855 --> 03:01:29,880
 Goreinu. He went in second.
 
-2514
+2553
 03:01:31,560 --> 03:01:38,160
 But when I checked my binder,
 there was someone I'd met before him.
 
-2515
+2554
 03:01:38,160 --> 03:01:41,439
 Nigg.
 
-2516
+2555
 03:01:41,439 --> 03:01:45,421
 Nigg… That's Ging
 with the letters rearranged.
 
-2517
+2556
 03:01:45,421 --> 03:01:50,359
 I think Ging brought me to Greed
 Island when I was a baby.
 
-2518
+2557
 03:01:53,560 --> 03:01:59,220
 Maybe your dad wanted to tell you that
 if you'd give up everything to see him,
 
-2519
+2558
 03:01:59,220 --> 03:02:02,740
 you should get strong
 enough to beat this game.
 
-2520
+2559
 03:02:02,740 --> 03:02:05,639
 Bisky, want to come meet Ging with us?
 
-2521
+2560
 03:02:05,640 --> 03:02:11,090
 I'll pass. I'm not
 interested in men with kids.
 
-2522
+2561
 03:02:11,090 --> 03:02:12,479
 Oh, okay.
 
-2523
+2562
 03:02:12,479 --> 03:02:17,114
 Any longer with these two and I'll
 really start feeling like their mother.
 
-2524
+2563
 03:02:17,114 --> 03:02:20,680
 Gon, what's the first thing
 you'll do when you see Ging?
 
-2525
+2564
 03:02:20,680 --> 03:02:22,823
 Introduce you, of course!
 
-2526
+2565
 03:02:22,823 --> 03:02:23,823
 Huh?
 
-2527
+2566
 03:02:23,823 --> 03:02:26,780
 I'll tell him you're my best friend!
 
-2528
+2567
 03:02:27,960 --> 03:02:32,250
 Cut it out. You're embarrassing me.
 
-2529
+2568
 03:02:32,250 --> 03:02:35,110
 Why? I really mean it!
 
-2530
+2569
 03:02:35,110 --> 03:02:36,760
 Okay, okay.
 
-2531
+2570
 03:02:36,760 --> 03:02:39,240
 Ready, Killua?
 
-2532
+2571
 03:02:43,516 --> 03:02:45,316
 [Music]
 
-2533
+2572
 03:02:51,239 --> 03:02:56,758
 Gon, I couldn't say
 anything back then, either.
 
-2534
+2573
 03:02:56,758 --> 03:03:00,546
 But here's what I was thinking.
 
-2535
+2574
 03:03:00,546 --> 03:03:02,346
 [Music]
 
-2536
+2575
 03:03:05,920 --> 03:03:10,296
 Thanks, Killua. For coming here with me.
 
-2537
+2576
 03:03:10,296 --> 03:03:13,279
 I'm really glad I met you.
 
-2538
-03:03:20,399 --> 03:03:26,999
+2577
+03:03:20,399 --> 03:03:24,035
 You've got it backwards, Gon.
+
+2578
+03:03:24,035 --> 03:03:27,781
 I'm the one who's glad we met.
 
-2539
-03:03:26,999 --> 03:03:33,399
-[Killua sings about his loneliness]
+2579
+03:03:27,781 --> 03:03:30,425
+♪ I was always alone
 
-2540
+2580
+03:03:30,425 --> 03:03:33,951
+♪ My path was paved in blood
+
+2581
 03:03:33,951 --> 03:03:35,751
 [Singing]
 
-2541
-03:03:41,520 --> 03:03:45,636
-[He sings about finding
-hope in their friendship]
+2582
+03:03:41,520 --> 03:03:44,613
+♪ But then I met you
 
-2542
-03:03:54,439 --> 03:03:56,239
+2583
+03:03:44,613 --> 03:03:50,800
+♪ Just having you there
+made me want to live
+
+2584
+03:03:54,439 --> 03:03:58,479
+♪ Sounds silly, doesn't it?
+
+2585
+03:03:58,960 --> 03:04:04,680
+♪ I wanted to grow stronger. My road was…
+
+2586
+03:04:05,359 --> 03:04:09,159
+♪ A road I'd never walked
+
+2587
+03:04:10,120 --> 03:04:15,160
+♪ When I met you, Killua, I wanted to see
+
+2588
+03:04:15,160 --> 03:04:19,192
+♪ The smile behind your strength
+
+2589
+03:04:19,192 --> 03:04:23,000
+♪ And the tears you never shed
+
+2590
+03:04:23,000 --> 03:04:26,680
+♪ Is that selfish of me?
+
+2591
+03:04:35,522 --> 03:04:37,522
+♪ I'm glad
+
+2592
+03:04:39,479 --> 03:04:45,919
+♪ I could walk this road
+because you were there
+
+2593
+03:04:48,040 --> 03:04:53,520
+♪ Let's take the road we don't yet know
+
+2594
+03:04:59,160 --> 03:05:01,880
+♪ The two of us…
+
+2595
+03:05:06,439 --> 03:05:08,559
+♪ Let's go…
+
+2596
+03:05:10,893 --> 03:05:12,693
 [Singing]
 
-2543
-03:03:58,960 --> 03:04:02,488
-[Gon sings about wanting to grow stronger]
+2597
+03:05:13,319 --> 03:05:17,479
+♪ Let's keep going from here
 
-2544
-03:04:05,359 --> 03:04:07,159
+2598
+03:05:18,098 --> 03:05:19,439
 [Singing]
 
-2545
-03:04:10,120 --> 03:04:13,648
-[He sings about the feelings Killua hides]
+2599
+03:05:19,439 --> 03:05:25,159
+♪ Down an unknown road, as far as it goes
 
-2546
-03:04:23,000 --> 03:04:24,800
-[Singing]
+2600
+03:05:29,680 --> 03:05:31,680
+♪ Together
 
-2547
-03:04:35,522 --> 03:04:37,322
-[Duet]
-
-2548
-03:04:39,479 --> 03:04:43,427
-[They sing about how
-far they've come together]
-
-2549
-03:04:48,040 --> 03:04:49,840
-[Singing]
-
-2550
-03:05:13,319 --> 03:05:15,119
-[Duet continues]
-
-2551
-03:05:18,098 --> 03:05:19,898
-[Singing]
-
-2552
-03:05:29,680 --> 03:05:31,480
-[The duet ends]
-
-2553
+2601
 03:05:33,163 --> 03:05:34,800
 [Music]
 
-2554
+2602
 03:05:34,800 --> 03:05:37,255
 Oh, those two…
 
-2555
+2603
 03:05:37,255 --> 03:05:40,120
 Take care, Bisky!
 
-2556
+2604
 03:05:43,560 --> 03:05:45,548
 You two, too!
 
-2557
+2605
 03:05:45,548 --> 03:05:48,120
 Thank you so much!
 
-2558
+2606
 03:05:48,120 --> 03:05:51,678
 Accompany on! To Nigg!
 
-2559
+2607
 03:05:51,678 --> 03:05:53,320
 Bye-bye!
 
-2560
+2608
 03:06:08,533 --> 03:06:10,333
 [Music]
 
-2561
+2609
 03:08:16,915 --> 03:08:18,715
 [Bell rings]
 
-2562
+2610
 03:08:18,880 --> 03:08:20,680
 [Music]
 
-2563
+2611
 03:08:22,155 --> 03:08:23,955
 [Bell rings]
 
-2564
+2612
 03:08:29,360 --> 03:08:31,160
 [Music]
 
-2565
+2613
 03:10:51,497 --> 03:10:53,297
 [Applause]
 
-2566
+2614
 03:11:05,907 --> 03:11:07,707
 [Music]
 
-2567
+2615
 03:11:37,040 --> 03:11:40,943
 To everyone here
 at the very last performance
 
-2568
+2616
 03:11:40,943 --> 03:11:46,360
 of Hunter × Hunter The Stage 3,
 and to everyone watching online…
 
-2569
+2617
 03:11:47,399 --> 03:11:50,359
 Thank you so much!
 
-2570
+2618
 03:11:53,840 --> 03:12:00,440
 It's thanks to all of you cheering
 us on that we made it here safely.
 
-2571
+2619
 03:12:01,880 --> 03:12:08,480
 There were times when I hit a wall, but I
 had this incredible company behind me.
 
-2572
+2620
 03:12:09,000 --> 03:12:15,600
 And I had someone by my side,
 supporting me every step of the way.
 
-2573
+2621
 03:12:15,600 --> 03:12:17,958
 I really, really…
 
-2574
+2622
 03:12:17,958 --> 03:12:19,758
 [Applause]
 
-2575
+2623
 03:12:20,960 --> 03:12:23,680
 I'm so grateful.
 
-2576
+2624
 03:12:24,160 --> 03:12:30,760
 Our time on Greed Island ends today.
 But I believe the story will go on.
 
-2577
+2625
 03:12:34,040 --> 03:12:40,600
 I hope with all my heart that I can
 keep growing and come back to this stage.
 
-2578
+2626
 03:12:40,600 --> 03:12:47,040
 Once again, thank
 you so much for coming today!
 
-2579
+2627
 03:12:49,398 --> 03:12:51,198
 [Music]
 
-2580
+2628
 03:13:35,903 --> 03:13:37,703
 [Applause]
 
-2581
+2629
 03:13:50,313 --> 03:13:52,113
 [Music]
 
-2582
+2630
 03:14:59,640 --> 03:15:05,480
 Before I die, there's something I must do.
 
-2583
+2631
 03:15:07,040 --> 03:15:08,440
 I am…
 
-2584
+2632
 03:15:35,115 --> 03:15:36,915
 [Music]
 
-2585
+2633
 03:17:58,562 --> 03:18:00,362
 [Music continues]

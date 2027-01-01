@@ -1,4 +1,20 @@
-import { parse, stamp, toVtt, activeLines } from "./subtitles.mjs";
+import { parse, stamp, toVtt, activeLines, pairTracks, rubyPattern } from "./subtitles.mjs";
+
+function japaneseLine(line) {
+  const span = document.createElement("span");
+  span.lang = "ja";
+  let cursor = 0;
+  for (const match of line.matchAll(rubyPattern)) {
+    const ruby = document.createElement("ruby");
+    const rt = document.createElement("rt");
+    rt.textContent = match[2];
+    ruby.append(match[1], rt);
+    span.append(line.slice(cursor, match.index), ruby);
+    cursor = match.index + match[0].length;
+  }
+  span.append(line.slice(cursor));
+  return span;
+}
 
 export function setupReader(seek, connect) {
   const $ = id => document.getElementById(id);
@@ -6,16 +22,41 @@ export function setupReader(seek, connect) {
   const feedback = $("feedback");
   const output = $("current-line");
   const transcript = $("transcript");
+  const languages = $("languages");
+  const furigana = $("furigana");
+  const songs = $("songs");
   const info = $("translation-info");
   const translate = $("translate");
   const pair = { sourceLanguage: "ja", targetLanguage: "en" };
   let rows = [], active = [], revision = 0, controller;
+  let language = "en";
+
+  function listSongs() {
+    // Group nearby lyrics even when interrupted by dialogue or music cues.
+    songs.length = 1;
+    let previous = -Infinity;
+    for (const row of rows) {
+      if (!row.line.includes("♪")) continue;
+      if (row.start - previous > 90000) {
+        const japanese = language === "ja" && !!row.japanese;
+        const text = japanese ? row.japanese.replace(rubyPattern, "$1") : row.line;
+        const excerpt = text.split("♪")[1].trim().replace(/\s+/g, " ");
+        const option = new Option(stamp(row.start).slice(0, 8) + " · " + excerpt, row.start);
+        option.lang = japanese ? "ja" : "en";
+        songs.add(option);
+      }
+      previous = row.start;
+    }
+    songs.hidden = songs.length === 1;
+  }
 
   function clear() {
     revision++;
     controller?.abort();
     input.value = "";
     output.hidden = $("tools").hidden = $("save").hidden = true;
+    languages.hidden = songs.hidden = true;
+    songs.length = 1;
     $("clear").hidden = false;
     translate.hidden = true;
     translate.disabled = false;
@@ -26,20 +67,49 @@ export function setupReader(seek, connect) {
     feedback.textContent = output.textContent = info.textContent = "";
   }
 
+  function displayActive() {
+    output.replaceChildren(...active.map(row => row.text.cloneNode(true)));
+    output.hidden = !active.length && !$("import").hidden;
+    const li = active[0]?.button.parentNode;
+    if (li && (li.offsetTop < transcript.scrollTop || li.offsetTop + li.offsetHeight > transcript.scrollTop + transcript.clientHeight)) {
+      transcript.scrollTop = li.offsetTop - transcript.clientHeight / 3;
+    }
+  }
+
   function follow(seconds) {
     if (!rows.length || !Number.isFinite(seconds)) return;
     const now = activeLines(rows, seconds);
     if (now.length === active.length && now.every((item, i) => item === active[i])) return;
     active.forEach(row => row.button.removeAttribute("aria-current"));
     active = now;
-    output.textContent = now.map(row => row.line).join("\n");
-    output.hidden = !now.length && !$("import").hidden;
-    now.forEach(row => row.button.setAttribute("aria-current", "true"));
-    const li = now[0]?.button.parentNode;
-    if (li && (li.offsetTop < transcript.scrollTop || li.offsetTop + li.offsetHeight > transcript.scrollTop + transcript.clientHeight)) {
-      transcript.scrollTop = li.offsetTop - transcript.clientHeight / 3;
-    }
+    active.forEach(row => row.button.setAttribute("aria-current", "true"));
+    displayActive();
   }
+
+  function setLanguage(value) {
+    language = value;
+    // Wait to build the reading annotations until Japanese is requested.
+    if (language !== "en" && !rows[0].text.querySelector('[lang="ja"]')) {
+      for (const row of rows) row.text.append(japaneseLine(row.japanese));
+    }
+    if (songs.length === 1 || $("guide").dataset.language !== language) listSongs();
+    $("guide").dataset.language = language;
+    $("guide").classList.toggle("no-readings", !furigana.checked);
+    for (const button of languages.querySelectorAll("button")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+    }
+    furigana.disabled = language === "en";
+    displayActive();
+  }
+  for (const button of languages.querySelectorAll("button")) {
+    button.onclick = () => setLanguage(button.dataset.lang);
+  }
+  furigana.onchange = () => setLanguage(language);
+  songs.onchange = () => {
+    if (!songs.value) return;
+    seek(Number(songs.value) / 1000);
+    songs.value = "";
+  };
 
   function show(cues, bundled = false) {
     rows = cues;
@@ -51,7 +121,13 @@ export function setupReader(seek, connect) {
       const button = document.createElement("button");
       const time = document.createElement("time");
       time.textContent = stamp(row.start).slice(0, 8).replace(/^00:/, "");
-      button.append(time, row.line);
+      row.text = document.createElement("span");
+      row.text.className = "cue";
+      const line = document.createElement("span");
+      if (bundled) line.lang = "en";
+      line.textContent = row.line;
+      row.text.append(line);
+      button.append(time, row.text);
       button.onclick = () => seek(row.start / 1000);
       row.button = button;
       li.append(button);
@@ -59,21 +135,40 @@ export function setupReader(seek, connect) {
     }));
     $("tools").hidden = false;
     $("clear").hidden = bundled;
+    if (bundled) {
+      languages.hidden = !rows[0].japanese;
+      if (languages.hidden) {
+        $("guide").dataset.language = "en";
+        listSongs();
+      } else setLanguage(language);
+    }
     feedback.textContent = bundled ? "" : rows.length + " cues loaded. Select a time to jump to that line on YouTube.";
     connect();
   }
 
-  async function loadEnglish() {
+  async function track(id) {
+    const response = await fetch($(id).href);
+    if (!response.ok) throw new Error("Subtitle file unavailable");
+    return parse(await response.text(), { readings: id === "japanese" });
+  }
+
+  async function loadPerformance() {
     const token = revision;
-    feedback.textContent = "Loading English subtitles…";
-    try {
-      const response = await fetch($("english").href);
-      if (!response.ok) throw new Error("Subtitle file unavailable");
-      const text = await response.text();
-      if (token === revision) show(parse(text), true);
-    } catch {
-      if (token === revision) feedback.textContent = "Couldn’t load the transcript. Try the subtitle downloads above.";
+    feedback.textContent = "Loading subtitles…";
+    const [english, japanese] = await Promise.allSettled([track("english"), track("japanese")]);
+    if (token !== revision) return;
+    if (english.status === "rejected") {
+      feedback.textContent = "Couldn’t load the transcript. Try the subtitle downloads above.";
+      return;
     }
+    let paired;
+    try {
+      if (japanese.status === "fulfilled") paired = pairTracks(english.value, japanese.value);
+    } catch {
+      // A cached older track may have different timing during a deployment.
+    }
+    show(paired || english.value, true);
+    if (!paired) feedback.textContent = "Japanese couldn’t sync. Reload or use the Japanese downloads above.";
   }
 
   $("clear").onclick = clear;
@@ -152,5 +247,5 @@ export function setupReader(seek, connect) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  return { clear, follow, loadEnglish, hasFile: () => !!rows.length };
+  return { clear, follow, loadPerformance, hasFile: () => !!rows.length };
 }
