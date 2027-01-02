@@ -2,6 +2,9 @@
 // blocks inline scripts.
 (function () {
   var html = document.documentElement;
+  try {
+    if (localStorage.getItem("mechenable-theme") === "light") html.dataset.theme = "light";
+  } catch (e) { /* The default palette works without storage. */ }
   html.className += " js";
   if (html.getAttribute("data-page") !== "home") return;
 

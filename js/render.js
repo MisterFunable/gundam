@@ -25,7 +25,9 @@
     var plain = normalize(text);
     var hay = " " + (plain.replace(punctuation, "") + " " + plain.replace(punctuation, " ")).replace(/\s+/g, " ");
     return normalize(query).replace(punctuation, "").split(/\s+/).filter(Boolean)
-      .every(function (word) { return hay.indexOf(" " + word) !== -1; });
+      .every(function (word) {
+        return /[ぁ-ヿ一-龯]/.test(word) ? hay.replace(/\s/g, "").includes(word) : hay.indexOf(" " + word) !== -1;
+      });
   }
 
   // Other words people use for the same thing, English and Spanish.
@@ -138,6 +140,52 @@
     return key !== "" && key > String(today).slice(0, key.length);
   }
 
+  // A month-only shipping window stays on the calendar through its last day.
+  function scheduled(release, today) {
+    var key = releaseKey(release);
+    return isFuture(release, today) || (key.length === 7 && key === String(today).slice(0, 7));
+  }
+
+  // A separate order window can have its own Tamashii item number, even
+  // when the box contents and manual are unchanged.
+  function shippingSchedule(manuals, today) {
+    var events = [];
+    manuals.forEach(function (m) {
+      function add(date, item) {
+        if (scheduled(date, today) || date === today) events.push({ release: date, figure: m, item: item });
+      }
+      add(m.release);
+      (m.runs || []).forEach(function (run) { add(run.date, run.item); });
+    });
+    return sortManuals(events, "oldest");
+  }
+
+  function itemNumber(m) {
+    var id = /tamashiiweb\.com\/item\/(\d+)\//.exec(m.product);
+    return id ? id[1] : "";
+  }
+  // Some archived Bandai manuals use the JAN as their filename. Treat it as
+  // a reference to the document, never as proof of a particular box variant.
+  function manualNumber(m) {
+    var jan = /bandainamco-bcpombucket1\.s3\.amazonaws\.com\/docs\/answers\/url\/(\d{13})\.pdf$/.exec(m.pdf);
+    return jan ? jan[1] : "";
+  }
+  function lookupRelease(query) {
+    var q = query.trim().normalize("NFKC");
+    var product = /^(?:https?:\/\/)?(?:www\.)?tamashiiweb\.com\/(?:[a-z-]+\/)?item\/(\d+)(?:[/?#]|$)/i.exec(q);
+    var mfc = /^(?:https?:\/\/)?(?:www\.)?myfigurecollection\.net\/item\/(\d+)(?:[/?#]|$)/i.exec(q);
+    var named = /^(mfc|tamashii|jan)[ #:-]*(\d+)$/i.exec(q);
+    var id = product ? product[1] : mfc ? mfc[1] : named ? named[2] : /^\d{4,13}$/.test(q) && !/^(?:19|20)\d{2}$/.test(q) ? q : "";
+    if (!id) return null;
+    var type = product ? "tamashii" : mfc ? "mfc" : named ? named[1].toLowerCase() : "";
+    return function (m) {
+      return ((!type || type === "tamashii") && (itemNumber(m) === id ||
+        (m.runs || []).some(function (run) { return String(run.item) === id; }))) ||
+        ((!type || type === "mfc") && String(m.mfc) === id) ||
+        ((!type || type === "jan") && manualNumber(m) === id);
+    };
+  }
+
   // Only this edition's instructions count. Guides may cover another release.
   function hasManual(m) {
     return !!(m.pdf || m.manualPhotos);
@@ -146,7 +194,7 @@
   function manualStatus(m, today) {
     if (hasManual(m)) return "has";
     if (!today) return "nopdf";
-    return isFuture(m.release, today) ? "upcoming" : "missing";
+    return scheduled(m.release, today) ? "upcoming" : "missing";
   }
 
   var STATUS_TEXT = { upcoming: "Upcoming", missing: "Manual not found yet", nopdf: "No manual yet" };
@@ -287,6 +335,7 @@
   function manualBadge(m, today) {
     var status = manualStatus(m, today);
     var label = MANUAL_BADGE[status];
+    if (status === "upcoming" && !isFuture(m.release, today)) label = "Scheduled this month";
     if (m.manualPhotos) label = "Manual photos";
     if (m.guide) label = m.guide.manuals ? (m.guide.manuals.length === 1 ? "Related PDF" : "Related PDFs") : "Photo review";
     return '<span class="badge badge-manual-' + status + '">' + label + '</span>';
@@ -568,6 +617,12 @@
       ["Type", escapeHtml(m.type)],
       [later ? "First release" : "Release", escapeHtml(releaseLabel(launch.date) || "Not known")]
     ]);
+    if (m.ja) rows.push(["Japanese name", '<span lang="ja">' + escapeHtml(m.ja) + '</span>']);
+    if (itemNumber(m)) rows.push(["Tamashii item", sourceLink(m.product, "#" + itemNumber(m))]);
+    if (m.runs) rows.push(["Other shipments", m.runs.map(function (run) {
+      return sourceLink("https://tamashiiweb.com/item/" + run.item + "/", releaseLabel(run.date) + " · #" + run.item);
+    }).join("<br>")]);
+    if (manualNumber(m)) rows.push(["Manual JAN", sourceLink(m.pdf, manualNumber(m))]);
     if (launch.yen !== m.msrp) rows.push(["Launch price", priceLabel(launch.yen)]);
     if (later) rows.push(["Later release", escapeHtml(releaseLabel(m.release))]);
     rows.push([launch.yen !== m.msrp ? "Current list in Japan" : "List price in Japan", priceLabel(m.msrp)]);
@@ -581,7 +636,7 @@
     } else if (m.manualPhotos || m.guide) {
       action = manualLinksHtml(m, ctx);
     } else {
-      action = '<p class="manual-status is-' + status + '">' + (status === "upcoming" ? "Not out yet, so no manual" : STATUS_TEXT[status]) + '</p>';
+      action = '<p class="manual-status is-' + status + '">' + (status === "upcoming" ? (isFuture(m.release, ctx.today) ? "Upcoming release" : "Scheduled this month · exact day unconfirmed") : STATUS_TEXT[status]) + '</p>';
     }
     var help = "";
     // "nopdf" is a page with no date to go by: the release may not be out yet.
@@ -672,7 +727,7 @@
   }
   // Every aftermarket price is written the same way: this tag, the price, and
   // how far it is from list price. A list price never carries the tag.
-  var AFTER_TAG = '<span class="after-tag">Aftermarket</span>';
+  var AFTER_TAG = '<span class="after-tag">Shop ask</span>';
   function afterHtml(m, money) {
     var gap = marketGap(m);
     if (!gap) return null;
@@ -908,6 +963,7 @@
     alternativesHtml: alternativesHtml, siteLink: siteLink,
     escapeHtml: escapeHtml, normalize: normalize, matches: matches, matchesLoosely: matchesLoosely, slug: slug, plural: plural,
     tagClass: tagClass, isExternal: isExternal, asset: asset, thumbUrl: thumbUrl, largeUrl: largeUrl,
+    shippingSchedule: shippingSchedule, lookupRelease: lookupRelease, itemNumber: itemNumber, manualNumber: manualNumber, weaponRows: weaponRows, scheduled: scheduled,
     releaseLabel: releaseLabel, releaseKey: releaseKey, todayKey: todayKey, isFuture: isFuture,
     hasManual: hasManual, manualStatus: manualStatus, STATUS_TEXT: STATUS_TEXT, sortManuals: sortManuals,
     formatMoney: formatMoney, convert: convert, roundConverted: roundConverted, priceView: priceView,

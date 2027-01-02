@@ -114,6 +114,7 @@ export function route(show, clip, part) {
 }
 
 export function resolve(hash) {
+  if (!hash || hash === "#") return { show: featured };
   for (const show of productions) {
     if (show.full && route(show) === hash) return { show };
     if (show.splitAt) {

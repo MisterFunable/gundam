@@ -1,5 +1,5 @@
-import { captionLink, castRemarksTime, productions, resolve, route } from "./productions.mjs";
-import { setupReader } from "./reader.mjs";
+import { captionLink, castRemarksTime, productions, resolve, route } from "./productions.mjs?v=20270102";
+import { setupReader } from "./reader.mjs?v=20270102";
 
 const $ = id => document.getElementById(id);
 const playlist = $("playlist");
@@ -41,7 +41,7 @@ function configure() {
   const edition = show.clips ? "The " + show.label : show.year === "2004" ? "Real Stage" : "The Musical";
   $("edition").textContent = edition;
   document.querySelector(".meta").textContent = show.dates;
-  document.title = show.title + " · HUNTER×HUNTER " + edition + " · Mechenable Stage";
+  document.title = show.title + " · HUNTER×HUNTER " + edition + " · Mechenable Stages";
   $("official").hidden = !clips.length && show.full[0][1] === show.site;
   $("official").href = show.site;
   $("official").textContent = clips.length ? "Official site ↗" : "Production notes ↗";
@@ -68,18 +68,33 @@ function configureTiming() {
     const stem = "subtitles/hunter-" + show.id + (part ? "-part-" + part : "");
     for (const link of downloadLinks) link.href = stem + "." + link.dataset.format;
   }
-  $("sources").replaceChildren(...(show.full || show.schedule).map(([name, url]) => {
+  const links = (show.full || show.schedule).flatMap(([name, url]) => {
+    if (show.splitAt && !part && url === show.captionSource) {
+      return [1, 2].map(n => ["Bilibili · Part " + n, url + "?p=" + n]);
+    }
+    return [[name, url]];
+  });
+  const watch = $("watch-links");
+  watch.replaceChildren();
+  $("sources").replaceChildren(...links.map(([name, url]) => {
     const a = document.createElement("a");
     if (part && url === show.captionSource) {
       name = "Bilibili · Part " + part;
       url += "?p=" + part;
     }
+    if (url.startsWith("https://www.bilibili.com/")) a.className = "watch-source";
     a.textContent = name + " ↗";
     a.href = url;
     a.rel = "noopener";
     a.target = "_blank";
+    if (!clip && a.classList.contains("watch-source") && show.bundled) {
+      const button = a.cloneNode();
+      button.textContent = (show.splitAt ? name : "Watch on Bilibili") + " ↗";
+      watch.append(button);
+    }
     return a;
   }));
+  watch.hidden = !watch.childElementCount;
 }
 $("part").onchange = () => {
   location.hash = route(show, undefined, Number($("part").value));
@@ -135,7 +150,7 @@ function select() {
 
   for (const link of $("productions").querySelectorAll("a")) {
     const item = productions.find(item => item.id === link.dataset.production);
-    const goToFull = !clip && item.full;
+    const goToFull = item.full && (!clip || item !== show);
     link.href = route(item, goToFull ? undefined : item.clips?.[0]);
     if (item === show) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -155,6 +170,8 @@ function select() {
   $("ja").textContent = full ? show.japanese : clip.japanese;
   $("youtube").hidden = $("load").hidden = $("library").hidden = $("clip-nav").hidden = full;
   $("open-local").hidden = !full;
+  if (full && !show.bundled) $("watch-links").before($("open-local"));
+  else $("share").before($("open-local"));
   $("import").hidden = bundled;
   $("show-note").hidden = !bundled || !!show.captionCredit;
   $("draft-note").hidden = !bundled || !show.captionCredit;
@@ -356,11 +373,13 @@ $("video-file").onchange = () => {
   video.onerror = () => {
     if (local !== video) return;
     unload();
+    $("open-local").hidden = false;
     $("notice").textContent = "Couldn’t play this file. Try a video format supported by your browser.";
   };
   $("notice").textContent = "";
   $("mount").append(video);
   $("choose-video").hidden = false;
+  $("open-local").hidden = true;
   $("poster").hidden = true;
   $("fullscreen").hidden = !document.fullscreenEnabled;
 };

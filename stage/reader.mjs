@@ -1,4 +1,4 @@
-import { parse, stamp, toVtt, activeLines, pairTracks, rubyPattern, parseReference, unclearPassages, overlappingLines } from "./subtitles.mjs";
+import { cueIndex, searchText, parse, stamp, toVtt, activeLines, pairTracks, rubyPattern, parseReference, unclearPassages, overlappingLines } from "./subtitles.mjs?v=20270102";
 
 function japaneseLine(line) {
   const span = document.createElement("span");
@@ -30,6 +30,40 @@ export function setupReader(seek, connect) {
   const pair = { sourceLanguage: "ja", targetLanguage: "en" };
   let rows = [], active = [], revision = 0, controller;
   let language = "en";
+
+  const find = $("find-cue");
+  const count = $("matches");
+  let hits = [], position = -1;
+  function findLines() {
+    const query = searchText(find.value);
+    for (const row of hits) row.button.classList.remove("match");
+    hits = query ? rows.filter(row => row.searchText.includes(query)) : [];
+    position = -1;
+    for (const row of hits) row.button.classList.add("match");
+    count.textContent = query ? (hits.length ? String(hits.length) : "No matches") : "";
+    $("prev-match").disabled = $("next-match").disabled = !hits.length;
+    // Preview the location while typing. Only seek on a deliberate jump.
+    if (hits.length) transcript.scrollTop = hits[0].button.parentNode.offsetTop;
+    else if (!query && rows.length) displayActive();
+  }
+  function moveMatch(step) {
+    if (!hits.length) return;
+    if (position < 0) position = step > 0 ? 0 : hits.length - 1;
+    else position = (position + step + hits.length) % hits.length;
+    count.textContent = (position + 1) + "/" + hits.length;
+    const hit = hits[position];
+    seek(hit.start / 1000);
+    transcript.scrollTop = hit.button.parentNode.offsetTop - transcript.clientHeight / 3;
+  }
+  find.oninput = findLines;
+  find.onkeydown = event => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      moveMatch(event.shiftKey ? -1 : 1);
+    }
+  };
+  $("prev-match").onclick = () => moveMatch(-1);
+  $("next-match").onclick = () => moveMatch(1);
 
   function listSongs() {
     // Group nearby lyrics even when interrupted by dialogue or music cues.
@@ -117,6 +151,8 @@ export function setupReader(seek, connect) {
     transcript.replaceChildren();
     active = [];
     rows = [];
+    find.value = "";
+    findLines();
     feedback.textContent = output.textContent = info.textContent = "";
   }
 
@@ -124,7 +160,7 @@ export function setupReader(seek, connect) {
     output.replaceChildren(...active.map(row => row.text.cloneNode(true)));
     output.hidden = !active.length && !$("import").hidden;
     const li = active[0]?.button.parentNode;
-    if (li && (li.offsetTop < transcript.scrollTop || li.offsetTop + li.offsetHeight > transcript.scrollTop + transcript.clientHeight)) {
+    if (li && !find.value && (li.offsetTop < transcript.scrollTop || li.offsetTop + li.offsetHeight > transcript.scrollTop + transcript.clientHeight)) {
       transcript.scrollTop = li.offsetTop - transcript.clientHeight / 3;
     }
   }
@@ -165,6 +201,8 @@ export function setupReader(seek, connect) {
   };
 
   function show(cues, bundled = false) {
+    find.value = "";
+    findLines();
     rows = cues;
     active = [];
     output.hidden = false;
@@ -182,6 +220,7 @@ export function setupReader(seek, connect) {
       row.text.append(line);
       button.append(time, row.text);
       button.onclick = () => seek(row.start / 1000);
+      row.searchText = cueIndex(row);
       row.button = button;
       li.append(button);
       return li;

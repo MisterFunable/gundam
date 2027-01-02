@@ -16,7 +16,7 @@
   var html = document.documentElement;
   var ROOT = html.getAttribute("data-root") || "";
   var PAGE = html.getAttribute("data-page") || "home";
-  var TODAY = R.todayKey(new Date());
+  var TODAY = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); // Japanese release dates
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   function scrollToTop() {
@@ -41,6 +41,24 @@
       window.localStorage.setItem(key, value);
     } catch (e) { /* private mode or storage off: carry on without it */ }
     return null;
+  }
+
+  var theme = document.getElementById("theme");
+  function themeLabel() {
+    var label = html.dataset.theme === "light" ? "Dark mode" : "Light mode";
+    theme.querySelector("span").textContent = theme.title = label;
+    theme.setAttribute("aria-label", label);
+    theme.querySelector("svg").innerHTML = html.dataset.theme === "light"
+      ? '<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>';
+  }
+  if (theme) {
+    themeLabel();
+    theme.onclick = function () {
+      html.dataset.theme = html.dataset.theme === "light" ? "dark" : "light";
+      store("mechenable-theme", html.dataset.theme);
+      themeLabel();
+    };
   }
 
   // ---------- FOCUS TRAP ----------
@@ -390,7 +408,7 @@
   // and other machines, and "Freedom" should not list the Justice.
   function releaseWords(m) {
     var o = m.origin || {};
-    return [m.name, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[manualStatus(m, TODAY)] || "", o.kind, o.from].join(" ");
+    return [m.name, m.ja, m.series, seriesNames[m.series], m.type, R.releaseLabel(m.release), R.STATUS_TEXT[manualStatus(m, TODAY)] || "", o.kind, o.from].join(" ");
   }
   function partWords(a) {
     return [a.name, a.code, a.brand, a.category, a.vendor, a.notes, a.description, altStatusOf(a), R.categoryLabel(a.category), R.madeForLabel(a)]
@@ -398,6 +416,12 @@
   }
   function searchAll(query) {
     if (!query) return { manuals: manuals, parts: alternatives };
+    query = query.normalize("NFKC");
+    var lookup = R.lookupRelease(query);
+    if (lookup) {
+      var exact = manuals.filter(lookup);
+      if (exact.length || /[a-z]/i.test(query) || query.length >= 8) return { manuals: exact, parts: [] };
+    }
     function find(test) {
       return {
         manuals: manuals.filter(function (m) { return test(releaseWords(m), m); }),
@@ -487,6 +511,7 @@
   var manualsState = { series: "All", type: "All", manual: "any", origin: "any", sort: "newest", query: "" };
 
   function matchesManual(m, filter) {
+    if (filter === "upcoming") return R.isFuture(m.release, TODAY) || manualStatus(m, TODAY) === "upcoming";
     if (filter === "video") return videoReleases.has(R.slug(m.name));
     if (filter === "product-video") return !!productVideos[R.slug(m.name)];
     return filter === "any" || manualStatus(m, TODAY) === filter;
@@ -807,6 +832,31 @@
   var homeAlts = document.getElementById("home-alts");
 
   function renderHome() {
+    if (document.getElementById("schedule")) {
+      var next = R.shippingSchedule(manuals, TODAY);
+      var seen = new Set();
+      var preview = next.filter(function (event) {
+        if (seen.has(event.figure)) return false;
+        seen.add(event.figure);
+        return true;
+      }).slice(0, 4);
+      var toggle = document.getElementById("schedule-toggle");
+      document.getElementById("schedule").hidden = !next.length;
+      toggle.hidden = next.length === preview.length;
+      function showDates(expanded) {
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.textContent = expanded ? "Show fewer" : "All " + next.length + " dates";
+        document.getElementById("coming").innerHTML = (expanded ? next : preview).map(function (event) {
+          var m = event.figure;
+          return '<a href="' + R.manualUrl(m.name, {}) + '"><img src="' + escapeHtml(R.thumbUrl(m.image)) +
+            '" width="74" height="74" alt=""><span><time datetime="' + event.release + '">' +
+            R.releaseLabel(event.release) + '</time>' + escapeHtml(m.name) +
+            (event.item ? '<small>Later shipment · #' + event.item + '</small>' : '') + '</span></a>';
+        }).join("");
+      }
+      toggle.onclick = function () { showDates(toggle.getAttribute("aria-expanded") !== "true"); };
+      showDates(toggle.getAttribute("aria-expanded") === "true");
+    }
     if (homeNewest) {
       // Only show instructions for the release itself.
       var released = manuals.filter(function (m) {
@@ -831,7 +881,9 @@
   // The numbers on Home come from the data, so they cannot go stale.
   document.querySelectorAll("[data-stat]").forEach(function (el) {
     var stat = el.getAttribute("data-stat");
-    if (stat === "panel-manuals" && manuals.length) {
+    if (stat === "archive") {
+      el.textContent = "All " + manuals.length + " releases";
+    } else if (stat === "panel-manuals" && manuals.length) {
       el.textContent = plural(manuals.filter(R.hasManual).length, "release");
     } else if (stat.indexOf("panel-") === 0) {
       var inGroup = alternatives.filter(function (a) { return a.category === stat.slice(6); }).length;

@@ -41,7 +41,7 @@ const read = (file) => readFileSync(join(ROOT, file), "utf8");
 const sandbox = { window: {} };
 sandbox.globalThis = sandbox;
 vm.createContext(sandbox);
-for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js", "js/render.js"]) {
+for (const file of ["js/manuals-data.js", "js/mechs-data.js", "js/prices-data.js", "js/alternatives-data.js", "js/brands-data.js", "js/render.js", "js/compare.js"]) {
   vm.runInContext(read(file), sandbox, { filename: file });
 }
 const { MANUALS: manuals = [], ALTERNATIVES: alternatives = [], MANUAL_ALT_LINKS: altLinks = {},
@@ -199,7 +199,7 @@ ${rebase(shared("dialogs"), root)}
 
 ${rebase(shared("footer"), root)}
 
-${key === "release" ? `  <script src="${root}js/mechs-data.js"></script>\n` : ""}${rebase(shared("scripts"), root)}
+${["release", "compare"].includes(key) ? `  <script src="${root}js/mechs-data.js"></script>\n` : ""}${rebase(shared("scripts"), root)}${key === "compare" ? `\n  <script src="${root}js/compare.js"></script>` : ""}
 </body>
 </html>
 `;
@@ -217,7 +217,7 @@ function catalogTools({ id, count, info, filters, sort, primary, quickLabel }) {
   return `        <div class="needs-js list-tools">
           <div class="controls">
             <label class="search">
-              <input id="${id}-search" type="search" aria-label="Search releases and parts" placeholder="Search catalog" autocomplete="off">
+              <input id="${id}-search" type="search" aria-label="Search releases and parts" placeholder="Name or link" autocomplete="off">
             </label>
             ${primary}
             <button type="button" class="btn filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="${id}-selects">
@@ -266,6 +266,53 @@ function catalogTools({ id, count, info, filters, sort, primary, quickLabel }) {
 }
 
 // ---------- /metal-build/ ----------
+function comparison() {
+  const channels = JSON.parse(read("tools/sold-at.json"));
+  const distribution = new Map();
+  for (const [key, label] of [["shop", "Retail"], ["web", "Tamashii Web Shop"], ["event", "Event or store"]]) {
+    for (const name of channels[key]) distribution.set(name, label);
+  }
+  const data = { period: history.recentLabel, editions: {} };
+  for (const m of manuals) {
+    const { launch, recent } = history.records.get(m.name);
+    const id = R.slug(m.name);
+    data.editions[id] = {
+      date: launch.date, yen: launch.yen, channel: distribution.get(m.name), recent,
+      scheduled: R.isFuture(launch.date, sandbox.window.PRICE_CHECK.checked), video: videoReleases.has(id)
+    };
+  }
+  const compare = sandbox.window.MechCompare;
+  const defaults = compare.pair();
+  const selector = (i) => {
+    const options = R.sortManuals(manuals, "name").map(m =>
+      `<option value="${R.slug(m.name)}"${m === defaults[i] ? " selected" : ""}>${esc(m.name)} · ${m.release.slice(0,4)}</option>`);
+    return `<select class="select" data-edition="${i}" aria-label="${i ? "Second" : "First"} release">${options.join("")}</select>`;
+  };
+  const title = "Compare Metal Build releases | Mechenable";
+  const description = "Compare two Metal Build figures or option sets by release date, launch price, auction results, included weapons and manuals.";
+  const body = `    <section class="pair-page container">
+      ${crumbs("Compare")}
+      <div class="section-head">
+        <h1 class="slash-title">Compare releases</h1>
+        <button type="button" class="text-btn needs-js" id="share-pair">Copy comparison link</button>
+      </div>
+      <div class="pair-controls needs-js">
+        ${selector(0)}
+        <button id="swap-pair" aria-label="Swap releases" title="Swap releases" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg>
+        </button>
+        ${selector(1)}
+      </div>
+      <div class="pair-options needs-js">
+        <label><input type="checkbox" id="different"> Differences only</label>
+        <output id="pair-status" role="status"></output>
+      </div>
+      <div id="pair-view" data-facts="${esc(JSON.stringify(data))}">${compare.markup(defaults, data, false)}</div>
+    </section>`;
+  return page({ path: "compare", title, description, body,
+    data: jsonLd({ "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: SITE + "compare/" }) });
+}
+
 function metalBuild() {
   // today: null keeps "Upcoming" out of the file, so it does not change by the day.
   const ctx = { root: "../", today: null, altLinks, seriesNames, money: null, videoReleases };
@@ -299,6 +346,7 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
     info: `
                 <h2>Manuals and videos</h2>
                 <p>“With manual” includes ${manuals.filter(m => m.pdf).length} PDFs and ${R.plural(manuals.filter(m => m.manualPhotos).length, "photographed manual")}. Manual clips show individual pages. Releases with only excerpts still appear under “Missing manual”.</p>
+                <p>Search by English or Japanese name, Tamashii product link, MyFigureCollection link or the JAN printed in a Bandai archive PDF address.</p>
                 <p>Product videos include trailers, reveals, demos, previews, event footage and hands-on videos. Open a release for credits and additional sources. <a href="https://github.com/MisterFunable/gundam/blob/main/CONTRIBUTING.md">Contribute a source</a></p>
                 <p data-rate-note="msrp">Japanese list prices include tax. Aftermarket prices are shop listings from ${R.dayLabel(sandbox.window.PRICE_CHECK.checked)}.</p>${sourcesHtml}`
   });
@@ -307,8 +355,9 @@ ${sources.map((s) => `            <li><a href="${esc(s.url)}" target="_blank" re
         <img class="hero-pic" src="../assets/images/home/metal-build.webp" alt="" width="1200" height="995" decoding="async">
         <div class="container hero-inner">
           ${crumbs("Metal Build")}
-          <h1 class="slash-title">Metal Build manuals</h1>
-          <a class="line-catalog-link" href="../history/">Explore the line since 2011 →</a>
+          <h1 class="slash-title">Metal Build releases</h1>
+          <div class="browse-links"><a class="line-catalog-link" href="../compare/">Compare editions →</a>
+          <a class="line-catalog-link" href="../history/">Timeline since 2011 →</a></div>
         </div>
       </div>
 
@@ -475,6 +524,7 @@ function releasePage(m) {
           ${mediaLinks || guide ? `<div class="release-media">${photo}${mediaLinks}${guide}</div>` : photo}
           <div class="release-side">
             <div id="release-info"${launchAttrs}${sourceAttr}>${R.releaseInfoHtml(m, { ...ctx, launch })}</div>
+            <a class="line-back" href="../../compare/?a=${R.slug(m.name)}">Compare this release →</a>
             <a class="line-back" href="../../history/#${planned ? "announced" : "year-" + year}">${planned ? "Upcoming releases" : "Explore the " + year + " lineup"} →</a>
             <div class="release-money needs-js">
               ${currencySelect}
@@ -949,6 +999,7 @@ for (const { id, bundled, splitAt } of productions) {
 // makes a rebuild on another day produce the same files.
 const outputs = new Map([
   ["metal-build/index.html", metalBuild()],
+  ["compare/index.html", comparison()],
   ["history/index.html", historyPage()],
   ["revealed-chronicle/index.html", chroniclePage()],
   ...chronicle.files,
@@ -967,6 +1018,7 @@ const pages = [
   { loc: "metal-build/", content: outputs.get("metal-build/index.html"), priority: "0.9" },
   { loc: "mb-alternatives/", content: outputs.get("mb-alternatives/index.html"), priority: "0.9" },
   { loc: "insights/", content: outputs.get("insights/index.html"), priority: "0.8" },
+  { loc: "compare/", content: outputs.get("compare/index.html"), priority: "0.8" },
   { loc: "history/", content: outputs.get("history/index.html"), priority: "0.8" },
   { loc: "revealed-chronicle/", content: outputs.get("revealed-chronicle/index.html"), priority: "0.7" },
   { loc: "stage/", content: read("stage/index.html") + read("stage/clips.mjs") + read("stage/productions.mjs") + stageContent, priority: "0.6" },

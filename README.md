@@ -6,6 +6,12 @@ A small static site for keeping mech reference in one place. The Metal Build lin
 
 Found a page we missed? [Send a source or propose an edit](CONTRIBUTING.md). The [video index](https://mechenable.com/metal-build/?manual=video) links to the moment each diagram appears. These excerpts are separate from the count of complete manuals.
 
+## Hunter × Hunter Stages
+
+Open [Stage 1](https://mechenable.com/stage/#stage-1-full), [Stage 2](https://mechenable.com/stage/#stage-2-full), [Stage 3](https://mechenable.com/stage/#full-performance) or [Stage 4](https://mechenable.com/stage/#stage-4). The first three have a searchable English and Japanese reader. Stage 4 links to the schedule and clips.
+
+Keep the player source in `stage/`. Run `make pages` and `make check` after editing it. Stage new public files in Git before running `make stages`. Publish the contents of `.build/stages/`, including `.nojekyll` and its separate `CNAME`, at the root of the MisterFunable/stages Pages repository. The main site continues to serve older bookmarks at `/stage/`.
+
 ## Local dev
 
 The site itself runs with no build step. One Node script (no dependencies) writes the pages search engines read; run it after changing the data. Use the Makefile:
@@ -15,6 +21,7 @@ make serve          # http://127.0.0.1:8765
 make open           # open it in a browser
 make serve PORT=9000 HOST=0.0.0.0   # override host/port
 make pages          # regenerate release, catalog, history and insights pages plus sitemap.xml from the data (needs node)
+make stages         # build a standalone copy in .build/stages/ for stages.mechenable.com
 make check          # fails if a deploy file is missing or the generated pages are stale
 make check-sources  # validate collector links, release names and timestamps without regenerating pages
 make icons          # regenerate favicons, app icons + OG image from the artwork in assets/icons/
@@ -29,6 +36,7 @@ make help           # list all targets
 index.html                  # Home, Saved, Resources and About (#saved, #resources, #about). Hand-written.
 metal-build/index.html      # GENERATED: every release, manual link, date and list price
 metal-build/<name>/         # GENERATED: one page per release, with its manual, facts, matching parts and related releases
+compare/index.html          # GENERATED: side-by-side releases, equipment and sales evidence
 mb-alternatives/index.html  # GENERATED: third-party expansion sets and replacement parts
 history/index.html          # GENERATED: Metal Build history and Japanese launch dates by edition
 revealed-chronicle/index.html # GENERATED: the three Gundam 00 shorts, subtitles and related releases
@@ -76,6 +84,7 @@ The Manuals shortcut on Home goes straight to releases with a verified PDF or ve
 
 ## Adding content
 
+- **Japanese listings** → use `ja` for the Japanese name from the product page. For additional Tamashii listings of the same edition, add entries like `runs: [{ item: 16272, date: "2027-02" }]` using the announced shipment month. These are searchable and appear in the calendar. Edit launch data separately when the first release needs correction.
 - **Manual** → append an object to `window.MANUALS` in `js/manuals-data.js`, drop the image in `assets/images/metal-build/`, then run `make thumbs` and `make pages` (cards load the WebP thumb; the zoom view loads the larger WebP and links to the full-res image). Use `https://` links: Tamashii redirects its old `/images/item/` PDF addresses through plain `http://`, so copy the address the PDF ends up at. `pdf`, `image` and `product` may be `""`: leave `pdf` empty unless the PDF is for that edition. `msrp` is Bandai's Japanese list price in yen, tax included.
 - **Earlier manuals** → Check [Tamashii Web](https://tamashiiweb.com/support/manual/) first. For pre-April 2022 items, look up the edition’s 13-digit JAN and check `https://bandainamco-bcpombucket1.s3.amazonaws.com/docs/answers/url/<JAN>.pdf`. Verify the cover and parts before linking. For an exact set of instruction scans or photos use `manualPhotos: { pages: [{ label, url }, …], credit, source }`. Put the parts list first so the weapons table links to it. A separate `cover: { url, credit, source }` can identify the edition. A cover alone does not count as instructions. For an edition without a manual, `guide` takes a short `note` and one or both of the following references. Use `manuals` for the exact names of releases with PDFs and pair `source` with `url` for an illustrated review. These references stay in the missing filter. Remove the guide when adding an exact manual.
 - **MyFigureCollection** uses the optional numeric `mfc` ID in `js/manuals-data.js`. Follow the item count on [Metal Build](https://myfigurecollection.net/entry/26002) to see the full list, including Accessories and drafts. Check the edition, release history and [barcode](https://myfigurecollection.net/item/browse/search/). [Rove Figure](https://rovefigure.com/category/metal-build) also links to MFC under each item's source information. Omit the field for unconfirmed editions. When MFC groups reissues, list the verified names in `sharedMfcItems` in `tools/check-data.js`. Keep personal collection data out of the catalog.

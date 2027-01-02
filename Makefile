@@ -14,7 +14,7 @@ THUMB_QUALITY ?= 80
 
 .DEFAULT_GOAL := help
 
-.PHONY: help serve open icons thumbs thumbs-manuals thumbs-alt pages check clean-icons clean-thumbs
+.PHONY: help serve open icons thumbs thumbs-manuals thumbs-alt pages stages check clean-icons clean-thumbs
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -64,17 +64,21 @@ thumbs-alt: ## Generate WebP card thumbnails from the alternatives images (.png 
 pages: ## Regenerate the catalogs, releases, insights, history, Revealed Chronicle and sitemap (needs node)
 	@$(NODE) tools/build-pages.mjs
 
+stages: ## Build the standalone Stages site in .build/stages
+	@$(NODE) tools/build-stages.mjs
+
 .PHONY: check-sources
 check-sources: ## Check the collector source index without rebuilding the site
 	@$(NODE) tools/check-sources.mjs
 
 check: check-sources ## Verify SEO/deploy files are present and the generated pages match the data
 	@$(NODE) tools/check-stage.mjs
+	@$(NODE) tools/check-catalog.mjs
 	@$(NODE) tools/check-data.js
 	@$(NODE) tools/check-insights.js
 	@$(NODE) tools/check-history.mjs
 	@missing=0; \
-	for f in index.html 404.html metal-build/index.html mb-alternatives/index.html insights/index.html history/index.html revealed-chronicle/index.html \
+	for f in index.html 404.html metal-build/index.html compare/index.html js/compare.js mb-alternatives/index.html insights/index.html history/index.html revealed-chronicle/index.html \
 		stage/index.html stage/stage.css stage/curtain.svg stage/stage.mjs stage/reader.mjs \
 		stage/clips.mjs stage/productions.mjs stage/subtitles.mjs \
 		robots.txt sitemap.xml site.webmanifest .nojekyll CNAME \

@@ -87,3 +87,14 @@ export function unclearPassages(rows) {
 export function overlappingLines(cue, reference) {
   return reference.filter(row => row.start < cue.end && cue.start < row.end).map(row => row.line);
 }
+
+// Readers can type the written Japanese or its pronunciation, in either kana.
+export function searchText(text) {
+  return text.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,
+    ch => String.fromCharCode(ch.charCodeAt(0) - 96)).replace(/[\s\p{P}]/gu, "");
+}
+
+export function cueIndex(row) {
+  const ja = row.japanese || "";
+  return [row.line, ja.replace(rubyPattern, "$1"), ja.replace(rubyPattern, "$2")].map(searchText).join("\n");
+}

@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { captionLink, castRemarksTime, featured, productions, resolve, route } from "../stage/productions.mjs";
-import { activeLines, pairTracks, parse, stamp, toSrt, toVtt, parseReference, unclearPassages, overlappingLines } from "../stage/subtitles.mjs";
+import { cueIndex, searchText, activeLines, pairTracks, parse, stamp, toSrt, toVtt, parseReference, unclearPassages, overlappingLines } from "../stage/subtitles.mjs";
 
+const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+for (const [n, path] of ["stage-1-full", "stage-2-full", "full-performance", "stage-4"].entries()) {
+  assert.ok(home.includes('stage/#' + path + '">Stage ' + (n + 1) + '</a>'));
+  const target = resolve("#" + path);
+  assert.equal(target.show.id, "stage-" + (n + 1));
+  if (n < 3) assert.equal(target.clip, undefined);
+}
+const indexed = cueIndex({ line: "The Company!", japanese: "<ruby>座組<rt>ざぐみ</rt></ruby>です。" });
+for (const query of ["the COMPANY", "座組", "ざぐみ", "ザグミ", "ｻﾞｸﾞﾐです"]) assert.ok(indexed.includes(searchText(query)));
+assert.ok(!indexed.includes("ruby"));
 const clips = productions.flatMap(show => show.clips || []);
 assert.equal(new Set(productions.map(show => show.id)).size, productions.length);
 assert.equal(new Set(clips.map(c => c.youtube)).size, clips.length);
@@ -32,7 +42,7 @@ for (let part = 1; part <= 31; part++) {
 }
 assert.equal(resolve("#full-performance").show, featured);
 assert.equal(resolve("#full-performance").clip, undefined);
-assert.equal(resolve("").clip, featured.clips[0]);
+assert.deepEqual(resolve(""), { show: featured });
 
 const exam = resolve("#stage-1-full").show;
 const yorknew = resolve("#stage-2-full").show;

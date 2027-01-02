@@ -1,702 +1,706 @@
 {
   "/": {
-    "hash": "01f8c97b028d4074",
-    "lastmod": "2026-12-31"
+    "hash": "78fc76721b04e626",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/": {
-    "hash": "9cd8ab8f84cf25de",
-    "lastmod": "2026-12-31"
+    "hash": "95d78eb4c816491c",
+    "lastmod": "2027-01-01"
   },
   "/mb-alternatives/": {
-    "hash": "88a830c16f5b9252",
-    "lastmod": "2026-12-30"
+    "hash": "55b521fc2e4f9ee9",
+    "lastmod": "2027-01-01"
   },
   "/insights/": {
-    "hash": "1e059d3d2b238cd2",
-    "lastmod": "2026-12-30"
+    "hash": "fac6c93d661baa5d",
+    "lastmod": "2027-01-01"
+  },
+  "/compare/": {
+    "hash": "5c04e9a536a03425",
+    "lastmod": "2027-01-01"
   },
   "/history/": {
-    "hash": "8fb35c355ff0c43f",
-    "lastmod": "2026-12-30"
+    "hash": "3bd0bac7e38f29e2",
+    "lastmod": "2027-01-01"
   },
   "/revealed-chronicle/": {
-    "hash": "78c9fe519e3e7496",
-    "lastmod": "2026-12-31"
+    "hash": "cf38a492bdc48cbb",
+    "lastmod": "2027-01-01"
   },
   "/stage/": {
-    "hash": "ca6e609d4e0c57fb",
+    "hash": "f6db8db4ea38fc3d",
     "lastmod": "2027-01-01"
   },
   "/metal-build/god-gundam-god-gundam-ii-second/": {
-    "hash": "3f65dac26bf5540f",
-    "lastmod": "2026-12-31"
+    "hash": "89528ca4d44eaaf1",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/zeta-gundam/": {
-    "hash": "2aad90b5cc964607",
-    "lastmod": "2026-12-31"
+    "hash": "b205ea17772da3c5",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hi-nu-gundam/": {
-    "hash": "a88f16203e491a9f",
-    "lastmod": "2026-12-31"
+    "hash": "d73fdc798df45722",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hyper-mega-bazooka-launcher-option-set-hi-nu-gundam/": {
-    "hash": "5edf1c3fd0d52ceb",
-    "lastmod": "2026-12-31"
+    "hash": "d1dfe0615a813daa",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/kampfer/": {
-    "hash": "903985898c4e822d",
-    "lastmod": "2026-12-31"
+    "hash": "aee6edcb41551ed6",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-qan-t-full-saber/": {
-    "hash": "afa6a19ac85c8f68",
-    "lastmod": "2026-12-31"
+    "hash": "58c956ed34f88e07",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-qan-t-full-saber-option-set/": {
-    "hash": "952f448a8952b777",
-    "lastmod": "2026-12-31"
+    "hash": "52fd046836cf1410",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-dynames-saga/": {
-    "hash": "153bea777069aa64",
-    "lastmod": "2026-12-31"
+    "hash": "43c28e71d72f2074",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-exia-store-limited-edition/": {
-    "hash": "e81515b342449e10",
-    "lastmod": "2026-12-31"
+    "hash": "3fefb9ee0337509c",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-dynames-devise-dynames/": {
-    "hash": "34023396a7a2961d",
-    "lastmod": "2026-12-31"
+    "hash": "955c2456cdf657a9",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gn-arms-type-d-option-set/": {
-    "hash": "750ac35848c25ab5",
-    "lastmod": "2026-12-31"
+    "hash": "597d5ffdf2200d20",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gn-arms-type-e/": {
-    "hash": "e5a5753c6a65c955",
-    "lastmod": "2026-12-31"
+    "hash": "a40e47ad7d4f40a8",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-devise-exia/": {
-    "hash": "61489de9ab877b47",
-    "lastmod": "2026-12-31"
+    "hash": "e0a7475c90e44f2f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/proto-xn-unit/": {
-    "hash": "fa58c547ff0d7b05",
-    "lastmod": "2026-12-31"
+    "hash": "c6ae007f6ca5d703",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astraea-ii/": {
-    "hash": "5844a1a766da3d08",
-    "lastmod": "2026-12-31"
+    "hash": "4f696a63d350d020",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-blue-frame-full-weapon-equipped-project-astray/": {
-    "hash": "dde47ce05507dd1d",
-    "lastmod": "2026-12-31"
+    "hash": "415f83a0037d2734",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sniper-pack/": {
-    "hash": "c77e667e8b10d495",
-    "lastmod": "2026-12-31"
+    "hash": "20a455f6893122cc",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/destiny-gundam-full-package-metal-build-festival-2024/": {
-    "hash": "5caefa5fdc18d91d",
-    "lastmod": "2026-12-31"
+    "hash": "776a55e9197b708a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-metal-build-festival-2024/": {
-    "hash": "5031b9a26c6cb5ad",
-    "lastmod": "2026-12-31"
+    "hash": "41ec84ec6179a7d1",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-wings-of-light-option-set-re-package/": {
-    "hash": "8624d0ce1f2b66e0",
-    "lastmod": "2026-12-31"
+    "hash": "26f924453510290f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/providence-gundam/": {
-    "hash": "80e6a2f693a7ee57",
-    "lastmod": "2026-12-31"
+    "hash": "3410e4b6a66032db",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-gundam-heliopolis-rollout-ver/": {
-    "hash": "a72c034c0066512c",
-    "lastmod": "2026-12-31"
+    "hash": "0df4d83817ee0a1f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/freedom-gundam-concept-2-snow-sparkle-ver/": {
-    "hash": "48e5a1365a6860cf",
-    "lastmod": "2026-12-31"
+    "hash": "a80b7a7faef0a9ce",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-gold-frame-alternative-strike-ver/": {
-    "hash": "030fff3792e6bfd3",
-    "lastmod": "2026-12-31"
+    "hash": "4b75de360ae996c8",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/divine-striker-alternative-strike-ver/": {
-    "hash": "4f2b7082e33eb86b",
-    "lastmod": "2026-12-31"
+    "hash": "7288cfb723b03f73",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/lightning-striker-alternative-strike-ver/": {
-    "hash": "256674a1da236a61",
-    "lastmod": "2026-12-31"
+    "hash": "ac6ec22b8491cf5d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/aile-striker-store-limited-edition/": {
-    "hash": "d83216c01f8e85be",
-    "lastmod": "2026-12-31"
+    "hash": "7fac6ecef6fcdf93",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/launcher-striker-metal-build-10th-ver/": {
-    "hash": "9ebe31dd75b1c4b8",
-    "lastmod": "2026-12-31"
+    "hash": "5e09917844123116",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sword-striker-metal-build-10th-ver/": {
-    "hash": "4a4e5544237e04ae",
-    "lastmod": "2026-12-31"
+    "hash": "575b9e4a25863668",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/i-w-s-p/": {
-    "hash": "12ab486a50d62be6",
-    "lastmod": "2026-12-31"
+    "hash": "d63a6575b5c97611",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/ootori/": {
-    "hash": "dfe3d2f8c0d7acdc",
-    "lastmod": "2026-12-31"
+    "hash": "9ab3285968b23c22",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-noir-gundam-alternative-strike-ver/": {
-    "hash": "92ac8a90dfdc32a3",
-    "lastmod": "2026-12-31"
+    "hash": "bcc50d2be17c55cf",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-rouge-grand-slam-equipped-type/": {
-    "hash": "1c6b4af3ee83ecc8",
-    "lastmod": "2026-12-31"
+    "hash": "9163cdca26b6677a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/flight-unit-option-set-alternative-strike-ver/": {
-    "hash": "315736ba10c966aa",
-    "lastmod": "2026-12-31"
+    "hash": "f45daf4db10e0322",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/astray-ddraig-head-option-set/": {
-    "hash": "b8a90c973a1972c9",
-    "lastmod": "2026-12-31"
+    "hash": "c730332b69129609",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/caletvwlch-option-set/": {
-    "hash": "9f1d9d576b2f6661",
-    "lastmod": "2026-12-31"
+    "hash": "18ba34a769380f8b",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-red-dragonics/": {
-    "hash": "cbf6805df1accb74",
-    "lastmod": "2026-12-31"
+    "hash": "265d0b071ca902d8",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-00-unit-00-kai/": {
-    "hash": "9bf5c03758b68ded",
-    "lastmod": "2026-12-31"
+    "hash": "d073c32062bb8de2",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/arms-set-for-evangelion/": {
-    "hash": "dd5cb5271bee2bc9",
-    "lastmod": "2026-12-31"
+    "hash": "d7947a871f71c464",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-0-full-cloth/": {
-    "hash": "7627334e38e5bb21",
-    "lastmod": "2026-12-31"
+    "hash": "aecf8be70b5121d9",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-1-patchwork/": {
-    "hash": "b01de38ec8622b05",
-    "lastmod": "2026-12-31"
+    "hash": "ce224b1ac05277fe",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-1-half-cloth-kincade-custom/": {
-    "hash": "de52935338700dce",
-    "lastmod": "2026-12-31"
+    "hash": "75616f669c7e81dc",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/laevatein-arbalest-reference/": {
-    "hash": "cc53e0e945978656",
-    "lastmod": "2026-12-31"
+    "hash": "13ca6fabf7c3b29e",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/xl-3-booster-for-laevatein-option-set/": {
-    "hash": "4aaa19b2e2aa970b",
-    "lastmod": "2026-12-31"
+    "hash": "d23cb8a2734064f0",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-1/": {
-    "hash": "ac22d95892a97eb2",
-    "lastmod": "2026-12-31"
+    "hash": "72f4e1aff3d8b7a1",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/freedom-gundam-concept-2/": {
-    "hash": "7693a1cf5dc3da01",
-    "lastmod": "2026-12-31"
+    "hash": "5362fea5ecedfdc3",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-01-30th-with-the-spear-of-gaius/": {
-    "hash": "6d1b548f7f94ab45",
-    "lastmod": "2026-12-31"
+    "hash": "fe57e5d99fecfab4",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/providence-gundam-climax-battle-ver/": {
-    "hash": "d7424c0c3f6a6779",
-    "lastmod": "2026-12-31"
+    "hash": "a6bd4e521e2ee147",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/1-5-gundam/": {
-    "hash": "014720e3c43b26e0",
-    "lastmod": "2026-12-31"
+    "hash": "cb2ace86604d4bac",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-barbatos-4th-form-boomerang-mace/": {
-    "hash": "ee3a92f6dbb57895",
-    "lastmod": "2026-12-31"
+    "hash": "bc5fec7dc96d4be0",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hi-nu-gundam-metal-build-expo/": {
-    "hash": "28ae4a69dbf30673",
-    "lastmod": "2026-12-31"
+    "hash": "d45c636979a8a0ba",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-00-unit-00-kai-30th-with-the-spear-of-longinus/": {
-    "hash": "a0f993dc76267208",
-    "lastmod": "2026-12-31"
+    "hash": "d9cd1d740d98c48c",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-02-30th-with-the-spear-of-cassius/": {
-    "hash": "fd6762d2edc34346",
-    "lastmod": "2026-12-31"
+    "hash": "e0f58f301f4c5bed",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-revival-ver/": {
-    "hash": "00c97e9c2722776c",
-    "lastmod": "2026-12-31"
+    "hash": "fb0cd91fab3ffd48",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/force-impulse-gundam/": {
-    "hash": "b0db53c38e8a8a9b",
-    "lastmod": "2026-12-31"
+    "hash": "60069789e6752ba4",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/kamen-rider-zero-one/": {
-    "hash": "595010e74a4d1755",
-    "lastmod": "2026-12-31"
+    "hash": "4f6fb814639153c3",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/3-spears-set-for-evangelion-30th-another-color/": {
-    "hash": "adbcf1e0de921d68",
-    "lastmod": "2026-12-31"
+    "hash": "736666762c36dba5",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-01-chogokin-50th-exclusive/": {
-    "hash": "1ef577123eb5aa97",
-    "lastmod": "2026-12-31"
+    "hash": "f63d746bc5d647cb",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-01-store-limited-edition/": {
-    "hash": "895d147c2f536e45",
-    "lastmod": "2026-12-31"
+    "hash": "e358b41f2adb1ed1",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hyper-mega-launcher-option-set/": {
-    "hash": "eec38e2826bbeb86",
-    "lastmod": "2026-12-31"
+    "hash": "d04020d3ace90440",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/lancelot-albion-zero-dragon-scale/": {
-    "hash": "05c7b26f4bbeec46",
-    "lastmod": "2026-12-31"
+    "hash": "e5e1ca232a53dcae",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/lancelot-albion-dragon-scale/": {
-    "hash": "f464f465e6692828",
-    "lastmod": "2026-12-31"
+    "hash": "70d5868501037251",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/marishiten-pure-elements-guren-dragon-scale/": {
-    "hash": "d7b0b4a14ca4068c",
-    "lastmod": "2026-12-31"
+    "hash": "9ef6dec039bb39a9",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/guren-s-e-i-t-e-n-eight-elements-dragon-scale/": {
-    "hash": "59dbd39bfcf1d7ef",
-    "lastmod": "2026-12-31"
+    "hash": "14da3620670d0363",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sirbine-white-hallows-dragon-scale/": {
-    "hash": "c32723282bf08e8f",
-    "lastmod": "2026-12-31"
+    "hash": "89f55de7a15d5c2f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sirbine-dragon-scale/": {
-    "hash": "d90debf56f556db0",
-    "lastmod": "2026-12-31"
+    "hash": "fd7e977039e85217",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/bellvine-dragon-scale/": {
-    "hash": "17dacaa8ff67aba9",
-    "lastmod": "2026-12-31"
+    "hash": "98924362f49dae9d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/ryujinmaru-dragon-scale-35th-anniversary-edition/": {
-    "hash": "c07f976d089a370b",
-    "lastmod": "2026-12-31"
+    "hash": "da58570cf0282037",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/ryuoumaru-dragon-scale/": {
-    "hash": "f9247fafa1b0a3d4",
-    "lastmod": "2026-12-31"
+    "hash": "52ab18c76d3881e2",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/shin-getter-1-dragon-scale/": {
-    "hash": "a7ba54430b717e43",
-    "lastmod": "2026-12-31"
+    "hash": "27d75db462f1d01d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-gundam-seven-sword/": {
-    "hash": "39937828483abbba",
-    "lastmod": "2026-12-31"
+    "hash": "4bccb81eeb66dead",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/0-raiser-gn-sword-iii/": {
     "hash": "e1a5aeb023acd176",
     "lastmod": "2026-12-31"
   },
   "/metal-build/00-gundam-trans-am-raiser/": {
-    "hash": "b8d04c99347e3991",
-    "lastmod": "2026-12-31"
+    "hash": "0eeff1c7b86bcf4f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/freedom-gundam-prism-coat-ver/": {
-    "hash": "72abaf7a056a9cbf",
-    "lastmod": "2026-12-31"
+    "hash": "f7dfb5a742e928e8",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-raiser/": {
-    "hash": "fe4d086a19f4928c",
-    "lastmod": "2026-12-31"
+    "hash": "641769f5497b896f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-exia-repair/": {
-    "hash": "8cb224fd7bf31e92",
-    "lastmod": "2026-12-31"
+    "hash": "0834b5716a969a81",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/destiny-gundam/": {
-    "hash": "c266926913dc39eb",
-    "lastmod": "2026-12-31"
+    "hash": "72a698e8cd626662",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-exia-trans-am-ver/": {
-    "hash": "562e3f2dd33f2b4c",
-    "lastmod": "2026-12-31"
+    "hash": "d6e8da4d9a2ba102",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/laevatein/": {
-    "hash": "2e2c19517be19c48",
-    "lastmod": "2026-12-31"
+    "hash": "e14ac9173b6f6def",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/freedom-gundam/": {
-    "hash": "3c5b62d95de7ed03",
-    "lastmod": "2026-12-31"
+    "hash": "cc8c13f6fcdfdacb",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-avalanche-exia/": {
-    "hash": "65d7012bbaa7bece",
-    "lastmod": "2026-12-31"
+    "hash": "53f0807e2366215f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-avalanche-exia-weapon-plus-pack/": {
-    "hash": "bebda43099341b34",
-    "lastmod": "2026-12-31"
+    "hash": "48a5065c3d5363c2",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-avalanche-exia-option-parts-set/": {
-    "hash": "980c9ac8785fa4f3",
-    "lastmod": "2026-12-31"
+    "hash": "36997b5449d57ac0",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-gold-frame-amatsu-mina/": {
-    "hash": "f3ed447d16872c30",
-    "lastmod": "2026-12-31"
+    "hash": "93aca21a99705e9c",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam/": {
-    "hash": "fda38bf7d4c125ee",
-    "lastmod": "2026-12-31"
+    "hash": "ffb5cad1b64d684d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-red-frame/": {
-    "hash": "e2b22a59005ed297",
-    "lastmod": "2026-12-31"
+    "hash": "67aa4e251c593e98",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/flight-unit-option-set/": {
-    "hash": "7c23ea325a4ae562",
-    "lastmod": "2026-12-31"
+    "hash": "ec0afe749778bb17",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/destiny-gundam-heine-custom/": {
-    "hash": "123b694e0a80bacc",
-    "lastmod": "2026-12-31"
+    "hash": "6d832aa6befbb477",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-wings-of-light-option-set/": {
-    "hash": "d405e35d58efad92",
-    "lastmod": "2026-12-31"
+    "hash": "f669de1d13951967",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-exia-exia-repair-iii/": {
-    "hash": "44d009b9c8c4c032",
-    "lastmod": "2026-12-31"
+    "hash": "748eb697ded90425",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/destiny-gundam-full-package/": {
-    "hash": "a12c176381f27aa8",
-    "lastmod": "2026-12-31"
+    "hash": "9b914218ed9ad0b7",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/destiny-gundam-wings-of-light-option-set/": {
-    "hash": "2ae2034c7943a1fe",
-    "lastmod": "2026-12-31"
+    "hash": "b5b4a48926c8b728",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-blue-frame-full-weapon-equipped/": {
-    "hash": "190faa42c0a953ee",
-    "lastmod": "2026-12-31"
+    "hash": "d1d1bd8be965f004",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-f91/": {
-    "hash": "16af8093fa518755",
-    "lastmod": "2026-12-31"
+    "hash": "65a97abe335a4411",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/powered-red-150-gerbera-straight-power-option-set/": {
-    "hash": "c8079d1411522027",
-    "lastmod": "2026-12-31"
+    "hash": "4a0c1b33297a5e06",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-gundam-seven-sword-g/": {
-    "hash": "194c48daa9d9d066",
-    "lastmod": "2026-12-31"
+    "hash": "89e8a3c99a2e2d8b",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-f91-msv-option-set/": {
-    "hash": "1f6fa797a0304f47",
-    "lastmod": "2026-12-31"
+    "hash": "70a98b74956ccb6d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-red-frame-kai/": {
-    "hash": "13c0533fdd76f774",
-    "lastmod": "2026-12-31"
+    "hash": "f49516ef37c95203",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/tactical-arms-iil-tiger-pierce-option-set/": {
-    "hash": "1426ba273a6729a4",
-    "lastmod": "2026-12-31"
+    "hash": "bd6a69a53bee111c",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-f91-harrison-madin-custom/": {
-    "hash": "80f2bd7e32483a97",
-    "lastmod": "2026-12-31"
+    "hash": "46f8f55a4c0fde02",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-qan-t/": {
-    "hash": "b8ec3299ec9646d5",
-    "lastmod": "2026-12-31"
+    "hash": "33333053a3de4bb2",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gn-sword-ii-blaster/": {
-    "hash": "ae6bf8490d98079b",
-    "lastmod": "2026-12-31"
+    "hash": "421311dd90094c96",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/mazinger-z/": {
-    "hash": "fa965e3266ede3fb",
-    "lastmod": "2026-12-31"
+    "hash": "dae298ceebaac14f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-exia-10th-anniversary-edition/": {
-    "hash": "3f0cecd55f7a0154",
-    "lastmod": "2026-12-31"
+    "hash": "c882525ce344a962",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/arbalest-ver-iv/": {
-    "hash": "4fd40cff05e162e4",
-    "lastmod": "2026-12-31"
+    "hash": "1cb609a3413c19cb",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astraea-type-f-gn-heavy-weapon-set/": {
-    "hash": "0656649d0bfe31e9",
-    "lastmod": "2026-12-31"
+    "hash": "b9233136cf52fbae",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/laevatein-ver-iv/": {
-    "hash": "c5169ba34828e1b9",
-    "lastmod": "2026-12-31"
+    "hash": "c2a3948256d9ce84",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/aile-strike-gundam/": {
-    "hash": "c3c701d07b2a903a",
-    "lastmod": "2026-12-31"
+    "hash": "5f87c3e9b0239a7a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-soul-blue-ver/": {
-    "hash": "9f11f8900be707d5",
-    "lastmod": "2026-12-31"
+    "hash": "d1297cd5823fe55a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/avalung-dash-option-set-for-gundam-astraea-type-f/": {
-    "hash": "2bfc4b40e63eaa65",
-    "lastmod": "2026-12-31"
+    "hash": "e18f441150fb8bb6",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gernsback-ver-iv/": {
-    "hash": "f16350278b721c71",
-    "lastmod": "2026-12-31"
+    "hash": "a548c38d76b005aa",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gunbarrel-striker/": {
-    "hash": "5f06c14e0197049c",
-    "lastmod": "2026-12-31"
+    "hash": "c19bc8a4d50ce129",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/great-mazinger/": {
-    "hash": "9a9b6318b2cf7b16",
-    "lastmod": "2026-12-31"
+    "hash": "8a5a3578cec1454e",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astraea-proto-gn-hyper-mega-launcher/": {
-    "hash": "f2417d897259aea7",
-    "lastmod": "2026-12-31"
+    "hash": "19f2903192d8ee10",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-gundam/": {
-    "hash": "77c799020e64617d",
-    "lastmod": "2026-12-31"
+    "hash": "c5484c9ddf7b2788",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/00-raiser-designer-s-blue-ver/": {
-    "hash": "fbd50063f8fc9ec4",
-    "lastmod": "2026-12-31"
+    "hash": "6dfe2dc3ff65e82a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-2/": {
-    "hash": "05a65a1c7abf01b4",
-    "lastmod": "2026-12-31"
+    "hash": "ab58b0f005b7bb40",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-02/": {
-    "hash": "1f6623574f592ef6",
-    "lastmod": "2026-12-31"
+    "hash": "6839f615933551fe",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-red-frame-kai-alternative-strike-ver/": {
-    "hash": "06c7e497123ae5a1",
-    "lastmod": "2026-12-31"
+    "hash": "baf37135ebded852",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/high-maneuver-test-pack-for-gundam-astraea/": {
-    "hash": "818a3807936fc928",
-    "lastmod": "2026-12-31"
+    "hash": "48030e356813c807",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-01-eva2020/": {
-    "hash": "54ac3d8678d20507",
-    "lastmod": "2026-12-31"
+    "hash": "36a875daa6028212",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-exia-repair-iv/": {
-    "hash": "9f65feb615c74c33",
-    "lastmod": "2026-12-31"
+    "hash": "d3c19b9241f8590f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-blue-frame-second-revise/": {
-    "hash": "0f4b5d5f836d77da",
-    "lastmod": "2026-12-31"
+    "hash": "464111a0dfcfae9e",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/launcher-striker/": {
-    "hash": "82073991741885e1",
-    "lastmod": "2026-12-31"
+    "hash": "4f0945244cbd3c13",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/aile-striker/": {
-    "hash": "2b1023a640725cd1",
-    "lastmod": "2026-12-31"
+    "hash": "e8cc4beabc478a51",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-gold-frame-amatsu-hana-ver-hana/": {
-    "hash": "cd817a7fecd0631f",
-    "lastmod": "2026-12-31"
+    "hash": "947a0ed98580ba83",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-02-eva2020/": {
-    "hash": "7ad8d9ed72a3ef60",
-    "lastmod": "2026-12-31"
+    "hash": "4a9935d98b17e16d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/destiny-gundam-soul-red-ver/": {
-    "hash": "9426141873c8bb63",
-    "lastmod": "2026-12-31"
+    "hash": "94ec1c32e0286903",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sword-striker/": {
-    "hash": "2d1d4539f002831a",
-    "lastmod": "2026-12-31"
+    "hash": "7ada4eb6cb533fa0",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/lightning-striker/": {
-    "hash": "4979f118f613159a",
-    "lastmod": "2026-12-31"
+    "hash": "79f23e780dea0115",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-wings-of-light-option-set-soul-blue-ver/": {
-    "hash": "13aaf3273a93b9dc",
-    "lastmod": "2026-12-31"
+    "hash": "371d7a22aa3278a3",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-f91-chronicle-white-ver/": {
-    "hash": "fdc7c56da10381fa",
-    "lastmod": "2026-12-31"
+    "hash": "c975775c61804c3b",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-1-full-cloth/": {
-    "hash": "acb1cf034164b0ed",
-    "lastmod": "2026-12-31"
+    "hash": "1a3e524f17ef3163",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-gold-frame-amatsu-mina-princess-of-the-sky-ver/": {
-    "hash": "3fc2bbf92fe1966c",
-    "lastmod": "2026-12-31"
+    "hash": "cf699227c899baa9",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-dynames-repair-iii/": {
-    "hash": "1da20fbb2a04f103",
-    "lastmod": "2026-12-31"
+    "hash": "7546b11d4cdb969a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/ryujinmaru-dragon-scale/": {
-    "hash": "b470f9259810c4b8",
-    "lastmod": "2026-12-31"
+    "hash": "22bc7e26ad5bd359",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/crossbone-gundam-x-3/": {
-    "hash": "37ec53ec1b33c0ef",
-    "lastmod": "2026-12-31"
+    "hash": "d5c3baf6c00d1c49",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-gundam-metal-build-10th-ver/": {
-    "hash": "5d2762c1bd68282b",
-    "lastmod": "2026-12-31"
+    "hash": "1cff591504c5c683",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/aile-striker-metal-build-10th-ver/": {
-    "hash": "8b58b26b98a6f871",
-    "lastmod": "2026-12-31"
+    "hash": "d5c733edb9619f8d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-rouge-ootori-equipped-type/": {
-    "hash": "890e41e36a165760",
-    "lastmod": "2026-12-31"
+    "hash": "dfb20c182f9b9a5f",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/trans-am-raiser-full-particle-ver-10th-anniversary/": {
-    "hash": "14cd2dd3f53495f9",
-    "lastmod": "2026-12-31"
+    "hash": "daa1bd8452dc0d92",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astraea-type-x-finsternis/": {
-    "hash": "2362c121f6548a95",
-    "lastmod": "2026-12-31"
+    "hash": "eedb2981909b7ae8",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/justice-gundam/": {
-    "hash": "3dc75749fdf7aabc",
-    "lastmod": "2026-12-31"
+    "hash": "aaf1c360ee765975",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/lohengrin-launcher/": {
-    "hash": "9b6d9225e3244850",
-    "lastmod": "2026-12-31"
+    "hash": "6a9c9f212dff8e1b",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/evangelion-unit-01/": {
-    "hash": "ccc886124058e355",
-    "lastmod": "2026-12-31"
+    "hash": "bfabcd7f0fe7b6ba",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-astray-red-frame-project-astray/": {
-    "hash": "028de874596fca60",
-    "lastmod": "2026-12-31"
+    "hash": "55080fa01f5c2b18",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/launcher-striker-store-limited-edition/": {
-    "hash": "35ccd2f3d5e46d87",
-    "lastmod": "2026-12-31"
+    "hash": "02f35a5d8c63447a",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sword-striker-store-limited-edition/": {
-    "hash": "f80becee019d6b75",
-    "lastmod": "2026-12-31"
+    "hash": "1c8d4bf9d87bacb7",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-freedom-gundam-phantaci-ver-j/": {
-    "hash": "da2a64bbe16d826e",
-    "lastmod": "2026-12-31"
+    "hash": "7083542d2c9a4a3d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/nirvash-type-zero-rs/": {
-    "hash": "1a549b6d70c2ec07",
-    "lastmod": "2026-12-31"
+    "hash": "8e0942c29945db5d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-barbatos-option-set/": {
-    "hash": "3dd51404c23833ea",
-    "lastmod": "2026-12-31"
+    "hash": "022f4c31cdacb57d",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hatsune-miku/": {
-    "hash": "07810933ac57085f",
-    "lastmod": "2026-12-31"
+    "hash": "5d5fc900f12d102c",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hws-option-set-for-hi-nu-gundam/": {
-    "hash": "a6be0eba8311ca52",
-    "lastmod": "2026-12-31"
+    "hash": "d5abda312d55c901",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/hyper-mega-bazooka-launcher-metal-build-expo/": {
-    "hash": "2d34a50219ffa997",
-    "lastmod": "2026-12-31"
+    "hash": "0bddd04f0b484790",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/god-gundam-meikyo-shisui/": {
-    "hash": "b33bbefb7d735d69",
-    "lastmod": "2026-12-31"
+    "hash": "36dfd497826b2b34",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/aile-strike-gundam-the-gundam-base-limited/": {
-    "hash": "36d9c7e95e1773a2",
-    "lastmod": "2026-12-31"
+    "hash": "71b52d1370ef1387",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/kampfer-metal-build-expo/": {
-    "hash": "55c1e902b1bcc724",
-    "lastmod": "2026-12-31"
+    "hash": "56349435259b44ef",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-gundam-engineering-edition/": {
-    "hash": "0d1decbdd9d26ffd",
-    "lastmod": "2026-12-31"
+    "hash": "20740606ce58338e",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-dynames/": {
-    "hash": "3a1e59aef7ef601a",
-    "lastmod": "2026-12-31"
+    "hash": "3812271c1cd06e54",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/meteor-unit/": {
-    "hash": "81896b173fec66d7",
-    "lastmod": "2026-12-31"
+    "hash": "2d65ef0ade07568c",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/strike-noir-gundam-20th-memorial-color/": {
-    "hash": "d64ab57c674ee681",
-    "lastmod": "2026-12-31"
+    "hash": "8ce60a65fb95c8d9",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/kamen-rider-ark-one/": {
-    "hash": "38cbe36baeafd2d5",
-    "lastmod": "2026-12-31"
+    "hash": "d01e7f55b20b9381",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/lancelot-albion-dragon-scale-20th-anniversary-edition/": {
-    "hash": "fef34eca8911dce6",
-    "lastmod": "2026-12-31"
+    "hash": "032322d3a45ec12e",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/multiple-assault-striker-completion-option-set/": {
-    "hash": "b6c5122552d43937",
-    "lastmod": "2026-12-31"
+    "hash": "d5d9ebe799b49e0e",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/sword-striker-launcher-striker/": {
-    "hash": "f21fab54a19e0f51",
-    "lastmod": "2026-12-31"
+    "hash": "e20de826b01a3f00",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/ikaruga/": {
-    "hash": "b22d8c00f3dabfbf",
-    "lastmod": "2026-12-31"
+    "hash": "0dbe6ef6289cc697",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gundam-kyrios/": {
-    "hash": "5028d375a03b7416",
-    "lastmod": "2026-12-31"
+    "hash": "4ccce0be7065d953",
+    "lastmod": "2027-01-01"
   },
   "/metal-build/gn-arms-type-k-option-set/": {
-    "hash": "44a5ed155b4feb1c",
-    "lastmod": "2026-12-31"
+    "hash": "8a13bb1e0586e7ee",
+    "lastmod": "2027-01-01"
   }
 }
